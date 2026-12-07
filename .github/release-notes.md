@@ -1,18 +1,21 @@
-**Version 1.6: klarere Bedeutungskarten, einheitliche Bedienung und neue Arbeitsblätter.**
+**Version 1.7: neue Station „KI als Freund?“ und mehr Blick unter die Haube.**
 
 | Datei | Für wen |
 |---|---|
 | `turi-explains-ai.html` | **Turi erklärt KI**: für Kinder ab etwa 9 Jahren, spielerisch mit dem Roboter Turi |
 | `ai-under-the-hood.html` | **KI unter der Haube**: für Jugendliche ab etwa 14 Jahren und Erwachsene |
 
-**Beide Seiten**
-- **Bedeutungskarten:** Ein kleiner Vergleich „nur Nummern“ gegen „Adressen auf der Karte“ zeigt, warum Wörter Koordinaten bekommen: Was das Modell über ein Wort lernt, hilft ihm auch bei ähnlichen Wörtern. Dazu kommt die Kette, was das Modell mit den Adressen macht.
-- **Einheitliche Bedienung:** Tasten, Auswahlen und Anzeigen sind überall klar zu unterscheiden. Nur was man antippen kann, sieht wie eine Taste aus; jede Auswahl hat einen Kreis, der beim Wählen gefüllt wird; Ergebnisse stehen in beschrifteten Flächen.
+**KI unter der Haube** (jetzt 23 Stationen)
+- **Neue Station „KI als Freund?“:** Was hinter „Ich habe dich vermisst“ steckt, dieselbe Nachricht an eine auf Bindung getrimmte und an eine ehrliche KI, Warnzeichen und Hilfsangebote.
+- **Schicht für Schicht:** Ein mehrdeutiges Wort wie „Bank“ findet über die Schichten eines Transformers seine Bedeutung.
+- **Lernt die KI aus unserem Gespräch?** Mit und ohne Gedächtnisfunktion: Das Modell ändert sich nicht, nur eine Notiz kommt ins Kontextfenster.
+- **Bewerte selbst:** Wie im Feinschliff zwei Antworten vergleichen und sehen, wie Zustimmung das Modell zum Schmeicheln bringt.
+- **Und Bilder?** Ein Bild in Kacheln zerlegen und sehen, wie viele Tokens es kostet.
 
 **Turi erklärt KI**
-- **Training:** Hat das Modell noch nichts gelesen, steht ein gut sichtbarer Hinweis direkt über den Balken, mit einer Taste zum Weiterlesen.
+- **Aufmerksamkeit:** ein Satz mehr dazu, dass ein Wort mit jeder Schicht besser versteht, was es im Satz bedeutet.
 
-**Für Lehrkräfte:** Die Arbeitsblätter sind neu gestaltet: Felder für Name, Klasse und Datum, die passende Station zu jeder Frage, ein Merkkasten und ein QR-Code zur Lernseite. Jedes Blatt passt auf eine A4-Seite: https://anotherkarsten.github.io/turi-explains-ai/teachers.html
+**Für Lehrkräfte:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
 **Online ausprobieren:** https://anotherkarsten.github.io/turi-explains-ai/
 
@@ -20,21 +23,24 @@
 
 ---
 
-**Version 1.6: clearer meaning maps, consistent controls and new worksheets.**
+**Version 1.7: new station “AI as a friend?” and a deeper look under the hood.**
 
 | File | For whom |
 |---|---|
 | `turi-explains-ai.html` | **Turi explains AI**: for children aged about 9 and up, playful with the robot Turi |
 | `ai-under-the-hood.html` | **AI under the hood**: for teenagers aged about 14 and up and adults |
 
-**Both pages**
-- **Meaning maps:** a small comparison of “numbers only” and “addresses on the map” shows why words get coordinates: what the model learns about one word also helps with similar words. It also shows what the model does with the addresses.
-- **Consistent controls:** buttons, choices and displays are clearly different everywhere. Only things you can tap look like buttons; every choice has a circle that fills in when selected; results appear in labelled areas.
+**AI under the hood** (now 23 stations)
+- **New station “AI as a friend?”:** what is behind “I missed you”, the same message to an AI built for attachment and to an honest one, warning signs and where to find help.
+- **Layer by layer:** an ambiguous word like “bank” finds its meaning through the layers of a Transformer.
+- **Does the AI learn from our conversation?** With and without memory: the model does not change, only a note is put into the context window.
+- **Rate it yourself:** compare two answers as in fine-tuning and see how agreement pushes the model towards flattery.
+- **And pictures?** Cut a picture into tiles and see how many tokens it costs.
 
 **Turi explains AI**
-- **Training:** if the model has not read anything yet, a clearly visible note appears right above the bars, with a button to read on.
+- **Attention:** one more sentence on how a word understands its meaning in the sentence a little better with every layer.
 
-**For teachers:** the worksheets have a new design: fields for name, class and date, the matching station for each question, a box for what to remember and a QR code to the learning page. Each sheet fits on one A4 page: https://anotherkarsten.github.io/turi-explains-ai/teachers.html
+**For teachers:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
 **Try it online:** https://anotherkarsten.github.io/turi-explains-ai/
 
