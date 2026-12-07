@@ -13,7 +13,7 @@ Sprache der Seite, der Commits und der Pull Requests: Deutsch.
 ## Aufbau
 
 - Im Repository liegen nur die aktuell nötigen Dateien: `turi-explains-ai.html` (Turi), `ai-under-the-hood.html` (KI unter der Haube),
-  `index.html` (Startseite für GitHub Pages), `teachers.html` (für Lehrkräfte), `.nojekyll`, `README.md`, `CLAUDE.md`, `LICENSE`, `LICENSES/` und `.github/` (Prüf- und Release-Ablauf). Keine Kopien alter
+  `index.html` (Startseite für GitHub Pages), `teachers.html` (für Lehrkräfte), `.nojekyll`, `googled03fa927f80ad803.html` (Bestätigung für die Google Search Console, muss dauerhaft bleiben und unverändert sein), `README.md`, `CLAUDE.md`, `LICENSE`, `LICENSES/` und `.github/` (Prüf- und Release-Ablauf). Keine Kopien alter
   Versionen ablegen; die Historie steht in Git.
 - „KI unter der Haube“: 23 Stationen in vier Teilen (`parts`: z „Das große Bild“, a „So funktioniert ein Sprachmodell“
   mit `flow` „Der Weg deiner Frage“, der als Rückblick auf der Abschlussseite steht, b „Klug damit arbeiten“, o „Ausblick“, Stand 2026, bei Bedarf aktualisieren), je Station Text, ein Labor (`lab.type`: check, compare, layers, team, sort,
