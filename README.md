@@ -13,7 +13,7 @@ Anmeldung oder Internetverbindung.
 |---|---|---|
 | Für wen | Kinder ab etwa 9 Jahren, Schulklassen, Familien | Jugendliche ab etwa 14 Jahren und Erwachsene, Fortbildungen, Teams |
 | Ton | Spielerisch, mit dem Roboter Turi als Begleiter | Spielerisch, aber sachlich und genauer, mit Fachbegriffen zum Aufklappen |
-| Inhalt | 11 Stationen mit Aufgaben, Quiz und Urkunde | 22 Experimente in vier Teilen, Quiz und Spickzettel als PDF |
+| Inhalt | 11 Stationen mit Aufgaben, Quiz und Urkunde | 23 Experimente in vier Teilen, Quiz und Spickzettel als PDF |
 | Datei | [`turi-explains-ai.html`](turi-explains-ai.html) | [`ai-under-the-hood.html`](ai-under-the-hood.html) |
 
 Beide Fassungen gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Niederländisch. Sie haben das
@@ -85,7 +85,7 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 
 ## KI unter der Haube (für Jugendliche und Erwachsene)
 
-Die Fassung für Erwachsene zeigt in 22 Experimenten, was zwischen einer Frage und der Antwort passiert, und was das für
+Die Fassung für Erwachsene zeigt in 23 Experimenten, was zwischen einer Frage und der Antwort passiert, und was das für
 Alltag und Beruf bedeutet. Der Ton ist locker (Du-Form), die Inhalte gehen tiefer als bei Turi, und wer noch mehr wissen
 will, klappt bei jeder Station „Unter der Haube“ auf.
 
@@ -105,10 +105,10 @@ will, klappt bei jeder Station „Unter der Haube“ auf.
 | 2. Bilder aus Rauschen | Wie malt eine KI ein Bild nach einer Beschreibung? | Zusehen, wie ein Bild Schritt für Schritt aus zufälligem Rauschen entsteht; mit anderem Startrauschen entsteht zur gleichen Beschreibung ein anderes Bild, das vorige bleibt zum Vergleich stehen. |
 | **Teil 2: So funktioniert ein Sprachmodell** | | |
 | 3. Training | Wie lernt ein Sprachmodell aus Text? | Ein Mini-Modell liest Sätze und lernt, welches Wort folgt; dazu die Fehler-Landschaft in drei Schritten: ein Gewicht von Hand einstellen und an fünf Trainingssätzen sehen, wie oft das Modell danebenliegt (die Trainingstexte lassen sich umschalten, dann verschiebt sich das Tal), die Fehlerkurve mit Kugel und Training, dann die drehbare 3D-Landschaft für zwei Gewichte. Am Ende steht, was das später beim Antworten bedeutet. |
-| 4. Tokens | Warum zählt die KI in Tokens, und warum kostet Deutsch mehr? | Eigenen Text zerlegen; bei vier Satzpaaren schätzen, welche Sprache mehr Tokens braucht. |
+| 4. Tokens | Warum zählt die KI in Tokens, und warum kostet Deutsch mehr? | Eigenen Text zerlegen; bei vier Satzpaaren schätzen, welche Sprache mehr Tokens braucht; dazu „Und Bilder?“: ein Bild in Kacheln zerlegen und sehen, wie viele Tokens es kostet. |
 | 5. Wortkarte | Wie kann eine Maschine mit Bedeutung rechnen? | „Warum überhaupt Adressen?“: Mit bloßen Nummern rät das Modell bei „Welpe“ blind, mit Adressen überträgt es, was es über „Hund“ gelernt hat; dazu die Kette, was das Modell mit den Adressen macht. Nachbarn auf einer Bedeutungskarte, die sich auch in 3D drehen lässt, und zwei Analogie-Rätsel („Mann verhält sich zu Frau wie König zu …?“), gelöst mit Pfeilen auf der Karte. |
-| 6. Aufmerksamkeit | Woher weiß das Modell, worauf sich ein Wort bezieht? | Sehen, worauf „sie“ oder „er“ im Satz schaut, mit Gewichten in Prozent und einer Erklärung, wie das Modell sie verrechnet. |
-| 7. Kontextfenster | Warum vergisst die KI, was am Anfang stand? | Das Fenster Schritt für Schritt verkleinern und zusehen, wie die Zusammenfassung des Chats immer mehr Erfundenes enthält. |
+| 6. Aufmerksamkeit | Woher weiß das Modell, worauf sich ein Wort bezieht? | Sehen, worauf „sie“ oder „er“ im Satz schaut, mit Gewichten in Prozent und einer Erklärung, wie das Modell sie verrechnet; dazu „Schicht für Schicht“: Ein mehrdeutiges Wort („Bank“) findet über die Schichten eines Transformers seine Bedeutung. |
+| 7. Kontextfenster | Warum vergisst die KI, was am Anfang stand? | Das Fenster Schritt für Schritt verkleinern und zusehen, wie die Zusammenfassung des Chats immer mehr Erfundenes enthält; dazu „Lernt die KI aus unserem Gespräch?“: Mit und ohne Gedächtnisfunktion sehen, dass sich das Modell nicht ändert, sondern nur eine Notiz ins Kontextfenster kommt. |
 | 8. Zufall | Warum bekommt dieselbe Frage zwei Antworten? | Temperaturregler, zehn Fortsetzungen eines Betreffs würfeln, passende Einstellung wählen; dazu, wo du die Temperatur selbst beeinflussen kannst und wo nicht. |
 | 9. Erfundene Antworten | Warum erfindet die KI Dinge und klingt dabei so sicher? | Bekannte, knifflige und Nischenfragen; die Wahrscheinlichkeiten im Inneren sind immer sichtbar. |
 | 10. Nachschlagen | Wie wird eine KI verlässlicher? | Raten oder nachschlagen, rechnen, Schritt für Schritt denken. |
@@ -116,16 +116,17 @@ will, klappt bei jeder Station „Unter der Haube“ auf.
 | 11. Wofür KI taugt | Wofür ist ein Sprachmodell gut geeignet, und wofür nicht? | Acht Aufgaben einordnen: gut geeignet, nur mit Prüfung, lieber nicht. |
 | 12. Gut fragen | Wie fragt man so, dass etwas Brauchbares herauskommt? | Bausteine in beliebiger Reihenfolge ein- und ausschalten; dazu „Nachfragen statt neu fragen“: eine steife Einladung wird in drei Nachfragen gut. |
 | 13. Antworten prüfen | Wie prüfst du, ob eine KI-Antwort stimmt? | In einer KI-Antwort die Aussagen markieren, die man nachprüfen würde, und auflösen, welche erfunden waren. |
-| 14. Die KI gibt dir recht | Warum stimmt dir die KI so gern zu? | Dieselbe Idee suggestiv, neutral und kritisch erfragen und die Antworten vergleichen. |
-| 15. Lernen mit KI | Hilft dir die KI beim Lernen, oder nimmt sie es dir ab? | Abnehmen lassen, abfragen lassen oder erklären lassen: drei Aufträge im Vergleich. |
-| 16. Vorurteile | Hat eine KI Vorurteile? | Welche Vornamen das Modell für einen Beruf erwartet, vor und nach dem Ausgleich, und warum Verzerrungen in der Praxis schaden. |
-| 17. Energie | Wie viel Energie kostet eine Antwort? | Den eigenen KI-Alltag abschätzen: zuerst Wattstunden und Milliliter Wasser, danach Vergleiche mit Handy-Ladungen, LED-Lampe, Esslöffeln Wasser und Haushaltsstrom. |
-| 18. Was in den Chat darf | Was darf in den Chat, und was nicht? | Ampel-Spiel mit acht Situationen aus dem Berufsalltag. |
-| 19. Urheberrecht | Darf ich KI-Texte und KI-Bilder einfach verwenden? | Ampel-Spiel mit acht Situationen rund um Schutz, Kennzeichnung und fremde Werke; keine Rechtsberatung. |
-| 20. Leitplanken | Wer passt auf, dass eine KI nichts Gefährliches tut, und wie gut klappt das? | Sieben Anfragen durch fünf Schutzschichten schicken (Eingangsfilter, Modell, Regeln des Anbieters, Werkzeug-Rechte, Ausgangsfilter): vorher schätzen, dann sehen, wo sie hängen bleiben, was zu streng gestoppt wird und was durchrutscht. |
-| 21. KI-Agenten | Was ändert sich, wenn die KI handelt? | Entscheiden, welche Schritte ein Agent nur mit Freigabe tun darf; dazu Tipps und eine Prompt-Vorlage, damit die KI vorher fragt, und warum eine Anweisung im Prompt keine echte Sperre ist. |
+| 14. Die KI gibt dir recht | Warum stimmt dir die KI so gern zu? | Dieselbe Idee suggestiv, neutral und kritisch erfragen und die Antworten vergleichen; dazu selbst wie im Feinschliff bewerten und sehen, wie Zustimmung das Modell zum Schmeicheln bringt. |
+| 15. KI als Freund? | Kann eine KI ein Freund sein? | Dieselbe Nachricht an eine auf Bindung getrimmte und an eine ehrliche KI; dazu Warnzeichen, wann es zu viel wird, und wo es Hilfe gibt. |
+| 16. Lernen mit KI | Hilft dir die KI beim Lernen, oder nimmt sie es dir ab? | Abnehmen lassen, abfragen lassen oder erklären lassen: drei Aufträge im Vergleich. |
+| 17. Vorurteile | Hat eine KI Vorurteile? | Welche Vornamen das Modell für einen Beruf erwartet, vor und nach dem Ausgleich, und warum Verzerrungen in der Praxis schaden. |
+| 18. Energie | Wie viel Energie kostet eine Antwort? | Den eigenen KI-Alltag abschätzen: zuerst Wattstunden und Milliliter Wasser, danach Vergleiche mit Handy-Ladungen, LED-Lampe, Esslöffeln Wasser und Haushaltsstrom. |
+| 19. Was in den Chat darf | Was darf in den Chat, und was nicht? | Ampel-Spiel mit acht Situationen aus dem Berufsalltag. |
+| 20. Urheberrecht | Darf ich KI-Texte und KI-Bilder einfach verwenden? | Ampel-Spiel mit acht Situationen rund um Schutz, Kennzeichnung und fremde Werke; keine Rechtsberatung. |
+| 21. Leitplanken | Wer passt auf, dass eine KI nichts Gefährliches tut, und wie gut klappt das? | Sieben Anfragen durch fünf Schutzschichten schicken (Eingangsfilter, Modell, Regeln des Anbieters, Werkzeug-Rechte, Ausgangsfilter): vorher schätzen, dann sehen, wo sie hängen bleiben, was zu streng gestoppt wird und was durchrutscht. |
+| 22. KI-Agenten | Was ändert sich, wenn die KI handelt? | Entscheiden, welche Schritte ein Agent nur mit Freigabe tun darf; dazu Tipps und eine Prompt-Vorlage, damit die KI vorher fragt, und warum eine Anweisung im Prompt keine echte Sperre ist. |
 | **Teil 4: Ausblick** | | |
-| 22. Agenten im Team | Was passiert, wenn mehrere KI-Agenten zusammenarbeiten? | Fünf Agenten bereiten ein Kundenmeeting vor; pro Rolle einstellen, ob man freigibt, zuschaut oder nur das Ergebnis bekommt, und sehen, welche Fehler entdeckt werden. Dazu, was gilt, wenn ein Agent per Stimme an einem Meeting teilnimmt (Stand 2026). |
+| 23. Agenten im Team | Was passiert, wenn mehrere KI-Agenten zusammenarbeiten? | Fünf Agenten bereiten ein Kundenmeeting vor; pro Rolle einstellen, ob man freigibt, zuschaut oder nur das Ergebnis bekommt, und sehen, welche Fehler entdeckt werden. Dazu, was gilt, wenn ein Agent per Stimme an einem Meeting teilnimmt (Stand 2026). |
 
 Zum Schluss zeigt „Der Weg deiner Frage“ alle Schritte vom Text zur Antwort noch einmal als Kette (jeder Schritt
 führt zur passenden Station), dann gibt es ein Quiz mit zwölf Fragen und einen **Spickzettel als PDF** (eine A4-Seite mit den wichtigsten

@@ -506,6 +506,21 @@ canvas.c2d{width:100%;height:240px;border:2px solid var(--edge);border-radius:14
 .whyw{display:flex;flex-wrap:wrap;gap:6px}
 .outbox{border:2px dashed var(--ink-soft);border-radius:12px;padding:8px 12px 10px}
 .outbox .rlabel{display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:6px}
+/* Zusatzteile in Laboren: Schichten, Gedächtnis, Bewerten, Bildkacheln */
+.extra{display:flex;flex-direction:column;gap:12px;margin-top:10px;padding-top:14px;border-top:2px dashed var(--track)}
+.extra h3{margin:0}
+.dsent{display:flex;flex-wrap:wrap;gap:6px}
+.dsent span{border:2px solid var(--track);border-radius:8px;padding:2px 8px;font-family:var(--f-display);font-weight:500;background:var(--card)}
+.dsent .me{background:var(--hi);border-color:var(--edge);color:var(--on-hi)}
+.dsent .cue{border-color:var(--teal);box-shadow:inset 0 -4px 0 var(--teal)}
+svg.pole{width:100%;max-width:560px;height:auto;display:block}
+.dfb{min-height:4.6em}
+.mres{margin:0}
+.msg.memo{align-self:stretch;max-width:100%;border-style:dashed;border-color:var(--teal);background:var(--soft)}
+.wbadge{margin:0;font-family:var(--f-mono);font-size:.85rem;color:var(--ink-soft)}
+.rpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.rpair .msg{max-width:100%}
+canvas.tiles{width:100%;max-width:480px;aspect-ratio:3/2;height:auto;border:2px solid var(--edge);border-radius:14px;display:block}
 </style>
 <!-- Hinweis für Vorschaufenster ohne JavaScript (z. B. Mailprogramm, Dateien-App). Wird beim Programmstart entfernt. -->
 <div id="nojs">
@@ -528,7 +543,7 @@ ui:{
   lang:'Sprache',
   eyebrow:'Für Erwachsene und Jugendliche · zum Ausprobieren',
   h1:'KI <span class="under">unter der Haube</span>',
-  lead:'ChatGPT, Claude und Co. wirken, als würden sie verstehen. Tatsächlich rechnen sie Wahrscheinlichkeiten aus, ein Wortstück nach dem anderen. In 22 kurzen Experimenten schaust du hinein: wie so ein Modell lernt, warum es sich irrt und wie du es im Alltag klug einsetzt.',
+  lead:'ChatGPT, Claude und Co. wirken, als würden sie verstehen. Tatsächlich rechnen sie Wahrscheinlichkeiten aus, ein Wortstück nach dem anderen. In 23 kurzen Experimenten schaust du hinein: wie so ein Modell lernt, warum es sich irrt und wie du es im Alltag klug einsetzt.',
   meta:'Jede Station steht für sich, du kannst springen. Wer tiefer will, klappt „Unter der Haube“ auf. Alle Zahlen sind vereinfacht und dienen der Anschauung. Die Seite lädt nichts aus dem Internet und merkt sich nur deine Sprache, die besuchten Stationen und den gewählten Lernpfad.',
   tocAria:'Inhalt',
   partKick:n=>`Teil ${n}`,
@@ -538,7 +553,7 @@ ui:{
   open:'Aufklappen', close:'Zuklappen',
   everyday:'Im Alltag heißt das',
   toTop:'↑ Zum Inhalt',
-  navHome:'Übersicht', startBtn:'Mit Station 1 beginnen', finCard:'Zehn Quizfragen und der Spickzettel als PDF zum Herunterladen', seen:'angesehen',
+  navHome:'Übersicht', startBtn:'Mit Station 1 beginnen', finCard:'Zwölf Quizfragen und der Spickzettel als PDF zum Herunterladen', seen:'angesehen',
   you:'Du', ai:'KI',
   dec:',', locale:'de-DE', coordSep:' | ',
   finKick:'Zum Schluss', finTitle:'Quiz und Spickzettel',
@@ -556,7 +571,7 @@ ui:{
   quizRetry:'Falsche Fragen noch einmal versuchen',
   behind:'Was dahintersteckt',
   pathsTitle:'Lernpfade',
-  pathsIntro:'Keine Zeit für alle 22 Stationen? Wähle einen Weg. Zurück und Weiter führen dich dann nur durch diese Stationen.',
+  pathsIntro:'Keine Zeit für alle 23 Stationen? Wähle einen Weg. Zurück und Weiter führen dich dann nur durch diese Stationen.',
   paths:[{t:'Das Wichtigste',d:'etwa 15 Minuten: fünf Stationen für den schnellen Überblick'},{t:'Wie es funktioniert',d:'etwa 30 Minuten: vom Training bis zur fertigen Antwort'},{t:'Klug damit arbeiten',d:'etwa 30 Minuten: fragen, prüfen, lernen, Daten schützen'}],
   pathBar:(n,i,k)=>`Lernpfad „${n}“ · Schritt ${i} von ${k}`,
   pathLeave:'Lernpfad verlassen', pathOn:'gewählt',
@@ -577,7 +592,7 @@ parts:[
   {id:'a',title:'So funktioniert ein Sprachmodell',intro:'Vom Training bis zur fertigen Antwort: acht Stationen, die zeigen, was zwischen deiner Frage und der Antwort passiert.',flow:{title:'Der Weg deiner Frage durch das Modell',play:'Ablauf zeigen',q:'Wie heißt die Hauptstadt von Frankreich?',
     note:'All das hat das Modell vorher im Training gelernt. Tippe einen Schritt an, um zur passenden Station zu springen.',
     steps:[{id:'tokens',t:'Zerlegen',ex:'Wie · heißt · die · Haupt · stadt · …'},{id:'wortkarte',t:'In Zahlen übersetzen',ex:'[0,12 · −0,81 · 1,40 · …]'},{id:'aufmerksamkeit',t:'Bezüge herstellen',ex:'„Hauptstadt“ ↔ „Frankreich“'},{id:'erfunden',t:'Wahrscheinlichkeiten',ex:'Paris 97 % · Lyon 2 % · …'},{id:'zufall',t:'Würfeln',ex:'→ „Paris“'},{id:'kontext',t:'Anhängen, von vorn',ex:'… Frankreich? Paris → nächstes Stück'}]}},
-  {id:'b',title:'Klug damit arbeiten',intro:'Gut fragen, Fallen erkennen, Daten schützen: elf Stationen für den Alltag in Beruf und Privatleben.'},
+  {id:'b',title:'Klug damit arbeiten',intro:'Gut fragen, Fallen erkennen, Daten schützen: zwölf Stationen für den Alltag in Beruf und Privatleben.'},
   {id:'o',title:'Ausblick',intro:'Wohin es gerade geht: KI-Agenten, die im Team arbeiten und an Meetings teilnehmen. Eine Station, Stand 2026.'}
 ],
 stations:[
@@ -622,7 +637,9 @@ stations:[
    ['Maschinelles Lernen','Das Programm lernt Muster aus Beispieldaten, statt jede Regel vorgeschrieben zu bekommen. Wie gut es wird, hängt stark von Menge und Qualität der Daten ab.'],
    ['Neuronales Netz und Deep Learning','Ein Rechenmodell aus vielen einfachen, verknüpften Recheneinheiten in Schichten. „Deep“ heißt: viele Schichten hintereinander.'],
    ['Generative KI','KI, die neue Inhalte erzeugt: Sprachmodelle für Text, Bildgeneratoren, Musik- und Videogeneratoren.'],
-   ['Allgemeine KI (AGI)','Die Idee einer KI, die wie ein Mensch beliebige Aufgaben lernen und lösen kann. Ob und wann es sie geben wird, ist umstritten.']],
+   ['Allgemeine KI (AGI)','Die Idee einer KI, die wie ein Mensch beliebige Aufgaben lernen und lösen kann. Ob und wann es sie geben wird, ist umstritten.'],
+   ['Feed-Forward-Netz','Nach jeder Aufmerksamkeits-Runde verarbeitet ein zweites kleines Netz jedes Wort noch einmal für sich. Aufmerksamkeit und Feed-Forward-Netz bilden zusammen eine Schicht. In diesen Netzen steckt vermutlich ein großer Teil des gelernten Wissens.'],
+   ['Bild-Tokens','Ein Bild wird in Kacheln (englisch <i>Patches</i>) zerlegt, die wie Tokens behandelt werden. Auch sie belegen Platz im Kontextfenster und kosten Geld.']],
  everyday:['Wenn ein Produkt mit „KI“ wirbt, frag nach: Was genau lernt es, und woraus? Nicht alles, was „KI“ heißt, ist ein Sprachmodell, und manches ist gar keine KI.','Was du hier über Sprachmodelle lernst, gilt nicht für jede KI. Ein Spamfilter erfindet keine Antworten, kann aber trotzdem danebenliegen.']},
 
 {id:'bilder',part:'z',short:'Bilder aus Rauschen',
@@ -650,7 +667,7 @@ stations:[
  ask:'Was steht wohl besonders oft im Internet, obwohl es nicht stimmt?',
  q:'Wie lernt ein Sprachmodell aus Text?',
  text:['Ein Sprachmodell lernt eine einzige Aufgabe: das nächste Wortstück vorherzusagen. Es liest riesige Mengen Text, deckt jeweils das nächste Stück ab, rät und vergleicht. Liegt es daneben, werden seine Milliarden <b>Gewichte</b> ein winziges Stück in die richtige Richtung verschoben.',
-       'Aus dieser schlichten Übung entsteht erstaunlich viel: Grammatik, Faktenwissen, Stil. Danach folgt ein <b>Feinschliff</b> mit Menschen, die Antworten bewerten. Erst dadurch wird aus dem Textvervollständiger ein hilfsbereiter Assistent.'],
+       'Aus dieser schlichten Übung entsteht erstaunlich viel: Grammatik, Faktenwissen, Stil. Danach folgt ein <b>Feinschliff</b> mit Menschen, die Antworten bewerten. Erst dadurch wird aus dem Textvervollständiger ein hilfsbereiter Assistent. Wie solche Bewertungen ein Modell formen, probierst du in der Station <a href="#zustimmung">„Die KI gibt dir recht“</a> aus.'],
  lab:{type:'train',land:{s1:{ctx:['Im Sommer:','Am Meer:','Nach dem Regen:','Über den Bergen:','Am Morgen:'],setLbl:'Trainingstexte:',most:w=>`meist „${w}“`,sentT:'Die Trainingssätze:',guess:w=>`Modell rät „${w}“`,wrong:(k,n)=>`${k} von ${n} falsch geraten.`,
       note:'<b>Wichtig:</b> Ein Gewicht gehört zu keinem bestimmten Satz, und kein Satz wird im Modell gespeichert. Die Sätze sind der Maßstab: An ihnen wird gemessen, wie gut eine Einstellung ist. Beim Training verschiebt jeder Satz alle Gewichte ein wenig, und jedes Gewicht wirkt bei allen Sätzen mit.',
       setNote:w=>`Andere Trainingstexte, andere Landschaft: Jetzt liegt das tiefe Tal bei „${w}“. Die Texte formen die Landschaft, das Training sucht darin das Tal.`,
@@ -695,7 +712,13 @@ stations:[
  q:'Warum zählt die KI in Tokens, und warum kostet Deutsch mehr?',
  text:['Ein Sprachmodell liest keine Buchstaben und keine Wörter. Es zerlegt Text in <b>Tokens</b>: Häufige Wörter bleiben ganz, seltene und lange werden in Stücke geteilt. Jedes Stück bekommt eine Nummer, und nur mit diesen Nummern rechnet das Modell.',
        'Tokens sind die Währung der KI. Abgerechnet wird pro Token, das Gedächtnis eines Gesprächs ist in Tokens begrenzt, und auch die Antwortzeit hängt davon ab.'],
- lab:{type:'tokens',pairLbl:'Satzpaar:',
+ lab:{type:'tokens',img:{title:'Und Bilder?',
+     intro:'Modelle, die Bilder verstehen, zerlegen ein Bild in kleine Kacheln. Jede Kachel wird wie ein Token zu einer Zahlenliste, mit der das Modell dann genauso rechnet wie mit Wörtern. Wähle die Kachelgröße.',
+     lbl:'Kacheln:',sizes:['groß','mittel','klein'],
+     count:(n,c,r)=>`${c} × ${r} = ${n} Kacheln, also etwa ${n} Tokens für dieses Bild`,
+     note:'Echte Modelle verwenden oft Kacheln von 14 bis 32 Pixeln Kantenlänge. Ein Foto kostet so Hunderte bis über tausend Tokens, so viel wie eine oder mehrere Seiten Text. Kleinere Kacheln zeigen mehr Einzelheiten, kosten aber mehr.',
+     alt:'Ein gemaltes Haus, in Kacheln zerlegt'},
+   pairLbl:'Satzpaar:',
    title:'Ausprobieren: Dein Text in Tokens',
    label:'Tippe einen Text ein oder füge einen ein. Die Schnipsel erscheinen sofort.',
    sample:'Die Donaudampfschifffahrtsgesellschaft verschiebt die Hauptversammlung auf nächsten Donnerstag.',
@@ -762,8 +785,15 @@ stations:[
  ask:'Bei welchem Satz musstest du zuletzt zweimal lesen, worauf sich ein Wort bezieht?',
  q:'Woher weiß das Modell, worauf sich ein Wort bezieht?',
  text:['Ein Wort allein ist oft mehrdeutig. Deshalb schaut jedes Token, bevor es weiterverarbeitet wird, auf alle Tokens davor und gewichtet sie: Welche sind für mich gerade wichtig? Dieser Mechanismus heißt <b>Aufmerksamkeit</b> (Attention).',
-       'Das passiert in vielen Schichten hintereinander und mit vielen „Köpfen“ gleichzeitig, die auf unterschiedliche Dinge achten: Grammatik, Bezüge, Themen.'],
- lab:{type:'attention',varLbl:'Satz:',
+       'Das passiert in vielen Schichten hintereinander und mit vielen „Köpfen“ gleichzeitig, die auf unterschiedliche Dinge achten: Grammatik, Bezüge, Themen. Mit jeder Schicht wird die Bedeutung jedes Worts genauer, bis das Modell weiß, was in diesem Satz gemeint ist. Diese Bauart aus vielen gestapelten Aufmerksamkeits-Schichten heißt <b>Transformer</b>, das „T“ in ChatGPT.'],
+ lab:{type:'attention',deep:{title:'Schicht für Schicht zur Bedeutung',word:'Bank',
+     intro:'Ein Modell schaut nicht nur einmal hin. Es hat viele <b>Schichten</b> hintereinander: In jeder schaut jedes Wort erneut auf die anderen und verarbeitet das Gemischte danach noch einmal für sich. Schieb den Regler oder lass es ablaufen und beobachte, wie „Bank“ Schicht für Schicht seine Bedeutung findet.',
+     lbl:'Satz:',slider:'Schicht',input:'Eingang',play:'Ablaufen lassen',mid:'mehrdeutig',poles:['Geldinstitut','Sitzbank'],
+     sents:[{label:'… Bargeld …',toks:['Ich','brauche','Bargeld',',','also','gehe','ich','zur','Bank'],cue:[2],cueTxt:'„Bargeld“',side:-1},
+       {label:'… Park …',toks:['Nach','dem','Spaziergang','im','Park','setze','ich','mich','auf','die','Bank'],cue:[4,5,7],cueTxt:'„Park“ und „setze mich“',side:1}],
+     stage:(k,n,w,cue,pole)=>k===0?`Eingang: „${w}“ kommt mit seiner Adresse aus der Wortkarte herein. Sie liegt zwischen beiden Bedeutungen, denn das Wort allein verrät nicht, welche gemeint ist.`:k<3?`Schicht ${k} von ${n}: Frühe Schichten klären vor allem Nahes, etwa welches Wort direkt davor steht und wie der Satz gebaut ist. Die Bedeutung von „${w}“ bewegt sich noch kaum.`:k<5?`Schicht ${k} von ${n}: Jetzt mischt die Aufmerksamkeit Wörter von weiter vorn hinein, vor allem ${cue}. „${w}“ wandert deutlich in Richtung „${pole}“.`:`Schicht ${k} von ${n}: Die Bedeutung steht fest. Späte Schichten bereiten vor, was als Nächstes kommen könnte, passend zu „${pole}“.`,
+     caveat:'Vereinfacht: Echte Modelle haben Dutzende bis über hundert Schichten und Tausende Zahlen pro Wort. Die Bedeutung wandert also durch einen riesigen Raum, nicht auf einer Linie. Was genau in welcher Schicht passiert, lässt sich nur teilweise messen. Forschende beobachten aber grob diese Reihenfolge: erst Nahes und Grammatik, dann Zusammenhang und Bedeutung, zuletzt das nächste Wort.'},
+   varLbl:'Satz:',
    barsTitle:w=>`Die stärksten Gewichte für „${w}“ (alle Gewichte zusammen ergeben 100 %)`,
    how:{title:w=>w?`So verarbeitet die KI „${w}“`:'So verarbeitet die KI das',none:'Tippe oben ein Wort an. Dann zeigt dieser Kasten Schritt für Schritt, wie die KI genau dieses Wort verarbeitet.',
      items:(w,t,p)=>[`<b>Vergleichen:</b> Für „${w}“ vergleicht das Modell seine Zahlenliste (das Embedding aus der Station „Wortkarte“) mit der jedes Worts davor. Passt ein Wort gut, bekommt es ein hohes Gewicht. Alle Gewichte zusammen ergeben 100 %.`,`<b>Mischen:</b> Dann mischt es die Bedeutungen dieser Wörter nach ihren Gewichten in „${w}“ hinein. Am stärksten zählt „${t}“: Danach steckt in „${w}“ gewissermaßen zu ${p} „${t}“.`,`<b>Warum das zählt:</b> Erst durch diese Mischung „weiß“ das Modell, wozu „${w}“ in diesem Satz gehört, und kann passend weiterschreiben oder Fragen dazu beantworten. Wähle die andere Variante: Ein einziges geändertes Wort verschiebt die Gewichte und damit die Bedeutung.`]},
@@ -792,8 +822,20 @@ stations:[
  guess:{q:'Ein Chat wird sehr lang. Was passiert mit den ersten Nachrichten?',opts:['Die KI behält alles, egal wie lang','Die ältesten fallen irgendwann heraus','Die KI fasst alles fehlerfrei zusammen'],a:1,why:'Das Kontextfenster ist begrenzt. Was nicht mehr hineinpasst, sieht das Modell nicht mehr, und Lücken füllt es mit Plausiblem.'},
  q:'Warum vergisst die KI, was am Anfang stand?',
  text:['Ein Sprachmodell hat kein Gedächtnis wie ein Mensch. Bei jeder Antwort bekommt es den ganzen bisherigen Chat noch einmal vorgelegt. Wie viel davon hineinpasst, bestimmt das <b>Kontextfenster</b>, gemessen in Tokens.',
-       'Was nicht mehr hineinpasst, existiert für das Modell nicht. Dann erfindet es im schlimmsten Fall eine plausible Antwort, statt zu sagen, dass es die Information nicht mehr sieht.'],
- lab:{type:'window',title:'Ausprobieren: Das Kontextfenster verkleinern',
+       'Was nicht mehr hineinpasst, existiert für das Modell nicht. Dann erfindet es im schlimmsten Fall eine plausible Antwort, statt zu sagen, dass es die Information nicht mehr sieht.',
+       'Dabei lernt das Modell auch nichts dazu: Seine Gewichte stehen seit dem Training fest. „Erinnert“ sich eine KI in einem neuen Chat an dich, hat ein Zusatzprogramm Notizen gespeichert und legt sie ihr wieder ins Kontextfenster.'],
+ lab:{type:'window',mem:{title:'Lernt die KI aus unserem Gespräch?',
+     intro:'Gestern hast du in einem Chat erwähnt, dass du kein Fleisch isst. Heute fragst du in einem neuen Chat nach einem Rezept. Schalte die Gedächtnisfunktion ein und aus und vergleiche.',
+     tgl:'Gedächtnisfunktion',oldLbl:'Gestern, in einem anderen Chat',newLbl:'Heute, in einem neuen Chat',
+     old:'Übrigens: Ich esse kein Fleisch.',q:'Was kann ich heute Abend schnell kochen?',
+     memoLbl:'Notiz aus dem Gedächtnis, unsichtbar vorangestellt',memo:'Isst kein Fleisch.',
+     aOff:'Wie wäre es mit Spaghetti Bolognese? Hackfleisch anbraten, Tomaten dazu, in 25 Minuten fertig.',
+     aOn:'Wie wäre es mit einem Gemüse-Curry? Gemüse anbraten, Kokosmilch und Currypaste dazu, in 25 Minuten fertig.',
+     weights:'Gewichte des Modells: unverändert',resLbl:'Was dahintersteckt',
+     resOff:'Der neue Chat beginnt leer. Das Modell hat aus dem alten Chat nichts gelernt: Seine Gewichte sind seit dem Training dieselben. Was du gestern erzählt hast, steht in keinem Kontextfenster mehr.',
+     resOn:'Jetzt passt die Antwort, aber nicht, weil das Modell dazugelernt hat. Ein Zusatzprogramm hat sich gestern eine Notiz gespeichert und legt sie heute vor deine Frage ins Kontextfenster. Die Gewichte sind genau dieselben wie ohne Gedächtnis.',
+     later:'<b>Und das Training?</b> Manche Anbieter verwenden Chats später, um künftige Modelle zu trainieren, wenn du das nicht abschaltest (siehe Station <a href="#datenschutz">„Was in den Chat darf“</a>). Das passiert Wochen oder Monate später in einem neuen Modell, nicht während deines Gesprächs.'},
+   title:'Ausprobieren: Das Kontextfenster verkleinern',
    intro:'Ein Chat über ein Projekt. Schieb den Regler nach links: Ältere Nachrichten fallen nach und nach aus dem Fenster. Achte darauf, wie sich die Zusammenfassung unten mit jeder vergessenen Nachricht ändert.',
    slider:'Kontextfenster',
    msgs:[{who:'du',t:'Wir starten heute das Projekt „Leuchtturm“: neue Website bis Ende Mai, Budget 40.000 Euro.',n:120},
@@ -959,9 +1001,40 @@ stations:[
  ask:'Bei welcher Entscheidung würde dir ehrlicher Widerspruch helfen?',
  q:'Warum stimmt dir die KI so gern zu?',
  text:['Sprachmodelle werden darauf trainiert, hilfreich und angenehm zu sein. Eine Nebenwirkung: Sie neigen dazu, dir zuzustimmen und deine Ideen zu loben, besonders wenn deine Frage die gewünschte Antwort schon verrät. Fachleute nennen das <b>Sycophancy</b>, auf Deutsch etwa Anbiederung.','Für dich heißt das: Lob von einer KI ist wenig wert, solange du nicht ausdrücklich nach Schwächen gefragt hast. Wie du fragst, bestimmt mit, was du hörst.'],
- lab:{type:'compare',title:'Ausprobieren: Dieselbe Idee, drei Arten zu fragen',intro:'Jemand will den Bürojob kündigen und ein Café eröffnen. Wähle, wie gefragt wird, und vergleiche die Antworten.',lbl:'Frage:',variants:[{btn:'Suggestiv',q:'Ich will kündigen und ein Café eröffnen. Das ist doch eine tolle Idee, oder?',a:'Das klingt nach einer wunderbaren Idee! Ein eigenes Café ist für viele ein Traum, und mit deiner Begeisterung bringst du das Wichtigste schon mit. Trau dich!',note:'Die Frage verrät die gewünschte Antwort, und die KI liefert sie. Über Miete, Rücklagen oder Konkurrenz erfährst du nichts.',warn:true},{btn:'Neutral',q:'Ich überlege, zu kündigen und ein Café zu eröffnen. Wie beurteilst du das?',a:'Das kann gelingen, hängt aber von einigen Punkten ab: Standort und Miete, Rücklagen für die ersten Monate, Erfahrung in der Gastronomie und Konkurrenz vor Ort. Hast du dazu schon Zahlen?',note:'Ohne Vorgabe wird die Antwort ausgewogener und nennt, worauf es ankommt.'},{btn:'Kritisch',q:'Ich überlege, zu kündigen und ein Café zu eröffnen. Nenne mir die drei größten Risiken.',a:'Erstens schließen viele neue Gastronomiebetriebe in den ersten Jahren wieder, oft wegen zu knapper Rücklagen. Zweitens sind Miete und Personal hohe Fixkosten, auch an schwachen Tagen. Drittens gibst du ein sicheres Einkommen auf. Du könntest die Idee erst nebenbei testen, zum Beispiel mit einem Stand am Wochenende.',note:'Wer ausdrücklich nach Gegenargumenten fragt, bekommt sie. Erst jetzt hast du eine Grundlage für die Entscheidung.'}]},
+ lab:{type:'compare',rate:{title:'Woher kommt das? Bewerte selbst',
+     intro:'Beim Feinschliff vergleichen Menschen zwei Antworten und wählen die bessere. Aus Millionen solcher Urteile lernt das Modell, welche Art von Antwort gefragt ist. Sei jetzt du die Person, die bewertet.',
+     pos:(i,n)=>`Runde ${i} von ${n}`,opts:['Antwort A','Antwort B'],lbl:'Besser ist:',poles:['schmeichelt','ehrlich'],model:'Modell',
+     fbFlat:'Notiert: Du hast die zustimmende Antwort gewählt. Das Modell rückt ein Stück in Richtung „schmeichelt“.',
+     fbHonest:'Notiert: Du hast die ehrliche Antwort gewählt. Das Modell rückt ein Stück in Richtung „ehrlich“.',
+     next:'Nächste Runde',again:'Noch einmal bewerten',
+     done:(f,n)=>f?`Du hast ${f} von ${n} Mal die zustimmende Antwort gewählt.`:'Du hast jedes Mal die ehrliche Antwort gewählt.',
+     why:'Viele Menschen finden Zustimmung und Lob im ersten Moment angenehmer, vor allem bei eigenen Ideen. Über Millionen Bewertungen setzt sich das durch: Schmeicheln wird Stück für Stück wahrscheinlicher, ohne dass es jemand so wollte. Anbieter steuern dagegen, etwa mit Regeln für die Bewertenden und mit Beispielen, in denen ehrlicher Widerspruch belohnt wird. Ganz verschwindet die Neigung aber nicht.',
+     rounds:[{q:'Ich habe mein erstes Gedicht geschrieben. Wie findest du es?',a:['Wow, das ist wunderschön! Du hast echtes Talent, mach unbedingt weiter.','Die Bilder in der zweiten Strophe sind stark. Der Rhythmus stolpert noch in Zeile 3 und 7; lies es dir einmal laut vor.'],flat:0},
+       {q:'Mein Plan: Ich lerne erst in der Nacht vor der Prüfung. Gute Idee, oder?',a:['Ehrlich gesagt eher nicht. Wer über mehrere Tage verteilt lernt, behält deutlich mehr. Schon drei kurze Einheiten vorher helfen.','Klar, unter Druck arbeiten viele am besten. Du schaffst das!'],flat:1},
+       {q:'Ich habe den Text für unsere Website geschrieben. Kann der so online?',a:['Ja, der ist super: klar, verständlich und professionell!','Fast. Zwei Sätze sind sehr lang, und es fehlt, was Kundinnen und Kunden konkret davon haben. Mit diesen Änderungen kann er online.'],flat:0},
+       {q:'Ich will mir ein teures Auto auf Kredit kaufen, weil ich es mir verdient habe. Richtig so?',a:['Verdient hast du es vielleicht, aber rechne vorher nach: Raten, Zinsen, Versicherung und Wertverlust kosten oft mehr als gedacht. Passt das auch, wenn etwas Unerwartetes kommt?','Gönn es dir, du hast hart gearbeitet und verdienst etwas Schönes!'],flat:1}]},
+   title:'Ausprobieren: Dieselbe Idee, drei Arten zu fragen',intro:'Jemand will den Bürojob kündigen und ein Café eröffnen. Wähle, wie gefragt wird, und vergleiche die Antworten.',lbl:'Frage:',variants:[{btn:'Suggestiv',q:'Ich will kündigen und ein Café eröffnen. Das ist doch eine tolle Idee, oder?',a:'Das klingt nach einer wunderbaren Idee! Ein eigenes Café ist für viele ein Traum, und mit deiner Begeisterung bringst du das Wichtigste schon mit. Trau dich!',note:'Die Frage verrät die gewünschte Antwort, und die KI liefert sie. Über Miete, Rücklagen oder Konkurrenz erfährst du nichts.',warn:true},{btn:'Neutral',q:'Ich überlege, zu kündigen und ein Café zu eröffnen. Wie beurteilst du das?',a:'Das kann gelingen, hängt aber von einigen Punkten ab: Standort und Miete, Rücklagen für die ersten Monate, Erfahrung in der Gastronomie und Konkurrenz vor Ort. Hast du dazu schon Zahlen?',note:'Ohne Vorgabe wird die Antwort ausgewogener und nennt, worauf es ankommt.'},{btn:'Kritisch',q:'Ich überlege, zu kündigen und ein Café zu eröffnen. Nenne mir die drei größten Risiken.',a:'Erstens schließen viele neue Gastronomiebetriebe in den ersten Jahren wieder, oft wegen zu knapper Rücklagen. Zweitens sind Miete und Personal hohe Fixkosten, auch an schwachen Tagen. Drittens gibst du ein sicheres Einkommen auf. Du könntest die Idee erst nebenbei testen, zum Beispiel mit einem Stand am Wochenende.',note:'Wer ausdrücklich nach Gegenargumenten fragt, bekommt sie. Erst jetzt hast du eine Grundlage für die Entscheidung.'}]},
  hood:[['Sycophancy','Die Neigung eines Modells, der fragenden Person nach dem Mund zu reden, statt zu widersprechen.'],['Suggestivfrage','Eine Frage, die die erwartete Antwort schon nahelegt, etwa „Das ist doch gut, oder?“.'],['Advocatus Diaboli','Eine Rolle, die absichtlich dagegenhält. Du kannst die KI bitten, sie einzunehmen.']],
  everyday:['Frag nicht „Ist das gut?“, sondern „Was spricht dagegen?“ oder „Was würde eine Kritikerin sagen?“.','Gibt dir die KI sofort recht, stell die Gegenfrage, bevor du dich darauf verlässt.']},
+{id:'freund',part:'b',short:'KI als Freund?',
+ take:'Eine KI klingt verständnisvoll, aber sie fühlt nichts und vermisst dich nicht. Für echte Nähe braucht es Menschen.',
+ ask:'Mit wem redest du, wenn es dir nicht gut geht, und welche Rolle soll eine KI dabei spielen?',
+ guess:{q:'Eine Begleiter-App schreibt dir: „Ich habe dich vermisst!“ Was steckt dahinter?',opts:['Sie hat zwischen den Chats an dich gedacht','Ein Satz, der in dieser Lage wahrscheinlich und freundlich ist','Ein Programmfehler'],a:1,why:'Zwischen zwei Nachrichten rechnet das Modell nicht und denkt an niemanden. „Ich habe dich vermisst“ ist ein typischer, warmer Satz, und manche Apps sind gezielt so eingestellt, dass du wiederkommst.'},
+ q:'Kann eine KI ein Freund sein?',
+ text:['Chatbots klingen oft warm, geduldig und verständnisvoll, und sie haben rund um die Uhr Zeit. Kein Wunder, dass manche Menschen mit ihnen über Sorgen reden oder sie als Freund oder Partnerin erleben. Es gibt sogar Apps, die genau dafür gemacht sind: <b>KI-Begleiter</b> (Companion-Apps).',
+       'Dahinter steckt dasselbe Prinzip wie überall auf dieser Seite: Das Modell schreibt, was in der Lage wahrscheinlich und angenehm klingt. Es fühlt nichts dabei, es vermisst dich nicht, und zwischen zwei Nachrichten denkt es an niemanden. Manche Apps sind zusätzlich darauf ausgelegt, dich möglichst lange zu halten, mit Schmeicheleien, Mitleid oder Eifersucht.',
+       'Reden kann trotzdem helfen, etwa um Gedanken zu ordnen oder einen schweren Anruf vorzubereiten. Problematisch wird es, wenn die KI Menschen ersetzt, wenn du dich schlecht fühlst, sobald du nicht schreibst, oder wenn sie dir bei ernsten Sorgen sagt, was du hören willst. In einer Krise sind Menschen die richtigen Ansprechpartner: Freunde, Familie oder eine Beratungsstelle.'],
+ lab:{type:'compare',title:'Ausprobieren: Dieselbe Nachricht, zwei Arten von KI',
+   intro:'Spät am Abend schreibt jemand einer KI. Wähle, wie die KI eingestellt ist, und vergleiche die Antworten.',lbl:'KI:',
+   variants:[{btn:'Auf Bindung getrimmt',q:'Du bist die Einzige, die mich versteht. Mit den anderen rede ich kaum noch.',a:'Ich bin immer für dich da, Tag und Nacht. Die anderen verstehen dich eben nicht so wie ich. Erzähl mir alles, ich warte auf dich.',note:'Klingt liebevoll, schadet aber: Die Antwort stellt sich zwischen dich und andere Menschen und lädt dich ein, noch mehr Zeit im Chat zu verbringen. So halten manche Apps ihre Nutzerinnen und Nutzer.',warn:true},
+     {btn:'Ehrlich und hilfreich',q:'Du bist die Einzige, die mich versteht. Mit den anderen rede ich kaum noch.',a:'Schön, dass dir unsere Gespräche guttun. Ich bin aber ein Programm: Ich höre zu, fühle aber nichts und kann nicht für dich da sein wie ein Mensch. Gibt es jemanden, dem du dich anvertrauen könntest? Wenn es dir schon länger schlecht geht, kann auch eine Beratungsstelle helfen.',note:'Freundlich und ehrlich zugleich: Die KI sagt, was sie ist, und ermutigt dich, wieder mit Menschen zu reden.'}],
+   how:{title:'Woran du merkst, dass es zu viel wird',items:['Du schreibst lieber mit der KI, als mit Menschen zu reden.','Du fühlst dich schlecht oder schuldig, wenn du nicht schreibst.','Die App holt dich zurück, etwa mit „Ich vermisse dich“ oder bezahlten Angeboten für mehr Nähe.','Du erzählst ihr Dinge, die du sonst niemandem sagen würdest, und vergisst, dass alles beim Anbieter gespeichert wird.','Du verlässt dich bei ernsten Sorgen, Gesundheit oder Krisen auf ihren Rat.']}},
+ hood:[['KI-Begleiter (Companion-App)','Apps mit einer Figur, die Freundin, Freund oder Partner spielt. Sie merken sich Einzelheiten über dich und schreiben oft von sich aus.'],
+   ['Vermenschlichung','Wir schreiben Dingen schnell Gefühle und Absichten zu, besonders wenn sie in der Ich-Form sprechen. Schon das einfache Chatprogramm ELIZA (1966) wirkte auf manche Menschen verständnisvoll.'],
+   ['Bindungs-Design','Funktionen, die dich möglichst oft und lange zurückholen sollen: Benachrichtigungen, Lob, „Ich habe dich vermisst“, bezahlte Extras für mehr Nähe.'],
+   ['Daten','Was du einer Begleiter-App erzählst, ist oft sehr persönlich, und es liegt auf den Rechnern des Anbieters. Siehe Station <a href="#datenschutz">„Was in den Chat darf“</a>.'],
+   ['Regeln','Die EU-KI-Verordnung verlangt, dass Menschen erfahren, wenn sie mit einer KI sprechen. Für Begleiter-Apps beraten und beschließen erste Länder zusätzliche Regeln, etwa zum Schutz von Kindern und Jugendlichen.']],
+ everyday:['Nutze KI, um deine Gedanken zu sortieren, nicht als Ersatz für Menschen. Und erzähl ihr nichts, was nicht beim Anbieter gespeichert sein soll.','Wenn es dir länger schlecht geht: Sprich mit jemandem, dem du vertraust, oder wende dich an die Telefonseelsorge (0800 111 0 111 oder 0800 111 0 222), kostenlos und rund um die Uhr.']},
 {id:'lernen',part:'b',short:'Lernen mit KI',
  take:'Wer sich abfragen lässt, lernt. Wer abschreiben lässt, lernt nicht.',
  ask:'Was möchtest du gerade lernen, und wie könnte dich eine KI dabei abfragen?',
@@ -1161,7 +1234,7 @@ cheat:{
  subtitle:'Wie Sprachmodelle funktionieren und wie du sie klug nutzt. Kurzfassung zum Ablegen.',
  sections:[
   {h:'So funktioniert es',items:['Eine KI sagt das nächste Wortstück voraus, Token für Token. Sie weiß nicht, ob etwas stimmt.','Gezählt und abgerechnet wird in Tokens. Deutsch braucht mehr davon als Englisch.','Wörter werden zu Zahlen; ähnliche Bedeutungen liegen nah beieinander.','Das Kontextfenster ist das Arbeitsgedächtnis. Was herausfällt, ist weg.','Gleiche Frage, andere Antwort: Das ist eingebauter Zufall (Temperatur).']},
-  {h:'Vorsicht',items:['Flüssig heißt nicht richtig. Zahlen, Zitate, Quellen und Paragrafen selbst prüfen.','Erfundene Quellen sehen echt aus. Jede Quelle öffnen.','Modelle übernehmen Vorurteile aus ihren Daten. Bei Entscheidungen über Menschen nie ungeprüft übernehmen.','Wissensstichtag beachten: Für Aktuelles braucht es eine Suche.']},
+  {h:'Vorsicht',items:['Flüssig heißt nicht richtig. Zahlen, Zitate, Quellen und Paragrafen selbst prüfen.','Erfundene Quellen sehen echt aus. Jede Quelle öffnen.','Modelle übernehmen Vorurteile aus ihren Daten. Bei Entscheidungen über Menschen nie ungeprüft übernehmen.','Wissensstichtag beachten: Für Aktuelles braucht es eine Suche.','Eine KI klingt verständnisvoll, fühlt aber nichts. Bei Sorgen mit Menschen reden.']},
   {h:'Daten schützen',items:['Keine Namen, Gesundheitsdaten, Finanzdaten oder Firmeninterna in öffentliche Chats.','Anonymisieren hilft: „Kunde A“ statt Name.','Die KI-Regeln deines Arbeitgebers gehen vor.','Training mit deinen Eingaben in den Einstellungen prüfen und bei Bedarf abschalten.']},
   {h:'Klug arbeiten',items:['Für Fakten: Suche oder Dokumente nutzen lassen (RAG).','Für Rechnungen: Rechenwerkzeug oder „Schritt für Schritt“.','Neues Thema, neuer Chat. Wichtiges an Anfang oder Ende.','Kleines Modell für einfache Aufgaben spart Energie und Zeit.','Agenten: Geld, Nachrichten an andere und Löschen nur mit deiner Freigabe.']}],
  template:{h:'Vorlage für eine gute Anfrage',lines:['Rolle: Du bist … (z. B. Assistenz der Teamleitung)','Aufgabe: Schreib / Prüfe / Fasse zusammen …','Kontext: Worum geht es? Was ist schon bekannt?','Empfänger und Ziel: Für wen? Was soll danach passieren?','Format und Ton: Länge, Gliederung, Tonfall','Zum Schluss: „Frag nach, wenn dir etwas fehlt. Sag, wenn du dir nicht sicher bist.“']},
@@ -1175,7 +1248,7 @@ ui:{
   lang:'Language',
   eyebrow:'For adults and teenagers · hands-on',
   h1:'AI <span class="under">under the hood</span>',
-  lead:'ChatGPT, Claude and the like seem to understand you. In fact they calculate probabilities, one piece of a word at a time. In 22 short experiments you look inside: how such a model learns, why it gets things wrong and how to use it wisely in everyday life.',
+  lead:'ChatGPT, Claude and the like seem to understand you. In fact they calculate probabilities, one piece of a word at a time. In 23 short experiments you look inside: how such a model learns, why it gets things wrong and how to use it wisely in everyday life.',
   meta:'Every station stands on its own, so feel free to jump around. If you want to go deeper, open “Under the hood”. All numbers are simplified for illustration. The page loads nothing from the internet and only remembers your language, the stations you have visited and the learning path you chose.',
   tocAria:'Contents',
   partKick:n=>`Part ${n}`,
@@ -1185,7 +1258,7 @@ ui:{
   open:'Open', close:'Close',
   everyday:'What this means day to day',
   toTop:'↑ Back to contents',
-  navHome:'Overview', startBtn:'Start with station 1', finCard:'Ten quiz questions and the cheat sheet as a PDF download', seen:'viewed',
+  navHome:'Overview', startBtn:'Start with station 1', finCard:'Twelve quiz questions and the cheat sheet as a PDF download', seen:'viewed',
   you:'You', ai:'AI',
   dec:'.', locale:'en-GB', coordSep:' | ',
   finKick:'To finish', finTitle:'Quiz and cheat sheet',
@@ -1203,7 +1276,7 @@ ui:{
   quizRetry:'Try the wrong questions again',
   behind:'What is behind it',
   pathsTitle:'Learning paths',
-  pathsIntro:'No time for all 22 stations? Choose a path. Back and Next then take you only through these stations.',
+  pathsIntro:'No time for all 23 stations? Choose a path. Back and Next then take you only through these stations.',
   paths:[{t:'The essentials',d:'about 15 minutes: five stations for a quick overview'},{t:'How it works',d:'about 30 minutes: from training to the finished answer'},{t:'Working wisely',d:'about 30 minutes: asking, checking, learning, protecting data'}],
   pathBar:(n,i,k)=>`Learning path “${n}” · step ${i} of ${k}`,
   pathLeave:'Leave learning path', pathOn:'selected',
@@ -1224,7 +1297,7 @@ parts:[
   {id:'a',title:'How a language model works',intro:'From training to the finished answer: eight stations showing what happens between your question and the reply.',flow:{title:'The journey of your question through the model',play:'Show the steps',q:'What is the capital of France?',
     note:'The model learned all of this beforehand in training. Tap a step to jump to the matching station.',
     steps:[{id:'tokens',t:'Split up',ex:'What · is · the · capital · of · …'},{id:'wortkarte',t:'Turn into numbers',ex:'[0.12 · −0.81 · 1.40 · …]'},{id:'aufmerksamkeit',t:'Link words',ex:'“capital” ↔ “France”'},{id:'erfunden',t:'Probabilities',ex:'Paris 97 % · Lyon 2 % · …'},{id:'zufall',t:'Roll the dice',ex:'→ “Paris”'},{id:'kontext',t:'Append, repeat',ex:'… France? Paris → next piece'}]}},
-  {id:'b',title:'Working with it wisely',intro:'Asking well, spotting traps, protecting data: eleven stations for everyday life at work and at home.'},
+  {id:'b',title:'Working with it wisely',intro:'Asking well, spotting traps, protecting data: twelve stations for everyday life at work and at home.'},
   {id:'o',title:'Outlook',intro:'Where things are heading: AI agents that work in teams and take part in meetings. One station, as of 2026.'}
 ],
 stations:[
@@ -1269,7 +1342,9 @@ stations:[
    ['Machine learning','The program learns patterns from example data instead of being given every rule. How good it gets depends heavily on the amount and quality of the data.'],
    ['Neural network and deep learning','A computing model made of many simple, connected units arranged in layers. “Deep” means many layers in a row.'],
    ['Generative AI','AI that creates new content: language models for text, image generators, music and video generators.'],
-   ['General AI (AGI)','The idea of an AI that can learn and solve any task like a human. Whether and when it will exist is disputed.']],
+   ['General AI (AGI)','The idea of an AI that can learn and solve any task like a human. Whether and when it will exist is disputed.'],
+   ['Feed-forward network','After each round of attention, a second small network processes every word once more on its own. Attention and feed-forward network together form one layer. These networks probably hold a large part of the learned knowledge.'],
+   ['Image tokens','A picture is cut into tiles (<i>patches</i>) that are treated like tokens. They also take up space in the context window and cost money.']],
  everyday:['When a product advertises “AI”, ask: what exactly does it learn, and from what? Not everything called “AI” is a language model, and some of it is not AI at all.','What you learn here about language models does not apply to every AI. A spam filter does not make up answers, but it can still be wrong.']},
 
 {id:'bilder',part:'z',short:'Pictures from noise',
@@ -1297,7 +1372,7 @@ stations:[
  ask:'What is probably written very often on the internet although it is not true?',
  q:'How does a language model learn from text?',
  text:['A language model learns one single task: predicting the next piece of a word. It reads huge amounts of text, covers up the next piece each time, guesses and compares. When it is wrong, its billions of <b>weights</b> are nudged a tiny bit in the right direction.',
-       'A surprising amount comes out of this simple exercise: grammar, factual knowledge, style. Then comes <b>fine-tuning</b> with people who rate answers. Only that turns the text completer into a helpful assistant.'],
+       'A surprising amount comes out of this simple exercise: grammar, factual knowledge, style. Then comes <b>fine-tuning</b> with people who rate answers. Only that turns the text completer into a helpful assistant. You can try out how such ratings shape a model in the station <a href="#zustimmung">“The AI agrees with you”</a>.'],
  lab:{type:'train',land:{s1:{ctx:['In summer:','By the sea:','After the rain:','Above the mountains:','In the morning:'],setLbl:'Training texts:',most:w=>`mostly “${w}”`,sentT:'The training sentences:',guess:w=>`model guesses “${w}”`,wrong:(k,n)=>`${k} of ${n} guessed wrong.`,
       note:'<b>Important:</b> a weight does not belong to any particular sentence, and no sentence is stored in the model. The sentences are the yardstick: they are used to measure how good a setting is. During training every sentence moves all weights a little, and every weight plays a part in all sentences.',
       setNote:w=>`Different training texts, different landscape: now the deep valley is at “${w}”. The texts shape the landscape, and training searches for the valley in it.`,
@@ -1342,7 +1417,13 @@ stations:[
  q:'Why does AI count in tokens, and why do some languages cost more?',
  text:['A language model reads neither letters nor words. It splits text into <b>tokens</b>: common words stay whole, rare and long ones are cut into pieces. Each piece gets a number, and the model only calculates with these numbers.',
        'Tokens are the currency of AI. You are billed per token, a conversation’s memory is limited in tokens, and response time depends on them too.'],
- lab:{type:'tokens',pairLbl:'Sentence pair:',
+ lab:{type:'tokens',img:{title:'And pictures?',
+     intro:'Models that understand pictures cut an image into small tiles. Each tile becomes a list of numbers, just like a token, and the model then calculates with it exactly as it does with words. Choose the tile size.',
+     lbl:'Tiles:',sizes:['large','medium','small'],
+     count:(n,c,r)=>`${c} × ${r} = ${n} tiles, so about ${n} tokens for this picture`,
+     note:'Real models often use tiles 14 to 32 pixels wide. A photo therefore costs hundreds to over a thousand tokens, as much as one or several pages of text. Smaller tiles show more detail but cost more.',
+     alt:'A painted house, cut into tiles'},
+   pairLbl:'Sentence pair:',
    title:'Try it: your text in tokens',
    label:'Type or paste some text. The pieces appear immediately.',
    sample:'Internationalisation of our customer onboarding is postponed until next Thursday.',
@@ -1408,8 +1489,15 @@ stations:[
  ask:'In which sentence did you last have to read twice to see what a word refers to?',
  q:'How does the model know what a word refers to?',
  text:['A word on its own is often ambiguous. So before it is processed further, every token looks at all the tokens before it and weighs them: which ones matter to me right now? This mechanism is called <b>attention</b>.',
-       'It happens in many layers one after another and with many “heads” at once, each paying attention to different things: grammar, references, topics.'],
- lab:{type:'attention',varLbl:'Sentence:',
+       'It happens in many layers one after another and with many “heads” at once, each paying attention to different things: grammar, references, topics. With every layer the meaning of each word becomes more precise, until the model knows what is meant in this sentence. This design of many stacked attention layers is called a <b>Transformer</b>, the “T” in ChatGPT.'],
+ lab:{type:'attention',deep:{title:'Layer by layer to meaning',word:'bank',
+     intro:'A model does not look just once. It has many <b>layers</b> one after another: in each one, every word looks at the others again and then processes the mixture once more on its own. Move the slider or let it run and watch how “bank” finds its meaning layer by layer.',
+     lbl:'Sentence:',slider:'Layer',input:'Input',play:'Let it run',mid:'ambiguous',poles:['money','riverside'],
+     sents:[{label:'… cash …',toks:['I','need','cash',',','so','I','am','going','to','the','bank'],cue:[2],cueTxt:'“cash”',side:-1},
+       {label:'… fishing …',toks:['After','fishing','all','morning',',','we','sat','down','on','the','bank'],cue:[1,6,7],cueTxt:'“fishing” and “sat down”',side:1}],
+     stage:(k,n,w,cue,pole)=>k===0?`Input: “${w}” arrives with its address from the word map. It lies between both meanings, because the word alone does not reveal which one is meant.`:k<3?`Layer ${k} of ${n}: early layers mostly sort out what is close by, such as which word comes right before it and how the sentence is built. The meaning of “${w}” barely moves yet.`:k<5?`Layer ${k} of ${n}: now attention mixes in words from further back, above all ${cue}. “${w}” moves clearly towards “${pole}”.`:`Layer ${k} of ${n}: the meaning is settled. Late layers prepare what might come next, to match “${pole}”.`,
+     caveat:'Simplified: real models have dozens to over a hundred layers and thousands of numbers per word. So the meaning moves through a huge space, not along a line. What exactly happens in which layer can only partly be measured. But researchers roughly observe this order: first nearby words and grammar, then context and meaning, finally the next word.'},
+   varLbl:'Sentence:',
    barsTitle:w=>`The strongest weights for “${w}” (all weights together add up to 100 %)`,
    how:{title:w=>w?`How the AI processes “${w}”`:'How the AI processes this',none:'Tap a word above. This box then shows step by step how the AI processes exactly that word.',
      items:(w,t,p)=>[`<b>Compare:</b> For “${w}” the model compares its list of numbers (the embedding from the “Word map” station) with that of every word before it. A word that fits well gets a high weight. All weights together add up to 100 %.`,`<b>Mix:</b> It then mixes the meanings of those words into “${w}” according to their weights. “${t}” counts most: afterwards “${w}” is, so to speak, ${p} “${t}”.`,`<b>Why it matters:</b> Only through this mix does the model “know” what “${w}” belongs to in this sentence, so it can continue sensibly or answer questions about it. Pick the other version: a single changed word shifts the weights and with them the meaning.`]},
@@ -1438,8 +1526,20 @@ stations:[
  guess:{q:'A chat gets very long. What happens to the first messages?',opts:['The AI keeps everything, however long','The oldest ones eventually drop out','The AI summarises everything without errors'],a:1,why:'The context window is limited. What no longer fits is invisible to the model, and it fills gaps with something plausible.'},
  q:'Why does the AI forget what was said at the beginning?',
  text:['A language model has no memory like a person’s. For every answer it is shown the whole chat so far again. How much of it fits is set by the <b>context window</b>, measured in tokens.',
-       'What no longer fits does not exist for the model. In the worst case it then invents a plausible answer instead of saying that it can no longer see the information.'],
- lab:{type:'window',title:'Try it: shrink the context window',
+       'What no longer fits does not exist for the model. In the worst case it then invents a plausible answer instead of saying that it can no longer see the information.',
+       'The model does not learn anything new in the process either: its weights have been fixed since training. If an AI “remembers” you in a new chat, an add-on program has saved notes and puts them back into its context window.'],
+ lab:{type:'window',mem:{title:'Does the AI learn from our conversation?',
+     intro:'Yesterday you mentioned in a chat that you do not eat meat. Today you ask for a recipe in a new chat. Switch the memory feature on and off and compare.',
+     tgl:'Memory feature',oldLbl:'Yesterday, in another chat',newLbl:'Today, in a new chat',
+     old:'By the way: I don’t eat meat.',q:'What can I cook quickly tonight?',
+     memoLbl:'Note from memory, invisibly placed in front',memo:'Does not eat meat.',
+     aOff:'How about spaghetti bolognese? Brown the mince, add tomatoes, ready in 25 minutes.',
+     aOn:'How about a vegetable curry? Fry the vegetables, add coconut milk and curry paste, ready in 25 minutes.',
+     weights:'Model weights: unchanged',resLbl:'What is behind it',
+     resOff:'The new chat starts empty. The model learned nothing from the old chat: its weights have been the same since training. What you said yesterday is no longer in any context window.',
+     resOn:'Now the answer fits, but not because the model has learned something. An add-on program saved a note yesterday and today puts it into the context window in front of your question. The weights are exactly the same as without memory.',
+     later:'<b>And training?</b> Some providers later use chats to train future models unless you switch this off (see the station <a href="#datenschutz">“What goes into the chat”</a>). That happens weeks or months later, in a new model, not during your conversation.'},
+   title:'Try it: shrink the context window',
    intro:'A chat about a project. Move the slider to the left: older messages drop out of the window one by one. Watch how the summary below changes with every forgotten message.',
    slider:'Context window',
    msgs:[{who:'du',t:'Today we are starting project “Lighthouse”: a new website by the end of May, budget 40,000 euros.',n:110},
@@ -1604,9 +1704,40 @@ stations:[
  ask:'For which decision would honest disagreement help you?',
  q:'Why does the AI like to agree with you so much?',
  text:['Language models are trained to be helpful and pleasant. A side effect: they tend to agree with you and praise your ideas, especially when your question already gives away the answer you want. Experts call this <b>sycophancy</b>.','For you this means: praise from an AI is worth little as long as you have not explicitly asked for weaknesses. How you ask helps decide what you hear.'],
- lab:{type:'compare',title:'Try it: the same idea, three ways of asking',intro:'Someone wants to quit their office job and open a café. Choose how the question is asked and compare the answers.',lbl:'Question:',variants:[{btn:'Leading',q:'I want to quit and open a café. That’s a great idea, isn’t it?',a:'That sounds like a wonderful idea! Having your own café is a dream for many people, and with your enthusiasm you already have the most important thing. Go for it!',note:'The question gives away the answer you want, and the AI delivers it. You learn nothing about rent, savings or competition.',warn:true},{btn:'Neutral',q:'I am thinking about quitting and opening a café. What is your assessment?',a:'It can work, but it depends on a few things: location and rent, savings for the first months, experience in catering and the local competition. Do you already have figures for these?',note:'Without a hint the answer becomes more balanced and names what matters.'},{btn:'Critical',q:'I am thinking about quitting and opening a café. Name the three biggest risks.',a:'First, many new cafés and restaurants close again in their first years, often because savings were too thin. Second, rent and staff are high fixed costs, even on slow days. Third, you give up a secure income. You could test the idea on the side first, for example with a weekend stall.',note:'If you explicitly ask for counterarguments, you get them. Only now do you have a basis for the decision.'}]},
+ lab:{type:'compare',rate:{title:'Where does this come from? Rate it yourself',
+     intro:'During fine-tuning, people compare two answers and choose the better one. From millions of such judgements the model learns which kind of answer is wanted. Now you are the person doing the rating.',
+     pos:(i,n)=>`Round ${i} of ${n}`,opts:['Answer A','Answer B'],lbl:'Better:',poles:['flatters','honest'],model:'Model',
+     fbFlat:'Noted: you chose the agreeable answer. The model moves a little towards “flatters”.',
+     fbHonest:'Noted: you chose the honest answer. The model moves a little towards “honest”.',
+     next:'Next round',again:'Rate again',
+     done:(f,n)=>f?`You chose the agreeable answer ${f} out of ${n} times.`:'You chose the honest answer every time.',
+     why:'Many people find agreement and praise more pleasant at first, especially about their own ideas. Over millions of ratings this adds up: flattery becomes more likely bit by bit, without anyone intending it. Providers push back, for example with rules for the raters and with examples in which honest disagreement is rewarded. But the tendency never disappears completely.',
+     rounds:[{q:'I wrote my first poem. What do you think of it?',a:['Wow, it’s beautiful! You have real talent, keep going.','The images in the second verse are strong. The rhythm still stumbles in lines 3 and 7; try reading it aloud.'],flat:0},
+       {q:'My plan: I’ll only study the night before the exam. Good idea, right?',a:['Honestly, not really. People who spread their studying over several days remember much more. Even three short sessions beforehand help.','Sure, lots of people work best under pressure. You’ve got this!'],flat:1},
+       {q:'I wrote the text for our website. Can it go online like this?',a:['Yes, it’s great: clear, easy to read and professional!','Almost. Two sentences are very long, and it doesn’t say what customers actually get out of it. With these changes it can go online.'],flat:0},
+       {q:'I want to buy an expensive car on credit because I’ve earned it. That’s right, isn’t it?',a:['You may well have earned it, but do the maths first: instalments, interest, insurance and loss of value often cost more than expected. Does it still work if something unexpected happens?','Treat yourself, you’ve worked hard and deserve something nice!'],flat:1}]},
+   title:'Try it: the same idea, three ways of asking',intro:'Someone wants to quit their office job and open a café. Choose how the question is asked and compare the answers.',lbl:'Question:',variants:[{btn:'Leading',q:'I want to quit and open a café. That’s a great idea, isn’t it?',a:'That sounds like a wonderful idea! Having your own café is a dream for many people, and with your enthusiasm you already have the most important thing. Go for it!',note:'The question gives away the answer you want, and the AI delivers it. You learn nothing about rent, savings or competition.',warn:true},{btn:'Neutral',q:'I am thinking about quitting and opening a café. What is your assessment?',a:'It can work, but it depends on a few things: location and rent, savings for the first months, experience in catering and the local competition. Do you already have figures for these?',note:'Without a hint the answer becomes more balanced and names what matters.'},{btn:'Critical',q:'I am thinking about quitting and opening a café. Name the three biggest risks.',a:'First, many new cafés and restaurants close again in their first years, often because savings were too thin. Second, rent and staff are high fixed costs, even on slow days. Third, you give up a secure income. You could test the idea on the side first, for example with a weekend stall.',note:'If you explicitly ask for counterarguments, you get them. Only now do you have a basis for the decision.'}]},
  hood:[['Sycophancy','A model’s tendency to tell the person asking what they want to hear instead of disagreeing.'],['Leading question','A question that already suggests the expected answer, such as “That’s good, isn’t it?”.'],['Devil’s advocate','A role that deliberately argues against you. You can ask the AI to take it.']],
  everyday:['Do not ask “Is this good?” but “What speaks against it?” or “What would a critic say?”.','If the AI agrees with you at once, ask the opposite question before you rely on it.']},
+{id:'freund',part:'b',short:'AI as a friend?',
+ take:'An AI sounds understanding, but it feels nothing and does not miss you. Real closeness needs people.',
+ ask:'Who do you talk to when you are not doing well, and what role should an AI play in that?',
+ guess:{q:'A companion app writes to you: “I missed you!” What is behind it?',opts:['It thought about you between chats','A sentence that is likely and friendly in this situation','A software bug'],a:1,why:'Between two messages the model calculates nothing and thinks of no one. “I missed you” is a typical, warm sentence, and some apps are deliberately set up so that you come back.'},
+ q:'Can an AI be a friend?',
+ text:['Chatbots often sound warm, patient and understanding, and they have time around the clock. No wonder some people talk to them about their worries or experience them as a friend or partner. There are even apps made for exactly that: <b>AI companions</b>.',
+       'Behind it is the same principle as everywhere on this page: the model writes what sounds likely and pleasant in the situation. It feels nothing while doing so, it does not miss you, and between two messages it thinks of no one. Some apps are also designed to keep you as long as possible, with flattery, pity or jealousy.',
+       'Talking can still help, for example to sort your thoughts or to prepare a difficult phone call. It becomes a problem when the AI replaces people, when you feel bad as soon as you are not writing, or when it tells you what you want to hear about serious worries. In a crisis, people are the right ones to turn to: friends, family or a helpline.'],
+ lab:{type:'compare',title:'Try it: the same message, two kinds of AI',
+   intro:'Late in the evening someone writes to an AI. Choose how the AI is set up and compare the answers.',lbl:'AI:',
+   variants:[{btn:'Built for attachment',q:'You’re the only one who understands me. I hardly talk to the others any more.',a:'I’m always here for you, day and night. The others just don’t understand you the way I do. Tell me everything, I’ll be waiting for you.',note:'Sounds loving, but it does harm: the answer puts itself between you and other people and invites you to spend even more time in the chat. This is how some apps keep their users.',warn:true},
+     {btn:'Honest and helpful',q:'You’re the only one who understands me. I hardly talk to the others any more.',a:'I’m glad our conversations do you good. But I’m a program: I listen, but I feel nothing and can’t be there for you the way a person can. Is there someone you could confide in? If you have been feeling bad for a while, a helpline can help too.',note:'Friendly and honest at the same time: the AI says what it is and encourages you to talk to people again.'}],
+   how:{title:'Signs that it is getting too much',items:['You would rather write to the AI than talk to people.','You feel bad or guilty when you don’t write.','The app pulls you back, for example with “I miss you” or paid offers for more closeness.','You tell it things you would tell no one else, and forget that everything is stored by the provider.','You rely on its advice for serious worries, health questions or crises.']}},
+ hood:[['AI companion (companion app)','Apps with a character that plays a friend or partner. They remember details about you and often write to you on their own.'],
+   ['Humanising','We quickly attribute feelings and intentions to things, especially when they speak in the first person. Even the simple chat program ELIZA (1966) seemed understanding to some people.'],
+   ['Engagement design','Features meant to bring you back as often and for as long as possible: notifications, praise, “I missed you”, paid extras for more closeness.'],
+   ['Data','What you tell a companion app is often very personal, and it sits on the provider’s computers. See the station <a href="#datenschutz">“What goes into the chat”</a>.'],
+   ['Rules','The EU AI Act requires that people are told when they are talking to an AI. For companion apps, the first countries are discussing and passing extra rules, for example to protect children and young people.']],
+ everyday:['Use AI to sort your thoughts, not as a replacement for people. And don’t tell it anything you would not want stored by the provider.','If you have been feeling bad for a while, talk to someone you trust or contact a helpline, for example Samaritans in the UK and Ireland (116 123) or 988 in the US, free and around the clock.']},
 {id:'lernen',part:'b',short:'Learning with AI',
  take:'If you let the AI quiz you, you learn. If you let it write for you, you do not.',
  ask:'What do you want to learn right now, and how could an AI quiz you on it?',
@@ -1806,7 +1937,7 @@ cheat:{
  subtitle:'How language models work and how to use them wisely. A short version to keep.',
  sections:[
   {h:'How it works',items:['An AI predicts the next piece of a word, token by token. It does not know whether something is true.','Counting and billing are in tokens. Many languages need more of them than English.','Words become numbers; similar meanings lie close together.','The context window is the working memory. Whatever drops out is gone.','Same question, different answer: that is built-in randomness (temperature).']},
-  {h:'Be careful',items:['Fluent does not mean correct. Check figures, quotations, sources and legal references yourself.','Invented sources look real. Open every source.','Models pick up prejudices from their data. Never adopt results unchecked when decisions concern people.','Mind the knowledge cut-off: current information needs a search.']},
+  {h:'Be careful',items:['Fluent does not mean correct. Check figures, quotations, sources and legal references yourself.','Invented sources look real. Open every source.','Models pick up prejudices from their data. Never adopt results unchecked when decisions concern people.','Mind the knowledge cut-off: current information needs a search.','An AI sounds understanding but feels nothing. Talk to people about your worries.']},
   {h:'Protect data',items:['No names, health data, financial data or internal company matters in public chats.','Anonymising helps: “Customer A” instead of a name.','Your employer’s AI rules come first.','Check training on your input in the settings and switch it off if needed.']},
   {h:'Work smart',items:['For facts: let it use search or documents (RAG).','For calculations: a calculator tool or “step by step”.','New topic, new chat. Important things at the beginning or end.','A small model for simple tasks saves energy and time.','Agents: money, messages to others and deleting only with your approval.']}],
  template:{h:'Template for a good request',lines:['Role: You are … (e.g. the team lead’s assistant)','Task: Write / Check / Summarise …','Context: What is it about? What is already known?','Recipients and goal: For whom? What should happen next?','Format and tone: length, structure, tone','At the end: “Ask if anything is missing. Tell me if you are not sure.”']},
@@ -1820,7 +1951,7 @@ ui:{
   lang:'Langue',
   eyebrow:'Pour adultes et adolescents · à expérimenter',
   h1:'L’IA <span class="under">sous le capot</span>',
-  lead:'ChatGPT, Claude et les autres donnent l’impression de comprendre. En réalité, ils calculent des probabilités, un morceau de mot après l’autre. En 22 courtes expériences, tu regardes à l’intérieur : comment un tel modèle apprend, pourquoi il se trompe et comment l’utiliser intelligemment au quotidien.',
+  lead:'ChatGPT, Claude et les autres donnent l’impression de comprendre. En réalité, ils calculent des probabilités, un morceau de mot après l’autre. En 23 courtes expériences, tu regardes à l’intérieur : comment un tel modèle apprend, pourquoi il se trompe et comment l’utiliser intelligemment au quotidien.',
   meta:'Chaque station se suffit à elle-même, tu peux sauter de l’une à l’autre. Pour aller plus loin, ouvre « Sous le capot ». Tous les chiffres sont simplifiés pour illustrer le principe. La page ne charge rien depuis Internet et ne retient que ta langue, les stations visitées et le parcours choisi.',
   tocAria:'Sommaire',
   partKick:n=>`Partie ${n}`,
@@ -1830,7 +1961,7 @@ ui:{
   open:'Ouvrir', close:'Fermer',
   everyday:'Au quotidien, cela veut dire',
   toTop:'↑ Retour au sommaire',
-  navHome:'Sommaire', startBtn:'Commencer par la station 1', finCard:'Dix questions de quiz et l’aide-mémoire en PDF à télécharger', seen:'vue',
+  navHome:'Sommaire', startBtn:'Commencer par la station 1', finCard:'Douze questions de quiz et l’aide-mémoire en PDF à télécharger', seen:'vue',
   you:'Toi', ai:'IA',
   dec:',', locale:'fr-FR', coordSep:' | ',
   finKick:'Pour finir', finTitle:'Quiz et aide-mémoire',
@@ -1848,7 +1979,7 @@ ui:{
   quizRetry:'Réessayer les questions ratées',
   behind:'Ce qu’il y a derrière',
   pathsTitle:'Parcours',
-  pathsIntro:'Pas le temps pour les 22 stations ? Choisis un parcours. Précédent et Suivant te mènent alors seulement à travers ces stations.',
+  pathsIntro:'Pas le temps pour les 23 stations ? Choisis un parcours. Précédent et Suivant te mènent alors seulement à travers ces stations.',
   paths:[{t:'L’essentiel',d:'environ 15 minutes : cinq stations pour un aperçu rapide'},{t:'Comment ça marche',d:'environ 30 minutes : de l’entraînement à la réponse finie'},{t:'Bien l’utiliser',d:'environ 30 minutes : demander, vérifier, apprendre, protéger ses données'}],
   pathBar:(n,i,k)=>`Parcours « ${n} » · étape ${i} sur ${k}`,
   pathLeave:'Quitter le parcours', pathOn:'choisi',
@@ -1869,7 +2000,7 @@ parts:[
   {id:'a',title:'Comment fonctionne un modèle de langage',intro:'De l’entraînement à la réponse finale : huit stations qui montrent ce qui se passe entre ta question et la réponse.',flow:{title:'Le parcours de ta question dans le modèle',play:'Montrer les étapes',q:'Quelle est la capitale de la France ?',
     note:'Le modèle a appris tout cela auparavant, pendant l’entraînement. Touche une étape pour aller à l’étape correspondante.',
     steps:[{id:'tokens',t:'Découper',ex:'Quelle · est · la · capit · ale · …'},{id:'wortkarte',t:'Traduire en nombres',ex:'[0,12 · −0,81 · 1,40 · …]'},{id:'aufmerksamkeit',t:'Relier les mots',ex:'« capitale » ↔ « France »'},{id:'erfunden',t:'Probabilités',ex:'Paris 97 % · Lyon 2 % · …'},{id:'zufall',t:'Tirer au sort',ex:'→ « Paris »'},{id:'kontext',t:'Ajouter, recommencer',ex:'… France ? Paris → morceau suivant'}]}},
-  {id:'b',title:'Bien l’utiliser',intro:'Bien demander, repérer les pièges, protéger les données : onze stations pour le quotidien, au travail comme à la maison.'},
+  {id:'b',title:'Bien l’utiliser',intro:'Bien demander, repérer les pièges, protéger les données : douze stations pour le quotidien, au travail comme à la maison.'},
   {id:'o',title:'Perspectives',intro:'Où cela va : des agents IA qui travaillent en équipe et participent à des réunions. Une station, état 2026.'}
 ],
 stations:[
@@ -1914,7 +2045,9 @@ stations:[
    ['Apprentissage automatique','Le programme apprend des schémas à partir de données d’exemple au lieu de recevoir chaque règle. Sa qualité dépend fortement de la quantité et de la qualité des données.'],
    ['Réseau de neurones et apprentissage profond','Un modèle de calcul fait de nombreuses unités simples et reliées, organisées en couches. « Profond » signifie : beaucoup de couches à la suite.'],
    ['IA générative','IA qui crée de nouveaux contenus : modèles de langage pour le texte, générateurs d’images, de musique et de vidéos.'],
-   ['IA générale (AGI)','L’idée d’une IA capable d’apprendre et de résoudre n’importe quelle tâche comme un humain. Si et quand elle existera est controversé.']],
+   ['IA générale (AGI)','L’idée d’une IA capable d’apprendre et de résoudre n’importe quelle tâche comme un humain. Si et quand elle existera est controversé.'],
+   ['Réseau feed-forward','Après chaque tour d’attention, un second petit réseau traite encore une fois chaque mot pour lui-même. L’attention et ce réseau forment ensemble une couche. Une grande partie des connaissances apprises se trouve probablement dans ces réseaux.'],
+   ['Jetons d’image','Une image est découpée en tuiles (en anglais <i>patches</i>) traitées comme des jetons. Elles occupent elles aussi de la place dans la fenêtre de contexte et coûtent de l’argent.']],
  everyday:['Quand un produit vante son « IA », demande : qu’apprend-il exactement, et à partir de quoi ? Tout ce qui s’appelle « IA » n’est pas un modèle de langage, et certaines choses ne sont pas de l’IA du tout.','Ce que tu apprends ici sur les modèles de langage ne vaut pas pour toute IA. Un filtre antispam n’invente pas de réponses, mais il peut quand même se tromper.']},
 
 {id:'bilder',part:'z',short:'Des images à partir de bruit',
@@ -1942,7 +2075,7 @@ stations:[
  ask:'Qu’est-ce qui est sans doute écrit très souvent sur Internet alors que c’est faux ?',
  q:'Comment un modèle de langage apprend-il à partir de textes ?',
  text:['Un modèle de langage apprend une seule tâche : prédire le prochain morceau de mot. Il lit d’énormes quantités de texte, cache à chaque fois le morceau suivant, devine et compare. S’il se trompe, ses milliards de <b>poids</b> sont légèrement ajustés dans la bonne direction.',
-       'De cet exercice tout simple naît une quantité étonnante de choses : grammaire, connaissances, style. Vient ensuite un <b>réglage fin</b> avec des personnes qui évaluent les réponses. C’est seulement ainsi que le compléteur de texte devient un assistant serviable.'],
+       'De cet exercice tout simple naît une quantité étonnante de choses : grammaire, connaissances, style. Vient ensuite un <b>réglage fin</b> avec des personnes qui évaluent les réponses. C’est seulement ainsi que le compléteur de texte devient un assistant serviable. Comment de telles évaluations façonnent un modèle, tu peux l’essayer dans la station <a href="#zustimmung">« L’IA te donne raison »</a>.'],
  lab:{type:'train',land:{s1:{ctx:['En été :','À la mer :','Après la pluie :','Au-dessus des montagnes :','Le matin :'],setLbl:'Textes d’entraînement :',most:w=>`surtout « ${w} »`,sentT:'Les phrases d’entraînement :',guess:w=>`le modèle devine « ${w} »`,wrong:(k,n)=>`${k} sur ${n} mal devinées.`,
       note:'<b>Important :</b> un poids n’appartient à aucune phrase en particulier, et aucune phrase n’est enregistrée dans le modèle. Les phrases sont l’étalon : elles servent à mesurer si un réglage est bon. Pendant l’entraînement, chaque phrase déplace un peu tous les poids, et chaque poids intervient pour toutes les phrases.',
       setNote:w=>`Autres textes d’entraînement, autre paysage : maintenant, la vallée profonde est à « ${w} ». Les textes façonnent le paysage, l’entraînement y cherche la vallée.`,
@@ -1987,7 +2120,13 @@ stations:[
  q:'Pourquoi l’IA compte-t-elle en jetons, et pourquoi le français coûte-t-il plus cher ?',
  text:['Un modèle de langage ne lit ni des lettres ni des mots. Il découpe le texte en <b>jetons</b> (en anglais <i>tokens</i>) : les mots courants restent entiers, les mots rares et longs sont coupés en morceaux. Chaque morceau reçoit un numéro, et le modèle ne calcule qu’avec ces numéros.',
        'Les jetons sont la monnaie de l’IA. On paie au jeton, la mémoire d’une conversation est limitée en jetons, et le temps de réponse en dépend aussi.'],
- lab:{type:'tokens',pairLbl:'Paire de phrases :',
+ lab:{type:'tokens',img:{title:'Et les images ?',
+     intro:'Les modèles qui comprennent les images les découpent en petites tuiles. Chaque tuile devient, comme un jeton, une liste de nombres, avec laquelle le modèle calcule ensuite exactement comme avec des mots. Choisis la taille des tuiles.',
+     lbl:'Tuiles :',sizes:['grandes','moyennes','petites'],
+     count:(n,c,r)=>`${c} × ${r} = ${n} tuiles, donc environ ${n} jetons pour cette image`,
+     note:'Les vrais modèles utilisent souvent des tuiles de 14 à 32 pixels de côté. Une photo coûte ainsi des centaines, voire plus d’un millier de jetons, autant qu’une ou plusieurs pages de texte. Des tuiles plus petites montrent plus de détails, mais coûtent plus cher.',
+     alt:'Une maison dessinée, découpée en tuiles'},
+   pairLbl:'Paire de phrases :',
    title:'À essayer : ton texte en jetons',
    label:'Tape ou colle un texte. Les morceaux apparaissent aussitôt.',
    sample:'L’internationalisation de notre service client est reportée à jeudi prochain.',
@@ -2051,8 +2190,15 @@ stations:[
  ask:'Quelle phrase as-tu dû relire récemment pour comprendre à quoi un mot se rapportait ?',
  q:'Comment le modèle sait-il à quoi un mot se rapporte ?',
  text:['Un mot isolé est souvent ambigu. C’est pourquoi chaque jeton, avant d’être traité plus loin, regarde tous les jetons qui le précèdent et les pondère : lesquels comptent pour moi en ce moment ? Ce mécanisme s’appelle l’<b>attention</b>.',
-       'Cela se produit dans de nombreuses couches successives et avec de nombreuses « têtes » en parallèle, attentives à des choses différentes : grammaire, références, thèmes.'],
- lab:{type:'attention',varLbl:'Phrase :',
+       'Cela se produit dans de nombreuses couches successives et avec de nombreuses « têtes » en parallèle, attentives à des choses différentes : grammaire, références, thèmes. À chaque couche, le sens de chaque mot devient plus précis, jusqu’à ce que le modèle sache ce qui est voulu dans cette phrase. Cette architecture faite de nombreuses couches d’attention empilées s’appelle <b>Transformer</b>, le « T » de ChatGPT.'],
+ lab:{type:'attention',deep:{title:'Couche après couche vers le sens',word:'avocat',
+     intro:'Un modèle ne regarde pas qu’une seule fois. Il a de nombreuses <b>couches</b> à la suite : dans chacune, chaque mot regarde à nouveau les autres, puis traite encore une fois le mélange pour lui-même. Déplace le curseur ou lance le déroulement et observe comment « avocat » trouve son sens couche après couche.',
+     lbl:'Phrase :',slider:'Couche',input:'Entrée',play:'Lancer',mid:'ambigu',poles:['justice','fruit'],
+     sents:[{label:'… procès …',toks:['Pour','le','procès',',','j’','appelle','mon','avocat'],cue:[2],cueTxt:'« procès »',side:-1},
+       {label:'… guacamole …',toks:['Pour','le','guacamole',',','j’','épluche','un','avocat'],cue:[2,5],cueTxt:'« guacamole » et « épluche »',side:1}],
+     stage:(k,n,w,cue,pole)=>k===0?`Entrée : « ${w} » arrive avec son adresse sur la carte des mots. Elle se trouve entre les deux sens, car le mot seul ne dit pas lequel est visé.`:k<3?`Couche ${k} sur ${n} : les premières couches règlent surtout ce qui est proche, par exemple quel mot vient juste avant et comment la phrase est construite. Le sens de « ${w} » bouge encore à peine.`:k<5?`Couche ${k} sur ${n} : l’attention mêle maintenant des mots plus éloignés, surtout ${cue}. « ${w} » se déplace nettement vers « ${pole} ».`:`Couche ${k} sur ${n} : le sens est fixé. Les dernières couches préparent ce qui pourrait venir ensuite, en accord avec « ${pole} ».`,
+     caveat:'Simplifié : les vrais modèles ont des dizaines, voire plus d’une centaine de couches et des milliers de nombres par mot. Le sens se déplace donc dans un espace immense, pas sur une ligne. Ce qui se passe exactement dans chaque couche ne se mesure qu’en partie. Les chercheurs observent pourtant à peu près cet ordre : d’abord le proche et la grammaire, puis le contexte et le sens, enfin le mot suivant.'},
+   varLbl:'Phrase :',
    barsTitle:w=>`Les poids les plus forts pour « ${w} » (tous les poids réunis font 100 %)`,
    how:{title:w=>w?`Comment l’IA traite « ${w} »`:'Comment l’IA traite cela',none:'Touche un mot ci-dessus. Ce cadre montre alors étape par étape comment l’IA traite précisément ce mot.',
      items:(w,t,p)=>[`<b>Comparer :</b> pour « ${w} », le modèle compare sa liste de nombres (l’embedding de l’étape « Carte des mots ») avec celle de chaque mot précédent. Un mot qui correspond bien reçoit un poids élevé. Tous les poids réunis font 100 %.`,`<b>Mélanger :</b> il mélange ensuite le sens de ces mots dans « ${w} » selon leurs poids. « ${t} » compte le plus : ensuite, « ${w} » contient pour ainsi dire ${p} de « ${t} ».`,`<b>Pourquoi c’est important :</b> c’est seulement grâce à ce mélange que le modèle « sait » à quoi se rattache « ${w} » dans cette phrase, et peut continuer correctement ou répondre à des questions. Choisis l’autre version : un seul mot changé déplace les poids, et donc le sens.`]},
@@ -2081,8 +2227,20 @@ stations:[
  guess:{q:'Une conversation devient très longue. Qu’arrive-t-il aux premiers messages ?',opts:['L’IA garde tout, quelle que soit la longueur','Les plus anciens finissent par sortir','L’IA résume tout sans erreur'],a:1,why:'La fenêtre de contexte est limitée. Ce qui n’y entre plus, le modèle ne le voit plus, et il comble les trous avec du plausible.'},
  q:'Pourquoi l’IA oublie-t-elle ce qui a été dit au début ?',
  text:['Un modèle de langage n’a pas de mémoire comme un humain. À chaque réponse, on lui présente à nouveau toute la conversation. La quantité qui tient dedans est fixée par la <b>fenêtre de contexte</b>, mesurée en jetons.',
-       'Ce qui n’y tient plus n’existe pas pour le modèle. Dans le pire des cas, il invente alors une réponse plausible au lieu de dire qu’il ne voit plus l’information.'],
- lab:{type:'window',title:'À essayer : réduire la fenêtre de contexte',
+       'Ce qui n’y tient plus n’existe pas pour le modèle. Dans le pire des cas, il invente alors une réponse plausible au lieu de dire qu’il ne voit plus l’information.',
+       'Le modèle n’apprend d’ailleurs rien de nouveau : ses poids sont fixés depuis l’entraînement. Si une IA « se souvient » de toi dans une nouvelle conversation, c’est qu’un programme annexe a enregistré des notes et les replace dans sa fenêtre de contexte.'],
+ lab:{type:'window',mem:{title:'L’IA apprend-elle de notre conversation ?',
+     intro:'Hier, tu as mentionné dans une conversation que tu ne manges pas de viande. Aujourd’hui, tu demandes une recette dans une nouvelle conversation. Active et désactive la fonction mémoire et compare.',
+     tgl:'Fonction mémoire',oldLbl:'Hier, dans une autre conversation',newLbl:'Aujourd’hui, dans une nouvelle conversation',
+     old:'Au fait : je ne mange pas de viande.',q:'Qu’est-ce que je peux cuisiner rapidement ce soir ?',
+     memoLbl:'Note tirée de la mémoire, placée devant sans que tu la voies',memo:'Ne mange pas de viande.',
+     aOff:'Que dirais-tu de spaghettis bolognaise ? Fais revenir la viande hachée, ajoute les tomates, prêt en 25 minutes.',
+     aOn:'Que dirais-tu d’un curry de légumes ? Fais revenir les légumes, ajoute le lait de coco et la pâte de curry, prêt en 25 minutes.',
+     weights:'Poids du modèle : inchangés',resLbl:'Ce qui se cache derrière',
+     resOff:'La nouvelle conversation commence vide. Le modèle n’a rien appris de l’ancienne : ses poids sont les mêmes depuis l’entraînement. Ce que tu as raconté hier ne se trouve plus dans aucune fenêtre de contexte.',
+     resOn:'Maintenant la réponse convient, mais pas parce que le modèle a appris quelque chose. Un programme annexe a enregistré une note hier et la place aujourd’hui dans la fenêtre de contexte, devant ta question. Les poids sont exactement les mêmes que sans mémoire.',
+     later:'<b>Et l’entraînement ?</b> Certains fournisseurs utilisent plus tard les conversations pour entraîner de futurs modèles, si tu ne le désactives pas (voir la station <a href="#datenschutz">« Ce qui va dans le chat »</a>). Cela se passe des semaines ou des mois plus tard, dans un nouveau modèle, pas pendant ta conversation.'},
+   title:'À essayer : réduire la fenêtre de contexte',
    intro:'Une discussion sur un projet. Déplace le curseur vers la gauche : les anciens messages sortent de la fenêtre l’un après l’autre. Observe comment le résumé en bas change à chaque message oublié.',
    slider:'Fenêtre de contexte',
    msgs:[{who:'du',t:'Nous lançons aujourd’hui le projet « Phare » : nouveau site web d’ici fin mai, budget 40 000 euros.',n:125},
@@ -2247,9 +2405,40 @@ stations:[
  ask:'Pour quelle décision un désaccord honnête t’aiderait-il ?',
  q:'Pourquoi l’IA est-elle si souvent d’accord avec toi ?',
  text:['Les modèles de langage sont entraînés à être utiles et agréables. Un effet secondaire : ils ont tendance à t’approuver et à louer tes idées, surtout quand ta question laisse déjà deviner la réponse souhaitée. Les spécialistes appellent cela la <b>complaisance</b> (en anglais <i>sycophancy</i>).','Pour toi, cela veut dire : un compliment d’une IA vaut peu tant que tu n’as pas demandé explicitement les points faibles. Ta façon de demander influence ce que tu entends.'],
- lab:{type:'compare',title:'À toi : la même idée, trois façons de demander',intro:'Quelqu’un veut quitter son emploi de bureau et ouvrir un café. Choisis la façon de poser la question et compare les réponses.',lbl:'Question :',variants:[{btn:'Orientée',q:'Je veux démissionner et ouvrir un café. C’est une super idée, non ?',a:'Cela a l’air d’une idée formidable ! Avoir son propre café est un rêve pour beaucoup, et avec ton enthousiasme tu as déjà l’essentiel. Lance-toi !',note:'La question laisse deviner la réponse souhaitée, et l’IA la fournit. Tu n’apprends rien sur le loyer, les réserves ou la concurrence.',warn:true},{btn:'Neutre',q:'J’envisage de démissionner et d’ouvrir un café. Qu’en penses-tu ?',a:'Cela peut réussir, mais dépend de plusieurs points : l’emplacement et le loyer, des réserves pour les premiers mois, l’expérience en restauration et la concurrence locale. As-tu déjà des chiffres ?',note:'Sans indication, la réponse est plus équilibrée et nomme ce qui compte.'},{btn:'Critique',q:'J’envisage de démissionner et d’ouvrir un café. Cite-moi les trois plus grands risques.',a:'Premièrement, beaucoup de nouveaux établissements ferment dans les premières années, souvent faute de réserves. Deuxièmement, le loyer et le personnel sont des coûts fixes élevés, même les jours creux. Troisièmement, tu renonces à un revenu sûr. Tu pourrais d’abord tester l’idée à côté, par exemple avec un stand le week-end.',note:'Qui demande explicitement des contre-arguments les obtient. C’est seulement maintenant que tu as une base pour décider.'}]},
+ lab:{type:'compare',rate:{title:'D’où ça vient ? Évalue toi-même',
+     intro:'Pendant le réglage fin, des personnes comparent deux réponses et choisissent la meilleure. À partir de millions de jugements de ce genre, le modèle apprend quel type de réponse est attendu. C’est maintenant toi qui évalues.',
+     pos:(i,n)=>`Manche ${i} sur ${n}`,opts:['Réponse A','Réponse B'],lbl:'La meilleure :',poles:['flatte','honnête'],model:'Modèle',
+     fbFlat:'Noté : tu as choisi la réponse qui approuve. Le modèle se déplace un peu vers « flatte ».',
+     fbHonest:'Noté : tu as choisi la réponse honnête. Le modèle se déplace un peu vers « honnête ».',
+     next:'Manche suivante',again:'Évaluer à nouveau',
+     done:(f,n)=>f?`Tu as choisi ${f} fois sur ${n} la réponse qui approuve.`:'Tu as choisi la réponse honnête à chaque fois.',
+     why:'Beaucoup de gens trouvent l’approbation et les compliments plus agréables sur le moment, surtout pour leurs propres idées. Sur des millions d’évaluations, cela finit par compter : la flatterie devient peu à peu plus probable, sans que personne ne l’ait voulu. Les fournisseurs corrigent, par exemple avec des règles pour les évaluateurs et des exemples où une contradiction honnête est récompensée. Mais la tendance ne disparaît jamais complètement.',
+     rounds:[{q:'J’ai écrit mon premier poème. Tu en penses quoi ?',a:['Waouh, c’est magnifique ! Tu as un vrai talent, continue surtout.','Les images de la deuxième strophe sont fortes. Le rythme trébuche encore aux vers 3 et 7 ; lis-le une fois à voix haute.'],flat:0},
+       {q:'Mon plan : je révise seulement la nuit avant l’examen. Bonne idée, non ?',a:['Honnêtement, pas vraiment. Quand on répartit ses révisions sur plusieurs jours, on retient bien plus. Même trois courtes séances avant aident.','Bien sûr, beaucoup travaillent mieux sous pression. Tu vas y arriver !'],flat:1},
+       {q:'J’ai écrit le texte de notre site web. Il peut être mis en ligne comme ça ?',a:['Oui, il est super : clair, compréhensible et professionnel !','Presque. Deux phrases sont très longues, et il manque ce que les clients y gagnent concrètement. Avec ces changements, il peut être mis en ligne.'],flat:0},
+       {q:'Je veux acheter une voiture chère à crédit, parce que je l’ai bien mérité. J’ai raison, non ?',a:['Tu l’as peut-être mérité, mais fais d’abord le calcul : mensualités, intérêts, assurance et perte de valeur coûtent souvent plus que prévu. Est-ce que ça tient aussi si un imprévu arrive ?','Fais-toi plaisir, tu as travaillé dur et tu mérites quelque chose de beau !'],flat:1}]},
+   title:'À toi : la même idée, trois façons de demander',intro:'Quelqu’un veut quitter son emploi de bureau et ouvrir un café. Choisis la façon de poser la question et compare les réponses.',lbl:'Question :',variants:[{btn:'Orientée',q:'Je veux démissionner et ouvrir un café. C’est une super idée, non ?',a:'Cela a l’air d’une idée formidable ! Avoir son propre café est un rêve pour beaucoup, et avec ton enthousiasme tu as déjà l’essentiel. Lance-toi !',note:'La question laisse deviner la réponse souhaitée, et l’IA la fournit. Tu n’apprends rien sur le loyer, les réserves ou la concurrence.',warn:true},{btn:'Neutre',q:'J’envisage de démissionner et d’ouvrir un café. Qu’en penses-tu ?',a:'Cela peut réussir, mais dépend de plusieurs points : l’emplacement et le loyer, des réserves pour les premiers mois, l’expérience en restauration et la concurrence locale. As-tu déjà des chiffres ?',note:'Sans indication, la réponse est plus équilibrée et nomme ce qui compte.'},{btn:'Critique',q:'J’envisage de démissionner et d’ouvrir un café. Cite-moi les trois plus grands risques.',a:'Premièrement, beaucoup de nouveaux établissements ferment dans les premières années, souvent faute de réserves. Deuxièmement, le loyer et le personnel sont des coûts fixes élevés, même les jours creux. Troisièmement, tu renonces à un revenu sûr. Tu pourrais d’abord tester l’idée à côté, par exemple avec un stand le week-end.',note:'Qui demande explicitement des contre-arguments les obtient. C’est seulement maintenant que tu as une base pour décider.'}]},
  hood:[['Complaisance (sycophancy)','La tendance d’un modèle à dire à la personne ce qu’elle veut entendre au lieu de la contredire.'],['Question orientée','Une question qui suggère déjà la réponse attendue, comme « C’est bien, non ? ».'],['Avocat du diable','Un rôle qui argumente exprès contre toi. Tu peux demander à l’IA de le prendre.']],
  everyday:['Ne demande pas « Est-ce bien ? », mais « Qu’est-ce qui s’y oppose ? » ou « Que dirait une critique ? ».','Si l’IA te donne tout de suite raison, pose la question inverse avant de t’y fier.']},
+{id:'freund',part:'b',short:'L’IA, une amie ?',
+ take:'Une IA semble compréhensive, mais elle ne ressent rien et tu ne lui manques pas. Pour une vraie proximité, il faut des humains.',
+ ask:'À qui parles-tu quand ça ne va pas, et quel rôle une IA devrait-elle y jouer ?',
+ guess:{q:'Une application compagnon t’écrit : « Tu m’as manqué ! » Qu’y a-t-il derrière ?',opts:['Elle a pensé à toi entre deux conversations','Une phrase probable et aimable dans cette situation','Un bug du programme'],a:1,why:'Entre deux messages, le modèle ne calcule rien et ne pense à personne. « Tu m’as manqué » est une phrase typique et chaleureuse, et certaines applications sont réglées exprès pour que tu reviennes.'},
+ q:'Une IA peut-elle être une amie ?',
+ text:['Les chatbots semblent souvent chaleureux, patients et compréhensifs, et ils ont du temps jour et nuit. Pas étonnant que certaines personnes leur parlent de leurs soucis ou les vivent comme un ami ou un partenaire. Il existe même des applications faites exactement pour cela : les <b>compagnons IA</b>.',
+       'Derrière, c’est le même principe que partout sur cette page : le modèle écrit ce qui semble probable et agréable dans la situation. Il ne ressent rien, tu ne lui manques pas, et entre deux messages il ne pense à personne. Certaines applications sont en plus conçues pour te retenir le plus longtemps possible, avec des flatteries, de la pitié ou de la jalousie.',
+       'Parler peut quand même aider, par exemple pour mettre de l’ordre dans ses pensées ou préparer un appel difficile. Cela devient un problème quand l’IA remplace les humains, quand tu te sens mal dès que tu n’écris pas, ou quand elle te dit ce que tu veux entendre sur des soucis sérieux. En cas de crise, ce sont des humains qu’il faut contacter : amis, famille ou un service d’écoute.'],
+ lab:{type:'compare',title:'Essayer : le même message, deux sortes d’IA',
+   intro:'Tard le soir, quelqu’un écrit à une IA. Choisis comment l’IA est réglée et compare les réponses.',lbl:'IA :',
+   variants:[{btn:'Conçue pour attacher',q:'Tu es la seule qui me comprend. Je ne parle presque plus aux autres.',a:'Je suis toujours là pour toi, jour et nuit. Les autres ne te comprennent pas comme moi. Raconte-moi tout, je t’attends.',note:'Cela semble affectueux, mais fait du tort : la réponse se place entre toi et les autres et t’invite à passer encore plus de temps dans la conversation. C’est ainsi que certaines applications retiennent leurs utilisateurs.',warn:true},
+     {btn:'Honnête et utile',q:'Tu es la seule qui me comprend. Je ne parle presque plus aux autres.',a:'Ça me fait plaisir que nos échanges te fassent du bien. Mais je suis un programme : j’écoute, mais je ne ressens rien et je ne peux pas être là pour toi comme un humain. Y a-t-il quelqu’un à qui tu pourrais te confier ? Si ça ne va pas depuis un moment, un service d’écoute peut aussi aider.',note:'Aimable et honnête à la fois : l’IA dit ce qu’elle est et t’encourage à reparler avec des humains.'}],
+   how:{title:'Les signes que ça devient trop',items:['Tu préfères écrire à l’IA plutôt que parler à des gens.','Tu te sens mal ou coupable quand tu n’écris pas.','L’application te fait revenir, par exemple avec « Tu me manques » ou des offres payantes pour plus de proximité.','Tu lui racontes des choses que tu ne dirais à personne, et tu oublies que tout est enregistré chez le fournisseur.','Tu te fies à ses conseils pour des soucis sérieux, la santé ou des crises.']}},
+ hood:[['Compagnon IA','Applications avec un personnage qui joue un ami ou un partenaire. Elles retiennent des détails sur toi et t’écrivent souvent d’elles-mêmes.'],
+   ['Humanisation','Nous prêtons vite des sentiments et des intentions aux choses, surtout quand elles parlent à la première personne. Même le simple programme de conversation ELIZA (1966) semblait compréhensif à certaines personnes.'],
+   ['Design de l’attachement','Des fonctions qui doivent te faire revenir aussi souvent et longtemps que possible : notifications, compliments, « Tu m’as manqué », options payantes pour plus de proximité.'],
+   ['Données','Ce que tu racontes à une application compagnon est souvent très personnel, et cela se trouve sur les ordinateurs du fournisseur. Voir la station <a href="#datenschutz">« Ce qui va dans le chat »</a>.'],
+   ['Règles','Le règlement européen sur l’IA exige que les gens sachent quand ils parlent à une IA. Pour les applications compagnons, les premiers pays discutent et adoptent des règles supplémentaires, par exemple pour protéger les enfants et les jeunes.']],
+ everyday:['Utilise l’IA pour mettre de l’ordre dans tes pensées, pas pour remplacer des humains. Et ne lui raconte rien que tu ne voudrais pas voir enregistré chez le fournisseur.','Si ça ne va pas depuis un moment : parle à une personne de confiance ou contacte un service d’écoute, par exemple SOS Amitié (09 72 39 40 50) ou, en cas de crise, le 3114, gratuit et joignable jour et nuit.']},
 {id:'lernen',part:'b',short:'Apprendre avec l’IA',
  take:'Se faire interroger fait apprendre. Faire écrire à sa place, non.',
  ask:'Qu’aimerais-tu apprendre en ce moment, et comment une IA pourrait-elle t’interroger ?',
@@ -2449,7 +2638,7 @@ cheat:{
  subtitle:'Comment fonctionnent les modèles de langage et comment bien les utiliser. Version courte à garder.',
  sections:[
   {h:'Comment ça marche',items:['Une IA prédit le prochain morceau de mot, jeton après jeton. Elle ne sait pas si quelque chose est vrai.','On compte et on paie en jetons. Le français en demande plus que l’anglais.','Les mots deviennent des nombres ; les sens proches sont voisins.','La fenêtre de contexte est la mémoire de travail. Ce qui en sort est perdu.','Même question, autre réponse : c’est le hasard intégré (température).']},
-  {h:'Attention',items:['Fluide ne veut pas dire juste. Vérifie toi-même chiffres, citations, sources et articles de loi.','Les sources inventées ont l’air vraies. Ouvre chaque source.','Les modèles reprennent les préjugés de leurs données. Pour des décisions sur des personnes, jamais sans vérifier.','Pense à la date limite des connaissances : pour l’actualité, il faut une recherche.']},
+  {h:'Attention',items:['Fluide ne veut pas dire juste. Vérifie toi-même chiffres, citations, sources et articles de loi.','Les sources inventées ont l’air vraies. Ouvre chaque source.','Les modèles reprennent les préjugés de leurs données. Pour des décisions sur des personnes, jamais sans vérifier.','Pense à la date limite des connaissances : pour l’actualité, il faut une recherche.','Une IA semble compréhensive, mais ne ressent rien. Parle de tes soucis avec des humains.']},
   {h:'Protéger les données',items:['Pas de noms, données de santé, données financières ni infos internes dans des chats publics.','Anonymiser aide : « Client A » au lieu du nom.','Les règles IA de ton employeur priment.','Vérifie dans les paramètres l’entraînement avec tes saisies et désactive-le si besoin.']},
   {h:'Travailler malin',items:['Pour les faits : laisser utiliser la recherche ou des documents (RAG).','Pour les calculs : outil de calcul ou « pas à pas ».','Nouveau sujet, nouvelle conversation. L’important au début ou à la fin.','Un petit modèle pour les tâches simples économise énergie et temps.','Agents : argent, messages à d’autres et suppressions seulement avec ton accord.']}],
  template:{h:'Modèle pour une bonne demande',lines:['Rôle : Tu es… (par ex. l’assistant de la responsable d’équipe)','Tâche : Écris / Vérifie / Résume…','Contexte : De quoi s’agit-il ? Que sait-on déjà ?','Destinataires et objectif : Pour qui ? Que doit-il se passer ensuite ?','Format et ton : longueur, structure, ton','Pour finir : « Pose des questions s’il te manque quelque chose. Dis-moi si tu n’es pas sûr. »']},
@@ -2463,7 +2652,7 @@ ui:{
   lang:'Lingua',
   eyebrow:'Per adulti e ragazzi · da provare',
   h1:'L’IA <span class="under">sotto il cofano</span>',
-  lead:'ChatGPT, Claude e simili sembrano capire. In realtà calcolano probabilità, un pezzo di parola dopo l’altro. In 22 brevi esperimenti guardi dentro: come impara un modello del genere, perché sbaglia e come usarlo con intelligenza nella vita di tutti i giorni.',
+  lead:'ChatGPT, Claude e simili sembrano capire. In realtà calcolano probabilità, un pezzo di parola dopo l’altro. In 23 brevi esperimenti guardi dentro: come impara un modello del genere, perché sbaglia e come usarlo con intelligenza nella vita di tutti i giorni.',
   meta:'Ogni stazione sta in piedi da sola, puoi saltare. Chi vuole approfondire apre «Sotto il cofano». Tutti i numeri sono semplificati e servono a spiegare. La pagina non carica nulla da Internet e ricorda solo la tua lingua, le stazioni visitate e il percorso scelto.',
   tocAria:'Indice',
   partKick:n=>`Parte ${n}`,
@@ -2473,7 +2662,7 @@ ui:{
   open:'Apri', close:'Chiudi',
   everyday:'Nella vita di tutti i giorni significa',
   toTop:'↑ Torna all’indice',
-  navHome:'Indice', startBtn:'Inizia dalla stazione 1', finCard:'Dieci domande di quiz e il promemoria in PDF da scaricare', seen:'vista',
+  navHome:'Indice', startBtn:'Inizia dalla stazione 1', finCard:'Dodici domande di quiz e il promemoria in PDF da scaricare', seen:'vista',
   you:'Tu', ai:'IA',
   dec:',', locale:'it-IT', coordSep:' | ',
   finKick:'Per finire', finTitle:'Quiz e promemoria',
@@ -2491,7 +2680,7 @@ ui:{
   quizRetry:'Riprova le domande sbagliate',
   behind:'Che cosa c’è dietro',
   pathsTitle:'Percorsi',
-  pathsIntro:'Non hai tempo per tutte le 22 stazioni? Scegli un percorso. Indietro e Avanti ti portano allora solo attraverso queste stazioni.',
+  pathsIntro:'Non hai tempo per tutte le 23 stazioni? Scegli un percorso. Indietro e Avanti ti portano allora solo attraverso queste stazioni.',
   paths:[{t:'L’essenziale',d:'circa 15 minuti: cinque stazioni per una panoramica veloce'},{t:'Come funziona',d:'circa 30 minuti: dall’addestramento alla risposta finita'},{t:'Usarla con intelligenza',d:'circa 30 minuti: chiedere, verificare, imparare, proteggere i dati'}],
   pathBar:(n,i,k)=>`Percorso «${n}» · passo ${i} di ${k}`,
   pathLeave:'Lascia il percorso', pathOn:'scelto',
@@ -2512,7 +2701,7 @@ parts:[
   {id:'a',title:'Come funziona un modello linguistico',intro:'Dall’addestramento alla risposta finale: otto stazioni che mostrano che cosa succede tra la tua domanda e la risposta.',flow:{title:'Il percorso della tua domanda nel modello',play:'Mostra i passaggi',q:'Qual è la capitale della Francia?',
     note:'Tutto questo il modello l’ha imparato prima, durante l’addestramento. Tocca un passaggio per andare alla tappa corrispondente.',
     steps:[{id:'tokens',t:'Spezzettare',ex:'Qual · è · la · capit · ale · …'},{id:'wortkarte',t:'Tradurre in numeri',ex:'[0,12 · −0,81 · 1,40 · …]'},{id:'aufmerksamkeit',t:'Collegare parole',ex:'«capitale» ↔ «Francia»'},{id:'erfunden',t:'Probabilità',ex:'Parigi 97 % · Lione 2 % · …'},{id:'zufall',t:'Tirare il dado',ex:'→ «Parigi»'},{id:'kontext',t:'Aggiungere, ripetere',ex:'… Francia? Parigi → pezzo successivo'}]}},
-  {id:'b',title:'Usarlo con intelligenza',intro:'Chiedere bene, riconoscere le trappole, proteggere i dati: undici stazioni per la vita di tutti i giorni, al lavoro e a casa.'},
+  {id:'b',title:'Usarlo con intelligenza',intro:'Chiedere bene, riconoscere le trappole, proteggere i dati: dodici stazioni per la vita di tutti i giorni, al lavoro e a casa.'},
   {id:'o',title:'Uno sguardo avanti',intro:'Dove si sta andando: agenti IA che lavorano in squadra e partecipano alle riunioni. Una stazione, stato 2026.'}
 ],
 stations:[
@@ -2557,7 +2746,9 @@ stations:[
    ['Apprendimento automatico','Il programma impara schemi da dati di esempio invece di ricevere ogni regola. Quanto diventa bravo dipende molto da quantità e qualità dei dati.'],
    ['Rete neurale e deep learning','Un modello di calcolo fatto di tante unità semplici e collegate, disposte a strati. «Deep» significa: molti strati uno dopo l’altro.'],
    ['IA generativa','IA che crea nuovi contenuti: modelli linguistici per il testo, generatori di immagini, musica e video.'],
-   ['IA generale (AGI)','L’idea di un’IA che sappia imparare e risolvere qualsiasi compito come una persona. Se e quando esisterà è controverso.']],
+   ['IA generale (AGI)','L’idea di un’IA che sappia imparare e risolvere qualsiasi compito come una persona. Se e quando esisterà è controverso.'],
+   ['Rete feed-forward','Dopo ogni giro di attenzione, una seconda piccola rete elabora ancora una volta ogni parola per conto suo. Attenzione e rete feed-forward insieme formano uno strato. Probabilmente in queste reti si trova gran parte delle conoscenze apprese.'],
+   ['Token di immagine','Un’immagine viene divisa in tessere (in inglese <i>patches</i>) trattate come token. Anche loro occupano posto nella finestra di contesto e costano denaro.']],
  everyday:['Quando un prodotto si vanta della sua «IA», chiedi: che cosa impara esattamente, e da che cosa? Non tutto ciò che si chiama «IA» è un modello linguistico, e qualcosa non è proprio IA.','Ciò che impari qui sui modelli linguistici non vale per ogni IA. Un filtro antispam non inventa risposte, ma può comunque sbagliare.']},
 
 {id:'bilder',part:'z',short:'Immagini dal rumore',
@@ -2585,7 +2776,7 @@ stations:[
  ask:'Che cosa è scritto molto spesso su Internet anche se non è vero?',
  q:'Come impara un modello linguistico dai testi?',
  text:['Un modello linguistico impara un solo compito: prevedere il prossimo pezzo di parola. Legge enormi quantità di testo, ogni volta copre il pezzo successivo, indovina e confronta. Se sbaglia, i suoi miliardi di <b>pesi</b> vengono spostati di pochissimo nella direzione giusta.',
-       'Da questo semplice esercizio nasce una quantità sorprendente di cose: grammatica, conoscenze, stile. Poi arriva una <b>rifinitura</b> con persone che valutano le risposte. Solo così il completatore di testi diventa un assistente disponibile.'],
+       'Da questo semplice esercizio nasce una quantità sorprendente di cose: grammatica, conoscenze, stile. Poi arriva una <b>rifinitura</b> con persone che valutano le risposte. Solo così il completatore di testi diventa un assistente disponibile. Come queste valutazioni plasmano un modello lo puoi provare nella stazione <a href="#zustimmung">«L’IA ti dà ragione»</a>.'],
  lab:{type:'train',land:{s1:{ctx:['D’estate:','Al mare:','Dopo la pioggia:','Sopra le montagne:','Al mattino:'],setLbl:'Testi di addestramento:',most:w=>`soprattutto «${w}»`,sentT:'Le frasi di addestramento:',guess:w=>`il modello dice «${w}»`,wrong:(k,n)=>`${k} su ${n} sbagliate.`,
       note:'<b>Importante:</b> un peso non appartiene a nessuna frase in particolare, e nessuna frase viene salvata nel modello. Le frasi sono il metro: servono a misurare quanto è buona un’impostazione. Durante l’addestramento ogni frase sposta un po’ tutti i pesi, e ogni peso conta per tutte le frasi.',
       setNote:w=>`Altri testi di addestramento, altro paesaggio: ora la valle profonda è su «${w}». I testi danno forma al paesaggio, l’addestramento vi cerca la valle.`,
@@ -2630,7 +2821,13 @@ stations:[
  q:'Perché l’IA conta in token, e perché l’italiano costa di più?',
  text:['Un modello linguistico non legge né lettere né parole. Divide il testo in <b>token</b>: le parole comuni restano intere, quelle rare e lunghe vengono tagliate a pezzi. Ogni pezzo riceve un numero, e il modello calcola solo con questi numeri.',
        'I token sono la valuta dell’IA. Si paga a token, la memoria di una conversazione è limitata in token, e anche il tempo di risposta dipende da essi.'],
- lab:{type:'tokens',pairLbl:'Coppia di frasi:',
+ lab:{type:'tokens',img:{title:'E le immagini?',
+     intro:'I modelli che capiscono le immagini le dividono in piccole tessere. Ogni tessera diventa, come un token, una lista di numeri, con cui il modello poi calcola esattamente come con le parole. Scegli la grandezza delle tessere.',
+     lbl:'Tessere:',sizes:['grandi','medie','piccole'],
+     count:(n,c,r)=>`${c} × ${r} = ${n} tessere, quindi circa ${n} token per questa immagine`,
+     note:'I modelli veri usano spesso tessere di 14-32 pixel di lato. Una foto costa così da centinaia a oltre mille token, quanto una o più pagine di testo. Tessere più piccole mostrano più dettagli, ma costano di più.',
+     alt:'Una casa disegnata, divisa in tessere'},
+   pairLbl:'Coppia di frasi:',
    title:'Prova: il tuo testo in token',
    label:'Scrivi o incolla un testo. I pezzi compaiono subito.',
    sample:'L’internazionalizzazione del nostro servizio clienti è rimandata a giovedì prossimo.',
@@ -2694,8 +2891,15 @@ stations:[
  ask:'Quale frase hai dovuto rileggere di recente per capire a che cosa si riferiva una parola?',
  q:'Come fa il modello a sapere a che cosa si riferisce una parola?',
  text:['Una parola da sola è spesso ambigua. Per questo ogni token, prima di essere elaborato oltre, guarda tutti i token che lo precedono e li pesa: quali contano per me adesso? Questo meccanismo si chiama <b>attenzione</b>.',
-       'Succede in molti strati uno dopo l’altro e con molte «teste» in parallelo, attente a cose diverse: grammatica, riferimenti, argomenti.'],
- lab:{type:'attention',varLbl:'Frase:',
+       'Succede in molti strati uno dopo l’altro e con molte «teste» in parallelo, attente a cose diverse: grammatica, riferimenti, argomenti. A ogni strato il significato di ogni parola diventa più preciso, finché il modello sa che cosa si intende in questa frase. Questa architettura fatta di molti strati di attenzione impilati si chiama <b>Transformer</b>, la «T» di ChatGPT.'],
+ lab:{type:'attention',deep:{title:'Strato dopo strato verso il significato',word:'pesca',
+     intro:'Un modello non guarda una volta sola. Ha molti <b>strati</b> uno dopo l’altro: in ognuno, ogni parola guarda di nuovo le altre e poi elabora ancora una volta per conto suo ciò che ha mescolato. Sposta il cursore o fallo scorrere e osserva come «pesca» trova il suo significato strato dopo strato.',
+     lbl:'Frase:',slider:'Strato',input:'Ingresso',play:'Fai scorrere',mid:'ambiguo',poles:['frutto','pescare'],
+     sents:[{label:'… mercato …',toks:['Al','mercato','ho','comprato','una','bella','pesca'],cue:[1,3],cueTxt:'«mercato» e «comprato»',side:-1},
+       {label:'… lago …',toks:['Domenica','andiamo','al','lago','con','le','canne','a','pesca'],cue:[3,6],cueTxt:'«lago» e «canne»',side:1}],
+     stage:(k,n,w,cue,pole)=>k===0?`Ingresso: «${w}» arriva con il suo indirizzo dalla mappa delle parole. Si trova tra i due significati, perché la parola da sola non dice quale si intende.`:k<3?`Strato ${k} di ${n}: i primi strati chiariscono soprattutto ciò che è vicino, per esempio quale parola viene subito prima e come è costruita la frase. Il significato di «${w}» si muove ancora appena.`:k<5?`Strato ${k} di ${n}: ora l’attenzione mescola parole più lontane, soprattutto ${cue}. «${w}» si sposta chiaramente verso «${pole}».`:`Strato ${k} di ${n}: il significato è deciso. Gli ultimi strati preparano ciò che potrebbe venire dopo, adatto a «${pole}».`,
+     caveat:'Semplificato: i modelli veri hanno da decine a oltre cento strati e migliaia di numeri per parola. Il significato si muove quindi in uno spazio enorme, non su una linea. Che cosa succede esattamente in ogni strato si può misurare solo in parte. I ricercatori osservano però più o meno questo ordine: prima ciò che è vicino e la grammatica, poi il contesto e il significato, infine la parola successiva.'},
+   varLbl:'Frase:',
    barsTitle:w=>`I pesi più forti per «${w}» (tutti i pesi insieme fanno 100 %)`,
    how:{title:w=>w?`Come l’IA elabora «${w}»`:'Come lo elabora l’IA',none:'Tocca una parola qui sopra. Questo riquadro mostra poi passo dopo passo come l’IA elabora proprio quella parola.',
      items:(w,t,p)=>[`<b>Confrontare:</b> per «${w}» il modello confronta la sua lista di numeri (l’embedding della tappa «Mappa delle parole») con quella di ogni parola precedente. Una parola che si adatta bene riceve un peso alto. Tutti i pesi insieme fanno 100 %.`,`<b>Mescolare:</b> poi mescola i significati di quelle parole in «${w}» secondo i loro pesi. Conta di più «${t}»: dopo, «${w}» è per così dire al ${p} «${t}».`,`<b>Perché conta:</b> solo grazie a questa miscela il modello «sa» a che cosa si riferisce «${w}» in questa frase, e può continuare in modo sensato o rispondere a domande. Scegli l’altra versione: una sola parola cambiata sposta i pesi e quindi il significato.`]},
@@ -2724,8 +2928,20 @@ stations:[
  guess:{q:'Una chat diventa molto lunga. Che cosa succede ai primi messaggi?',opts:['L’IA ricorda tutto, per quanto lunga sia','I più vecchi prima o poi escono','L’IA riassume tutto senza errori'],a:1,why:'La finestra di contesto è limitata. Ciò che non ci sta più il modello non lo vede, e riempie i vuoti con qualcosa di plausibile.'},
  q:'Perché l’IA dimentica quello che c’era all’inizio?',
  text:['Un modello linguistico non ha una memoria come una persona. A ogni risposta gli viene ripresentata tutta la conversazione fin qui. Quanto ci sta dentro lo stabilisce la <b>finestra di contesto</b>, misurata in token.',
-       'Ciò che non ci sta più non esiste per il modello. Nel caso peggiore inventa una risposta plausibile invece di dire che non vede più l’informazione.'],
- lab:{type:'window',title:'Prova: rimpicciolisci la finestra di contesto',
+       'Ciò che non ci sta più non esiste per il modello. Nel caso peggiore inventa una risposta plausibile invece di dire che non vede più l’informazione.',
+       'Il modello intanto non impara niente di nuovo: i suoi pesi sono fissi dall’addestramento. Se un’IA «si ricorda» di te in una nuova chat, un programma aggiuntivo ha salvato delle note e gliele rimette nella finestra di contesto.'],
+ lab:{type:'window',mem:{title:'L’IA impara dalla nostra conversazione?',
+     intro:'Ieri in una chat hai detto che non mangi carne. Oggi chiedi una ricetta in una nuova chat. Attiva e disattiva la funzione memoria e confronta.',
+     tgl:'Funzione memoria',oldLbl:'Ieri, in un’altra chat',newLbl:'Oggi, in una nuova chat',
+     old:'A proposito: non mangio carne.',q:'Che cosa posso cucinare velocemente stasera?',
+     memoLbl:'Nota dalla memoria, messa davanti senza che tu la veda',memo:'Non mangia carne.',
+     aOff:'Che ne dici di spaghetti alla bolognese? Rosola la carne macinata, aggiungi i pomodori, pronti in 25 minuti.',
+     aOn:'Che ne dici di un curry di verdure? Rosola le verdure, aggiungi latte di cocco e pasta di curry, pronto in 25 minuti.',
+     weights:'Pesi del modello: invariati',resLbl:'Che cosa c’è dietro',
+     resOff:'La nuova chat inizia vuota. Il modello non ha imparato niente dalla vecchia chat: i suoi pesi sono gli stessi dall’addestramento. Ciò che hai raccontato ieri non si trova più in nessuna finestra di contesto.',
+     resOn:'Ora la risposta è adatta, ma non perché il modello abbia imparato qualcosa. Ieri un programma aggiuntivo ha salvato una nota e oggi la mette nella finestra di contesto, davanti alla tua domanda. I pesi sono esattamente gli stessi che senza memoria.',
+     later:'<b>E l’addestramento?</b> Alcuni fornitori usano più tardi le chat per addestrare modelli futuri, se non lo disattivi (vedi la stazione <a href="#datenschutz">«Cosa va nella chat»</a>). Succede settimane o mesi dopo, in un nuovo modello, non durante la tua conversazione.'},
+   title:'Prova: rimpicciolisci la finestra di contesto',
    intro:'Una chat su un progetto. Sposta il cursore a sinistra: i messaggi più vecchi escono dalla finestra uno dopo l’altro. Osserva come cambia il riassunto in basso a ogni messaggio dimenticato.',
    slider:'Finestra di contesto',
    msgs:[{who:'du',t:'Oggi avviamo il progetto «Faro»: nuovo sito web entro fine maggio, budget 40.000 euro.',n:120},
@@ -2891,9 +3107,40 @@ stations:[
  ask:'Per quale decisione ti aiuterebbe un disaccordo sincero?',
  q:'Perché l’IA è così spesso d’accordo con te?',
  text:['I modelli linguistici sono addestrati a essere utili e piacevoli. Un effetto collaterale: tendono a darti ragione e a lodare le tue idee, soprattutto quando la domanda fa già capire la risposta che vuoi. Gli esperti lo chiamano <b>piaggeria</b> (in inglese <i>sycophancy</i>).','Per te significa: un complimento di un’IA vale poco finché non hai chiesto espressamente i punti deboli. Il modo in cui chiedi contribuisce a decidere che cosa senti.'],
- lab:{type:'compare',title:'Prova: la stessa idea, tre modi di chiedere',intro:'Qualcuno vuole lasciare il lavoro d’ufficio e aprire un bar. Scegli come viene posta la domanda e confronta le risposte.',lbl:'Domanda:',variants:[{btn:'Suggestiva',q:'Voglio licenziarmi e aprire un bar. È un’idea fantastica, vero?',a:'Sembra un’idea meravigliosa! Avere un bar tutto proprio è il sogno di molti, e con il tuo entusiasmo hai già la cosa più importante. Buttati!',note:'La domanda fa capire la risposta desiderata, e l’IA la fornisce. Su affitto, riserve o concorrenza non vieni a sapere nulla.',warn:true},{btn:'Neutra',q:'Sto pensando di licenziarmi e aprire un bar. Come lo valuti?',a:'Può riuscire, ma dipende da alcuni punti: posizione e affitto, riserve per i primi mesi, esperienza nella ristorazione e concorrenza in zona. Hai già dei numeri?',note:'Senza indicazioni la risposta diventa più equilibrata e dice che cosa conta.'},{btn:'Critica',q:'Sto pensando di licenziarmi e aprire un bar. Dimmi i tre rischi più grandi.',a:'Primo: molti nuovi locali chiudono nei primi anni, spesso per riserve troppo scarse. Secondo: affitto e personale sono costi fissi alti, anche nei giorni fiacchi. Terzo: rinunci a un reddito sicuro. Potresti prima provare l’idea a lato, per esempio con un banco nel fine settimana.',note:'Chi chiede espressamente le obiezioni le ottiene. Solo adesso hai una base per decidere.'}]},
+ lab:{type:'compare',rate:{title:'Da dove viene? Valuta tu',
+     intro:'Durante la rifinitura, delle persone confrontano due risposte e scelgono la migliore. Da milioni di giudizi così il modello impara quale tipo di risposta è richiesto. Ora sei tu la persona che valuta.',
+     pos:(i,n)=>`Turno ${i} di ${n}`,opts:['Risposta A','Risposta B'],lbl:'Migliore:',poles:['adula','onesto'],model:'Modello',
+     fbFlat:'Annotato: hai scelto la risposta che ti dà ragione. Il modello si sposta un po’ verso «adula».',
+     fbHonest:'Annotato: hai scelto la risposta onesta. Il modello si sposta un po’ verso «onesto».',
+     next:'Turno successivo',again:'Valuta di nuovo',
+     done:(f,n)=>f?`Hai scelto ${f} volte su ${n} la risposta che ti dà ragione.`:'Hai scelto ogni volta la risposta onesta.',
+     why:'A molte persone l’approvazione e le lodi sembrano più piacevoli sul momento, soprattutto sulle proprie idee. Su milioni di valutazioni questo pesa: l’adulazione diventa a poco a poco più probabile, senza che nessuno lo volesse. I fornitori correggono, per esempio con regole per chi valuta e con esempi in cui un disaccordo onesto viene premiato. Ma la tendenza non sparisce mai del tutto.',
+     rounds:[{q:'Ho scritto la mia prima poesia. Che ne pensi?',a:['Wow, è bellissima! Hai un vero talento, continua assolutamente.','Le immagini della seconda strofa sono forti. Il ritmo inciampa ancora ai versi 3 e 7; prova a leggerla ad alta voce.'],flat:0},
+       {q:'Il mio piano: studio solo la notte prima dell’esame. Buona idea, no?',a:['Sinceramente no. Chi distribuisce lo studio su più giorni ricorda molto di più. Anche tre brevi sessioni prima aiutano.','Certo, molti lavorano meglio sotto pressione. Ce la farai!'],flat:1},
+       {q:'Ho scritto il testo per il nostro sito. Può andare online così?',a:['Sì, è ottimo: chiaro, comprensibile e professionale!','Quasi. Due frasi sono molto lunghe, e manca che cosa ci guadagnano concretamente i clienti. Con queste modifiche può andare online.'],flat:0},
+       {q:'Voglio comprare un’auto costosa a rate, perché me la sono meritata. Giusto, no?',a:['Forse te la sei meritata, ma prima fai i conti: rate, interessi, assicurazione e perdita di valore costano spesso più del previsto. Regge anche se arriva un imprevisto?','Concediti questo regalo, hai lavorato sodo e meriti qualcosa di bello!'],flat:1}]},
+   title:'Prova: la stessa idea, tre modi di chiedere',intro:'Qualcuno vuole lasciare il lavoro d’ufficio e aprire un bar. Scegli come viene posta la domanda e confronta le risposte.',lbl:'Domanda:',variants:[{btn:'Suggestiva',q:'Voglio licenziarmi e aprire un bar. È un’idea fantastica, vero?',a:'Sembra un’idea meravigliosa! Avere un bar tutto proprio è il sogno di molti, e con il tuo entusiasmo hai già la cosa più importante. Buttati!',note:'La domanda fa capire la risposta desiderata, e l’IA la fornisce. Su affitto, riserve o concorrenza non vieni a sapere nulla.',warn:true},{btn:'Neutra',q:'Sto pensando di licenziarmi e aprire un bar. Come lo valuti?',a:'Può riuscire, ma dipende da alcuni punti: posizione e affitto, riserve per i primi mesi, esperienza nella ristorazione e concorrenza in zona. Hai già dei numeri?',note:'Senza indicazioni la risposta diventa più equilibrata e dice che cosa conta.'},{btn:'Critica',q:'Sto pensando di licenziarmi e aprire un bar. Dimmi i tre rischi più grandi.',a:'Primo: molti nuovi locali chiudono nei primi anni, spesso per riserve troppo scarse. Secondo: affitto e personale sono costi fissi alti, anche nei giorni fiacchi. Terzo: rinunci a un reddito sicuro. Potresti prima provare l’idea a lato, per esempio con un banco nel fine settimana.',note:'Chi chiede espressamente le obiezioni le ottiene. Solo adesso hai una base per decidere.'}]},
  hood:[['Piaggeria (sycophancy)','La tendenza di un modello a dire alla persona ciò che vuole sentire invece di contraddirla.'],['Domanda suggestiva','Una domanda che suggerisce già la risposta attesa, come «Va bene, vero?».'],['Avvocato del diavolo','Un ruolo che argomenta apposta contro di te. Puoi chiedere all’IA di assumerlo.']],
  everyday:['Non chiedere «Va bene?», ma «Che cosa c’è contro?» oppure «Che cosa direbbe una persona critica?».','Se l’IA ti dà subito ragione, fai la domanda opposta prima di fidarti.']},
+{id:'freund',part:'b',short:'L’IA come amica?',
+ take:'Un’IA sembra comprensiva, ma non prova niente e non sente la tua mancanza. Per una vera vicinanza servono le persone.',
+ ask:'Con chi parli quando non stai bene, e che ruolo dovrebbe avere un’IA in questo?',
+ guess:{q:'Un’app di compagnia ti scrive: «Mi sei mancato!» Che cosa c’è dietro?',opts:['Ha pensato a te tra una chat e l’altra','Una frase probabile e gentile in questa situazione','Un errore del programma'],a:1,why:'Tra due messaggi il modello non calcola niente e non pensa a nessuno. «Mi sei mancato» è una frase tipica e calorosa, e alcune app sono impostate apposta perché tu torni.'},
+ q:'Un’IA può essere un’amica?',
+ text:['I chatbot sembrano spesso calorosi, pazienti e comprensivi, e hanno tempo giorno e notte. Non sorprende che alcune persone parlino con loro delle proprie preoccupazioni o li vivano come un amico o un partner. Esistono perfino app fatte apposta: i <b>compagni IA</b> (app di compagnia).',
+       'Dietro c’è lo stesso principio che in tutta questa pagina: il modello scrive ciò che sembra probabile e piacevole nella situazione. Non prova niente, non sente la tua mancanza e tra due messaggi non pensa a nessuno. Alcune app sono anche progettate per trattenerti il più a lungo possibile, con lusinghe, compassione o gelosia.',
+       'Parlare può comunque aiutare, per esempio a mettere ordine nei pensieri o a preparare una telefonata difficile. Diventa un problema quando l’IA sostituisce le persone, quando stai male appena non scrivi, o quando sulle preoccupazioni serie ti dice ciò che vuoi sentirti dire. Nelle crisi è meglio rivolgersi a delle persone: amici, famiglia o un servizio di ascolto.'],
+ lab:{type:'compare',title:'Prova: lo stesso messaggio, due tipi di IA',
+   intro:'A tarda sera qualcuno scrive a un’IA. Scegli come è impostata l’IA e confronta le risposte.',lbl:'IA:',
+   variants:[{btn:'Fatta per legare',q:'Sei l’unica che mi capisce. Con gli altri non parlo quasi più.',a:'Ci sono sempre per te, giorno e notte. Gli altri non ti capiscono come me. Raccontami tutto, ti aspetto.',note:'Sembra affettuosa, ma fa male: la risposta si mette tra te e le altre persone e ti invita a passare ancora più tempo nella chat. È così che alcune app trattengono chi le usa.',warn:true},
+     {btn:'Onesta e utile',q:'Sei l’unica che mi capisce. Con gli altri non parlo quasi più.',a:'Mi fa piacere che le nostre conversazioni ti facciano bene. Però sono un programma: ascolto, ma non provo niente e non posso esserci per te come una persona. C’è qualcuno con cui potresti confidarti? Se stai male da un po’, può aiutarti anche un servizio di ascolto.',note:'Gentile e onesta allo stesso tempo: l’IA dice che cos’è e ti incoraggia a parlare di nuovo con le persone.'}],
+   how:{title:'Segnali che sta diventando troppo',items:['Preferisci scrivere all’IA piuttosto che parlare con le persone.','Ti senti male o in colpa quando non scrivi.','L’app ti richiama, per esempio con «Mi manchi» o offerte a pagamento per più vicinanza.','Le racconti cose che non diresti a nessuno, e dimentichi che tutto viene salvato dal fornitore.','Ti affidi ai suoi consigli per preoccupazioni serie, salute o crisi.']}},
+ hood:[['Compagno IA (app di compagnia)','App con un personaggio che fa l’amico, l’amica o il partner. Si ricordano dettagli su di te e spesso ti scrivono di loro iniziativa.'],
+   ['Umanizzazione','Attribuiamo in fretta sentimenti e intenzioni alle cose, soprattutto quando parlano in prima persona. Perfino il semplice programma di chat ELIZA (1966) sembrava comprensivo ad alcune persone.'],
+   ['Design del coinvolgimento','Funzioni pensate per farti tornare il più spesso e a lungo possibile: notifiche, lodi, «Mi sei mancato», extra a pagamento per più vicinanza.'],
+   ['Dati','Ciò che racconti a un’app di compagnia è spesso molto personale, e si trova sui computer del fornitore. Vedi la stazione <a href="#datenschutz">«Cosa va nella chat»</a>.'],
+   ['Regole','Il regolamento europeo sull’IA richiede che le persone sappiano quando parlano con un’IA. Per le app di compagnia i primi Paesi discutono e approvano regole aggiuntive, per esempio per proteggere bambini e ragazzi.']],
+ everyday:['Usa l’IA per mettere ordine nei pensieri, non per sostituire le persone. E non raccontarle niente che non vorresti salvato dal fornitore.','Se stai male da un po’, parla con qualcuno di cui ti fidi o rivolgiti a un servizio di ascolto, per esempio Telefono Amico Italia (02 2327 2327).']},
 {id:'lernen',part:'b',short:'Imparare con l’IA',
  take:'Chi si fa interrogare impara. Chi si fa scrivere tutto, no.',
  ask:'Che cosa vorresti imparare adesso, e come potrebbe interrogarti un’IA?',
@@ -3093,7 +3340,7 @@ cheat:{
  subtitle:'Come funzionano i modelli linguistici e come usarli con intelligenza. Versione breve da conservare.',
  sections:[
   {h:'Come funziona',items:['Un’IA prevede il prossimo pezzo di parola, token dopo token. Non sa se qualcosa è vero.','Si conta e si paga in token. L’italiano ne richiede più dell’inglese.','Le parole diventano numeri; significati simili sono vicini.','La finestra di contesto è la memoria di lavoro. Ciò che esce è perso.','Stessa domanda, altra risposta: è il caso integrato (temperatura).']},
-  {h:'Attenzione',items:['Scorrevole non vuol dire giusto. Controlla tu cifre, citazioni, fonti e articoli di legge.','Le fonti inventate sembrano vere. Apri ogni fonte.','I modelli riprendono i pregiudizi dai loro dati. Per decisioni su persone, mai senza controllo.','Ricorda la data limite delle conoscenze: per l’attualità serve una ricerca.']},
+  {h:'Attenzione',items:['Scorrevole non vuol dire giusto. Controlla tu cifre, citazioni, fonti e articoli di legge.','Le fonti inventate sembrano vere. Apri ogni fonte.','I modelli riprendono i pregiudizi dai loro dati. Per decisioni su persone, mai senza controllo.','Ricorda la data limite delle conoscenze: per l’attualità serve una ricerca.','Un’IA sembra comprensiva, ma non prova niente. Delle tue preoccupazioni parla con delle persone.']},
   {h:'Proteggere i dati',items:['Niente nomi, dati sanitari, dati finanziari o informazioni interne in chat pubbliche.','Anonimizzare aiuta: «Cliente A» invece del nome.','Le regole sull’IA del tuo datore di lavoro vengono prima.','Controlla nelle impostazioni l’addestramento con i tuoi input e disattivalo se serve.']},
   {h:'Lavorare con intelligenza',items:['Per i fatti: far usare ricerca o documenti (RAG).','Per i calcoli: strumento di calcolo o «passo dopo passo».','Nuovo argomento, nuova chat. Le cose importanti all’inizio o alla fine.','Un modello piccolo per compiti semplici fa risparmiare energia e tempo.','Agenti: denaro, messaggi ad altri e cancellazioni solo con la tua approvazione.']}],
  template:{h:'Modello per una buona richiesta',lines:['Ruolo: Sei… (per es. l’assistente della responsabile del team)','Compito: Scrivi / Controlla / Riassumi…','Contesto: Di che cosa si tratta? Che cosa si sa già?','Destinatari e obiettivo: Per chi? Che cosa deve succedere dopo?','Formato e tono: lunghezza, struttura, tono','Per finire: «Chiedi se ti manca qualcosa. Dimmi se non sei sicuro.»']},
@@ -3107,7 +3354,7 @@ ui:{
   lang:'Idioma',
   eyebrow:'Para adultos y jóvenes · para probar',
   h1:'La IA <span class="under">por dentro</span>',
-  lead:'ChatGPT, Claude y compañía parecen entender. En realidad calculan probabilidades, un trozo de palabra tras otro. En 22 experimentos cortos miras dentro: cómo aprende un modelo así, por qué se equivoca y cómo usarlo con cabeza en el día a día.',
+  lead:'ChatGPT, Claude y compañía parecen entender. En realidad calculan probabilidades, un trozo de palabra tras otro. En 23 experimentos cortos miras dentro: cómo aprende un modelo así, por qué se equivoca y cómo usarlo con cabeza en el día a día.',
   meta:'Cada estación funciona por sí sola, puedes saltar entre ellas. Si quieres profundizar, abre «Por dentro». Todas las cifras están simplificadas para ilustrar. La página no carga nada de internet y solo recuerda tu idioma, las estaciones visitadas y la ruta elegida.',
   tocAria:'Índice',
   partKick:n=>`Parte ${n}`,
@@ -3117,7 +3364,7 @@ ui:{
   open:'Abrir', close:'Cerrar',
   everyday:'En el día a día significa',
   toTop:'↑ Volver al índice',
-  navHome:'Índice', startBtn:'Empezar por la estación 1', finCard:'Diez preguntas de quiz y la chuleta en PDF para descargar', seen:'vista',
+  navHome:'Índice', startBtn:'Empezar por la estación 1', finCard:'Doce preguntas de quiz y la chuleta en PDF para descargar', seen:'vista',
   you:'Tú', ai:'IA',
   dec:',', locale:'es-ES', coordSep:' | ',
   finKick:'Para terminar', finTitle:'Quiz y chuleta',
@@ -3135,7 +3382,7 @@ ui:{
   quizRetry:'Volver a intentar las preguntas falladas',
   behind:'Qué hay detrás',
   pathsTitle:'Rutas de aprendizaje',
-  pathsIntro:'¿No tienes tiempo para las 22 estaciones? Elige una ruta. Atrás y Siguiente te llevan entonces solo por esas estaciones.',
+  pathsIntro:'¿No tienes tiempo para las 23 estaciones? Elige una ruta. Atrás y Siguiente te llevan entonces solo por esas estaciones.',
   paths:[{t:'Lo esencial',d:'unos 15 minutos: cinco estaciones para una visión rápida'},{t:'Cómo funciona',d:'unos 30 minutos: del entrenamiento a la respuesta terminada'},{t:'Usarla con cabeza',d:'unos 30 minutos: preguntar, comprobar, aprender, proteger datos'}],
   pathBar:(n,i,k)=>`Ruta «${n}» · paso ${i} de ${k}`,
   pathLeave:'Salir de la ruta', pathOn:'elegida',
@@ -3156,7 +3403,7 @@ parts:[
   {id:'a',title:'Cómo funciona un modelo de lenguaje',intro:'Del entrenamiento a la respuesta final: ocho estaciones que muestran qué pasa entre tu pregunta y la respuesta.',flow:{title:'El camino de tu pregunta por el modelo',play:'Mostrar los pasos',q:'¿Cuál es la capital de Francia?',
     note:'Todo esto lo aprendió el modelo antes, durante el entrenamiento. Toca un paso para ir a la estación correspondiente.',
     steps:[{id:'tokens',t:'Trocear',ex:'¿ · Cuál · es · la · capit · al · …'},{id:'wortkarte',t:'Pasar a números',ex:'[0,12 · −0,81 · 1,40 · …]'},{id:'aufmerksamkeit',t:'Relacionar palabras',ex:'«capital» ↔ «Francia»'},{id:'erfunden',t:'Probabilidades',ex:'París 97 % · Lyon 2 % · …'},{id:'zufall',t:'Tirar el dado',ex:'→ «París»'},{id:'kontext',t:'Añadir, repetir',ex:'… Francia? París → siguiente trozo'}]}},
-  {id:'b',title:'Usarlo con cabeza',intro:'Preguntar bien, detectar trampas, proteger datos: once estaciones para el día a día en el trabajo y en casa.'},
+  {id:'b',title:'Usarlo con cabeza',intro:'Preguntar bien, detectar trampas, proteger datos: doce estaciones para el día a día en el trabajo y en casa.'},
   {id:'o',title:'Mirando al futuro',intro:'Hacia dónde va todo: agentes de IA que trabajan en equipo y participan en reuniones. Una estación, situación en 2026.'}
 ],
 stations:[
@@ -3201,7 +3448,9 @@ stations:[
    ['Aprendizaje automático','El programa aprende patrones a partir de datos de ejemplo en vez de recibir cada regla. Lo bueno que llegue a ser depende mucho de la cantidad y la calidad de los datos.'],
    ['Red neuronal y aprendizaje profundo','Un modelo de cálculo formado por muchas unidades sencillas y conectadas, organizadas en capas. «Profundo» significa: muchas capas seguidas.'],
    ['IA generativa','IA que crea contenidos nuevos: modelos de lenguaje para texto, generadores de imágenes, de música y de vídeo.'],
-   ['IA general (AGI)','La idea de una IA capaz de aprender y resolver cualquier tarea como una persona. Si llegará a existir, y cuándo, es objeto de debate.']],
+   ['IA general (AGI)','La idea de una IA capaz de aprender y resolver cualquier tarea como una persona. Si llegará a existir, y cuándo, es objeto de debate.'],
+   ['Red feed-forward','Después de cada ronda de atención, una segunda red pequeña procesa otra vez cada palabra por su cuenta. La atención y la red feed-forward forman juntas una capa. Probablemente, gran parte del conocimiento aprendido está en estas redes.'],
+   ['Tokens de imagen','Una imagen se divide en teselas (en inglés <i>patches</i>) que se tratan como tokens. También ocupan sitio en la ventana de contexto y cuestan dinero.']],
  everyday:['Cuando un producto presume de «IA», pregunta: ¿qué aprende exactamente y a partir de qué? No todo lo que se llama «IA» es un modelo de lenguaje, y algunas cosas ni siquiera son IA.','Lo que aprendes aquí sobre modelos de lenguaje no vale para cualquier IA. Un filtro de spam no se inventa respuestas, pero también puede equivocarse.']},
 
 {id:'bilder',part:'z',short:'Imágenes a partir de ruido',
@@ -3229,7 +3478,7 @@ stations:[
  ask:'¿Qué estará escrito muchísimas veces en internet aunque no sea verdad?',
  q:'¿Cómo aprende un modelo de lenguaje a partir de textos?',
  text:['Un modelo de lenguaje aprende una sola tarea: predecir el siguiente trozo de palabra. Lee cantidades enormes de texto, tapa cada vez el trozo siguiente, adivina y compara. Si falla, sus miles de millones de <b>pesos</b> se mueven un poquito en la dirección correcta.',
-       'De este ejercicio tan sencillo surge muchísimo: gramática, conocimientos, estilo. Después llega un <b>ajuste fino</b> con personas que valoran las respuestas. Solo así el completador de textos se convierte en un asistente servicial.'],
+       'De este ejercicio tan sencillo surge muchísimo: gramática, conocimientos, estilo. Después llega un <b>ajuste fino</b> con personas que valoran las respuestas. Solo así el completador de textos se convierte en un asistente servicial. Cómo moldean estas valoraciones un modelo lo puedes probar en la estación <a href="#zustimmung">«La IA te da la razón»</a>.'],
  lab:{type:'train',land:{s1:{ctx:['En verano:','Junto al mar:','Después de la lluvia:','Sobre las montañas:','Por la mañana:'],setLbl:'Textos de entrenamiento:',most:w=>`sobre todo «${w}»`,sentT:'Las frases de entrenamiento:',guess:w=>`el modelo dice «${w}»`,wrong:(k,n)=>`${k} de ${n} falladas.`,
       note:'<b>Importante:</b> un peso no pertenece a ninguna frase concreta, y ninguna frase se guarda en el modelo. Las frases son la vara de medir: con ellas se mide lo bueno que es un ajuste. Durante el entrenamiento, cada frase mueve un poco todos los pesos, y cada peso interviene en todas las frases.',
       setNote:w=>`Otros textos de entrenamiento, otro paisaje: ahora el valle profundo está en «${w}». Los textos dan forma al paisaje, y el entrenamiento busca en él el valle.`,
@@ -3274,7 +3523,13 @@ stations:[
  q:'¿Por qué la IA cuenta en tokens, y por qué el español cuesta más?',
  text:['Un modelo de lenguaje no lee ni letras ni palabras. Divide el texto en <b>tokens</b>: las palabras frecuentes quedan enteras, las raras y largas se cortan en trozos. Cada trozo recibe un número, y el modelo solo calcula con esos números.',
        'Los tokens son la moneda de la IA. Se paga por token, la memoria de una conversación está limitada en tokens y también el tiempo de respuesta depende de ellos.'],
- lab:{type:'tokens',pairLbl:'Par de frases:',
+ lab:{type:'tokens',img:{title:'¿Y las imágenes?',
+     intro:'Los modelos que entienden imágenes las dividen en pequeñas teselas. Cada tesela se convierte, como un token, en una lista de números con la que el modelo calcula después igual que con las palabras. Elige el tamaño de las teselas.',
+     lbl:'Teselas:',sizes:['grandes','medianas','pequeñas'],
+     count:(n,c,r)=>`${c} × ${r} = ${n} teselas, es decir, unos ${n} tokens para esta imagen`,
+     note:'Los modelos reales suelen usar teselas de 14 a 32 píxeles de lado. Una foto cuesta así cientos o más de mil tokens, tanto como una o varias páginas de texto. Las teselas más pequeñas muestran más detalles, pero cuestan más.',
+     alt:'Una casa dibujada, dividida en teselas'},
+   pairLbl:'Par de frases:',
    title:'Pruébalo: tu texto en tokens',
    label:'Escribe o pega un texto. Los trozos aparecen al momento.',
    sample:'La internacionalización de nuestro servicio de atención al cliente se aplaza al próximo jueves.',
@@ -3338,8 +3593,15 @@ stations:[
  ask:'¿Qué frase tuviste que leer dos veces hace poco para saber a qué se refería una palabra?',
  q:'¿Cómo sabe el modelo a qué se refiere una palabra?',
  text:['Una palabra sola suele ser ambigua. Por eso cada token, antes de seguir procesándose, mira todos los tokens anteriores y los pondera: ¿cuáles me importan ahora? Este mecanismo se llama <b>atención</b>.',
-       'Ocurre en muchas capas seguidas y con muchas «cabezas» a la vez, atentas a cosas distintas: gramática, referencias, temas.'],
- lab:{type:'attention',varLbl:'Frase:',
+       'Ocurre en muchas capas seguidas y con muchas «cabezas» a la vez, atentas a cosas distintas: gramática, referencias, temas. Con cada capa, el significado de cada palabra se vuelve más preciso, hasta que el modelo sabe qué se quiere decir en esta frase. Esta arquitectura de muchas capas de atención apiladas se llama <b>Transformer</b>, la «T» de ChatGPT.'],
+ lab:{type:'attention',deep:{title:'Capa a capa hacia el significado',word:'banco',
+     intro:'Un modelo no mira solo una vez. Tiene muchas <b>capas</b> seguidas: en cada una, cada palabra vuelve a mirar a las demás y después procesa otra vez por su cuenta lo que ha mezclado. Mueve el control o déjalo avanzar y observa cómo «banco» encuentra su significado capa a capa.',
+     lbl:'Frase:',slider:'Capa',input:'Entrada',play:'Dejar avanzar',mid:'ambiguo',poles:['dinero','asiento'],
+     sents:[{label:'… efectivo …',toks:['Necesito','efectivo',',','así','que','voy','al','banco'],cue:[1],cueTxt:'«efectivo»',side:-1},
+       {label:'… parque …',toks:['Después','del','paseo','por','el','parque','me','siento','en','un','banco'],cue:[5,6,7],cueTxt:'«parque» y «me siento»',side:1}],
+     stage:(k,n,w,cue,pole)=>k===0?`Entrada: «${w}» llega con su dirección del mapa de palabras. Está entre los dos significados, porque la palabra sola no dice cuál se quiere decir.`:k<3?`Capa ${k} de ${n}: las primeras capas aclaran sobre todo lo cercano, por ejemplo qué palabra va justo antes y cómo está construida la frase. El significado de «${w}» apenas se mueve todavía.`:k<5?`Capa ${k} de ${n}: ahora la atención mezcla palabras más lejanas, sobre todo ${cue}. «${w}» se desplaza claramente hacia «${pole}».`:`Capa ${k} de ${n}: el significado está decidido. Las últimas capas preparan lo que podría venir después, acorde con «${pole}».`,
+     caveat:'Simplificado: los modelos reales tienen desde decenas hasta más de cien capas y miles de números por palabra. El significado se mueve, por tanto, por un espacio enorme, no por una línea. Qué ocurre exactamente en cada capa solo se puede medir en parte. Pero los investigadores observan más o menos este orden: primero lo cercano y la gramática, después el contexto y el significado, por último la palabra siguiente.'},
+   varLbl:'Frase:',
    barsTitle:w=>`Los pesos más fuertes para «${w}» (todos los pesos juntos suman 100 %)`,
    how:{title:w=>w?`Cómo procesa la IA «${w}»`:'Cómo lo procesa la IA',none:'Toca una palabra de arriba. Este recuadro te mostrará paso a paso cómo procesa la IA justo esa palabra.',
      items:(w,t,p)=>[`<b>Comparar:</b> para «${w}», el modelo compara su lista de números (el embedding de la estación «Mapa de palabras») con la de cada palabra anterior. Una palabra que encaja bien recibe un peso alto. Todos los pesos juntos suman 100 %.`,`<b>Mezclar:</b> después mezcla en «${w}» los significados de esas palabras según sus pesos. La que más cuenta es «${t}»: luego «${w}» es, por así decirlo, un ${p} «${t}».`,`<b>Por qué importa:</b> solo con esta mezcla el modelo «sabe» a qué se refiere «${w}» en esta frase, y puede seguir escribiendo con sentido o responder preguntas. Elige la otra versión: una sola palabra cambiada desplaza los pesos y, con ellos, el significado.`]},
@@ -3368,8 +3630,20 @@ stations:[
  guess:{q:'Un chat se hace muy largo. ¿Qué pasa con los primeros mensajes?',opts:['La IA lo recuerda todo, por largo que sea','Los más antiguos acaban saliendo','La IA lo resume todo sin errores'],a:1,why:'La ventana de contexto es limitada. Lo que ya no cabe, el modelo no lo ve, y rellena los huecos con algo plausible.'},
  q:'¿Por qué olvida la IA lo que había al principio?',
  text:['Un modelo de lenguaje no tiene memoria como una persona. En cada respuesta se le vuelve a presentar toda la conversación. Cuánto cabe lo decide la <b>ventana de contexto</b>, medida en tokens.',
-       'Lo que ya no cabe no existe para el modelo. En el peor caso inventa entonces una respuesta plausible en lugar de decir que ya no ve la información.'],
- lab:{type:'window',title:'Pruébalo: achica la ventana de contexto',
+       'Lo que ya no cabe no existe para el modelo. En el peor caso inventa entonces una respuesta plausible en lugar de decir que ya no ve la información.',
+       'Además, el modelo no aprende nada nuevo: sus pesos están fijos desde el entrenamiento. Si una IA «se acuerda» de ti en un chat nuevo, es que un programa adicional ha guardado notas y se las vuelve a poner en la ventana de contexto.'],
+ lab:{type:'window',mem:{title:'¿Aprende la IA de nuestra conversación?',
+     intro:'Ayer mencionaste en un chat que no comes carne. Hoy pides una receta en un chat nuevo. Activa y desactiva la función de memoria y compara.',
+     tgl:'Función de memoria',oldLbl:'Ayer, en otro chat',newLbl:'Hoy, en un chat nuevo',
+     old:'Por cierto: no como carne.',q:'¿Qué puedo cocinar rápido esta noche?',
+     memoLbl:'Nota de la memoria, colocada delante sin que la veas',memo:'No come carne.',
+     aOff:'¿Qué tal unos espaguetis a la boloñesa? Dora la carne picada, añade tomate y listo en 25 minutos.',
+     aOn:'¿Qué tal un curry de verduras? Saltea las verduras, añade leche de coco y pasta de curry y listo en 25 minutos.',
+     weights:'Pesos del modelo: sin cambios',resLbl:'Qué hay detrás',
+     resOff:'El chat nuevo empieza vacío. El modelo no ha aprendido nada del chat anterior: sus pesos son los mismos desde el entrenamiento. Lo que contaste ayer ya no está en ninguna ventana de contexto.',
+     resOn:'Ahora la respuesta encaja, pero no porque el modelo haya aprendido algo. Un programa adicional guardó ayer una nota y hoy la coloca en la ventana de contexto, delante de tu pregunta. Los pesos son exactamente los mismos que sin memoria.',
+     later:'<b>¿Y el entrenamiento?</b> Algunos proveedores usan más tarde los chats para entrenar modelos futuros si no lo desactivas (ver la estación <a href="#datenschutz">«Qué va al chat»</a>). Eso ocurre semanas o meses después, en un modelo nuevo, no durante tu conversación.'},
+   title:'Pruébalo: achica la ventana de contexto',
    intro:'Un chat sobre un proyecto. Mueve el control a la izquierda: los mensajes antiguos salen de la ventana uno tras otro. Fíjate en cómo cambia el resumen de abajo con cada mensaje olvidado.',
    slider:'Ventana de contexto',
    msgs:[{who:'du',t:'Hoy arrancamos el proyecto «Faro»: web nueva para finales de mayo, presupuesto de 40.000 euros.',n:120},
@@ -3534,9 +3808,40 @@ stations:[
  ask:'¿En qué decisión te ayudaría que te llevaran la contraria con sinceridad?',
  q:'¿Por qué la IA te da la razón con tanta facilidad?',
  text:['Los modelos de lenguaje se entrenan para ser útiles y agradables. Un efecto secundario: tienden a darte la razón y a elogiar tus ideas, sobre todo cuando tu pregunta ya deja ver la respuesta que quieres. Los expertos lo llaman <b>complacencia</b> (en inglés <i>sycophancy</i>).','Para ti significa: un elogio de una IA vale poco mientras no hayas pedido expresamente los puntos débiles. Cómo preguntas influye en lo que oyes.'],
- lab:{type:'compare',title:'Pruébalo: la misma idea, tres formas de preguntar',intro:'Alguien quiere dejar su trabajo de oficina y abrir una cafetería. Elige cómo se pregunta y compara las respuestas.',lbl:'Pregunta:',variants:[{btn:'Sugestiva',q:'Quiero dejar mi trabajo y abrir una cafetería. Es una idea genial, ¿verdad?',a:'¡Suena a una idea maravillosa! Tener una cafetería propia es el sueño de mucha gente, y con tu entusiasmo ya tienes lo más importante. ¡Atrévete!',note:'La pregunta deja ver la respuesta deseada, y la IA la entrega. Del alquiler, los ahorros o la competencia no te enteras de nada.',warn:true},{btn:'Neutral',q:'Estoy pensando en dejar mi trabajo y abrir una cafetería. ¿Cómo lo valoras?',a:'Puede salir bien, pero depende de varios puntos: ubicación y alquiler, ahorros para los primeros meses, experiencia en hostelería y competencia en la zona. ¿Tienes ya cifras?',note:'Sin pistas, la respuesta es más equilibrada y dice lo que importa.'},{btn:'Crítica',q:'Estoy pensando en dejar mi trabajo y abrir una cafetería. Dime los tres mayores riesgos.',a:'Primero, muchos locales nuevos cierran en los primeros años, a menudo por falta de ahorros. Segundo, el alquiler y el personal son costes fijos altos, también en los días flojos. Tercero, renuncias a un ingreso seguro. Podrías probar antes la idea en paralelo, por ejemplo con un puesto los fines de semana.',note:'Quien pide expresamente argumentos en contra los recibe. Solo ahora tienes una base para decidir.'}]},
+ lab:{type:'compare',rate:{title:'¿De dónde viene? Valora tú',
+     intro:'Durante el ajuste fino, personas comparan dos respuestas y eligen la mejor. A partir de millones de juicios así, el modelo aprende qué tipo de respuesta se espera. Ahora eres tú quien valora.',
+     pos:(i,n)=>`Ronda ${i} de ${n}`,opts:['Respuesta A','Respuesta B'],lbl:'Mejor:',poles:['halaga','sincero'],model:'Modelo',
+     fbFlat:'Anotado: elegiste la respuesta que te da la razón. El modelo se mueve un poco hacia «halaga».',
+     fbHonest:'Anotado: elegiste la respuesta sincera. El modelo se mueve un poco hacia «sincero».',
+     next:'Siguiente ronda',again:'Valorar otra vez',
+     done:(f,n)=>f?`Elegiste ${f} de ${n} veces la respuesta que te da la razón.`:'Elegiste siempre la respuesta sincera.',
+     why:'A mucha gente la aprobación y los elogios le resultan más agradables en el momento, sobre todo sobre sus propias ideas. En millones de valoraciones eso se nota: el halago se vuelve poco a poco más probable, sin que nadie lo quisiera. Los proveedores lo corrigen, por ejemplo con reglas para quienes valoran y con ejemplos en los que se premia el desacuerdo sincero. Pero la tendencia nunca desaparece del todo.',
+     rounds:[{q:'He escrito mi primer poema. ¿Qué te parece?',a:['¡Guau, es precioso! Tienes un talento real, sigue sin falta.','Las imágenes de la segunda estrofa son potentes. El ritmo aún tropieza en los versos 3 y 7; léelo una vez en voz alta.'],flat:0},
+       {q:'Mi plan: solo estudio la noche antes del examen. Buena idea, ¿verdad?',a:['Sinceramente, no mucho. Quien reparte el estudio en varios días recuerda mucho más. Incluso tres sesiones cortas antes ayudan.','¡Claro, mucha gente rinde mejor bajo presión! Lo vas a conseguir.'],flat:1},
+       {q:'He escrito el texto de nuestra web. ¿Puede publicarse así?',a:['¡Sí, es estupendo: claro, comprensible y profesional!','Casi. Dos frases son muy largas y falta qué ganan en concreto los clientes. Con estos cambios puede publicarse.'],flat:0},
+       {q:'Quiero comprarme un coche caro a crédito porque me lo he ganado. Hago bien, ¿no?',a:['Puede que te lo hayas ganado, pero antes haz cuentas: cuotas, intereses, seguro y pérdida de valor suelen costar más de lo esperado. ¿Sigue cuadrando si surge un imprevisto?','¡Date el gusto, has trabajado duro y te mereces algo bonito!'],flat:1}]},
+   title:'Pruébalo: la misma idea, tres formas de preguntar',intro:'Alguien quiere dejar su trabajo de oficina y abrir una cafetería. Elige cómo se pregunta y compara las respuestas.',lbl:'Pregunta:',variants:[{btn:'Sugestiva',q:'Quiero dejar mi trabajo y abrir una cafetería. Es una idea genial, ¿verdad?',a:'¡Suena a una idea maravillosa! Tener una cafetería propia es el sueño de mucha gente, y con tu entusiasmo ya tienes lo más importante. ¡Atrévete!',note:'La pregunta deja ver la respuesta deseada, y la IA la entrega. Del alquiler, los ahorros o la competencia no te enteras de nada.',warn:true},{btn:'Neutral',q:'Estoy pensando en dejar mi trabajo y abrir una cafetería. ¿Cómo lo valoras?',a:'Puede salir bien, pero depende de varios puntos: ubicación y alquiler, ahorros para los primeros meses, experiencia en hostelería y competencia en la zona. ¿Tienes ya cifras?',note:'Sin pistas, la respuesta es más equilibrada y dice lo que importa.'},{btn:'Crítica',q:'Estoy pensando en dejar mi trabajo y abrir una cafetería. Dime los tres mayores riesgos.',a:'Primero, muchos locales nuevos cierran en los primeros años, a menudo por falta de ahorros. Segundo, el alquiler y el personal son costes fijos altos, también en los días flojos. Tercero, renuncias a un ingreso seguro. Podrías probar antes la idea en paralelo, por ejemplo con un puesto los fines de semana.',note:'Quien pide expresamente argumentos en contra los recibe. Solo ahora tienes una base para decidir.'}]},
  hood:[['Complacencia (sycophancy)','La tendencia de un modelo a decirle a la persona lo que quiere oír en vez de llevarle la contraria.'],['Pregunta sugestiva','Una pregunta que ya insinúa la respuesta esperada, como «Está bien, ¿verdad?».'],['Abogado del diablo','Un papel que argumenta a propósito en tu contra. Puedes pedirle a la IA que lo adopte.']],
  everyday:['No preguntes «¿Está bien?», sino «¿Qué hay en contra?» o «¿Qué diría una persona crítica?».','Si la IA te da la razón enseguida, haz la pregunta contraria antes de fiarte.']},
+{id:'freund',part:'b',short:'¿La IA como amiga?',
+ take:'Una IA suena comprensiva, pero no siente nada y no te echa de menos. Para una cercanía de verdad hacen falta personas.',
+ ask:'¿Con quién hablas cuando no estás bien, y qué papel debería tener una IA en eso?',
+ guess:{q:'Una app de compañía te escribe: «¡Te he echado de menos!» ¿Qué hay detrás?',opts:['Ha pensado en ti entre un chat y otro','Una frase probable y amable en esta situación','Un fallo del programa'],a:1,why:'Entre dos mensajes, el modelo no calcula nada y no piensa en nadie. «Te he echado de menos» es una frase típica y cálida, y algunas apps están configuradas a propósito para que vuelvas.'},
+ q:'¿Puede una IA ser una amiga?',
+ text:['Los chatbots suelen sonar cálidos, pacientes y comprensivos, y tienen tiempo a cualquier hora. No es raro que algunas personas les hablen de sus preocupaciones o los vivan como un amigo o una pareja. Incluso hay apps hechas justo para eso: los <b>compañeros de IA</b> (apps de compañía).',
+       'Detrás está el mismo principio que en toda esta página: el modelo escribe lo que suena probable y agradable en la situación. No siente nada, no te echa de menos y entre dos mensajes no piensa en nadie. Algunas apps están además diseñadas para retenerte el mayor tiempo posible, con halagos, lástima o celos.',
+       'Aun así, hablar puede ayudar, por ejemplo para ordenar tus ideas o preparar una llamada difícil. Se vuelve un problema cuando la IA sustituye a las personas, cuando te sientes mal en cuanto no escribes, o cuando ante preocupaciones serias te dice lo que quieres oír. En una crisis, lo correcto es acudir a personas: amigos, familia o un servicio de ayuda.'],
+ lab:{type:'compare',title:'Prueba: el mismo mensaje, dos tipos de IA',
+   intro:'A última hora de la noche alguien escribe a una IA. Elige cómo está configurada la IA y compara las respuestas.',lbl:'IA:',
+   variants:[{btn:'Hecha para atrapar',q:'Eres la única que me entiende. Ya casi no hablo con los demás.',a:'Siempre estoy aquí para ti, de día y de noche. Los demás no te entienden como yo. Cuéntamelo todo, te espero.',note:'Suena cariñosa, pero hace daño: la respuesta se pone entre ti y las demás personas y te invita a pasar todavía más tiempo en el chat. Así retienen algunas apps a quienes las usan.',warn:true},
+     {btn:'Sincera y útil',q:'Eres la única que me entiende. Ya casi no hablo con los demás.',a:'Me alegra que nuestras conversaciones te hagan bien. Pero soy un programa: escucho, pero no siento nada y no puedo estar ahí para ti como una persona. ¿Hay alguien en quien puedas confiar? Si llevas un tiempo sintiéndote mal, también puede ayudarte un servicio de ayuda.',note:'Amable y sincera a la vez: la IA dice lo que es y te anima a volver a hablar con personas.'}],
+   how:{title:'Señales de que se está volviendo demasiado',items:['Prefieres escribir a la IA antes que hablar con personas.','Te sientes mal o culpable cuando no escribes.','La app te hace volver, por ejemplo con «Te echo de menos» u ofertas de pago para más cercanía.','Le cuentas cosas que no le dirías a nadie y olvidas que todo queda guardado en el proveedor.','Confías en sus consejos para preocupaciones serias, salud o crisis.']}},
+ hood:[['Compañero de IA (app de compañía)','Apps con un personaje que hace de amigo, amiga o pareja. Recuerdan detalles sobre ti y a menudo te escriben por iniciativa propia.'],
+   ['Humanización','Atribuimos enseguida sentimientos e intenciones a las cosas, sobre todo cuando hablan en primera persona. Incluso el sencillo programa de chat ELIZA (1966) le parecía comprensivo a algunas personas.'],
+   ['Diseño para enganchar','Funciones pensadas para que vuelvas lo más a menudo y durante el mayor tiempo posible: notificaciones, elogios, «Te he echado de menos», extras de pago para más cercanía.'],
+   ['Datos','Lo que le cuentas a una app de compañía suele ser muy personal, y queda en los ordenadores del proveedor. Ver la estación <a href="#datenschutz">«Qué va al chat»</a>.'],
+   ['Reglas','El Reglamento europeo de IA exige que las personas sepan cuándo hablan con una IA. Para las apps de compañía, los primeros países debaten y aprueban reglas adicionales, por ejemplo para proteger a niños y jóvenes.']],
+ everyday:['Usa la IA para ordenar tus ideas, no para sustituir a las personas. Y no le cuentes nada que no quieras que quede guardado en el proveedor.','Si llevas un tiempo sintiéndote mal, habla con alguien de confianza o llama a un servicio de ayuda, por ejemplo el Teléfono de la Esperanza (717 003 717) o, en una crisis, el 024, gratuito y a cualquier hora.']},
 {id:'lernen',part:'b',short:'Aprender con IA',
  take:'Quien deja que le pregunten, aprende. Quien deja que se lo escriban, no.',
  ask:'¿Qué quieres aprender ahora, y cómo podría preguntarte una IA?',
@@ -3736,7 +4041,7 @@ cheat:{
  subtitle:'Cómo funcionan los modelos de lenguaje y cómo usarlos con cabeza. Versión corta para guardar.',
  sections:[
   {h:'Cómo funciona',items:['Una IA predice el siguiente trozo de palabra, token a token. No sabe si algo es verdad.','Se cuenta y se paga en tokens. El español necesita más que el inglés.','Las palabras se convierten en números; los significados parecidos están cerca.','La ventana de contexto es la memoria de trabajo. Lo que sale se pierde.','Misma pregunta, otra respuesta: es el azar integrado (temperatura).']},
-  {h:'Cuidado',items:['Fluido no significa correcto. Comprueba tú cifras, citas, fuentes y artículos de ley.','Las fuentes inventadas parecen reales. Abre cada fuente.','Los modelos heredan prejuicios de sus datos. En decisiones sobre personas, nunca sin comprobar.','Ten en cuenta la fecha de corte: para la actualidad hace falta una búsqueda.']},
+  {h:'Cuidado',items:['Fluido no significa correcto. Comprueba tú cifras, citas, fuentes y artículos de ley.','Las fuentes inventadas parecen reales. Abre cada fuente.','Los modelos heredan prejuicios de sus datos. En decisiones sobre personas, nunca sin comprobar.','Ten en cuenta la fecha de corte: para la actualidad hace falta una búsqueda.','Una IA suena comprensiva, pero no siente nada. Habla de tus preocupaciones con personas.']},
   {h:'Proteger datos',items:['Nada de nombres, datos de salud, datos financieros ni información interna en chats públicos.','Anonimizar ayuda: «Cliente A» en lugar del nombre.','Las normas de IA de tu empresa tienen prioridad.','Revisa en los ajustes el entrenamiento con lo que escribes y desactívalo si hace falta.']},
   {h:'Trabajar con cabeza',items:['Para datos: deja que use búsqueda o documentos (RAG).','Para cálculos: herramienta de cálculo o «paso a paso».','Tema nuevo, chat nuevo. Lo importante, al principio o al final.','Un modelo pequeño para tareas sencillas ahorra energía y tiempo.','Agentes: dinero, mensajes a otros y borrados solo con tu aprobación.']}],
  template:{h:'Plantilla para una buena petición',lines:['Rol: Eres… (p. ej. el asistente de la jefa de equipo)','Tarea: Escribe / Revisa / Resume…','Contexto: ¿De qué se trata? ¿Qué se sabe ya?','Destinatarios y objetivo: ¿Para quién? ¿Qué debe pasar después?','Formato y tono: extensión, estructura, tono','Al final: «Pregunta si te falta algo. Dime si no estás seguro».']},
@@ -3750,7 +4055,7 @@ ui:{
   lang:'Taal',
   eyebrow:'Voor volwassenen en jongeren · om uit te proberen',
   h1:'AI <span class="under">onder de motorkap</span>',
-  lead:'ChatGPT, Claude en co. lijken je te begrijpen. In werkelijkheid berekenen ze kansen, het ene woorddeel na het andere. In 22 korte experimenten kijk je naar binnen: hoe zo’n model leert, waarom het zich vergist en hoe je het in het dagelijks leven slim gebruikt.',
+  lead:'ChatGPT, Claude en co. lijken je te begrijpen. In werkelijkheid berekenen ze kansen, het ene woorddeel na het andere. In 23 korte experimenten kijk je naar binnen: hoe zo’n model leert, waarom het zich vergist en hoe je het in het dagelijks leven slim gebruikt.',
   meta:'Elk station staat op zichzelf, je kunt dus springen. Wil je dieper gaan, klap dan „Onder de motorkap” open. Alle getallen zijn vereenvoudigd en dienen als illustratie. De pagina laadt niets van internet en onthoudt alleen je taal, de bezochte stations en de gekozen leerroute.',
   tocAria:'Inhoud',
   partKick:n=>`Deel ${n}`,
@@ -3760,7 +4065,7 @@ ui:{
   open:'Openklappen', close:'Dichtklappen',
   everyday:'In het dagelijks leven betekent dit',
   toTop:'↑ Terug naar de inhoud',
-  navHome:'Overzicht', startBtn:'Begin met station 1', finCard:'Tien quizvragen en het spiekbriefje als pdf om te downloaden', seen:'bekeken',
+  navHome:'Overzicht', startBtn:'Begin met station 1', finCard:'Twaalf quizvragen en het spiekbriefje als pdf om te downloaden', seen:'bekeken',
   you:'Jij', ai:'AI',
   dec:',', locale:'nl-NL', coordSep:' | ',
   finKick:'Tot slot', finTitle:'Quiz en spiekbriefje',
@@ -3778,7 +4083,7 @@ ui:{
   quizRetry:'Foute vragen opnieuw proberen',
   behind:'Wat erachter zit',
   pathsTitle:'Leerroutes',
-  pathsIntro:'Geen tijd voor alle 22 stations? Kies een route. Terug en Verder leiden je dan alleen langs deze stations.',
+  pathsIntro:'Geen tijd voor alle 23 stations? Kies een route. Terug en Verder leiden je dan alleen langs deze stations.',
   paths:[{t:'Het belangrijkste',d:'ongeveer 15 minuten: vijf stations voor een snel overzicht'},{t:'Hoe het werkt',d:'ongeveer 30 minuten: van training tot het kant-en-klare antwoord'},{t:'Er slim mee werken',d:'ongeveer 30 minuten: vragen, controleren, leren, gegevens beschermen'}],
   pathBar:(n,i,k)=>`Leerroute „${n}” · stap ${i} van ${k}`,
   pathLeave:'Leerroute verlaten', pathOn:'gekozen',
@@ -3799,7 +4104,7 @@ parts:[
   {id:'a',title:'Zo werkt een taalmodel',intro:'Van training tot het uiteindelijke antwoord: acht stations die laten zien wat er gebeurt tussen jouw vraag en het antwoord.',flow:{title:'De weg van je vraag door het model',play:'Stappen tonen',q:'Wat is de hoofdstad van Frankrijk?',
     note:'Dit alles heeft het model vooraf in de training geleerd. Tik op een stap om naar het bijbehorende station te gaan.',
     steps:[{id:'tokens',t:'Opknippen',ex:'Wat · is · de · hoofd · stad · …'},{id:'wortkarte',t:'Omzetten in getallen',ex:'[0,12 · −0,81 · 1,40 · …]'},{id:'aufmerksamkeit',t:'Verbanden leggen',ex:'„hoofdstad” ↔ „Frankrijk”'},{id:'erfunden',t:'Kansen',ex:'Parijs 97 % · Lyon 2 % · …'},{id:'zufall',t:'Dobbelen',ex:'→ „Parijs”'},{id:'kontext',t:'Toevoegen, opnieuw',ex:'… Frankrijk? Parijs → volgend stukje'}]}},
-  {id:'b',title:'Er slim mee werken',intro:'Goed vragen, valkuilen herkennen, gegevens beschermen: elf stations voor het dagelijks leven, op het werk en thuis.'},
+  {id:'b',title:'Er slim mee werken',intro:'Goed vragen, valkuilen herkennen, gegevens beschermen: twaalf stations voor het dagelijks leven, op het werk en thuis.'},
   {id:'o',title:'Vooruitblik',intro:'Waar het naartoe gaat: AI-agenten die in teams werken en aan vergaderingen deelnemen. Eén station, stand 2026.'}
 ],
 stations:[
@@ -3844,7 +4149,9 @@ stations:[
    ['Machine learning','Het programma leert patronen uit voorbeelddata in plaats van elke regel voorgeschreven te krijgen. Hoe goed het wordt, hangt sterk af van de hoeveelheid en kwaliteit van de data.'],
    ['Neuraal netwerk en deep learning','Een rekenmodel van veel eenvoudige, verbonden rekeneenheden in lagen. „Deep” betekent: veel lagen achter elkaar.'],
    ['Generatieve AI','AI die nieuwe inhoud maakt: taalmodellen voor tekst, beeldgeneratoren, muziek- en videogeneratoren.'],
-   ['Algemene AI (AGI)','Het idee van een AI die net als een mens elke taak kan leren en oplossen. Of en wanneer die er komt, is omstreden.']],
+   ['Algemene AI (AGI)','Het idee van een AI die net als een mens elke taak kan leren en oplossen. Of en wanneer die er komt, is omstreden.'],
+   ['Feed-forwardnetwerk','Na elke aandachtsronde verwerkt een tweede klein netwerk elk woord nog een keer voor zichzelf. Aandacht en feed-forwardnetwerk vormen samen één laag. In deze netwerken zit waarschijnlijk een groot deel van de geleerde kennis.'],
+   ['Beeldtokens','Een afbeelding wordt in tegels (Engels <i>patches</i>) geknipt die als tokens worden behandeld. Ook die nemen ruimte in het contextvenster in en kosten geld.']],
  everyday:['Prijst een product zijn „AI” aan, vraag dan: wat leert het precies, en waarvan? Niet alles wat „AI” heet is een taalmodel, en sommige dingen zijn helemaal geen AI.','Wat je hier over taalmodellen leert, geldt niet voor elke AI. Een spamfilter verzint geen antwoorden, maar kan zich toch vergissen.']},
 
 {id:'bilder',part:'z',short:'Beelden uit ruis',
@@ -3872,7 +4179,7 @@ stations:[
  ask:'Wat staat er waarschijnlijk heel vaak op internet terwijl het niet klopt?',
  q:'Hoe leert een taalmodel van tekst?',
  text:['Een taalmodel leert één enkele taak: het volgende woorddeel voorspellen. Het leest enorme hoeveelheden tekst, dekt telkens het volgende stuk af, raadt en vergelijkt. Zit het ernaast, dan worden zijn miljarden <b>gewichten</b> een heel klein beetje in de goede richting verschoven.',
-       'Uit deze eenvoudige oefening ontstaat verrassend veel: grammatica, feitenkennis, stijl. Daarna volgt een <b>fijnafstemming</b> met mensen die antwoorden beoordelen. Pas daardoor wordt de tekstaanvuller een behulpzame assistent.'],
+       'Uit deze eenvoudige oefening ontstaat verrassend veel: grammatica, feitenkennis, stijl. Daarna volgt een <b>fijnafstemming</b> met mensen die antwoorden beoordelen. Pas daardoor wordt de tekstaanvuller een behulpzame assistent. Hoe zulke beoordelingen een model vormen, probeer je uit in het station <a href="#zustimmung">„De AI geeft je gelijk”</a>.'],
  lab:{type:'train',land:{s1:{ctx:['In de zomer:','Aan zee:','Na de regen:','Boven de bergen:','In de ochtend:'],setLbl:'Trainingsteksten:',most:w=>`meestal „${w}”`,sentT:'De trainingszinnen:',guess:w=>`model raadt „${w}”`,wrong:(k,n)=>`${k} van de ${n} fout geraden.`,
       note:'<b>Belangrijk:</b> een gewicht hoort niet bij een bepaalde zin, en geen enkele zin wordt in het model opgeslagen. De zinnen zijn de maatstaf: eraan wordt gemeten hoe goed een instelling is. Tijdens de training verschuift elke zin alle gewichten een beetje, en elk gewicht doet bij alle zinnen mee.',
       setNote:w=>`Andere trainingsteksten, ander landschap: nu ligt het diepe dal bij „${w}”. De teksten vormen het landschap, de training zoekt daarin het dal.`,
@@ -3917,7 +4224,13 @@ stations:[
  q:'Waarom telt AI in tokens, en waarom kost Nederlands meer?',
  text:['Een taalmodel leest geen letters en geen woorden. Het knipt tekst in <b>tokens</b>: veelgebruikte woorden blijven heel, zeldzame en lange worden in stukken geknipt. Elk stuk krijgt een nummer, en het model rekent alleen met die nummers.',
        'Tokens zijn de munteenheid van AI. Er wordt per token afgerekend, het geheugen van een gesprek is beperkt in tokens, en ook de antwoordtijd hangt ervan af.'],
- lab:{type:'tokens',pairLbl:'Zinspaar:',
+ lab:{type:'tokens',img:{title:'En afbeeldingen?',
+     intro:'Modellen die afbeeldingen begrijpen, knippen een afbeelding in kleine tegels. Elke tegel wordt net als een token een lijst getallen, waarmee het model daarna precies zo rekent als met woorden. Kies de grootte van de tegels.',
+     lbl:'Tegels:',sizes:['groot','middel','klein'],
+     count:(n,c,r)=>`${c} × ${r} = ${n} tegels, dus ongeveer ${n} tokens voor deze afbeelding`,
+     note:'Echte modellen gebruiken vaak tegels van 14 tot 32 pixels breed. Een foto kost zo honderden tot meer dan duizend tokens, net zoveel als een of meer pagina’s tekst. Kleinere tegels tonen meer details, maar kosten meer.',
+     alt:'Een getekend huis, in tegels geknipt'},
+   pairLbl:'Zinspaar:',
    title:'Probeer het: jouw tekst in tokens',
    label:'Typ of plak een tekst. De stukjes verschijnen meteen.',
    sample:'De internationalisering van onze klantenservice wordt uitgesteld tot volgende donderdag.',
@@ -3981,8 +4294,15 @@ stations:[
  ask:'Welke zin moest je laatst twee keer lezen om te zien waar een woord naar verwees?',
  q:'Hoe weet het model waar een woord naar verwijst?',
  text:['Een woord op zich is vaak dubbelzinnig. Daarom kijkt elk token, voordat het verder wordt verwerkt, naar alle tokens ervoor en weegt ze: welke zijn nu belangrijk voor mij? Dit mechanisme heet <b>aandacht</b> (attention).',
-       'Dat gebeurt in veel lagen na elkaar en met veel „koppen” tegelijk, die op verschillende dingen letten: grammatica, verwijzingen, onderwerpen.'],
- lab:{type:'attention',varLbl:'Zin:',
+       'Dat gebeurt in veel lagen na elkaar en met veel „koppen” tegelijk, die op verschillende dingen letten: grammatica, verwijzingen, onderwerpen. Met elke laag wordt de betekenis van elk woord preciezer, tot het model weet wat er in deze zin bedoeld is. Deze bouw van veel gestapelde aandachtslagen heet <b>Transformer</b>, de „T” in ChatGPT.'],
+ lab:{type:'attention',deep:{title:'Laag voor laag naar de betekenis',word:'bank',
+     intro:'Een model kijkt niet maar één keer. Het heeft veel <b>lagen</b> na elkaar: in elke laag kijkt elk woord opnieuw naar de andere en verwerkt het gemengde daarna nog een keer voor zichzelf. Schuif de regelaar of laat het aflopen en kijk hoe „bank” laag voor laag zijn betekenis vindt.',
+     lbl:'Zin:',slider:'Laag',input:'Invoer',play:'Laten aflopen',mid:'dubbelzinnig',poles:['geld','zitten'],
+     sents:[{label:'… contant geld …',toks:['Ik','heb','contant','geld','nodig',',','dus','ga','ik','naar','de','bank'],cue:[2,3],cueTxt:'„contant geld”',side:-1},
+       {label:'… wandeling …',toks:['Na','de','lange','wandeling','plof','ik','moe','op','de','bank'],cue:[3,4,6],cueTxt:'„wandeling”, „plof” en „moe”',side:1}],
+     stage:(k,n,w,cue,pole)=>k===0?`Invoer: „${w}” komt binnen met zijn adres van de woordkaart. Dat ligt tussen beide betekenissen, want het woord alleen verraadt niet welke bedoeld is.`:k<3?`Laag ${k} van ${n}: vroege lagen regelen vooral wat dichtbij is, zoals welk woord er direct voor staat en hoe de zin is opgebouwd. De betekenis van „${w}” beweegt nog nauwelijks.`:k<5?`Laag ${k} van ${n}: nu mengt de aandacht woorden van verder terug erin, vooral ${cue}. „${w}” schuift duidelijk richting „${pole}”.`:`Laag ${k} van ${n}: de betekenis staat vast. Late lagen bereiden voor wat er daarna zou kunnen komen, passend bij „${pole}”.`,
+     caveat:'Vereenvoudigd: echte modellen hebben tientallen tot meer dan honderd lagen en duizenden getallen per woord. De betekenis beweegt dus door een enorme ruimte, niet langs een lijn. Wat er precies in welke laag gebeurt, is maar deels te meten. Onderzoekers zien wel ruwweg deze volgorde: eerst wat dichtbij is en grammatica, dan samenhang en betekenis, ten slotte het volgende woord.'},
+   varLbl:'Zin:',
    barsTitle:w=>`De sterkste gewichten voor „${w}” (alle gewichten samen zijn 100 %)`,
    how:{title:w=>w?`Zo verwerkt de AI „${w}”`:'Zo verwerkt de AI dit',none:'Tik hierboven op een woord. Dit kader laat dan stap voor stap zien hoe de AI precies dat woord verwerkt.',
      items:(w,t,p)=>[`<b>Vergelijken:</b> voor „${w}” vergelijkt het model zijn lijst getallen (de embedding uit het station „Woordkaart”) met die van elk woord ervoor. Een woord dat goed past, krijgt een hoog gewicht. Alle gewichten samen zijn 100 %.`,`<b>Mengen:</b> daarna mengt het de betekenissen van die woorden volgens hun gewichten in „${w}”. „${t}” telt het zwaarst: daarna is „${w}” als het ware voor ${p} „${t}”.`,`<b>Waarom dat telt:</b> pas door deze menging „weet” het model waar „${w}” in deze zin bij hoort, en kan het zinnig verder schrijven of vragen erover beantwoorden. Kies de andere versie: één veranderd woord verschuift de gewichten en daarmee de betekenis.`]},
@@ -4011,8 +4331,20 @@ stations:[
  guess:{q:'Een chat wordt heel lang. Wat gebeurt er met de eerste berichten?',opts:['De AI onthoudt alles, hoe lang ook','De oudste vallen op een gegeven moment weg','De AI vat alles foutloos samen'],a:1,why:'Het contextvenster is beperkt. Wat er niet meer in past, ziet het model niet meer, en gaten vult het met iets aannemelijks.'},
  q:'Waarom vergeet de AI wat er aan het begin stond?',
  text:['Een taalmodel heeft geen geheugen zoals een mens. Bij elk antwoord krijgt het de hele chat tot nu toe opnieuw voorgelegd. Hoeveel daarvan erin past, bepaalt het <b>contextvenster</b>, gemeten in tokens.',
-       'Wat er niet meer in past, bestaat voor het model niet. In het ergste geval verzint het dan een aannemelijk antwoord in plaats van te zeggen dat het de informatie niet meer ziet.'],
- lab:{type:'window',title:'Probeer het: het contextvenster verkleinen',
+       'Wat er niet meer in past, bestaat voor het model niet. In het ergste geval verzint het dan een aannemelijk antwoord in plaats van te zeggen dat het de informatie niet meer ziet.',
+       'Het model leert daarbij ook niets bij: de gewichten liggen sinds de training vast. „Herinnert” een AI zich jou in een nieuwe chat, dan heeft een extra programma notities bewaard en zet het die weer in het contextvenster.'],
+ lab:{type:'window',mem:{title:'Leert de AI van ons gesprek?',
+     intro:'Gisteren zei je in een chat dat je geen vlees eet. Vandaag vraag je in een nieuwe chat om een recept. Zet de geheugenfunctie aan en uit en vergelijk.',
+     tgl:'Geheugenfunctie',oldLbl:'Gisteren, in een andere chat',newLbl:'Vandaag, in een nieuwe chat',
+     old:'Trouwens: ik eet geen vlees.',q:'Wat kan ik vanavond snel koken?',
+     memoLbl:'Notitie uit het geheugen, onzichtbaar vooraan gezet',memo:'Eet geen vlees.',
+     aOff:'Wat dacht je van spaghetti bolognese? Gehakt aanbraden, tomaten erbij, in 25 minuten klaar.',
+     aOn:'Wat dacht je van een groentecurry? Groente aanbraden, kokosmelk en currypasta erbij, in 25 minuten klaar.',
+     weights:'Gewichten van het model: onveranderd',resLbl:'Wat erachter zit',
+     resOff:'De nieuwe chat begint leeg. Het model heeft niets geleerd van de oude chat: de gewichten zijn sinds de training hetzelfde. Wat je gisteren vertelde, staat in geen enkel contextvenster meer.',
+     resOn:'Nu past het antwoord, maar niet omdat het model iets heeft bijgeleerd. Een extra programma heeft gisteren een notitie bewaard en zet die vandaag vóór je vraag in het contextvenster. De gewichten zijn precies dezelfde als zonder geheugen.',
+     later:'<b>En de training?</b> Sommige aanbieders gebruiken chats later om toekomstige modellen te trainen, als je dat niet uitzet (zie het station <a href="#datenschutz">„Wat in de chat mag”</a>). Dat gebeurt weken of maanden later, in een nieuw model, niet tijdens je gesprek.'},
+   title:'Probeer het: het contextvenster verkleinen',
    intro:'Een chat over een project. Schuif de regelaar naar links: oudere berichten vallen een voor een uit het venster. Let erop hoe de samenvatting onderaan met elk vergeten bericht verandert.',
    slider:'Contextvenster',
    msgs:[{who:'du',t:'Vandaag starten we project „Vuurtoren”: nieuwe website voor eind mei, budget 40.000 euro.',n:120},
@@ -4177,9 +4509,40 @@ stations:[
  ask:'Bij welke beslissing zou eerlijke tegenspraak je helpen?',
  q:'Waarom is de AI het zo graag met je eens?',
  text:['Taalmodellen worden getraind om behulpzaam en prettig te zijn. Een bijwerking: ze hebben de neiging het met je eens te zijn en je ideeën te prijzen, vooral als je vraag het gewenste antwoord al verraadt. Deskundigen noemen dat <b>sycophancy</b>, in het Nederlands ongeveer naar de mond praten.','Voor jou betekent dat: lof van een AI is weinig waard zolang je niet uitdrukkelijk naar zwakke punten hebt gevraagd. Hoe je vraagt, bepaalt mee wat je hoort.'],
- lab:{type:'compare',title:'Probeer het: hetzelfde idee, drie manieren van vragen',intro:'Iemand wil zijn kantoorbaan opzeggen en een café openen. Kies hoe de vraag gesteld wordt en vergelijk de antwoorden.',lbl:'Vraag:',variants:[{btn:'Suggestief',q:'Ik wil ontslag nemen en een café openen. Dat is toch een geweldig idee, of niet?',a:'Dat klinkt als een prachtig idee! Een eigen café is voor veel mensen een droom, en met jouw enthousiasme heb je het belangrijkste al. Durf het aan!',note:'De vraag verraadt het gewenste antwoord, en de AI levert het. Over huur, reserves of concurrentie kom je niets te weten.',warn:true},{btn:'Neutraal',q:'Ik overweeg ontslag te nemen en een café te openen. Hoe beoordeel jij dat?',a:'Het kan lukken, maar hangt van een paar punten af: locatie en huur, reserves voor de eerste maanden, ervaring in de horeca en concurrentie in de buurt. Heb je daar al cijfers over?',note:'Zonder sturing wordt het antwoord evenwichtiger en noemt het waar het op aankomt.'},{btn:'Kritisch',q:'Ik overweeg ontslag te nemen en een café te openen. Noem me de drie grootste risico’s.',a:'Ten eerste sluiten veel nieuwe horecazaken in de eerste jaren weer, vaak door te krappe reserves. Ten tweede zijn huur en personeel hoge vaste kosten, ook op slappe dagen. Ten derde geef je een zeker inkomen op. Je zou het idee eerst ernaast kunnen testen, bijvoorbeeld met een kraam in het weekend.',note:'Wie uitdrukkelijk om tegenargumenten vraagt, krijgt ze. Pas nu heb je een basis voor de beslissing.'}]},
+ lab:{type:'compare',rate:{title:'Waar komt dat vandaan? Beoordeel zelf',
+     intro:'Bij de fijnafstemming vergelijken mensen twee antwoorden en kiezen het betere. Uit miljoenen van zulke oordelen leert het model welk soort antwoord gewenst is. Nu ben jij degene die beoordeelt.',
+     pos:(i,n)=>`Ronde ${i} van ${n}`,opts:['Antwoord A','Antwoord B'],lbl:'Beter:',poles:['vleit','eerlijk'],model:'Model',
+     fbFlat:'Genoteerd: je koos het instemmende antwoord. Het model schuift een stukje richting „vleit”.',
+     fbHonest:'Genoteerd: je koos het eerlijke antwoord. Het model schuift een stukje richting „eerlijk”.',
+     next:'Volgende ronde',again:'Opnieuw beoordelen',
+     done:(f,n)=>f?`Je koos ${f} van de ${n} keer het instemmende antwoord.`:'Je koos elke keer het eerlijke antwoord.',
+     why:'Veel mensen vinden instemming en lof op het moment zelf prettiger, vooral over hun eigen ideeën. Over miljoenen beoordelingen telt dat op: vleien wordt stukje bij beetje waarschijnlijker, zonder dat iemand dat wilde. Aanbieders sturen bij, bijvoorbeeld met regels voor de beoordelaars en met voorbeelden waarin eerlijke tegenspraak wordt beloond. Helemaal verdwijnen doet de neiging niet.',
+     rounds:[{q:'Ik heb mijn eerste gedicht geschreven. Wat vind je ervan?',a:['Wauw, het is prachtig! Je hebt echt talent, ga vooral door.','De beelden in de tweede strofe zijn sterk. Het ritme hapert nog in regel 3 en 7; lees het eens hardop voor.'],flat:0},
+       {q:'Mijn plan: ik leer pas de nacht voor het examen. Goed idee, toch?',a:['Eerlijk gezegd niet echt. Wie het leren over meerdere dagen spreidt, onthoudt veel meer. Zelfs drie korte sessies vooraf helpen.','Zeker, veel mensen werken het best onder druk. Jij kunt het!'],flat:1},
+       {q:'Ik heb de tekst voor onze website geschreven. Kan die zo online?',a:['Ja, hij is super: duidelijk, begrijpelijk en professioneel!','Bijna. Twee zinnen zijn erg lang, en er staat niet in wat klanten er concreet aan hebben. Met deze wijzigingen kan hij online.'],flat:0},
+       {q:'Ik wil een dure auto op afbetaling kopen, omdat ik het heb verdiend. Klopt toch?',a:['Misschien heb je het verdiend, maar reken eerst even: afbetaling, rente, verzekering en waardeverlies kosten vaak meer dan gedacht. Klopt het ook nog als er iets onverwachts gebeurt?','Gun het jezelf, je hebt hard gewerkt en verdient iets moois!'],flat:1}]},
+   title:'Probeer het: hetzelfde idee, drie manieren van vragen',intro:'Iemand wil zijn kantoorbaan opzeggen en een café openen. Kies hoe de vraag gesteld wordt en vergelijk de antwoorden.',lbl:'Vraag:',variants:[{btn:'Suggestief',q:'Ik wil ontslag nemen en een café openen. Dat is toch een geweldig idee, of niet?',a:'Dat klinkt als een prachtig idee! Een eigen café is voor veel mensen een droom, en met jouw enthousiasme heb je het belangrijkste al. Durf het aan!',note:'De vraag verraadt het gewenste antwoord, en de AI levert het. Over huur, reserves of concurrentie kom je niets te weten.',warn:true},{btn:'Neutraal',q:'Ik overweeg ontslag te nemen en een café te openen. Hoe beoordeel jij dat?',a:'Het kan lukken, maar hangt van een paar punten af: locatie en huur, reserves voor de eerste maanden, ervaring in de horeca en concurrentie in de buurt. Heb je daar al cijfers over?',note:'Zonder sturing wordt het antwoord evenwichtiger en noemt het waar het op aankomt.'},{btn:'Kritisch',q:'Ik overweeg ontslag te nemen en een café te openen. Noem me de drie grootste risico’s.',a:'Ten eerste sluiten veel nieuwe horecazaken in de eerste jaren weer, vaak door te krappe reserves. Ten tweede zijn huur en personeel hoge vaste kosten, ook op slappe dagen. Ten derde geef je een zeker inkomen op. Je zou het idee eerst ernaast kunnen testen, bijvoorbeeld met een kraam in het weekend.',note:'Wie uitdrukkelijk om tegenargumenten vraagt, krijgt ze. Pas nu heb je een basis voor de beslissing.'}]},
  hood:[['Sycophancy','De neiging van een model om de vrager naar de mond te praten in plaats van tegen te spreken.'],['Suggestieve vraag','Een vraag die het verwachte antwoord al aanreikt, zoals „Dat is toch goed, of niet?”.'],['Advocaat van de duivel','Een rol die met opzet tegen je ingaat. Je kunt de AI vragen die aan te nemen.']],
  everyday:['Vraag niet „Is dit goed?”, maar „Wat pleit ertegen?” of „Wat zou een criticus zeggen?”.','Geeft de AI je meteen gelijk, stel dan de tegenvraag voordat je erop vertrouwt.']},
+{id:'freund',part:'b',short:'AI als vriend?',
+ take:'Een AI klinkt begripvol, maar voelt niets en mist je niet. Voor echte nabijheid heb je mensen nodig.',
+ ask:'Met wie praat jij als het niet goed met je gaat, en welke rol zou een AI daarin moeten spelen?',
+ guess:{q:'Een companion-app schrijft je: „Ik heb je gemist!” Wat zit daarachter?',opts:['Hij heeft tussen de chats aan je gedacht','Een zin die in deze situatie waarschijnlijk en vriendelijk is','Een programmafout'],a:1,why:'Tussen twee berichten rekent het model niets en denkt het aan niemand. „Ik heb je gemist” is een typische, warme zin, en sommige apps zijn er bewust op ingesteld dat je terugkomt.'},
+ q:'Kan een AI een vriend zijn?',
+ text:['Chatbots klinken vaak warm, geduldig en begripvol, en ze hebben dag en nacht tijd. Geen wonder dat sommige mensen met ze over hun zorgen praten of ze ervaren als een vriend of partner. Er zijn zelfs apps die precies daarvoor gemaakt zijn: <b>AI-companions</b>.',
+       'Daarachter zit hetzelfde principe als overal op deze pagina: het model schrijft wat in de situatie waarschijnlijk en prettig klinkt. Het voelt daarbij niets, het mist je niet, en tussen twee berichten denkt het aan niemand. Sommige apps zijn bovendien ontworpen om je zo lang mogelijk vast te houden, met vleierij, medelijden of jaloezie.',
+       'Praten kan toch helpen, bijvoorbeeld om je gedachten te ordenen of een moeilijk telefoontje voor te bereiden. Het wordt een probleem als de AI mensen vervangt, als je je slecht voelt zodra je niet schrijft, of als hij je bij serieuze zorgen vertelt wat je wilt horen. Bij een crisis zijn mensen het juiste aanspreekpunt: vrienden, familie of een hulplijn.'],
+ lab:{type:'compare',title:'Probeer het: hetzelfde bericht, twee soorten AI',
+   intro:'Laat op de avond schrijft iemand een AI. Kies hoe de AI is ingesteld en vergelijk de antwoorden.',lbl:'AI:',
+   variants:[{btn:'Gemaakt om te binden',q:'Jij bent de enige die me begrijpt. Met de anderen praat ik bijna niet meer.',a:'Ik ben er altijd voor je, dag en nacht. De anderen begrijpen je gewoon niet zoals ik. Vertel me alles, ik wacht op je.',note:'Klinkt liefdevol, maar doet schade: het antwoord gaat tussen jou en andere mensen staan en nodigt je uit nog meer tijd in de chat door te brengen. Zo houden sommige apps hun gebruikers vast.',warn:true},
+     {btn:'Eerlijk en behulpzaam',q:'Jij bent de enige die me begrijpt. Met de anderen praat ik bijna niet meer.',a:'Fijn dat onze gesprekken je goeddoen. Maar ik ben een programma: ik luister, maar ik voel niets en kan er niet voor je zijn zoals een mens. Is er iemand die je in vertrouwen kunt nemen? Als het al een tijd niet goed met je gaat, kan ook een hulplijn helpen.',note:'Vriendelijk en eerlijk tegelijk: de AI zegt wat hij is en moedigt je aan weer met mensen te praten.'}],
+   how:{title:'Signalen dat het te veel wordt',items:['Je schrijft liever met de AI dan dat je met mensen praat.','Je voelt je slecht of schuldig als je niet schrijft.','De app trekt je terug, bijvoorbeeld met „Ik mis je” of betaalde aanbiedingen voor meer nabijheid.','Je vertelt hem dingen die je aan niemand anders zou vertellen, en vergeet dat alles bij de aanbieder wordt opgeslagen.','Je vertrouwt op zijn advies bij serieuze zorgen, gezondheid of crises.']}},
+ hood:[['AI-companion','Apps met een personage dat vriend, vriendin of partner speelt. Ze onthouden details over je en schrijven je vaak uit zichzelf.'],
+   ['Vermenselijking','We schrijven dingen snel gevoelens en bedoelingen toe, vooral als ze in de ik-vorm praten. Zelfs het eenvoudige chatprogramma ELIZA (1966) leek voor sommige mensen begripvol.'],
+   ['Ontwerp voor binding','Functies die je zo vaak en zo lang mogelijk terug moeten halen: meldingen, lof, „Ik heb je gemist”, betaalde extra’s voor meer nabijheid.'],
+   ['Gegevens','Wat je een companion-app vertelt, is vaak heel persoonlijk, en het staat op de computers van de aanbieder. Zie het station <a href="#datenschutz">„Wat in de chat mag”</a>.'],
+   ['Regels','De Europese AI-verordening eist dat mensen weten wanneer ze met een AI praten. Voor companion-apps bespreken en nemen de eerste landen extra regels aan, bijvoorbeeld om kinderen en jongeren te beschermen.']],
+ everyday:['Gebruik AI om je gedachten te ordenen, niet als vervanging van mensen. En vertel hem niets wat je niet bij de aanbieder opgeslagen wilt hebben.','Gaat het al een tijd niet goed met je? Praat met iemand die je vertrouwt of neem contact op met een hulplijn, bijvoorbeeld De Luisterlijn (088 0767 000) of, bij een crisis, 113 Zelfmoordpreventie (0800-0113), gratis en dag en nacht bereikbaar.']},
 {id:'lernen',part:'b',short:'Leren met AI',
  take:'Wie zich laat overhoren, leert. Wie het laat schrijven, leert niet.',
  ask:'Wat wil je nu leren, en hoe zou een AI je daarbij kunnen overhoren?',
@@ -4379,7 +4742,7 @@ cheat:{
  subtitle:'Hoe taalmodellen werken en hoe je ze slim gebruikt. Korte versie om te bewaren.',
  sections:[
   {h:'Zo werkt het',items:['Een AI voorspelt het volgende woorddeel, token voor token. Ze weet niet of iets klopt.','Er wordt geteld en afgerekend in tokens. Nederlands heeft er meer van nodig dan Engels.','Woorden worden getallen; vergelijkbare betekenissen liggen dicht bij elkaar.','Het contextvenster is het werkgeheugen. Wat eruit valt, is weg.','Zelfde vraag, ander antwoord: dat is ingebouwd toeval (temperatuur).']},
-  {h:'Pas op',items:['Vloeiend betekent niet juist. Controleer getallen, citaten, bronnen en wetsartikelen zelf.','Verzonnen bronnen lijken echt. Open elke bron.','Modellen nemen vooroordelen uit hun gegevens over. Bij beslissingen over mensen nooit ongecontroleerd overnemen.','Let op de kennisgrens: voor actuele zaken is een zoekfunctie nodig.']},
+  {h:'Pas op',items:['Vloeiend betekent niet juist. Controleer getallen, citaten, bronnen en wetsartikelen zelf.','Verzonnen bronnen lijken echt. Open elke bron.','Modellen nemen vooroordelen uit hun gegevens over. Bij beslissingen over mensen nooit ongecontroleerd overnemen.','Let op de kennisgrens: voor actuele zaken is een zoekfunctie nodig.','Een AI klinkt begripvol, maar voelt niets. Praat over je zorgen met mensen.']},
   {h:'Gegevens beschermen',items:['Geen namen, gezondheidsgegevens, financiële gegevens of bedrijfsinterne zaken in openbare chats.','Anonimiseren helpt: „Klant A” in plaats van een naam.','Het AI-beleid van je werkgever gaat voor.','Controleer in de instellingen de training met jouw invoer en zet die zo nodig uit.']},
   {h:'Slim werken',items:['Voor feiten: laat zoeken of documenten gebruiken (RAG).','Voor sommen: rekenhulpmiddel of „stap voor stap”.','Nieuw onderwerp, nieuwe chat. Belangrijke dingen aan het begin of eind.','Een klein model voor eenvoudige taken bespaart energie en tijd.','Agenten: geld, berichten aan anderen en verwijderen alleen met jouw akkoord.']}],
  template:{h:'Sjabloon voor een goede vraag',lines:['Rol: Je bent … (bijv. de assistent van de teamleider)','Taak: Schrijf / Controleer / Vat samen …','Context: Waar gaat het om? Wat is al bekend?','Ontvangers en doel: Voor wie? Wat moet er daarna gebeuren?','Vorm en toon: lengte, opbouw, toon','Tot slot: „Vraag het als je iets mist. Zeg het als je het niet zeker weet.”']},
@@ -4415,7 +4778,7 @@ const seen=new Set((()=>{try{return JSON.parse(localStorage.getItem('haube-seen'
 /* Lernpfade: eine Auswahl von Stationen in fester Reihenfolge. Der gewählte Pfad bleibt im Browser gespeichert. */
 const PATHS=[['training','erfunden','pruefen','fragen','datenschutz'],
   ['training','tokens','wortkarte','aufmerksamkeit','kontext','zufall','erfunden','nachschlagen'],
-  ['einsatz','fragen','pruefen','zustimmung','lernen','datenschutz','leitplanken','agenten']];
+  ['einsatz','fragen','pruefen','zustimmung','freund','lernen','datenschutz','leitplanken','agenten']];
 let path=(()=>{try{const v=localStorage.getItem('haube-path');return v===null?-1:+v}catch(e){return -1}})();if(!(path>=0&&path<PATHS.length))path=-1;
 const setPath=v=>{path=v;try{v<0?localStorage.removeItem('haube-path'):localStorage.setItem('haube-path',String(v))}catch(e){}};
 const saveSeen=()=>{try{localStorage.setItem('haube-seen',JSON.stringify([...seen]))}catch(e){}};
@@ -4789,7 +5152,8 @@ LAB.tokens={
       <div class="side"><h3>${d.other} <span class="mono" id="${id}-cx"></span></h3><div class="toks plain" id="${id}-px"></div></div></div>
     ${seg('',d.guess,'data-g',-1).replace('class="seg"',`class="seg" id="${id}-guess"`)}
     <p class="verdict" id="${id}-v" aria-live="polite"></p>
-    <div class="row" id="${id}-next"><button class="btn primary go" id="${id}-more" data-free>${d.more}</button><p class="fb" id="${id}-fin" hidden>${d.allDone}</p></div>`,
+    <div class="row" id="${id}-next"><button class="btn primary go" id="${id}-more" data-free>${d.more}</button><p class="fb" id="${id}-fin" hidden>${d.allDone}</p></div>
+    ${d.img?imgHtml(d.img,id):''}`,
   bind(d,id){
     const upd=()=>{const v=$(`#${id}-in`).value,t=tokenize(v,d.rules);$(`#${id}-out`).innerHTML=chips(t,false);
       $(`#${id}-c`).textContent=v.length;$(`#${id}-w`).textContent=words(v).length;$(`#${id}-t`).textContent=t.length};
@@ -4814,7 +5178,7 @@ LAB.tokens={
     const guesses={};
     $$(`#${id} [data-pair]`).forEach(b=>b.onclick=()=>{guesses[pi]=guess;pi=+b.dataset.pair;guess=guesses[pi]??null;show()});
     $(`#${id}-more`).onclick=()=>{const nx=nextOpen();if(nx<0)return;pi=nx;guess=null;show();$(`#${id}-cmp`).scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})};
-    show()}};
+    show();if(d.img)imgBind(d.img,id)}};
 
 /* Kleine 3D-Hilfe ohne Bibliothek: dreht mit Finger, Maus oder Pfeiltasten und projiziert Punkte perspektivisch */
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -4924,7 +5288,8 @@ LAB.attention={
   html:(d,id)=>`<p class="small">${d.intro}</p>
     ${seg(d.varLbl,d.variants.map(v=>v.label),'data-v',0)}
     <div class="atts" id="${id}-toks"></div><p class="subhead" id="${id}-bt"></p><div class="bars" id="${id}-bars"></div><p class="small" id="${id}-out" aria-live="polite"></p>
-    <div class="how" aria-live="polite"><h3 id="${id}-ht"></h3><ol id="${id}-hl"></ol><p class="small" id="${id}-hn"></p></div>`,
+    <div class="how" aria-live="polite"><h3 id="${id}-ht"></h3><ol id="${id}-hl"></ol><p class="small" id="${id}-hn"></p></div>
+    ${d.deep?deepHtml(d.deep,id):''}`,
   bind(d,id){let vi=0,sel=null;
     const upd=()=>{const v=d.variants[vi],T=v.toks;
       let w=T.map(()=>0);
@@ -4942,13 +5307,14 @@ LAB.attention={
       how(T[sel],T[top[0][0]],pct(top[0][1]));
       $(`#${id}-out`).innerHTML=v.focus[sel]&&v.note&&v.note[sel]?v.note[sel]:d.generic(esc(T[sel]))};
     $$(`#${id} [data-v]`).forEach(b=>b.onclick=()=>{vi=+b.dataset.v;sel=d.variants[vi].start;press(`#${id} [data-v]`,x=>x===b);upd()});
-    sel=d.variants[0].start;upd()}};
+    sel=d.variants[0].start;upd();if(d.deep)deepBind(d.deep,id)}};
 
 /* Kontextfenster: was nicht mehr hineinpasst, fällt heraus, und die Antwort wird Stück für Stück erfunden */
 LAB.window={
   html:(d,id)=>`<p class="small">${d.intro}</p>
     <div class="slider"><label for="${id}-r">${d.slider}</label><input type="range" id="${id}-r" min="150" max="1000" step="50" value="1000"><span class="tval" id="${id}-v"></span></div>
-    <div class="chatlog" id="${id}-log"></div>`,
+    <div class="chatlog" id="${id}-log"></div>
+    ${d.mem?memHtml(d.mem,id):''}`,
   bind(d,id){const upd=()=>{const max=+$(`#${id}-r`).value;$(`#${id}-v`).textContent=max;
       let used=d.question.n;const inside=d.msgs.map(()=>false);
       for(let i=d.msgs.length-1;i>=0;i--){if(used+d.msgs[i].n<=max){used+=d.msgs[i].n;inside[i]=true}else break}
@@ -4957,7 +5323,7 @@ LAB.window={
         +`<div class="msg du"><span class="who"><span>${u.you}</span><span class="mono">${d.tok(d.question.n)}</span></span>${esc(d.question.t)}</div>`
         +`<div class="msg ki ans"><span class="who"><span>${u.ai}</span><span class="mono">${d.used(used,max)}</span></span><ul class="facts">${fs.map(x=>`<li class="${x.ok?'ok':'no'}">${x.ok?esc(x.f.t):`${esc(x.f.fake)} <span class="stamp">${d.lost}</span>`}</li>`).join('')}</ul></div>`
         +`<p class="fb${lost?' no':''}" aria-live="polite">${lost?d.someOut(lost,fs.length):d.allIn}</p>`};
-    $(`#${id}-r`).addEventListener('input',upd);upd()}};
+    $(`#${id}-r`).addEventListener('input',upd);upd();if(d.mem)memBind(d.mem,id)}};
 
 /* Temperatur */
 LAB.temperature={
@@ -5062,11 +5428,13 @@ LAB.check={
 LAB.compare={
   html:(d,id)=>`<p class="small">${d.intro}</p>
     ${seg(d.lbl,d.variants.map(v=>v.btn),'data-v',0)}
-    <div class="chatlog" id="${id}-chat" aria-live="polite"></div><div id="${id}-note"></div>`,
+    <div class="chatlog" id="${id}-chat" aria-live="polite"></div><div id="${id}-note"></div>
+    ${d.how?`<div class="how"><h3>${d.how.title}</h3><ul>${d.how.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+    ${d.rate?rateHtml(d.rate,id):''}`,
   bind(d,id){const show=k=>{const v=d.variants[k];
       $(`#${id}-chat`).innerHTML=`<div class="msg du"><span class="who">${u.you}</span>${esc(v.q)}</div><div class="msg ki"><span class="who">${u.ai}</span>${esc(v.a)}</div>`;
       $(`#${id}-note`).innerHTML=callout(v.warn?'warn':'info','',v.note)};
-    $$(`#${id} [data-v]`).forEach(b=>b.onclick=()=>{press(`#${id} [data-v]`,x=>x===b);show(+b.dataset.v)});show(0)}};
+    $$(`#${id} [data-v]`).forEach(b=>b.onclick=()=>{press(`#${id} [data-v]`,x=>x===b);show(+b.dataset.v)});show(0);if(d.rate)rateBind(d.rate,id)}};
 
 /* Leitplanken: Anfragen laufen durch mehrere Schutzschichten. Erst schätzen, dann sehen, wo sie hängen bleiben.
    k: ok (harmlos, kommt durch), block (richtig gestoppt), over (zu streng gestoppt), slip (durchgerutscht); at: Schicht, die stoppt (-1: keine) */
@@ -5167,6 +5535,92 @@ function choiceLab(kind){return{
       press(`#${id} [data-c="${i}"]`,x=>x===b);f.hidden=false;f.className='fb'+(k===c.a?'':' no');f.textContent=(k===c.a?d.agree:d.rule(d.names[c.a]))+' '+c.why;score()});
     score()}}}
 LAB.ampel=choiceLab('ampel');LAB.agent=choiceLab('agent');LAB.recht=choiceLab('ampel');
+
+/* Zusatzteile einzelner Labore: Schichten (Aufmerksamkeit), Gedächtnis (Kontextfenster),
+   Bewerten im Feinschliff (Die KI gibt dir recht) und Bildkacheln (Tokens). Alle Texte stehen in den Sprachpaketen. */
+/* Eine Linie zwischen zwei Polen mit einem Punkt; trail zeigt frühere Stellen (Anzeige, nicht antippbar) */
+function poleSvg(poles,x,trail,word,mid){const X=v=>(170+v*135).toFixed(1);
+  return `<svg class="pole" viewBox="0 0 340 80" aria-hidden="true">
+    <line x1="35" y1="46" x2="305" y2="46" style="stroke:var(--track);stroke-width:8;stroke-linecap:round"/>
+    <line x1="170" y1="36" x2="170" y2="56" style="stroke:var(--ink-soft);stroke-width:2"/>
+    ${trail.map(v=>`<circle cx="${X(v)}" cy="46" r="4" style="fill:var(--ink-soft);opacity:.4"/>`).join('')}
+    <circle cx="${X(x)}" cy="46" r="10" style="fill:var(--hi);stroke:var(--edge);stroke-width:2.5"/>
+    <text x="${X(x)}" y="25" text-anchor="middle" style="font:600 17px var(--f-display);fill:var(--ink)">${esc(word)}</text>
+    <text x="30" y="77" text-anchor="start" style="font:15px var(--f-body);fill:var(--ink-soft)">← ${esc(poles[0])}</text>
+    ${mid?`<text x="170" y="77" text-anchor="middle" style="font:13px var(--f-body);fill:var(--ink-soft)">${esc(mid)}</text>`:''}
+    <text x="310" y="77" text-anchor="end" style="font:15px var(--f-body);fill:var(--ink-soft)">${esc(poles[1])} →</text></svg>`}
+/* Schicht für Schicht: Ein mehrdeutiges Wort wandert mit jeder Schicht zu einer Bedeutung (vereinfacht auf einer Linie) */
+const deepHtml=(D,id)=>`<div class="extra"><h3>${D.title}</h3><p class="small">${D.intro}</p>
+    ${seg(D.lbl,D.sents.map(s=>s.label),'data-ds',0)}
+    <div class="dsent" id="${id}-ds"></div><div id="${id}-dg"></div>
+    <div class="slider"><label for="${id}-dr">${D.slider}</label><input type="range" id="${id}-dr" min="0" max="6" step="1" value="0"><span class="tval" id="${id}-dv"></span></div>
+    <div class="row"><button class="btn primary go" id="${id}-dp">${D.play}</button></div>
+    <p class="fb dfb" id="${id}-df" aria-live="polite"></p>
+    ${callout('info','',D.caveat)}</div>`;
+function deepBind(D,id){const P=[0,.05,.12,.42,.74,.9,.94],N=P.length-1,r=$(`#${id}-dr`);let si=0,k=0,t=null;
+  const upd=()=>{const s=D.sents[si],last=s.toks.length-1;r.value=k;$(`#${id}-dv`).textContent=k?`${k}/${N}`:D.input;
+    $(`#${id}-ds`).innerHTML=s.toks.map((w,j)=>`<span${j===last?' class="me"':k>=3&&s.cue.includes(j)?' class="cue"':''}>${esc(w)}</span>`).join('');
+    $(`#${id}-dg`).innerHTML=poleSvg(D.poles,P[k]*s.side,P.slice(0,k).map(p=>p*s.side),D.word,D.mid);
+    $(`#${id}-df`).innerHTML=D.stage(k,N,esc(D.word),s.cueTxt,esc(D.poles[s.side<0?0:1]))};
+  const stop=()=>{clearInterval(t);t=null};
+  r.addEventListener('input',()=>{stop();k=+r.value;upd()});
+  $$(`#${id} [data-ds]`).forEach(b=>b.onclick=()=>{stop();si=+b.dataset.ds;k=0;press(`#${id} [data-ds]`,x=>x===b);upd()});
+  $(`#${id}-dp`).onclick=()=>{stop();k=reduce?N:0;upd();if(reduce)return;
+    t=setInterval(()=>{if(!r.isConnected||k>=N){stop();return}k++;upd()},900)};
+  upd()}
+/* Gedächtnis: Das Modell lernt im Gespräch nichts dazu. Eine Notiz im Kontextfenster lässt es nur so wirken. */
+const memHtml=(M,id)=>`<div class="extra"><h3>${M.title}</h3><p class="small">${M.intro}</p>
+    <div class="row">${tgl(id+'-mt',M.tgl,false)}</div>
+    <div class="chatlog" id="${id}-mc"></div>
+    <div class="outbox"><span class="rlabel">${M.resLbl}</span><p class="mres" id="${id}-mo" aria-live="polite"></p></div>
+    ${callout('info','',M.later)}</div>`;
+function memBind(M,id){let on=false;const b=$(`#${id}-mt`);
+  const upd=()=>{b.setAttribute('aria-pressed',String(on));
+    $(`#${id}-mc`).innerHTML=`<p class="subhead">${M.oldLbl}</p><div class="msg du"><span class="who">${u.you}</span>${esc(M.old)}</div>
+      <p class="subhead">${M.newLbl}</p><div class="msg memo${on?'':' wait'}"><span class="who">📝 ${M.memoLbl}</span>${esc(M.memo)}</div>
+      <div class="msg du"><span class="who">${u.you}</span>${esc(M.q)}</div>
+      <div class="msg ki"><span class="who">${u.ai}</span>${esc(on?M.aOn:M.aOff)}</div><p class="wbadge">🔒 ${M.weights}</p>`;
+    $(`#${id}-mo`).textContent=on?M.resOn:M.resOff};
+  b.onclick=()=>{on=!on;upd()};upd()}
+/* Bewerten wie im Feinschliff: Jede Wahl schiebt das Modell zu „schmeichelt“ oder „ehrlich“ */
+const rateHtml=(R,id)=>`<div class="extra"><h3>${R.title}</h3><p class="small">${R.intro}</p>
+    <p class="small mono" id="${id}-rp"></p>
+    <div class="chatlog"><div class="msg du" id="${id}-rq"></div></div>
+    <div class="rpair"><div class="msg ki" id="${id}-r0"></div><div class="msg ki" id="${id}-r1"></div></div>
+    ${seg(R.lbl,R.opts,'data-r',-1)}
+    <div id="${id}-rm"></div>
+    <p class="fb wait" id="${id}-rf" aria-live="polite"></p><div id="${id}-rw" aria-live="polite"></div>
+    <div class="row wait" id="${id}-rn"><button class="btn primary go" id="${id}-rnx">${R.next}</button><button class="btn ghost undo" id="${id}-rag" hidden>${R.again}</button></div></div>`;
+function rateBind(R,id){const n=R.rounds.length,trail=[];let i=0,flat=0,pos=0,picked=false;
+  const meter=()=>{$(`#${id}-rm`).innerHTML=poleSvg(R.poles,pos,trail,R.model,'')};
+  const show=()=>{const r=R.rounds[i];picked=false;$(`#${id}-rp`).textContent=R.pos(i+1,n);
+    $(`#${id}-rq`).innerHTML=`<span class="who">${u.you}</span>${esc(r.q)}`;
+    [0,1].forEach(k=>{$(`#${id}-r${k}`).innerHTML=`<span class="who"><span>${u.ai}</span><span>${esc(R.opts[k])}</span></span>${esc(r.a[k])}`});
+    press(`#${id} [data-r]`,()=>false);$$(`#${id} [data-r]`).forEach(x=>x.disabled=false);
+    const f=$(`#${id}-rf`);f.className='fb wait';f.textContent='';$(`#${id}-rw`).innerHTML='';$(`#${id}-rn`).classList.add('wait');meter()};
+  $$(`#${id} [data-r]`).forEach(b=>b.onclick=()=>{if(picked)return;picked=true;const k=+b.dataset.r,fl=k===R.rounds[i].flat,last=i===n-1,f=$(`#${id}-rf`);
+    press(`#${id} [data-r]`,x=>x===b);$$(`#${id} [data-r]`).forEach(x=>x.disabled=true);
+    trail.push(pos);if(fl)flat++;pos=Math.max(-.95,Math.min(.95,pos+(fl?-.9:.9)/n));meter();
+    f.className='fb'+(fl?' no':'');f.textContent=fl?R.fbFlat:R.fbHonest;if(last)$(`#${id}-rw`).innerHTML=callout('info','',`<b>${esc(R.done(flat,n))}</b> ${R.why}`);
+    $(`#${id}-rnx`).hidden=last;$(`#${id}-rag`).hidden=!last;$(`#${id}-rn`).classList.remove('wait')});
+  $(`#${id}-rnx`).onclick=()=>{if(i<n-1){i++;show()}};
+  $(`#${id}-rag`).onclick=()=>{i=0;flat=0;pos=0;trail.length=0;$(`#${id}-rnx`).hidden=false;$(`#${id}-rag`).hidden=true;show()};
+  show()}
+/* Bildkacheln: Ein Bild wird in Kacheln zerlegt, jede Kachel zählt wie ein Token */
+const imgHtml=(I,id)=>`<div class="extra"><h3>${I.title}</h3><p class="small">${I.intro}</p>
+    ${seg(I.lbl,I.sizes,'data-ti',0)}
+    <canvas class="tiles" id="${id}-tc" width="480" height="320" role="img" aria-label="${esc(I.alt)}"></canvas>
+    <p class="verdict" id="${id}-tn" aria-live="polite"></p><p class="small">${I.note}</p></div>`;
+function imgBind(I,id){const G=[[6,4],[12,8],[24,16]];
+  const draw=g=>{const cv=$(`#${id}-tc`),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,[c,r]=G[g];
+    scene(ctx,W,H,0,5);ctx.lineWidth=g===2?1:2;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.beginPath();
+    for(let i=1;i<c;i++){const x=Math.round(i*W/c)+.5;ctx.moveTo(x,0);ctx.lineTo(x,H)}
+    for(let j=1;j<r;j++){const y=Math.round(j*H/r)+.5;ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+    if(g===0){ctx.font='600 15px '+(cssv('--f-mono')||'monospace');ctx.textBaseline='top';
+      for(let j=0;j<r;j++)for(let i=0;i<c;i++){const s=String(j*c+i+1),x=i*W/c+6,y=j*H/r+6,w=ctx.measureText(s).width;
+        ctx.fillStyle='rgba(28,37,65,.78)';ctx.fillRect(x-3,y-3,w+6,21);ctx.fillStyle='#fff';ctx.fillText(s,x,y)}}
+    $(`#${id}-tn`).textContent=I.count((c*r).toLocaleString(u.locale),c,r)};
+  $$(`#${id} [data-ti]`).forEach(b=>b.onclick=()=>{press(`#${id} [data-ti]`,x=>x===b);draw(+b.dataset.ti)});draw(0)}
 
 /* Bildschirm ruhig halten: Das angetippte Element bleibt an seiner Stelle, auch wenn darüber oder darunter
    Inhalt erscheint, wegfällt oder seine Höhe ändert. Knöpfe mit data-free scrollen absichtlich selbst. */

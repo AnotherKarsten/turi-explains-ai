@@ -221,7 +221,7 @@ async function pruefeOhneJs(browser, geraet, opt, melde) {
 // Tokenizer-Regeln, Satzpaare, Tokens und Gewichte im Aufmerksamkeits-Labor.
 function pruefeHaubePakete() {
   const errs = [], ref = HAUBE_LANG.de;
-  const frei = /(^|\.)(rules|rulesOther|splits|suffix)(\.|$)|variants\.\d+\.(toks|focus|note)/;
+  const frei = /(^|\.)(rules|rulesOther|splits|suffix)(\.|$)|variants\.\d+\.(toks|focus|note)|sents\.\d+\.(toks|cue)/;
   function form(a, b, pfad, l) {
     if (frei.test(pfad)) return;
     if (typeof a !== typeof b) { errs.push(`${l}: ${pfad}: Typ ${typeof b} statt ${typeof a}`); return; }
@@ -253,6 +253,14 @@ function pruefeHaubePakete() {
         if (!s.lab.words.some(w => w[1] === x && w[2] === y && w[3] === z && !r.calc.includes(w[0]))) errs.push(`${l}: Wortkarte 3D: Rätsel ${r.calc.join(', ')} führt auf (${x} | ${y} | ${z}), dort liegt kein Wort`);
       }
       if (s.lab.type === 'attention') s.lab.variants.forEach((v, k) => { if (!(v.start in v.focus)) errs.push(`${l}: Aufmerksamkeit Variante ${k + 1}: Startwort ohne Gewichte`); });
+      // Schicht für Schicht: Das mehrdeutige Wort steht am Satzende, die Hinweiswörter stehen davor, die Sätze ziehen in beide Richtungen
+      if (s.lab.deep) { const D = s.lab.deep;
+        D.sents.forEach((x, k) => { const t = x.toks;
+          if (t[t.length - 1].toLowerCase() !== D.word.toLowerCase()) errs.push(`${l}: Schichten Satz ${k + 1}: letztes Wort ist nicht „${D.word}“`);
+          if (!x.cue.length || x.cue.some(j => !(j >= 0 && j < t.length - 1))) errs.push(`${l}: Schichten Satz ${k + 1}: Hinweiswörter außerhalb des Satzes`); });
+        if (D.sents.map(x => x.side).sort().join() !== '-1,1') errs.push(`${l}: Schichten: die Sätze müssen in beide Richtungen ziehen`); }
+      // Bewerten: In jeder Runde ist genau eine der beiden Antworten die schmeichelnde
+      if (s.lab.rate) s.lab.rate.rounds.forEach((r, k) => { if (r.a.length !== 2 || ![0, 1].includes(r.flat)) errs.push(`${l}: Bewerten Runde ${k + 1}: zwei Antworten und flat 0 oder 1 nötig`); });
     });
   }
   return {sprachen: Object.keys(HAUBE_LANG), errs};
