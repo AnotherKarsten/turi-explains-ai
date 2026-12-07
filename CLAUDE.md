@@ -39,6 +39,8 @@ Sprache der Seite, der Commits und der Pull Requests: Deutsch.
   Kreis, gewählt gelb mit gefülltem Kreis, `aria-pressed`). Nur was man antippen kann, hat einen Schatten nach unten
   (auch antippbare Schnipsel und Landkarten-Wörter); Anzeigen und Ergebnisse (Schnipsel zum Ansehen, Steckbriefe,
   Regelkarten) sind flach. Ergebnisse, die zu einer Auswahl gehören, stehen in einer beschrifteten Fläche (`.result`).
+- Startseite `index.html`: Im `<head>` steht der Meta-Tag `google-site-verification` (Bestätigung für die Google Search Console);
+  er muss dauerhaft und unverändert bleiben.
 - Startseite `index.html`: deutscher Text steht fest im HTML (funktioniert ohne JavaScript), die anderen Sprachen in
   `INDEX_LANG` (gleiche Schlüssel wie `.de`; Elemente mit `data-k` werden ersetzt). Die Knöpfe führen mit `?lang=` zur
   gewählten Sprache. Neue oder umbenannte Seiten dort mit aufnehmen. Von dort führt ein Link zu `teachers.html`;
