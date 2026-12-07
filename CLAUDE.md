@@ -15,9 +15,11 @@ Sprache der Seite, der Commits und der Pull Requests: Deutsch.
 - Im Repository liegen nur die aktuell nötigen Dateien: `turi-explains-ai.html` (Turi), `ai-under-the-hood.html` (KI unter der Haube),
   `index.html` (Startseite für GitHub Pages), `teachers.html` (für Lehrkräfte), `.nojekyll`, `README.md`, `CLAUDE.md`, `LICENSE`, `LICENSES/` und `.github/` (Prüf- und Release-Ablauf). Keine Kopien alter
   Versionen ablegen; die Historie steht in Git.
-- „KI unter der Haube“: 22 Stationen in vier Teilen (`parts`: z „Das große Bild“, a „So funktioniert ein Sprachmodell“
+- „KI unter der Haube“: 23 Stationen in vier Teilen (`parts`: z „Das große Bild“, a „So funktioniert ein Sprachmodell“
   mit `flow` „Der Weg deiner Frage“, der als Rückblick auf der Abschlussseite steht, b „Klug damit arbeiten“, o „Ausblick“, Stand 2026, bei Bedarf aktualisieren), je Station Text, ein Labor (`lab.type`: check, compare, layers, team, sort,
-  diffusion, train, tokens, map, attention, window, temperature, confidence, lookup, prompt, bias, cost, ampel, recht, agent), die Klappe „Unter der
+  diffusion, train, tokens, map, attention, window, temperature, confidence, lookup, prompt, bias, cost, ampel, recht, agent;
+  manche Labore haben einen Zusatzteil im selben Paket: `deep` „Schicht für Schicht“ bei attention, `mem` „Gedächtnis“ bei
+  window, `img` „Bildkacheln“ bei tokens, `rate` „Bewerten wie im Feinschliff“ und `how` Hinweiskasten bei compare), die Klappe „Unter der
   Haube“ (`hood`, Fachbegriffe) und „Im Alltag heißt das“ (`everyday`), dazu Merksatz (`take`), Transferfrage (`ask`) und bei manchen Stationen „Erst schätzen“ (`guess`, Auflösung unter dem Labor). Der erste Satz von `text` steht vor dem Labor, der Rest danach unter „Was dahintersteckt“ (`leadOf()`); den ersten Satz deshalb so schreiben, dass er für sich steht. Besuchte Stationen (`haube-seen`) und den gewählten Lernpfad (`haube-path`, Stationen je Pfad in `PATHS`) merkt sich der Browser. `QUIZ_ST` ordnet jeder Quizfrage eine Station zu. Wortkarte (`map`, Wörter als `[w,x,y,z]`) und Fehler-Landschaft
   (`train.land`) lassen sich in 3D drehen (Ziehen, Pfeiltasten). Die Fehler-Landschaft hat drei Stufen (`land.s1` ein Gewicht per Regler, `s2` Fehlerkurve mit Training, `s3` 3D-Landschaft); die Kurve ist ein Schnitt durch die Landschaft (`cutAt()`). Die Trainingstexte sind umschaltbar (`DS`, Sätze in `SENT` und `land.s1.ctx`): Dann tauschen die Täler ihre Tiefe, und `swapW()` tauscht in den Hinweisen die beiden Wörter aus `land.words`; diese Wörter dort deshalb unflektiert schreiben. Am Ende Quiz (zwölf Fragen) und Spickzettel; das PDF erzeugt die
   Seite selbst (A4, Helvetica, WinAnsi-Zeichensatz: nur Zeichen verwenden, die es dort gibt). Gleiche Farben, Schriften
@@ -59,6 +61,8 @@ Sprache der Seite, der Commits und der Pull Requests: Deutsch.
   sprachabhängigen Daten (Beispielsätze, Wortkarte, Lernstapel, Tokenizer-Regeln, Wahrscheinlichkeiten) stehen in
   den Blöcken `TURI_LANG.de`, `.en`, `.fr`, `.it`, `.es`, `.nl` (Turi) bzw. `HAUBE_LANG.de` usw. (KI unter der Haube).
   Der Programmcode im letzten `<script>` enthält keine Texte.
+- KI unter der Haube, Zusatzteil `deep`: Das mehrdeutige Wort (`word`) ist das letzte Token jedes Satzes, `cue` zeigt auf
+  Wörter davor, ein Satz zieht nach links (`side:-1`), einer nach rechts (`side:1`); das prüft `pruefen.js`.
 - KI unter der Haube: Wortkarten-Koordinaten so wählen, dass sich die Wörter auch auf dem iPhone SE nicht überlappen
   (prüft `pruefen.js`), und jedes Rätsel in `riddles` (`calc`: A − B + C) muss genau auf ein Wort der Karte führen, auch
   mit der dritten Koordinate z. Wahrscheinlichkeiten in den Laboren
