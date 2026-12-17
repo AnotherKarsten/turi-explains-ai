@@ -68,6 +68,9 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 - **Rückmeldung ohne Druck:** Wer weiterklickt, bevor alles erledigt ist, bekommt einen freundlichen Hinweis in der
   Bildmitte, darf aber trotzdem weiter.
 - **Belohnung:** Sind alle Aufgaben aller Stationen geschafft, gibt es ein Abschluss-Fenster mit Auswertung.
+- **Ziel vorweg:** In jeder Sprechblase steht zuerst, was man an der Station lernt („Hier lernst du …“).
+- **Vorher und nachher:** Zu Beginn fragt Turi vier Sätze ab („Was glaubst du?“), am Ende dieselben noch einmal, mit Auflösung und Vergleich.
+- **Weißt du noch?** Ab Station 3 steht oben eine kurze Frage zu einer früheren Station; Wiederholen hilft beim Behalten.
 - **Vorlesen:** Turis Sprechblase lässt sich mit der Stimme des Browsers vorlesen (wenn das Gerät Stimmen hat).
 - **Tablet-tauglich:** große Tippflächen, eindeutige Knöpfe, auf dem iPad im Hoch- und Querformat getestet.
 
@@ -134,6 +137,9 @@ Regeln und einer Vorlage für gute Anfragen), den die Seite selbst erzeugt.
 
 ### So lernt man mit der Seite
 
+- **Mythos oder Fakt?** Auf der Übersicht entscheidet man vorab bei sechs Aussagen; die Auflösung mit Vergleich steht auf der Abschlussseite.
+- **Ziel vorweg:** Unter jeder Leitfrage steht, was man danach weiß.
+- **Weißt du noch?** Jede zweite Station beginnt mit einer kurzen Frage zu einer früheren Station, mit Link dorthin bei falscher Antwort.
 - **Ausprobieren:** Jede Station hat ein Labor zum Anfassen, mit Rückmeldung zu jeder Entscheidung.
 - **Erst ausprobieren, dann lesen:** Vor dem Labor steht nur ein kurzer Einstieg, die Erklärung folgt danach unter „Was dahintersteckt“.
 - **Lernpfade:** Auf der Übersicht stehen drei Wege zur Wahl: „Das Wichtigste“ (etwa 15 Minuten), „Wie es funktioniert“ und „Klug damit arbeiten“ (je etwa 30 Minuten). Zurück und Weiter führen dann durch die Stationen des Pfads.
@@ -182,7 +188,7 @@ Die Seiten zeigen dann eine Erklärung, wie man die Datei im richtigen Browser �
 ## Datenschutz
 
 Beide Seiten laden nichts aus dem Internet (auch keine Schriften), setzen keine Cookies und haben kein Tracking. Im
-Browser (`localStorage`) werden nur die gewählte Sprache und bei „KI unter der Haube“ die besuchten Stationen sowie der gewählte Lernpfad gespeichert; diese Informationen verlassen das Gerät nicht. Das Vorlesen bei Turi nutzt nur Stimmen, die auf dem Gerät installiert sind. Der
+Browser (`localStorage`) werden nur die gewählte Sprache und bei „KI unter der Haube“ die besuchten Stationen, der gewählte Lernpfad und die Antworten im Mythos-Check gespeichert; diese Informationen verlassen das Gerät nicht. Das Vorlesen bei Turi nutzt nur Stimmen, die auf dem Gerät installiert sind. Der
 Spickzettel wird im Browser erzeugt und nirgendwohin gesendet. Wer die Seiten auf einer eigenen Webseite veröffentlicht, braucht dort je nach Land trotzdem ein Impressum und eine Datenschutzerklärung
 für den eigenen Webserver.
 

@@ -454,6 +454,11 @@ footer a{color:inherit}
 .stepnav:active{transform:translateY(calc(-50% + 2px));box-shadow:0 1px 0 var(--key-edge)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Lernziel in der Sprechblase, Was glaubst du? und Weißt du noch? */
+.bubble .goal{margin:0 0 8px;font-weight:700;color:var(--teal)}
+.panel.myth,.panel.recall{border-style:dashed;border-color:var(--edge);background:var(--card)}
+.panel.recall{margin-bottom:14px}
+.panel.myth{margin-bottom:14px}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -840,7 +845,7 @@ ui:{
  lkThinkSteps:["📝 Am Anfang hat Lena 3 Äpfel.", "📝 Doppelt so viele dazu: 3 × 2 = 6. Zusammen: 3 + 6 = 9.", "📝 Sie isst 2: 9 − 2 = 7.", "Antwort: Lena hat jetzt <b>7 Äpfel</b>."],
  lkThinkNote:"Jeder aufgeschriebene Schritt landet im Kontextfenster. Beim nächsten Schritt kann die Aufmerksamkeit darauf zurückschauen, wie auf einen Notizzettel. Moderne KIs denken so oft erst nach, bevor sie antworten.",
  lkFact:"<b>Gut zu wissen:</b> Manche KIs erledigen mit Werkzeugen sogar mehrere Schritte hintereinander allein, zum Beispiel suchen, vergleichen und eine Tabelle schreiben. Man nennt sie <b>KI-Agenten</b>. Aber auch mit Werkzeugen kann eine KI Fehler machen, zum Beispiel eine schlechte Quelle finden. Nachprüfen bleibt wichtig!",
- t:{chk:'Entscheide bei jedem Satz: glauben oder nachprüfen?',pic:'Lass ein Bild aus Rauschen entstehen',search:"Lass die KI die Öffnungszeiten nachschlagen",calc:"Lass die KI mit dem Taschenrechner rechnen",think:"Lass die KI Schritt für Schritt nachdenken",read:(r,n)=>`Lies alle ${n} Sätze im Lernstapel (${r} von ${n})`, fine:'Wähle beim Feinschliff die bessere Antwort',
+ t:{myth:(n,l)=>`Beantworte Turis Fragen vom Anfang noch einmal (${n} von ${l})`,chk:'Entscheide bei jedem Satz: glauben oder nachprüfen?',pic:'Lass ein Bild aus Rauschen entstehen',search:"Lass die KI die Öffnungszeiten nachschlagen",calc:"Lass die KI mit dem Taschenrechner rechnen",think:"Lass die KI Schritt für Schritt nachdenken",read:(r,n)=>`Lies alle ${n} Sätze im Lernstapel (${r} von ${n})`, fine:'Wähle beim Feinschliff die bessere Antwort',
   cut:'Schneide deine Anfrage mit der Schere in Schnipsel',sandbox:'Tippe in der Schnipsel-Werkstatt einen eigenen Satz ein', flip:(a,n)=>`Dreh alle Schnipsel um (${a} von ${n})`,
   map:a=>`Tippe auf mindestens 3 Wörter der Landkarte (${a} von 3)`, regions:a=>`Schau dir Steckbriefe aus 2 verschiedenen Gegenden der Karte an (${a} von 2)`,
   pairs:a=>`Vergleiche mindestens 2 Wortpaare (${a} von 2)`,
@@ -851,6 +856,26 @@ ui:{
   all:(n,l)=>`Probier alle ${l} Anfragen bis zum [ENDE] aus (${n} von ${l})`, cheese:w=>`Würfle einmal das unwahrscheinliche ${w}`,
   verify:'Prüfe die Buch-Empfehlung der KI nach', cases:(n,l)=>`Entscheide im Ampel-Spiel alle Situationen (${n} von ${l})`,
   quiz:(n,l)=>`Beantworte alle Quizfragen (${n} von ${l})`},
+ goals:['Hier lernst du, wie Turi aus vielen Texten lernt.','Hier lernst du, warum Turi Wörter in Schnipsel schneidet.','Hier lernst du, warum aus jedem Schnipsel eine Zahl wird.','Hier lernst du, warum Turi Wörter auf eine Landkarte legt.','Hier lernst du, wie Turi herausfindet, welche Wörter zusammengehören.','Hier lernst du, warum die Wörter drumherum so wichtig sind und was Turi vergisst.','Hier lernst du, wie Turi das nächste Wort rät.','Hier lernst du, wie Turi eine ganze Antwort Wort für Wort schreibt.','Hier lernst du, wie Turi mit Hilfsmitteln weniger Fehler macht.','Hier lernst du, wie du KI klug und sicher benutzt.'],
+ mythTitle:'Was glaubst du?', mythP:'Bevor es losgeht: Stimmt das, oder stimmt das nicht? Am Ende fragt Turi dich noch einmal. Dann siehst du, was du dazugelernt hast.',
+ mythPostTitle:'Was glaubst du jetzt?', mythPostP:'Das sind die Sätze vom Anfang. Was sagst du jetzt?',
+ mythBefore:o=>`Am Anfang hast du gesagt: ${o}.`, mythNone:'Am Anfang hast du hier nichts gesagt.',
+ mythResult:(pre,post,k)=>pre<0?`Jetzt ${post} von ${k} richtig!`:`Am Anfang ${pre} von ${k} richtig, jetzt ${post} von ${k}.`+(post>pre?' Du hast dazugelernt!':''),
+ myth:[['Turi weiß alles, weil er im Internet nachschaut.',false,'Turi rät aus dem, was er gelernt hat. Nachschauen kann er nur mit einem Suchwerkzeug.'],
+  ['Turi kann sich irren, auch wenn er ganz sicher klingt.',true,'Turi würfelt das nächste Wort. Auch eine falsche Antwort klingt dabei sicher.'],
+  ['Turi hat Gefühle und ist dein Freund.',false,'Turi klingt nett, fühlt aber nichts. Echte Freunde sind Menschen.'],
+  ['Turi zerschneidet Wörter in kleine Schnipsel.',true,'Mit diesen Schnipseln rechnet Turi.']],
+ recallTitle:'Weißt du noch?',
+ recall:[null,null,
+  {q:'Wie lernt Turi?',opts:['Er liest ganz viele Texte','Jemand erklärt ihm jedes Wort','Er schaut sich Videos an'],a:0,why:'Turi liest riesige Mengen Text. Daraus lernt er, welche Wörter oft zusammen vorkommen.'},
+  {q:'Was macht Turi mit einem langen Wort wie „Hausaufgaben“?',opts:['Er lässt es einfach weg','Er schneidet es in Schnipsel','Er schreibt es kürzer'],a:1,why:'Lange Wörter schneidet Turi in Stücke, zum Beispiel „Haus“, „auf“ und „gaben“. Mit diesen Schnipseln rechnet er.'},
+  {q:'Was bekommt jeder Schnipsel, bevor Turi damit rechnet?',opts:['Eine Farbe','Einen Namen','Eine Nummer'],a:2,why:'Ein Computer kann nur mit Zahlen rechnen. Darum bekommt jeder Schnipsel eine Nummer.'},
+  {q:'Wo liegen „Hund“ und „Katze“ auf Turis Landkarte?',opts:['Nah beieinander','Ganz weit auseinander','Gar nicht auf der Karte'],a:0,why:'Wörter, die etwas Ähnliches bedeuten, liegen auf der Landkarte nah beieinander.'},
+  {q:'Auf welche Tokens darf ein Token schauen?',opts:['Nur auf die Tokens rechts davon','Nur auf die Tokens links davon','Auf alle, auch auf die, die noch kommen'],a:1,why:'Ein Token schaut nur auf das, was schon da ist. Die Wörter danach gibt es ja noch nicht.'},
+  {q:'Was passiert, wenn Turis Notizzettel voll ist?',opts:['Turi bekommt einfach mehr Platz','Turi hört auf zu antworten','Das Älteste wird weggewischt'],a:2,why:'Ist der Notizzettel voll, wird das Älteste weggewischt. Das hat Turi dann vergessen.'},
+  {q:'Kann beim Raten auch mal ein komisches Wort herauskommen?',opts:['Ja, auch seltene Wörter haben eine kleine Chance','Nein, Turi nimmt immer das beste Wort','Nur wenn Turi kaputt ist'],a:0,why:'Turi würfelt. Auch ein Wort mit nur 1 % Chance kommt manchmal dran.'},
+  {q:'Wie schreibt Turi eine lange Antwort?',opts:['Die ganze Antwort auf einmal','Wort für Wort, immer das nächste','Er schreibt sie aus einem Buch ab'],a:1,why:'Turi rät ein Wort, hängt es an und rät das nächste, bis die Antwort fertig ist.'},
+  null],
  tAllDone:'Alle Aufgaben erledigt!', tYour:'Deine Aufgaben auf dieser Station', tCount:(o,n)=>`${o} von ${n} erledigt`,
  tSpread:m=>`${m?'Die Aufgaben sind über die ganze Station verteilt, auch weiter unten.':'Die Aufgabe findest du auf dieser Station.'} Achte auf die Schilder <b>🎯 Aufgabe 1</b>${m?', <b>🎯 Aufgabe 2</b> …':''} oder tippe auf eine Aufgabe, dann springst du hin.`,
  tJump:'Hinspringen', tBadge:k=>`Aufgabe ${k}`, tBadgeDone:k=>`Aufgabe ${k} geschafft`,
@@ -1178,7 +1203,7 @@ ui:{
  lkThinkSteps:["📝 At the start, Lena has 3 apples.", "📝 Twice as many on top: 3 × 2 = 6. Together: 3 + 6 = 9.", "📝 She eats 2: 9 − 2 = 7.", "Answer: Lena now has <b>7 apples</b>."],
  lkThinkNote:"Every step that is written down lands in the context window. For the next step, attention can look back at it, like at a sticky note. Modern AIs often think like this before they answer.",
  lkFact:"<b>Good to know:</b> Some AIs even use tools to do several steps in a row on their own, for example searching, comparing and writing a table. They are called <b>AI agents</b>. But even with tools an AI can make mistakes, for example by finding a bad source. Checking is still important!",
- t:{chk:'Decide for every sentence: believe it or check it?',pic:'Let a picture appear from noise',search:"Let the AI look up the opening hours",calc:"Let the AI use the calculator",think:"Let the AI think step by step",read:(r,n)=>`Read all ${n} sentences in the learning pile (${r} of ${n})`, fine:'Pick the better answer in the polishing step',
+ t:{myth:(n,l)=>`Answer Turi’s questions from the start again (${n} of ${l})`,chk:'Decide for every sentence: believe it or check it?',pic:'Let a picture appear from noise',search:"Let the AI look up the opening hours",calc:"Let the AI use the calculator",think:"Let the AI think step by step",read:(r,n)=>`Read all ${n} sentences in the learning pile (${r} of ${n})`, fine:'Pick the better answer in the polishing step',
   cut:'Cut your request into snippets with the scissors',sandbox:'Type your own sentence in the snippet workshop', flip:(a,n)=>`Flip all snippets (${a} of ${n})`,
   map:a=>`Tap at least 3 words on the map (${a} of 3)`, regions:a=>`Look at profiles from 2 different areas of the map (${a} of 2)`,
   pairs:a=>`Compare at least 2 word pairs (${a} of 2)`,
@@ -1189,6 +1214,26 @@ ui:{
   all:(n,l)=>`Try all ${l} requests to the [END] (${n} of ${l})`, cheese:w=>`Roll the unlikely ${w} once`,
   verify:'Check the AI’s book recommendation', cases:(n,l)=>`Decide all situations in the traffic-light game (${n} of ${l})`,
   quiz:(n,l)=>`Answer all quiz questions (${n} of ${l})`},
+ goals:['Here you learn how Turi learns from lots of texts.','Here you learn why Turi cuts words into snippets.','Here you learn why every snippet becomes a number.','Here you learn why Turi puts words on a map.','Here you learn how Turi finds out which words belong together.','Here you learn why the words around a word matter so much and what Turi forgets.','Here you learn how Turi guesses the next word.','Here you learn how Turi writes a whole answer word by word.','Here you learn how Turi makes fewer mistakes with helpers.','Here you learn how to use AI smartly and safely.'],
+ mythTitle:'What do you think?', mythP:'Before we start: is it true or false? At the end Turi asks you again. Then you see what you have learned.',
+ mythPostTitle:'What do you think now?', mythPostP:'These are the sentences from the beginning. What do you say now?',
+ mythBefore:o=>`At the start you said: ${o}.`, mythNone:'At the start you did not answer this one.',
+ mythResult:(pre,post,k)=>pre<0?`Now ${post} of ${k} right!`:`At the start ${pre} of ${k} right, now ${post} of ${k}.`+(post>pre?' You have learned something!':''),
+ myth:[['Turi knows everything because Turi looks it up on the internet.',false,'Turi guesses from what Turi has learned. Looking things up only works with a search tool.'],
+  ['Turi can be wrong, even when Turi sounds very sure.',true,'Turi rolls the dice for the next word. A wrong answer sounds just as sure.'],
+  ['Turi has feelings and is your friend.',false,'Turi sounds nice but feels nothing. Real friends are people.'],
+  ['Turi cuts words into small snippets.',true,'Turi calculates with these snippets.']],
+ recallTitle:'Do you remember?',
+ recall:[null,null,
+  {q:'How does Turi learn?',opts:['By reading lots and lots of texts','Someone explains every word','By watching videos'],a:0,why:'Turi reads huge amounts of text and learns which words often appear together.'},
+  {q:'What does Turi do with a long word like “homework”?',opts:['Leaves it out','Cuts it into snippets','Writes it shorter'],a:1,why:'Turi cuts long words into pieces, for example “home” and “work”. Turi calculates with these snippets.'},
+  {q:'What does every snippet get before Turi calculates with it?',opts:['A colour','A name','A number'],a:2,why:'A computer can only calculate with numbers. That is why every snippet gets a number.'},
+  {q:'Where are “dog” and “cat” on Turi’s map?',opts:['Close together','Very far apart','Not on the map at all'],a:0,why:'Words with similar meanings are close together on the map.'},
+  {q:'Which tokens may a token look at?',opts:['Only the tokens to its right','Only the tokens to its left','All of them, even the ones still to come'],a:1,why:'A token only looks at what is already there. The words after it do not exist yet.'},
+  {q:'What happens when Turi’s sticky note is full?',opts:['Turi simply gets more space','Turi stops answering','The oldest part is wiped away'],a:2,why:'When the sticky note is full, the oldest part is wiped away. Turi has then forgotten it.'},
+  {q:'Can a strange word come out when Turi guesses?',opts:['Yes, even rare words have a small chance','No, Turi always takes the best word','Only when Turi is broken'],a:0,why:'Turi rolls the dice. Even a word with only a 1 % chance comes up sometimes.'},
+  {q:'How does Turi write a long answer?',opts:['The whole answer at once','Word by word, always the next one','By copying it from a book'],a:1,why:'Turi guesses a word, adds it and guesses the next one, until the answer is finished.'},
+  null],
  tAllDone:'All tasks done!', tYour:'Your tasks at this station', tCount:(o,n)=>`${o} of ${n} done`,
  tSpread:m=>`${m?'The tasks are spread across the whole station, further down too.':'You will find the task at this station.'} Look for the signs <b>🎯 Task 1</b>${m?', <b>🎯 Task 2</b> …':''} or tap a task to jump there.`,
  tJump:'Jump there', tBadge:k=>`Task ${k}`, tBadgeDone:k=>`Task ${k} done`,
@@ -1515,7 +1560,7 @@ ui:{
  lkThinkSteps:["📝 Au début, Lena a 3 pommes.", "📝 Elle en reçoit deux fois plus : 3 × 2 = 6. Ensemble : 3 + 6 = 9.", "📝 Elle en mange 2 : 9 − 2 = 7.", "Réponse : Lena a maintenant <b>7 pommes</b>."],
  lkThinkNote:"Chaque étape écrite va dans la fenêtre de contexte. Pour l’étape suivante, l’attention peut la relire, comme un pense-bête. Les IA modernes réfléchissent souvent ainsi avant de répondre.",
  lkFact:"<b>Bon à savoir :</b> certaines IA font même plusieurs étapes à la suite toutes seules avec des outils, par exemple chercher, comparer et écrire un tableau. On les appelle des <b>agents IA</b>. Mais même avec des outils, une IA peut se tromper, par exemple en trouvant une mauvaise source. Vérifier reste important !",
- t:{chk:'Décide pour chaque phrase : croire ou vérifier ?',pic:'Fais apparaître une image à partir du bruit',search:"Laisse l’IA chercher les horaires",calc:"Laisse l’IA calculer avec la calculatrice",think:"Laisse l’IA réfléchir étape par étape",read:(r,n)=>`Lis les ${n} phrases de la pile d’entraînement (${r} sur ${n})`, fine:'Choisis la meilleure réponse dans la finition',
+ t:{myth:(n,l)=>`Réponds encore une fois aux questions de Turi du début (${n} sur ${l})`,chk:'Décide pour chaque phrase : croire ou vérifier ?',pic:'Fais apparaître une image à partir du bruit',search:"Laisse l’IA chercher les horaires",calc:"Laisse l’IA calculer avec la calculatrice",think:"Laisse l’IA réfléchir étape par étape",read:(r,n)=>`Lis les ${n} phrases de la pile d’entraînement (${r} sur ${n})`, fine:'Choisis la meilleure réponse dans la finition',
   cut:'Découpe ta demande en morceaux avec les ciseaux',sandbox:'Tape ta propre phrase dans l’atelier des morceaux', flip:(a,n)=>`Retourne tous les morceaux (${a} sur ${n})`,
   map:a=>`Touche au moins 3 mots sur la carte (${a} sur 3)`, regions:a=>`Regarde les cartes d’identité de 2 zones différentes de la carte (${a} sur 2)`,
   pairs:a=>`Compare au moins 2 paires de mots (${a} sur 2)`,
@@ -1526,6 +1571,26 @@ ui:{
   all:(n,l)=>`Essaie les ${l} demandes jusqu’à [FIN] (${n} sur ${l})`, cheese:w=>`Tire une fois le très improbable ${w}`,
   verify:'Vérifie le livre conseillé par l’IA', cases:(n,l)=>`Décide toutes les situations du jeu du feu tricolore (${n} sur ${l})`,
   quiz:(n,l)=>`Réponds à toutes les questions du quiz (${n} sur ${l})`},
+ goals:['Ici, tu apprends comment Turi apprend avec plein de textes.','Ici, tu apprends pourquoi Turi coupe les mots en morceaux.','Ici, tu apprends pourquoi chaque morceau devient un nombre.','Ici, tu apprends pourquoi Turi place les mots sur une carte.','Ici, tu apprends comment Turi trouve quels mots vont ensemble.','Ici, tu apprends pourquoi les mots autour sont si importants et ce que Turi oublie.','Ici, tu apprends comment Turi devine le mot suivant.','Ici, tu apprends comment Turi écrit une réponse entière mot à mot.','Ici, tu apprends comment Turi fait moins d’erreurs avec des outils.','Ici, tu apprends à utiliser l’IA de façon maligne et sûre.'],
+ mythTitle:'Qu’en penses-tu ?', mythP:'Avant de commencer : c’est vrai ou c’est faux ? À la fin, Turi te reposera les questions. Tu verras alors ce que tu as appris.',
+ mythPostTitle:'Qu’en penses-tu maintenant ?', mythPostP:'Ce sont les phrases du début. Qu’en dis-tu maintenant ?',
+ mythBefore:o=>`Au début, tu as dit : ${o}.`, mythNone:'Au début, tu n’as pas répondu ici.',
+ mythResult:(pre,post,k)=>pre<0?`Maintenant ${post} sur ${k} justes !`:`Au début ${pre} sur ${k} justes, maintenant ${post} sur ${k}.`+(post>pre?' Tu as appris des choses !':''),
+ myth:[['Turi sait tout parce qu’il regarde sur Internet.',false,'Turi devine à partir de ce qu’il a appris. Il ne peut chercher qu’avec un outil de recherche.'],
+  ['Turi peut se tromper, même quand il a l’air très sûr.',true,'Turi tire le mot suivant au sort. Une mauvaise réponse a l’air tout aussi sûre.'],
+  ['Turi a des sentiments et il est ton ami.',false,'Turi a l’air gentil, mais il ne ressent rien. Les vrais amis sont des humains.'],
+  ['Turi coupe les mots en petits morceaux.',true,'Turi calcule avec ces morceaux.']],
+ recallTitle:'Tu te souviens ?',
+ recall:[null,null,
+  {q:'Comment Turi apprend-il ?',opts:['Il lit énormément de textes','Quelqu’un lui explique chaque mot','Il regarde des vidéos'],a:0,why:'Turi lit d’énormes quantités de texte. Il apprend ainsi quels mots vont souvent ensemble.'},
+  {q:'Que fait Turi avec un long mot comme « anniversaire » ?',opts:['Il le laisse de côté','Il le coupe en morceaux','Il l’écrit plus court'],a:1,why:'Turi coupe les longs mots en morceaux, par exemple « anni » et « versaire ». Il calcule avec ces morceaux.'},
+  {q:'Que reçoit chaque morceau avant que Turi calcule avec ?',opts:['Une couleur','Un nom','Un numéro'],a:2,why:'Un ordinateur ne sait calculer qu’avec des nombres. C’est pour ça que chaque morceau reçoit un numéro.'},
+  {q:'Où sont « chien » et « chat » sur la carte de Turi ?',opts:['Près l’un de l’autre','Très loin l’un de l’autre','Pas du tout sur la carte'],a:0,why:'Les mots de sens proche sont près les uns des autres sur la carte.'},
+  {q:'Vers quels jetons un jeton a-t-il le droit de regarder ?',opts:['Seulement vers les jetons à sa droite','Seulement vers les jetons à sa gauche','Vers tous, même ceux qui viennent après'],a:1,why:'Un jeton regarde seulement ce qui est déjà là. Les mots d’après n’existent pas encore.'},
+  {q:'Que se passe-t-il quand le pense-bête de Turi est plein ?',opts:['Turi reçoit simplement plus de place','Turi arrête de répondre','Le plus ancien est effacé'],a:2,why:'Quand le pense-bête est plein, le plus ancien est effacé. Turi l’a alors oublié.'},
+  {q:'Un mot bizarre peut-il sortir quand Turi devine ?',opts:['Oui, même les mots rares ont une petite chance','Non, Turi prend toujours le meilleur mot','Seulement si Turi est en panne'],a:0,why:'Turi tire au sort. Même un mot avec seulement 1 % de chance sort parfois.'},
+  {q:'Comment Turi écrit-il une longue réponse ?',opts:['Toute la réponse d’un coup','Mot à mot, toujours le suivant','Il la recopie dans un livre'],a:1,why:'Turi devine un mot, l’ajoute et devine le suivant, jusqu’à ce que la réponse soit finie.'},
+  null],
  tAllDone:'Toutes les missions sont faites !', tYour:'Tes missions à cette étape', tCount:(o,n)=>`${o} sur ${n} faites`,
  tSpread:m=>`${m?'Les missions sont réparties dans toute l’étape, aussi plus bas.':'Tu trouveras la mission à cette étape.'} Cherche les panneaux <b>🎯 Mission 1</b>${m?', <b>🎯 Mission 2</b> …':''} ou touche une mission pour y aller directement.`,
  tJump:'Y aller', tBadge:k=>`Mission ${k}`, tBadgeDone:k=>`Mission ${k} faite`,
@@ -1852,7 +1917,7 @@ ui:{
  lkThinkSteps:["📝 All’inizio Lena ha 3 mele.", "📝 Ne riceve il doppio: 3 × 2 = 6. Insieme: 3 + 6 = 9.", "📝 Ne mangia 2: 9 − 2 = 7.", "Risposta: Lena adesso ha <b>7 mele</b>."],
  lkThinkNote:"Ogni passaggio scritto finisce nella finestra di contesto. Per il passaggio successivo l’attenzione può guardarlo di nuovo, come un foglietto di appunti. Le IA moderne spesso ragionano così prima di rispondere.",
  lkFact:"<b>Buono a sapersi:</b> alcune IA con gli strumenti fanno perfino più passaggi di fila da sole, per esempio cercare, confrontare e scrivere una tabella. Si chiamano <b>agenti IA</b>. Ma anche con gli strumenti un’IA può sbagliare, per esempio trovando una fonte sbagliata. Controllare resta importante!",
- t:{chk:'Decidi per ogni frase: credere o controllare?',pic:'Fai nascere un’immagine dal rumore',search:"Fai cercare all’IA gli orari",calc:"Fai calcolare l’IA con la calcolatrice",think:"Fai ragionare l’IA passo dopo passo",read:(r,n)=>`Leggi tutte le ${n} frasi della pila di studio (${r} di ${n})`, fine:'Scegli la risposta migliore nella rifinitura',
+ t:{myth:(n,l)=>`Rispondi di nuovo alle domande di Turi dell’inizio (${n} su ${l})`,chk:'Decidi per ogni frase: credere o controllare?',pic:'Fai nascere un’immagine dal rumore',search:"Fai cercare all’IA gli orari",calc:"Fai calcolare l’IA con la calcolatrice",think:"Fai ragionare l’IA passo dopo passo",read:(r,n)=>`Leggi tutte le ${n} frasi della pila di studio (${r} di ${n})`, fine:'Scegli la risposta migliore nella rifinitura',
   cut:'Taglia la tua richiesta a pezzetti con le forbici',sandbox:'Scrivi una tua frase nel laboratorio dei pezzetti', flip:(a,n)=>`Gira tutti i pezzetti (${a} di ${n})`,
   map:a=>`Tocca almeno 3 parole sulla mappa (${a} di 3)`, regions:a=>`Guarda le carte d’identità di 2 zone diverse della mappa (${a} di 2)`,
   pairs:a=>`Confronta almeno 2 coppie di parole (${a} di 2)`,
@@ -1863,6 +1928,26 @@ ui:{
   all:(n,l)=>`Prova tutte e ${l} le richieste fino a [FINE] (${n} di ${l})`, cheese:w=>`Tira una volta l’improbabile ${w}`,
   verify:'Controlla il libro consigliato dall’IA', cases:(n,l)=>`Decidi tutte le situazioni del gioco del semaforo (${n} di ${l})`,
   quiz:(n,l)=>`Rispondi a tutte le domande del quiz (${n} di ${l})`},
+ goals:['Qui impari come Turi impara da tantissimi testi.','Qui impari perché Turi taglia le parole in pezzetti.','Qui impari perché ogni pezzetto diventa un numero.','Qui impari perché Turi mette le parole su una mappa.','Qui impari come Turi scopre quali parole vanno insieme.','Qui impari perché le parole intorno sono così importanti e che cosa dimentica Turi.','Qui impari come Turi indovina la parola successiva.','Qui impari come Turi scrive una risposta intera parola per parola.','Qui impari come Turi fa meno errori con degli strumenti.','Qui impari a usare l’IA in modo furbo e sicuro.'],
+ mythTitle:'Che cosa pensi?', mythP:'Prima di cominciare: è vero o è falso? Alla fine Turi te lo chiede di nuovo. Così vedi che cosa hai imparato.',
+ mythPostTitle:'Che cosa pensi adesso?', mythPostP:'Queste sono le frasi dell’inizio. Che cosa dici adesso?',
+ mythBefore:o=>`All’inizio hai detto: ${o}.`, mythNone:'All’inizio qui non hai risposto.',
+ mythResult:(pre,post,k)=>pre<0?`Adesso ${post} su ${k} giuste!`:`All’inizio ${pre} su ${k} giuste, adesso ${post} su ${k}.`+(post>pre?' Hai imparato qualcosa!':''),
+ myth:[['Turi sa tutto perché guarda su Internet.',false,'Turi indovina da ciò che ha imparato. Può cercare solo con uno strumento di ricerca.'],
+  ['Turi può sbagliare, anche quando sembra sicurissimo.',true,'Turi estrae a sorte la parola successiva. Anche una risposta sbagliata sembra sicura.'],
+  ['Turi ha dei sentimenti ed è tuo amico.',false,'Turi sembra gentile, ma non prova niente. Gli amici veri sono persone.'],
+  ['Turi taglia le parole in piccoli pezzetti.',true,'Turi calcola con questi pezzetti.']],
+ recallTitle:'Ti ricordi?',
+ recall:[null,null,
+  {q:'Come impara Turi?',opts:['Legge tantissimi testi','Qualcuno gli spiega ogni parola','Guarda dei video'],a:0,why:'Turi legge enormi quantità di testo. Così impara quali parole compaiono spesso insieme.'},
+  {q:'Che cosa fa Turi con una parola lunga come «compleanno»?',opts:['La lascia fuori','La taglia in pezzetti','La scrive più corta'],a:1,why:'Turi taglia le parole lunghe in pezzi, per esempio «comple» e «anno». Calcola con questi pezzetti.'},
+  {q:'Che cosa riceve ogni pezzetto prima che Turi ci calcoli?',opts:['Un colore','Un nome','Un numero'],a:2,why:'Un computer sa calcolare solo con i numeri. Per questo ogni pezzetto riceve un numero.'},
+  {q:'Dove sono «cane» e «gatto» sulla mappa di Turi?',opts:['Vicini','Lontanissimi','Non sono sulla mappa'],a:0,why:'Le parole con significato simile stanno vicine sulla mappa.'},
+  {q:'Verso quali token può guardare un token?',opts:['Solo verso i token alla sua destra','Solo verso i token alla sua sinistra','Verso tutti, anche quelli che devono ancora arrivare'],a:1,why:'Un token guarda solo ciò che c’è già. Le parole dopo non esistono ancora.'},
+  {q:'Che cosa succede quando il foglietto di Turi è pieno?',opts:['Turi riceve semplicemente più spazio','Turi smette di rispondere','La parte più vecchia viene cancellata'],a:2,why:'Quando il foglietto è pieno, la parte più vecchia viene cancellata. Allora Turi l’ha dimenticata.'},
+  {q:'Quando Turi indovina, può uscire anche una parola strana?',opts:['Sì, anche le parole rare hanno una piccola possibilità','No, Turi prende sempre la parola migliore','Solo se Turi è rotto'],a:0,why:'Turi tira a sorte. Anche una parola con solo l’1 % di possibilità esce ogni tanto.'},
+  {q:'Come scrive Turi una risposta lunga?',opts:['Tutta la risposta in una volta','Parola per parola, sempre la successiva','La copia da un libro'],a:1,why:'Turi indovina una parola, la aggiunge e indovina la successiva, finché la risposta è finita.'},
+  null],
  tAllDone:'Tutti i compiti fatti!', tYour:'I tuoi compiti in questa tappa', tCount:(o,n)=>`${o} di ${n} fatti`,
  tSpread:m=>`${m?'I compiti sono sparsi in tutta la tappa, anche più in basso.':'Il compito lo trovi in questa tappa.'} Cerca i cartelli <b>🎯 Compito 1</b>${m?', <b>🎯 Compito 2</b> …':''} oppure tocca un compito per saltarci.`,
  tJump:'Vai lì', tBadge:k=>`Compito ${k}`, tBadgeDone:k=>`Compito ${k} fatto`,
@@ -2190,7 +2275,7 @@ ui:{
  lkThinkSteps:["📝 Al principio, Lena tiene 3 manzanas.", "📝 Le dan el doble: 3 × 2 = 6. En total: 3 + 6 = 9.", "📝 Se come 2: 9 − 2 = 7.", "Respuesta: Lena tiene ahora <b>7 manzanas</b>."],
  lkThinkNote:"Cada paso escrito va a la ventana de contexto. En el paso siguiente, la atención puede volver a mirarlo, como una nota adhesiva. Las IA modernas a menudo piensan así antes de responder.",
  lkFact:"<b>Bueno saberlo:</b> algunas IA incluso hacen solas varios pasos seguidos con herramientas, por ejemplo buscar, comparar y escribir una tabla. Se llaman <b>agentes de IA</b>. Pero también con herramientas una IA puede equivocarse, por ejemplo si encuentra una mala fuente. ¡Comprobar sigue siendo importante!",
- t:{chk:'Decide en cada frase: ¿creer o comprobar?',pic:'Haz que aparezca una imagen a partir del ruido',search:"Deja que la IA busque el horario",calc:"Deja que la IA use la calculadora",think:"Deja que la IA piense paso a paso",read:(r,n)=>`Lee las ${n} frases del montón de estudio (${r} de ${n})`, fine:'Elige la mejor respuesta en el pulido',
+ t:{myth:(n,l)=>`Responde otra vez a las preguntas de Turi del principio (${n} de ${l})`,chk:'Decide en cada frase: ¿creer o comprobar?',pic:'Haz que aparezca una imagen a partir del ruido',search:"Deja que la IA busque el horario",calc:"Deja que la IA use la calculadora",think:"Deja que la IA piense paso a paso",read:(r,n)=>`Lee las ${n} frases del montón de estudio (${r} de ${n})`, fine:'Elige la mejor respuesta en el pulido',
   cut:'Corta tu petición en trocitos con las tijeras',sandbox:'Escribe una frase tuya en el taller de trocitos', flip:(a,n)=>`Da la vuelta a todos los trocitos (${a} de ${n})`,
   map:a=>`Toca al menos 3 palabras del mapa (${a} de 3)`, regions:a=>`Mira fichas de 2 zonas distintas del mapa (${a} de 2)`,
   pairs:a=>`Compara al menos 2 parejas de palabras (${a} de 2)`,
@@ -2201,6 +2286,26 @@ ui:{
   all:(n,l)=>`Prueba las ${l} peticiones hasta [FIN] (${n} de ${l})`, cheese:w=>`Saca una vez el improbable ${w}`,
   verify:'Comprueba el libro que recomienda la IA', cases:(n,l)=>`Decide todas las situaciones del juego del semáforo (${n} de ${l})`,
   quiz:(n,l)=>`Responde a todas las preguntas del quiz (${n} de ${l})`},
+ goals:['Aquí aprendes cómo Turi aprende con muchísimos textos.','Aquí aprendes por qué Turi corta las palabras en trocitos.','Aquí aprendes por qué cada trocito se convierte en un número.','Aquí aprendes por qué Turi pone las palabras en un mapa.','Aquí aprendes cómo Turi descubre qué palabras van juntas.','Aquí aprendes por qué las palabras de alrededor importan tanto y qué olvida Turi.','Aquí aprendes cómo Turi adivina la siguiente palabra.','Aquí aprendes cómo Turi escribe una respuesta entera palabra a palabra.','Aquí aprendes cómo Turi se equivoca menos con herramientas.','Aquí aprendes a usar la IA con cabeza y con seguridad.'],
+ mythTitle:'¿Tú qué crees?', mythP:'Antes de empezar: ¿es verdad o es falso? Al final, Turi te lo vuelve a preguntar. Así ves lo que has aprendido.',
+ mythPostTitle:'¿Y ahora qué crees?', mythPostP:'Estas son las frases del principio. ¿Qué dices ahora?',
+ mythBefore:o=>`Al principio dijiste: ${o}.`, mythNone:'Al principio aquí no respondiste.',
+ mythResult:(pre,post,k)=>pre<0?`¡Ahora ${post} de ${k} correctas!`:`Al principio ${pre} de ${k} correctas, ahora ${post} de ${k}.`+(post>pre?' ¡Has aprendido algo!':''),
+ myth:[['Turi lo sabe todo porque lo busca en internet.',false,'Turi adivina a partir de lo que ha aprendido. Solo puede buscar con una herramienta de búsqueda.'],
+  ['Turi puede equivocarse, aunque suene muy seguro.',true,'Turi sortea la siguiente palabra. Una respuesta equivocada suena igual de segura.'],
+  ['Turi tiene sentimientos y es tu amigo.',false,'Turi suena simpático, pero no siente nada. Los amigos de verdad son personas.'],
+  ['Turi corta las palabras en trocitos pequeños.',true,'Turi calcula con esos trocitos.']],
+ recallTitle:'¿Te acuerdas?',
+ recall:[null,null,
+  {q:'¿Cómo aprende Turi?',opts:['Leyendo muchísimos textos','Alguien le explica cada palabra','Viendo vídeos'],a:0,why:'Turi lee cantidades enormes de texto. Así aprende qué palabras aparecen juntas a menudo.'},
+  {q:'¿Qué hace Turi con una palabra larga como «cumpleaños»?',opts:['La deja fuera','La corta en trocitos','La escribe más corta'],a:1,why:'Turi corta las palabras largas en trozos, por ejemplo «cumple» y «años». Calcula con esos trocitos.'},
+  {q:'¿Qué recibe cada trocito antes de que Turi calcule con él?',opts:['Un color','Un nombre','Un número'],a:2,why:'Un ordenador solo sabe calcular con números. Por eso cada trocito recibe un número.'},
+  {q:'¿Dónde están «perro» y «gato» en el mapa de Turi?',opts:['Cerca el uno del otro','Muy lejos el uno del otro','No están en el mapa'],a:0,why:'Las palabras de significado parecido están cerca en el mapa.'},
+  {q:'¿A qué tokens puede mirar un token?',opts:['Solo a los tokens de su derecha','Solo a los tokens de su izquierda','A todos, también a los que aún no han llegado'],a:1,why:'Un token solo mira lo que ya está. Las palabras de después todavía no existen.'},
+  {q:'¿Qué pasa cuando la nota adhesiva de Turi está llena?',opts:['Turi recibe más espacio sin más','Turi deja de responder','Se borra lo más antiguo'],a:2,why:'Cuando la nota está llena, se borra lo más antiguo. Entonces Turi lo ha olvidado.'},
+  {q:'¿Puede salir una palabra rara cuando Turi adivina?',opts:['Sí, también las palabras raras tienen una pequeña oportunidad','No, Turi siempre elige la mejor palabra','Solo si Turi está roto'],a:0,why:'Turi sortea. Incluso una palabra con solo un 1 % de probabilidad sale a veces.'},
+  {q:'¿Cómo escribe Turi una respuesta larga?',opts:['Toda la respuesta de golpe','Palabra a palabra, siempre la siguiente','La copia de un libro'],a:1,why:'Turi adivina una palabra, la añade y adivina la siguiente, hasta que la respuesta está terminada.'},
+  null],
  tAllDone:'¡Todas las tareas hechas!', tYour:'Tus tareas en esta etapa', tCount:(o,n)=>`${o} de ${n} hechas`,
  tSpread:m=>`${m?'Las tareas están repartidas por toda la etapa, también más abajo.':'La tarea está en esta etapa.'} Busca los carteles <b>🎯 Tarea 1</b>${m?', <b>🎯 Tarea 2</b> …':''} o toca una tarea para saltar hasta ella.`,
  tJump:'Ir allí', tBadge:k=>`Tarea ${k}`, tBadgeDone:k=>`Tarea ${k} hecha`,
@@ -2528,7 +2633,7 @@ ui:{
  lkThinkSteps:["📝 In het begin heeft Lena 3 appels.", "📝 Twee keer zoveel erbij: 3 × 2 = 6. Samen: 3 + 6 = 9.", "📝 Ze eet er 2 op: 9 − 2 = 7.", "Antwoord: Lena heeft nu <b>7 appels</b>."],
  lkThinkNote:"Elke opgeschreven stap komt in het contextvenster. Bij de volgende stap kan de aandacht ernaar terugkijken, zoals naar een briefje. Moderne AI’s denken zo vaak eerst na voordat ze antwoorden.",
  lkFact:"<b>Goed om te weten:</b> sommige AI’s doen met gereedschap zelfs meerdere stappen achter elkaar helemaal zelf, bijvoorbeeld zoeken, vergelijken en een tabel maken. Die heten <b>AI-agenten</b>. Maar ook met gereedschap kan een AI fouten maken, bijvoorbeeld door een slechte bron te vinden. Controleren blijft belangrijk!",
- t:{chk:'Beslis bij elke zin: geloven of nakijken?',pic:'Laat een plaatje uit ruis ontstaan',search:"Laat de AI de openingstijden opzoeken",calc:"Laat de AI rekenen met de rekenmachine",think:"Laat de AI stap voor stap nadenken",read:(r,n)=>`Lees alle ${n} zinnen op de leerstapel (${r} van ${n})`, fine:'Kies bij het bijschaven het betere antwoord',
+ t:{myth:(n,l)=>`Beantwoord de vragen van Turi van het begin nog een keer (${n} van ${l})`,chk:'Beslis bij elke zin: geloven of nakijken?',pic:'Laat een plaatje uit ruis ontstaan',search:"Laat de AI de openingstijden opzoeken",calc:"Laat de AI rekenen met de rekenmachine",think:"Laat de AI stap voor stap nadenken",read:(r,n)=>`Lees alle ${n} zinnen op de leerstapel (${r} van ${n})`, fine:'Kies bij het bijschaven het betere antwoord',
   cut:'Knip je vraag met de schaar in stukjes',sandbox:'Typ een eigen zin in de stukjeswerkplaats', flip:(a,n)=>`Draai alle stukjes om (${a} van ${n})`,
   map:a=>`Tik op minstens 3 woorden op de kaart (${a} van 3)`, regions:a=>`Bekijk paspoorten uit 2 verschillende gebieden van de kaart (${a} van 2)`,
   pairs:a=>`Vergelijk minstens 2 woordparen (${a} van 2)`,
@@ -2539,6 +2644,26 @@ ui:{
   all:(n,l)=>`Probeer alle ${l} vragen tot [EINDE] (${n} van ${l})`, cheese:w=>`Gooi één keer het onwaarschijnlijke ${w}`,
   verify:'Controleer de boektip van de AI', cases:(n,l)=>`Beslis alle situaties in het stoplichtspel (${n} van ${l})`,
   quiz:(n,l)=>`Beantwoord alle quizvragen (${n} van ${l})`},
+ goals:['Hier leer je hoe Turi van heel veel teksten leert.','Hier leer je waarom Turi woorden in stukjes knipt.','Hier leer je waarom elk stukje een getal wordt.','Hier leer je waarom Turi woorden op een kaart legt.','Hier leer je hoe Turi ontdekt welke woorden bij elkaar horen.','Hier leer je waarom de woorden eromheen zo belangrijk zijn en wat Turi vergeet.','Hier leer je hoe Turi het volgende woord raadt.','Hier leer je hoe Turi een heel antwoord woord voor woord schrijft.','Hier leer je hoe Turi met hulpmiddelen minder fouten maakt.','Hier leer je hoe je AI slim en veilig gebruikt.'],
+ mythTitle:'Wat denk jij?', mythP:'Voordat we beginnen: klopt het of klopt het niet? Aan het eind vraagt Turi het je nog een keer. Dan zie je wat je hebt geleerd.',
+ mythPostTitle:'Wat denk je nu?', mythPostP:'Dit zijn de zinnen van het begin. Wat zeg je nu?',
+ mythBefore:o=>`Aan het begin zei je: ${o}.`, mythNone:'Aan het begin heb je hier niets gezegd.',
+ mythResult:(pre,post,k)=>pre<0?`Nu ${post} van ${k} goed!`:`Aan het begin ${pre} van ${k} goed, nu ${post} van ${k}.`+(post>pre?' Je hebt iets geleerd!':''),
+ myth:[['Turi weet alles, omdat Turi op internet kijkt.',false,'Turi raadt uit wat Turi heeft geleerd. Opzoeken kan alleen met een zoekfunctie.'],
+  ['Turi kan zich vergissen, ook als Turi heel zeker klinkt.',true,'Turi loot het volgende woord. Een fout antwoord klinkt net zo zeker.'],
+  ['Turi heeft gevoelens en is je vriend.',false,'Turi klinkt aardig, maar voelt niets. Echte vrienden zijn mensen.'],
+  ['Turi knipt woorden in kleine stukjes.',true,'Met die stukjes rekent Turi.']],
+ recallTitle:'Weet je het nog?',
+ recall:[null,null,
+  {q:'Hoe leert Turi?',opts:['Door heel veel teksten te lezen','Iemand legt elk woord uit','Door video’s te kijken'],a:0,why:'Turi leest enorme hoeveelheden tekst. Zo leert Turi welke woorden vaak samen voorkomen.'},
+  {q:'Wat doet Turi met een lang woord als „lievelingseten”?',opts:['Turi laat het weg','Turi knipt het in stukjes','Turi schrijft het korter'],a:1,why:'Turi knipt lange woorden in stukken, bijvoorbeeld „lievelings” en „eten”. Met die stukjes rekent Turi.'},
+  {q:'Wat krijgt elk stukje voordat Turi ermee rekent?',opts:['Een kleur','Een naam','Een nummer'],a:2,why:'Een computer kan alleen met getallen rekenen. Daarom krijgt elk stukje een nummer.'},
+  {q:'Waar liggen „hond” en „kat” op de kaart van Turi?',opts:['Dicht bij elkaar','Heel ver uit elkaar','Helemaal niet op de kaart'],a:0,why:'Woorden met een vergelijkbare betekenis liggen dicht bij elkaar op de kaart.'},
+  {q:'Naar welke tokens mag een token kijken?',opts:['Alleen naar de tokens rechts ervan','Alleen naar de tokens links ervan','Naar alle, ook naar die nog moeten komen'],a:1,why:'Een token kijkt alleen naar wat er al is. De woorden erna bestaan nog niet.'},
+  {q:'Wat gebeurt er als het briefje van Turi vol is?',opts:['Turi krijgt gewoon meer ruimte','Turi stopt met antwoorden','Het oudste stuk wordt uitgeveegd'],a:2,why:'Is het briefje vol, dan wordt het oudste stuk uitgeveegd. Dat is Turi dan vergeten.'},
+  {q:'Kan er bij het raden ook een raar woord uitkomen?',opts:['Ja, ook zeldzame woorden hebben een kleine kans','Nee, Turi neemt altijd het beste woord','Alleen als Turi kapot is'],a:0,why:'Turi loot. Zelfs een woord met maar 1 % kans komt soms aan de beurt.'},
+  {q:'Hoe schrijft Turi een lang antwoord?',opts:['Het hele antwoord in één keer','Woord voor woord, steeds het volgende','Turi schrijft het over uit een boek'],a:1,why:'Turi raadt een woord, plakt het erachter en raadt het volgende, tot het antwoord af is.'},
+  null],
  tAllDone:'Alle opdrachten klaar!', tYour:'Jouw opdrachten bij dit station', tCount:(o,n)=>`${o} van ${n} klaar`,
  tSpread:m=>`${m?'De opdrachten staan verspreid over het hele station, ook verderop.':'De opdracht vind je bij dit station.'} Let op de bordjes <b>🎯 Opdracht 1</b>${m?', <b>🎯 Opdracht 2</b> …':''} of tik op een opdracht om erheen te springen.`,
  tJump:'Ga erheen', tBadge:k=>`Opdracht ${k}`, tBadgeDone:k=>`Opdracht ${k} klaar`,
@@ -2679,7 +2804,7 @@ function render(){
   const r=STATIONS[S.st].render();
   const ttl=S.st===STATIONS.length-1?r.title:`${u.station} ${S.st+1}: ${r.title}`;
   stopRead();
-  $('#say').innerHTML=`<h2>${ttl}</h2><p>${r.say}</p>${canRead?`<button class="btn readbtn" id="readBtn" aria-pressed="false">🔊 ${u.read}</button>`:''}`;
+  $('#say').innerHTML=`<h2>${ttl}</h2>${u.goals[S.st]?`<div class="goal">${u.goals[S.st]}</div>`:''}<p>${r.say}</p>${canRead?`<button class="btn readbtn" id="readBtn" aria-pressed="false">🔊 ${u.read}</button>`:''}`;
   if(canRead)$('#readBtn').onclick=()=>{const b=$('#readBtn');if(reading){stopRead();return}
     /* nur Stimmen verwenden, die auf dem Gerät installiert sind: Online-Stimmen würden den Text ins Internet schicken */
     const v=speechSynthesis.getVoices().find(x=>x.localService&&x.lang.toLowerCase().startsWith(LC));
@@ -2687,8 +2812,9 @@ function render(){
     const t=new SpeechSynthesisUtterance($('#say h2').textContent+'. '+$('#say p').textContent);t.voice=v;t.lang=v.lang;t.rate=.95;
     t.onend=t.onerror=()=>{reading=false;if(b.isConnected){b.textContent='🔊 '+u.read;b.setAttribute('aria-pressed','false')}};
     reading=true;b.textContent='⏹ '+u.readStop;b.setAttribute('aria-pressed','true');speechSynthesis.speak(t)};
-  $('#content').innerHTML=r.html;
+  $('#content').innerHTML=(S.st===0?mythHtml('pre'):u.recall[S.st]?recallHtml():'')+r.html;
   r.bind&&r.bind();
+  if(S.st===0)bindMyth('pre');else bindRecall();
   $('#prev').disabled=S.st===0;
   $('#next').hidden=S.st===STATIONS.length-1;
   $('#pos').textContent=u.pos(S.st+1,STATIONS.length);
@@ -3368,6 +3494,7 @@ function stSafe(){
 function stEnd(){
   return {title:u.endTitle,say:u.endSay,
    html:`<ol class="recap">${u.recap.map(r=>`<li><b>${r[0]}</b><br>${r[1]}</li>`).join('')}</ol>
+    ${mythHtml('post')}
     <div class="panel"><div class="panel-title">${u.quizTitle}</div><div class="quiz" id="quiz"></div><div class="score" id="score"></div></div>
     <div class="fact">${u.endFact}</div>
     <div class="row"><button class="btn" id="again">${u.again}</button></div>`,
@@ -3381,9 +3508,31 @@ function stEnd(){
        $('#score').textContent=n===QUIZ.length?u.score(ok,QUIZ.length):'';
      };
      $('#again').onclick=()=>{setPreset(nextPreset());go(0)};
-     draw();
+     draw();bindMyth('post');
    }};
 }
+
+/* ---------- Was glaubst du? (vorher und nachher) und Weißt du noch? ---------- */
+S.myth={pre:{},post:{}};S.rc={};
+function mythHtml(kind){const post=kind==='post';
+  return `<div class="panel myth" id="myth${post?'Post':'Pre'}"><div class="panel-title">${post?u.mythPostTitle:u.mythTitle}</div><p class="small">${post?u.mythPostP:u.mythP}</p>
+    <div class="quiz">${u.myth.map((m,i)=>`<div class="q"><div>${esc(m[0])}</div><div class="row"><button class="preset" data-my="${i}" data-a="1" aria-pressed="false">${u.yes}</button><button class="preset" data-my="${i}" data-a="0" aria-pressed="false">${u.no}</button></div>${post?`<div class="fb" id="myF${i}" hidden></div>`:''}</div>`).join('')}</div>
+    ${post?'<div class="score" id="myScore"></div>':''}</div>`}
+function bindMyth(kind){const post=kind==='post',A=S.myth[kind],box=$(post?'#mythPost':'#mythPre');if(!box)return;
+  const upd=()=>{box.querySelectorAll('[data-my]').forEach(b=>b.setAttribute('aria-pressed',String(A[b.dataset.my]===(b.dataset.a==='1'))));if(!post)return;
+    u.myth.forEach((m,i)=>{const f=$('#myF'+i);if(A[i]===undefined){f.hidden=true;return}const hit=A[i]===m[1],pre=S.myth.pre[i];
+      f.hidden=false;f.className='fb '+(hit?'ok':'no');f.textContent=(hit?u.qRight:u.qWrong)+' '+m[2]+' '+(pre===undefined?u.mythNone:u.mythBefore(pre?u.yes:u.no))});
+    const n=u.myth.length,k=Object.keys(A).length,ok=u.myth.filter((m,i)=>A[i]===m[1]).length,pk=Object.keys(S.myth.pre).length,pok=u.myth.filter((m,i)=>S.myth.pre[i]===m[1]).length;
+    $('#myScore').textContent=k===n?u.mythResult(pk?pok:-1,ok,n):''};
+  box.querySelectorAll('[data-my]').forEach(b=>b.onclick=()=>{A[b.dataset.my]=b.dataset.a==='1';upd()});upd()}
+function recallHtml(){const r=u.recall[S.st];
+  return `<div class="panel recall" id="recall"><div class="panel-title">💭 ${u.recallTitle}</div><div>${esc(r.q)}</div>
+    <div class="row">${r.opts.map((o,k)=>`<button class="preset" data-rc="${k}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="fb" id="rcFb" hidden></div></div>`}
+function bindRecall(){const r=u.recall[S.st],box=$('#recall');if(!r||!box)return;
+  const show=k=>{box.querySelectorAll('[data-rc]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rc===k)));const f=$('#rcFb'),hit=k===r.a;
+    f.hidden=false;f.className='fb '+(hit?'ok':'no');f.textContent=(hit?u.qRight:u.qWrong)+' '+r.why};
+  box.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{S.rc[S.st]=+b.dataset.rc;show(S.rc[S.st])});
+  if(S.rc[S.st]!==undefined)show(S.rc[S.st])}
 
 /* ---------- Aufgaben je Station & Hinweis ---------- */
 S.done={cut:false,sandbox:false,map:new Set(),regions:new Set(),att:new Set(),bank:new Set([1]),feel:new Set([0]),forgot:false,qs:new Set([0]),pairs:new Set([0]),rolled:false,temp:false};
@@ -3410,7 +3559,7 @@ const TASKS=[
       [S.safe.checked,u.t.verify,'#verify'],
       [Object.keys(S.safe.chk).length>=u.chkItems.length,u.t.chk,'#chk'],
       [n>=CASES.length,u.t.cases(n,CASES.length),'#cases']]},
- ()=>{const n=Object.keys(S.quiz).length;return [[n>=QUIZ.length,u.t.quiz(n,QUIZ.length),'#quiz']]}];
+ ()=>{const n=Object.keys(S.quiz).length,m=Object.keys(S.myth.post).length;return [[m>=u.myth.length,u.t.myth(m,u.myth.length),'#mythPost'],[n>=QUIZ.length,u.t.quiz(n,QUIZ.length),'#quiz']]}];
 const missing=i=>TASKS[i]().filter(t=>!t[0]).map(t=>t[1]);
 function renderPresetsLater(){renderPresets();const g=$('#genPresets');if(g){g.innerHTML=PRESETS.map(presetBtn).join('');bindGenPresets()}}
 function stepCls(i){if(i===S.st||!S.visited.has(i))return '';return missing(i).length?'todo':'done'}

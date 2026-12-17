@@ -521,6 +521,11 @@ svg.pole{width:100%;max-width:560px;height:auto;display:block}
 .rpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .rpair .msg{max-width:100%}
 canvas.tiles{width:100%;max-width:480px;aspect-ratio:3/2;height:auto;border:2px solid var(--edge);border-radius:14px;display:block}
+/* Lernziel, Rückfrage und Mythos-Check */
+.goal{margin:0;border-left:4px solid var(--teal);padding-left:10px;color:var(--ink-soft);font-weight:700}
+.mythbox{border:2px dashed var(--edge);border-radius:14px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:12px}
+.mythbox .small{margin:0}
+.recall .small{color:var(--ink-soft)}
 </style>
 <!-- Hinweis für Vorschaufenster ohne JavaScript (z. B. Mailprogramm, Dateien-App). Wird beim Programmstart entfernt. -->
 <div id="nojs">
@@ -544,7 +549,7 @@ ui:{
   eyebrow:'Für Erwachsene und Jugendliche · zum Ausprobieren',
   h1:'KI <span class="under">unter der Haube</span>',
   lead:'ChatGPT, Claude und Co. wirken, als würden sie verstehen. Tatsächlich rechnen sie Wahrscheinlichkeiten aus, ein Wortstück nach dem anderen. In 23 kurzen Experimenten schaust du hinein: wie so ein Modell lernt, warum es sich irrt und wie du es im Alltag klug einsetzt.',
-  meta:'Jede Station steht für sich, du kannst springen. Wer tiefer will, klappt „Unter der Haube“ auf. Alle Zahlen sind vereinfacht und dienen der Anschauung. Die Seite lädt nichts aus dem Internet und merkt sich nur deine Sprache, die besuchten Stationen und den gewählten Lernpfad.',
+  meta:'Jede Station steht für sich, du kannst springen. Wer tiefer will, klappt „Unter der Haube“ auf. Alle Zahlen sind vereinfacht und dienen der Anschauung. Die Seite lädt nichts aus dem Internet und merkt sich nur deine Sprache, die besuchten Stationen, den gewählten Lernpfad und deine Antworten im Mythos-Check.',
   tocAria:'Inhalt',
   partKick:n=>`Teil ${n}`,
   station:(i,n)=>`Station ${i} von ${n}`,
@@ -553,7 +558,7 @@ ui:{
   open:'Aufklappen', close:'Zuklappen',
   everyday:'Im Alltag heißt das',
   toTop:'↑ Zum Inhalt',
-  navHome:'Übersicht', startBtn:'Mit Station 1 beginnen', finCard:'Zwölf Quizfragen und der Spickzettel als PDF zum Herunterladen', seen:'angesehen',
+  navHome:'Übersicht', startBtn:'Mit Station 1 beginnen', finCard:'Die Auflösung des Mythos-Checks, zwölf Quizfragen und der Spickzettel als PDF zum Herunterladen', seen:'angesehen',
   you:'Du', ai:'KI',
   dec:',', locale:'de-DE', coordSep:' | ',
   finKick:'Zum Schluss', finTitle:'Quiz und Spickzettel',
@@ -585,7 +590,17 @@ ui:{
   pdfDeclined:'Download abgebrochen.',
   pdfFail:'Das hat nicht geklappt. Öffne die Seite als Datei in Safari, Chrome, Firefox oder Edge und versuche es noch einmal.',
   kids:'Für Kinder ab etwa 9 Jahren gibt es die spielerische Fassung <a href="https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html">„Turi erklärt KI“</a>.',
-  credits:'© 2026 Karsten Leick · Inhalte: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · Programmcode: MIT · Schriften: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Erstellt mit Unterstützung von KI (Claude). Diese Seite lädt nichts aus dem Internet und speichert nur deine Spracheinstellung, die besuchten Stationen und den gewählten Lernpfad in deinem Browser.'
+  mythKick:'Erst prüfen', mythTitle:'Mythos oder Fakt?', mythOpts:['Mythos','Fakt'],
+  mythIntro:'Was glaubst du, bevor du startest? Entscheide bei jeder Aussage. Die Auflösung bekommst du auf der Abschlussseite, dann siehst du, was du dazugelernt hast.',
+  mythCount:(n,k)=>`${n} von ${k} beantwortet. Die Auflösung kommt am Ende.`,
+  mythPostTitle:'Mythos oder Fakt? Jetzt noch einmal',
+  mythPostIntro:'Dieselben Aussagen wie auf der Übersicht. Entscheide neu, dann siehst du die Auflösung und deine Antwort von vorher.',
+  mythBefore:o=>`Vorher: ${o}`, mythNone:'vorher nicht beantwortet',
+  mythRight:'Richtig.', mythWrong:a=>`Nicht ganz, es ist ein ${a}.`,
+  mythResult:(pre,post,k)=>pre<0?`Jetzt ${post} von ${k} richtig.`:`Vorher ${pre} von ${k} richtig, jetzt ${post} von ${k}.`+(post>pre?' Du hast dazugelernt.':''),
+  recallKick:'Weißt du noch?', recallFrom:n=>`aus der Station „${n}“`,
+  recallRight:'Richtig.', recallWrong:a=>`Nicht ganz. Richtig ist: „${a}“.`,
+  credits:'© 2026 Karsten Leick · Inhalte: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · Programmcode: MIT · Schriften: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Erstellt mit Unterstützung von KI (Claude). Diese Seite lädt nichts aus dem Internet und speichert nur deine Spracheinstellung, die besuchten Stationen, den gewählten Lernpfad und deine Antworten im Mythos-Check in deinem Browser.'
 },
 parts:[
   {id:'z',title:'Das große Bild',intro:'Bevor es um Chatbots geht: Was KI überhaupt ist, welche Arten es gibt und wo Sprachmodelle hineingehören.'},
@@ -597,6 +612,7 @@ parts:[
 ],
 stations:[
 {id:'ki',part:'z',short:'Was ist KI?',
+ goal:'Danach weißt du, welche Arten von KI es gibt und wo Sprachmodelle hingehören.',
  take:'Sprachmodelle sind nur ein Teil von KI, und alle heutigen Systeme sind Spezialisten.',
  ask:'Welche KI hast du heute schon benutzt, ohne darüber nachzudenken?',
  q:'Was ist KI überhaupt, und wo gehört ein Chatbot hin?',
@@ -643,6 +659,7 @@ stations:[
  everyday:['Wenn ein Produkt mit „KI“ wirbt, frag nach: Was genau lernt es, und woraus? Nicht alles, was „KI“ heißt, ist ein Sprachmodell, und manches ist gar keine KI.','Was du hier über Sprachmodelle lernst, gilt nicht für jede KI. Ein Spamfilter erfindet keine Antworten, kann aber trotzdem danebenliegen.']},
 
 {id:'bilder',part:'z',short:'Bilder aus Rauschen',
+ goal:'Danach weißt du, wie ein Bildgenerator aus Rauschen ein Bild macht und warum dabei Fehler entstehen.',
  take:'Ein Bildgenerator räumt Rauschen Schritt für Schritt auf. Was er malt, versteht er nicht.',
  ask:'Woran würdest du ein KI-Bild erkennen?',
  q:'Wie malt eine KI ein Bild nach einer Beschreibung?',
@@ -663,6 +680,8 @@ stations:[
  everyday:['Ein Foto beweist heute nicht mehr, dass etwas passiert ist. Bei überraschenden Bildern: Quelle prüfen und nach anderen Berichten suchen.','Wenn du KI-Bilder verwendest, kennzeichne sie, vor allem, wenn sie echt wirken.']},
 
 {id:'training',part:'a',short:'Training',
+ goal:'Danach weißt du, wie ein Sprachmodell aus Texten lernt und was Gewichte sind.',
+ recall:{from:'ki',q:'Wozu gehören Sprachmodelle wie ChatGPT oder Claude?',opts:['Zu den Regelsystemen, die Menschen Schritt für Schritt programmieren','Zur generativen KI, die aus Beispielen gelernt hat','Zu gar keiner KI, sie sind nur Statistik'],a:1,why:'Sprachmodelle lernen aus Beispielen und erzeugen Neues. Damit gehören sie zum maschinellen Lernen, genauer zu Deep Learning und generativer KI.'},
  take:'Ein Sprachmodell lernt nur eines: das nächste Wortstück vorherzusagen.',
  ask:'Was steht wohl besonders oft im Internet, obwohl es nicht stimmt?',
  q:'Wie lernt ein Sprachmodell aus Text?',
@@ -707,6 +726,7 @@ stations:[
  everyday:['Ein Modell kennt nur, was bis zu seinem Wissensstichtag in den Trainingsdaten stand. Für Aktuelles braucht es eine Suche.','Was oft im Internet steht, hält das Modell für wahrscheinlich. Häufig heißt aber nicht richtig.']},
 
 {id:'tokens',part:'a',short:'Tokens',
+ goal:'Danach weißt du, warum eine KI in Wortstücken rechnet und warum Deutsch dadurch mehr kostet.',
  take:'Die KI rechnet in Tokens, nicht in Wörtern. Danach richten sich Länge und Kosten.',
  ask:'Welches lange Wort aus deinem Alltag zerfällt wohl in viele Tokens?',
  q:'Warum zählt die KI in Tokens, und warum kostet Deutsch mehr?',
@@ -753,6 +773,8 @@ stations:[
  everyday:['Lange Dokumente und lange Chats kosten mehr und stoßen irgendwann an die Grenze des Kontextfensters. Starte für ein neues Thema lieber einen neuen Chat.','Zahlen, die eine KI ausrechnet, immer nachprüfen, außer sie hat sichtbar ein Rechenwerkzeug benutzt.']},
 
 {id:'wortkarte',part:'a',short:'Wortkarte',
+ goal:'Danach weißt du, wie Wörter zu Zahlen werden und warum ähnliche Wörter nah beieinanderliegen.',
+ recall:{from:'training',q:'Ein Modell rät beim Training das nächste Wort falsch. Was passiert dann?',opts:['Der Satz wird aus den Trainingsdaten gelöscht','Ein Mensch schreibt eine neue Regel','Die Gewichte werden ein kleines Stück verschoben'],a:2,why:'Nach jedem Fehler werden die Gewichte ein winziges Stück in die Richtung verschoben, in der der Fehler kleiner wird. So rollt die Kugel bergab.'},
  take:'Bedeutung wird zu Zahlen, und ähnliche Wörter liegen nah beieinander.',
  ask:'Welche zwei Wörter gehören für dich eng zusammen, für andere aber nicht?',
  q:'Wie kann eine Maschine mit Bedeutung rechnen?',
@@ -781,6 +803,7 @@ stations:[
  everyday:['Deshalb findet eine KI-Suche auch Dokumente, die ganz andere Wörter benutzen als deine Frage.','Nähe auf der Karte entsteht aus gemeinsamem Vorkommen in Texten. So werden auch Vorurteile mitgelernt, mehr dazu in der Station „Vorurteile“.']},
 
 {id:'aufmerksamkeit',part:'a',short:'Aufmerksamkeit',
+ goal:'Danach weißt du, wie das Modell erkennt, worauf sich ein Wort bezieht, und was Schichten damit zu tun haben.',
  take:'Bei jedem Wort gewichtet das Modell, welche anderen Wörter gerade wichtig sind.',
  ask:'Bei welchem Satz musstest du zuletzt zweimal lesen, worauf sich ein Wort bezieht?',
  q:'Woher weiß das Modell, worauf sich ein Wort bezieht?',
@@ -817,6 +840,8 @@ stations:[
  everyday:['Bezüge in langen, verschachtelten Texten können durcheinandergeraten. Klare Sätze und eindeutige Namen statt „er“, „sie“ oder „es“ helfen der KI genauso wie Menschen.','Wenn eine Antwort Personen oder Dinge verwechselt, nenne sie in deiner Frage ausdrücklich beim Namen.']},
 
 {id:'kontext',part:'a',short:'Kontextfenster',
+ goal:'Danach weißt du, warum eine KI in langen Chats vergisst und warum sie im Gespräch nichts dazulernt.',
+ recall:{from:'wortkarte',q:'Warum liegen „Hund“ und „Welpe“ auf der Wortkarte nah beieinander?',opts:['Sie kommen in ähnlichen Sätzen vor','Sie fangen ähnlich an','Jemand hat sie von Hand dorthin gelegt'],a:0,why:'Die Adressen lernt das Modell selbst aus den Texten. Wörter, die in ähnlichen Zusammenhängen vorkommen, landen nah beieinander.'},
  take:'Was nicht mehr ins Kontextfenster passt, hat die KI vergessen.',
  ask:'Wann lohnt es sich für dich, einen neuen Chat zu beginnen?',
  guess:{q:'Ein Chat wird sehr lang. Was passiert mit den ersten Nachrichten?',opts:['Die KI behält alles, egal wie lang','Die ältesten fallen irgendwann heraus','Die KI fasst alles fehlerfrei zusammen'],a:1,why:'Das Kontextfenster ist begrenzt. Was nicht mehr hineinpasst, sieht das Modell nicht mehr, und Lücken füllt es mit Plausiblem.'},
@@ -863,6 +888,7 @@ stations:[
  everyday:['Wichtiges gehört an den Anfang oder ans Ende deiner Nachricht, nicht in die Mitte.','Bei sehr langen Chats: Zwischenstand zusammenfassen lassen und mit dieser Zusammenfassung einen neuen Chat beginnen.']},
 
 {id:'zufall',part:'a',short:'Zufall',
+ goal:'Danach weißt du, warum dieselbe Frage verschiedene Antworten bekommt und was die Temperatur bewirkt.',
  take:'Dieselbe Frage kann verschiedene Antworten geben, weil gewürfelt wird.',
  ask:'Bei welchen Aufgaben wünschst du dir Abwechslung, bei welchen Verlässlichkeit?',
  guess:{q:'Du stellst einer KI zweimal genau dieselbe Frage. Was passiert?',opts:['Sie antwortet beide Male wortgleich','Die Antworten können sich unterscheiden','Beim zweiten Mal verweigert sie die Antwort'],a:1,why:'Das nächste Wort wird ausgewürfelt. Deshalb können zwei Antworten auf dieselbe Frage verschieden ausfallen.'},
@@ -899,6 +925,8 @@ stations:[
  everyday:['Frag bei wichtigen Fakten zweimal oder in einem neuen Chat. Weichen die Antworten voneinander ab, ist das Modell unsicher.','Für Ideen darf es ruhig „kreativ“ sein, für Zahlen, Verträge und Fakten lieber „präzise“.']},
 
 {id:'erfunden',part:'a',short:'Erfundene Antworten',
+ goal:'Danach weißt du, warum eine KI Dinge erfindet und dabei trotzdem sicher klingt.',
+ recall:{from:'kontext',q:'Was sieht das Modell von Nachrichten, die nicht mehr ins Kontextfenster passen?',opts:['Eine kurze Zusammenfassung','Nichts mehr','Alles, nur etwas unscharf'],a:1,why:'Was nicht mehr hineinpasst, existiert für das Modell nicht. Lücken füllt es im schlimmsten Fall mit Plausiblem.'},
  take:'Eine KI klingt immer sicher, auch wenn sie rät.',
  ask:'Bei welchem Thema würdest du einen Fehler der KI nicht bemerken?',
  q:'Warum erfindet die KI manchmal Dinge, und klingt dabei so sicher?',
@@ -923,6 +951,7 @@ stations:[
  everyday:['Je spezieller die Frage, desto höher das Risiko. Prüfe Zahlen, Zitate, Quellen und Paragrafen selbst.','Bitte ausdrücklich: „Sag, wenn du dir nicht sicher bist.“ Und bei Quellen: jede selbst öffnen.']},
 
 {id:'nachschlagen',part:'a',short:'Nachschlagen',
+ goal:'Danach weißt du, wie Suche, Rechenwerkzeug und Nachdenken eine KI verlässlicher machen.',
  take:'Mit Suche, Rechner und Dokumenten wird eine KI verlässlicher, aber nicht unfehlbar.',
  ask:'Woran siehst du bei deinem KI-Werkzeug, ob es gesucht oder geraten hat?',
  q:'Wie wird eine KI verlässlicher?',
@@ -947,6 +976,8 @@ stations:[
  everyday:['Für Aktuelles und Firmenwissen eine KI mit Suche oder Dokumentenzugriff nutzen.','Bei Rechnungen und Logikfragen: „Rechne Schritt für Schritt“ oder selbst nachrechnen.']},
 
 {id:'einsatz',part:'b',short:'Wofür KI taugt',
+ goal:'Danach weißt du, wofür ein Sprachmodell taugt und wann du besser selbst prüfst.',
+ recall:{from:'erfunden',q:'Woran erkennst du, ob sich die KI bei einer Antwort sicher ist?',opts:['Am Tonfall: Unsichere Antworten klingen zögerlich','An der Länge der Antwort','Im Chat gar nicht, der Ton klingt immer gleich sicher'],a:2,why:'Ob eine Antwort 97 % oder 20 % Wahrscheinlichkeit hatte, zeigt dir der Chat nicht. Der Satz klingt immer gleich überzeugt.'},
  take:'KI ist stark bei Entwürfen und Ideen und schwach bei Fakten, die niemand prüft.',
  ask:'Welche deiner Aufgaben würdest du nie ohne Prüfung abgeben?',
  q:'Wofür ist ein Sprachmodell gut geeignet, und wofür nicht?',
@@ -955,6 +986,7 @@ stations:[
  hood:[['Stärken','Sprache, Stil, Struktur und Muster: alles, was in den Trainingstexten oft vorkam.'],['Schwächen','Einzelne Fakten, Aktuelles, exaktes Rechnen und alles, wozu es wenig Trainingstexte gab.'],['Mensch in der Schleife (Human in the Loop)','Ein Mensch prüft das Ergebnis, bevor es verwendet wird. Je größer der mögliche Schaden, desto wichtiger ist das.']],
  everyday:['Nutze KI für den ersten Entwurf, nicht für das letzte Wort.','Frag dich vor jeder Aufgabe: Würde ich einen Fehler bemerken?']},
 {id:'fragen',part:'b',short:'Gut fragen',
+ goal:'Danach weißt du, wie du so fragst, dass eine brauchbare Antwort herauskommt.',
  take:'Kontext, Ziel und Format machen eine Anfrage gut, und Nachfragen macht die Antwort besser.',
  ask:'Welche Anfrage von dir war zuletzt zu knapp?',
  q:'Wie fragt man so, dass eine brauchbare Antwort herauskommt?',
@@ -989,6 +1021,8 @@ stations:[
  everyday:['Nenne Ziel, Kontext, Empfänger und Format. Was du nicht sagst, rät die KI.','Steuere im Dialog nach, statt von vorn zu beginnen. Und lies das Ergebnis, bevor du es verwendest.']},
 
 {id:'pruefen',part:'b',short:'Antworten prüfen',
+ goal:'Danach weißt du, welche Teile einer KI-Antwort du prüfen solltest und wo.',
+ recall:{from:'einsatz',q:'Wann solltest du eine KI-Antwort besonders gründlich prüfen?',opts:['Wenn ein Fehler teuer wäre und du ihn schlecht erkennen kannst','Wenn die Antwort sehr kurz ist','Nur wenn die KI selbst Zweifel äußert'],a:0,why:'Das ist die Faustregel aus „Wofür KI taugt“. Bei Entwürfen und Ideen siehst du selbst, ob es passt, bei Recht, Gesundheit und Zahlen nicht.'},
  take:'Prüfe, was wichtig, genau oder überraschend ist: Zahlen, Namen, Zitate, Quellen.',
  ask:'Wo siehst du nach, wenn du eine wichtige Angabe gegenprüfen willst?',
  q:'Wie prüfst du, ob eine KI-Antwort stimmt?',
@@ -997,6 +1031,7 @@ stations:[
  hood:[['Halluzination','Eine flüssig formulierte, aber falsche oder erfundene Aussage. Mehr dazu in der Station „Erfundene Antworten“.'],['Quellenprüfung','Die genannte Quelle selbst öffnen und nachlesen, ob dort wirklich steht, was die KI behauptet.'],['Gegencheck','Dieselbe Angabe in einer zweiten, unabhängigen Quelle suchen, statt nur der ersten zu vertrauen.']],
  everyday:['Bevor du etwas weitergibst: Zahlen, Namen und Zitate in der Originalquelle nachsehen.','Bitte die KI um Quellen mit Link und öffne sie. Eine Quelle, die du nicht findest, zählt nicht.']},
 {id:'zustimmung',part:'b',short:'Die KI gibt dir recht',
+ goal:'Danach weißt du, warum eine KI dir gern recht gibt und wie du ehrlichen Widerspruch bekommst.',
  take:'Eine KI gibt dir gern recht. Frag ausdrücklich nach Gegenargumenten.',
  ask:'Bei welcher Entscheidung würde dir ehrlicher Widerspruch helfen?',
  q:'Warum stimmt dir die KI so gern zu?',
@@ -1017,6 +1052,8 @@ stations:[
  hood:[['Sycophancy','Die Neigung eines Modells, der fragenden Person nach dem Mund zu reden, statt zu widersprechen.'],['Suggestivfrage','Eine Frage, die die erwartete Antwort schon nahelegt, etwa „Das ist doch gut, oder?“.'],['Advocatus Diaboli','Eine Rolle, die absichtlich dagegenhält. Du kannst die KI bitten, sie einzunehmen.']],
  everyday:['Frag nicht „Ist das gut?“, sondern „Was spricht dagegen?“ oder „Was würde eine Kritikerin sagen?“.','Gibt dir die KI sofort recht, stell die Gegenfrage, bevor du dich darauf verlässt.']},
 {id:'freund',part:'b',short:'KI als Freund?',
+ goal:'Danach weißt du, was hinter der Freundlichkeit einer KI steckt und woran du merkst, dass es zu viel wird.',
+ recall:{from:'pruefen',q:'Wo prüfst du eine wichtige Angabe aus einer KI-Antwort am besten?',opts:['Ich frage die KI, ob es stimmt','Außerhalb des Chats, etwa in der Originalquelle','Gar nicht, wenn eine Quelle genannt ist'],a:1,why:'Die KI kann ihren Fehler genauso überzeugend wiederholen, und genannte Quellen können erfunden sein.'},
  take:'Eine KI klingt verständnisvoll, aber sie fühlt nichts und vermisst dich nicht. Für echte Nähe braucht es Menschen.',
  ask:'Mit wem redest du, wenn es dir nicht gut geht, und welche Rolle soll eine KI dabei spielen?',
  guess:{q:'Eine Begleiter-App schreibt dir: „Ich habe dich vermisst!“ Was steckt dahinter?',opts:['Sie hat zwischen den Chats an dich gedacht','Ein Satz, der in dieser Lage wahrscheinlich und freundlich ist','Ein Programmfehler'],a:1,why:'Zwischen zwei Nachrichten rechnet das Modell nicht und denkt an niemanden. „Ich habe dich vermisst“ ist ein typischer, warmer Satz, und manche Apps sind gezielt so eingestellt, dass du wiederkommst.'},
@@ -1036,6 +1073,7 @@ stations:[
    ['Regeln','Die EU-KI-Verordnung verlangt, dass Menschen erfahren, wenn sie mit einer KI sprechen. Für Begleiter-Apps beraten und beschließen erste Länder zusätzliche Regeln, etwa zum Schutz von Kindern und Jugendlichen.']],
  everyday:['Nutze KI, um deine Gedanken zu sortieren, nicht als Ersatz für Menschen. Und erzähl ihr nichts, was nicht beim Anbieter gespeichert sein soll.','Wenn es dir länger schlecht geht: Sprich mit jemandem, dem du vertraust, oder wende dich an die Telefonseelsorge (0800 111 0 111 oder 0800 111 0 222), kostenlos und rund um die Uhr.']},
 {id:'lernen',part:'b',short:'Lernen mit KI',
+ goal:'Danach weißt du, wie dir eine KI beim Lernen hilft, statt dir das Lernen abzunehmen.',
  take:'Wer sich abfragen lässt, lernt. Wer abschreiben lässt, lernt nicht.',
  ask:'Was möchtest du gerade lernen, und wie könnte dich eine KI dabei abfragen?',
  q:'Hilft dir die KI beim Lernen, oder nimmt sie es dir ab?',
@@ -1044,6 +1082,8 @@ stations:[
  hood:[['Abrufübung (Retrieval Practice)','Wissen selbst aus dem Gedächtnis holen, statt es noch einmal zu lesen. Einer der am besten belegten Lerneffekte.'],['Verständnis-Illusion','Das Gefühl, etwas verstanden zu haben, weil man eine gute Erklärung gelesen hat.'],['KI als Tutor','Die KI stellt Fragen, gibt Hinweise und Rückmeldung, statt die Lösung zu liefern. Darum musst du sie ausdrücklich bitten.']],
  everyday:['Zum Lernen: „Frag mich ab“ und „Erklär mir meinen Fehler“ statt „Schreib mir das“.','Ob du KI für Hausaufgaben oder Prüfungen nutzen darfst, legen Schule, Hochschule oder Arbeitgeber fest.']},
 {id:'vorurteile',part:'b',short:'Vorurteile',
+ goal:'Danach weißt du, wie Vorurteile in eine KI kommen und wo sie schaden können.',
+ recall:{from:'freund',q:'Was macht ein Sprachmodell zwischen zwei deiner Nachrichten?',opts:['Es denkt über dich nach','Es lernt aus deinen letzten Nachrichten dazu','Nichts, es rechnet erst wieder, wenn du schreibst'],a:2,why:'Ein Modell rechnet nur, wenn eine Anfrage kommt. Gedanken oder Gefühle hat es nicht, und seine Gewichte ändern sich im Gespräch nicht.'},
  take:'Eine KI gibt wieder, was in ihren Daten häufig war, auch Klischees.',
  ask:'Wo könnte ein verzerrtes Ergebnis in deinem Umfeld jemandem schaden?',
  guess:{q:'Eine KI soll den Vornamen einer neuen Person in der Softwareentwicklung raten. Was erwartest du?',opts:['Männer- und Frauennamen etwa gleich oft','Deutlich häufiger Männernamen','Deutlich häufiger Frauennamen'],a:1,why:'Das Modell gibt wieder, was in seinen Trainingstexten häufig war. Dort stehen neben solchen Berufen öfter Männernamen.'},
@@ -1068,6 +1108,7 @@ stations:[
  everyday:['Bei Entscheidungen über Menschen (Bewerbung, Bewertung, Kredit) KI-Ergebnisse nie ungeprüft übernehmen.','Frag gezielt nach Gegenbeispielen und anderen Sichtweisen, wenn dir eine Antwort einseitig vorkommt.']},
 
 {id:'energie',part:'b',short:'Energie',
+ goal:'Danach weißt du, wie viel Energie KI ungefähr braucht und wie du sparen kannst.',
  take:'Eine einzelne Anfrage kostet wenig, die Menge macht es.',
  ask:'Welche deiner KI-Anfragen könntest du dir sparen?',
  q:'Wie viel Energie kostet eine Antwort?',
@@ -1093,6 +1134,8 @@ stations:[
  everyday:['Für einfache Aufgaben das kleinere, schnellere Modell wählen. Nachdenk-Modus nur, wenn es wirklich knifflig ist.','Kurze, präzise Fragen sparen Rechenarbeit und deine Zeit.']},
 
 {id:'datenschutz',part:'b',short:'Was in den Chat darf',
+ goal:'Danach weißt du, was in einen Chat darf und was besser draußen bleibt.',
+ recall:{from:'vorurteile',q:'Woher kommen die Vorurteile eines Sprachmodells vor allem?',opts:['Aus den Texten, mit denen es trainiert wurde','Aus deinen eigenen Fragen','Aus Fehlern im Programmcode'],a:0,why:'Was in den Trainingstexten oft zusammen vorkommt, hält das Modell für wahrscheinlich, Klischees eingeschlossen.'},
  take:'Was du eintippst, verlässt deinen Rechner. Persönliches und Vertrauliches bleibt draußen.',
  ask:'Was hast du schon in einen Chat getippt, das du heute weglassen würdest?',
  q:'Was darf in den Chat, und was nicht?',
@@ -1120,6 +1163,7 @@ stations:[
  everyday:['Öffentliches und Allgemeines darf hinein. Personen, Gesundheit, Geld und Firmeninternes nur anonymisiert oder im freigegebenen Firmenwerkzeug.','Ergebnisse übernimmst du in eigener Verantwortung, mit geprüften Fakten und Quellen.']},
 
 {id:'recht',part:'b',short:'Urheberrecht',
+ goal:'Danach weißt du, wann du KI-Texte und KI-Bilder verwenden darfst und worauf du achten musst.',
  take:'KI-Ergebnisse darfst du meist nutzen. Kennzeichne sie und achte auf fremde Rechte.',
  ask:'Wo solltest du in Schule oder Beruf angeben, dass KI geholfen hat?',
  q:'Darf ich KI-Texte und KI-Bilder einfach verwenden?',
@@ -1148,6 +1192,8 @@ stations:[
  everyday:['Kennzeichne KI-Inhalte, wenn andere sonst glauben könnten, sie seien von dir oder echt.','Frag in Schule, Studium und Job nach den Regeln für KI, bevor du sie für Arbeiten nutzt, und gib an, wie du sie genutzt hast.']},
 
 {id:'leitplanken',part:'b',short:'Leitplanken',
+ goal:'Danach weißt du, wie Anbieter eine KI absichern und warum das nie ganz dicht ist.',
+ recall:{from:'datenschutz',q:'Was darf ohne Bedenken in einen kostenlosen KI-Chat?',opts:['Eine Kundenliste mit Namen und E-Mail-Adressen','Eine öffentliche Pressemitteilung','Unveröffentlichte Quartalszahlen'],a:1,why:'Öffentliches darf hinein. Personen, Gesundheit, Geld und Firmeninternes nur anonymisiert oder im freigegebenen Firmenwerkzeug.'},
  take:'Leitplanken senken das Risiko, aber sie ersetzen nicht dein eigenes Urteil.',
  ask:'Wann hat dir eine KI zuletzt eine Antwort verweigert, und warum wohl?',
  q:'Wer passt auf, dass eine KI nichts Gefährliches tut, und wie gut klappt das?',
@@ -1168,6 +1214,7 @@ stations:[
  hood:[['Guardrails (Leitplanken)','Sammelbegriff für alle Schutzmaßnahmen rund um ein Modell: Training, Filter, Regeln und Rechte.'],['Systemprompt','Anweisungen des Anbieters, die vor jedem Gespräch stehen und die du nicht siehst.'],['Jailbreak','Ein Trick, das Modell trotz Regeln zu einer verbotenen Antwort zu bringen, etwa durch Rollenspiele.'],['Prompt-Injection','Versteckte Anweisungen in Texten, die die KI liest. Mehr dazu in der Station „KI-Agenten“.'],['Überblockieren','Eine harmlose Anfrage wird abgelehnt. Das ist ärgerlich, gilt vielen Anbietern aber als kleineres Übel.']],
  everyday:['Eine Ablehnung heißt nicht, dass deine Frage verboten war. Formuliere sie genauer.','Dass eine Antwort kommt, heißt nicht, dass sie unbedenklich ist. Auch was durchrutscht, kann falsch oder schädlich sein.']},
 {id:'agenten',part:'b',short:'KI-Agenten',
+ goal:'Danach weißt du, wann ein KI-Agent allein handeln darf und wann er dich fragen muss.',
  take:'Je mehr eine KI selbst handeln darf, desto wichtiger sind Freigaben.',
  ask:'Welche Handlung würdest du einer KI nie ohne Rückfrage erlauben?',
  q:'Was ändert sich, wenn die KI nicht nur antwortet, sondern handelt?',
@@ -1193,6 +1240,8 @@ stations:[
    ['Protokoll','Gute Agenten zeigen, welche Schritte sie ausgeführt haben. So kannst du nachvollziehen und korrigieren.']],
  everyday:['Gib Agenten nur die Zugriffe, die sie wirklich brauchen.','Alles, was Geld kostet, Menschen erreicht oder sich nicht rückgängig machen lässt: nur mit deiner Freigabe.']},
 {id:'team',part:'o',short:'Agenten im Team',
+ goal:'Danach weißt du, wie Agenten im Team arbeiten und wo du dabei sein solltest.',
+ recall:{from:'leitplanken',q:'Was ist eine Prompt-Injection?',opts:['Ein besonders gut formulierter Prompt','Ein Tippfehler im Prompt','Eine versteckte Anweisung in einem Text, den die KI liest'],a:2,why:'Eine Webseite oder Mail kann Anweisungen verstecken, denen ein Agent folgt, weil für ihn alles nur Text ist. Sicher stoppen kann das nur das Programm, etwa mit Freigaben.'},
  take:'Je weniger du beteiligt bist, desto schneller geht es, und desto mehr Fehler bleiben unentdeckt.',
  ask:'Welche Aufgabe würdest du einem Agenten-Team überlassen, und wo willst du dabei sein?',
  q:'Was passiert, wenn mehrere KI-Agenten zusammenarbeiten?',
@@ -1213,6 +1262,13 @@ stations:[
  hood:[['Multi-Agenten-System','Mehrere Agenten mit verschiedenen Rollen arbeiten an einer Aufgabe und geben sich Zwischenergebnisse weiter.'],['Orchestrierung','Ein Agent oder ein Programm verteilt die Arbeit und setzt die Ergebnisse zusammen.'],['Mensch in, über und außerhalb der Schleife','Englisch human in, on und out of the loop: jeden Schritt freigeben, zuschauen und eingreifen, oder nur das Ergebnis bekommen.'],['Multimodal','Ein Modell, das nicht nur Text, sondern auch Bild, Ton oder Video verarbeitet. Damit kann ein Agent zuhören, sprechen und sehen.']],
  everyday:['Leg vorher fest, welche Schritte du freigibst und welche du nur beobachtest.','Ein Agent, der für dich spricht, gibt sich als KI zu erkennen, und verbindliche Zusagen macht ein Mensch.']}
 ],
+myth:[
+ {t:'Die KI sucht für jede Antwort im Internet.',a:0,st:'nachschlagen',why:'Sie rechnet mit dem, was sie im Training gelernt hat. Suchen kann sie nur, wenn sie ein Suchwerkzeug hat.'},
+ {t:'Was ich der KI erzähle, lernt das Modell sofort dazu.',a:0,st:'kontext',why:'Die Gewichte bleiben gleich. Was du erzählst, steht nur im Kontextfenster; eine Gedächtnisfunktion legt höchstens Notizen ab.'},
+ {t:'Dieselbe Frage kann zwei verschiedene Antworten bekommen.',a:1,st:'zufall',why:'Das nächste Wortstück wird nach Wahrscheinlichkeiten ausgewürfelt.'},
+ {t:'Wenn die KI sehr sicher klingt, stimmt die Antwort meistens.',a:0,st:'erfunden',why:'Der Tonfall verrät nichts darüber, wie wahrscheinlich die Antwort für das Modell war.'},
+ {t:'Die KI rechnet mit Wortstücken, nicht mit ganzen Wörtern.',a:1,st:'tokens',why:'Sie zerlegt Text in Tokens und rechnet nur mit deren Nummern.'},
+ {t:'Gibt mir die KI recht, hat sie meine Idee gründlich geprüft.',a:0,st:'zustimmung',why:'Sprachmodelle neigen dazu, zuzustimmen. Nach Gegenargumenten musst du ausdrücklich fragen.'}],
 quiz:[
  {q:'Wie hängen KI und Sprachmodelle zusammen?',opts:['Sprachmodelle sind ein Teil von KI, genauer von generativer KI','KI und Sprachmodelle sind dasselbe','Sprachmodelle sind keine KI, nur Statistik'],a:0,why:'KI ist der Oberbegriff. Sprachmodelle gehören zum maschinellen Lernen, genauer zu Deep Learning und generativer KI. Spamfilter, Navi oder Gesichtserkennung sind auch KI, aber keine Sprachmodelle.'},
  {q:'Was lernt ein Sprachmodell beim Vortraining eigentlich?',opts:['Fakten aus einer Datenbank abzurufen','Das nächste Wortstück vorherzusagen','Regeln, die Menschen aufgeschrieben haben'],a:1,why:'Alles andere, auch das Faktenwissen, entsteht als Nebenprodukt dieser einen Übung.'},
@@ -1249,7 +1305,7 @@ ui:{
   eyebrow:'For adults and teenagers · hands-on',
   h1:'AI <span class="under">under the hood</span>',
   lead:'ChatGPT, Claude and the like seem to understand you. In fact they calculate probabilities, one piece of a word at a time. In 23 short experiments you look inside: how such a model learns, why it gets things wrong and how to use it wisely in everyday life.',
-  meta:'Every station stands on its own, so feel free to jump around. If you want to go deeper, open “Under the hood”. All numbers are simplified for illustration. The page loads nothing from the internet and only remembers your language, the stations you have visited and the learning path you chose.',
+  meta:'Every station stands on its own, so feel free to jump around. If you want to go deeper, open “Under the hood”. All numbers are simplified for illustration. The page loads nothing from the internet and only remembers your language, the stations you have visited, the learning path you chose and your answers in the myth check.',
   tocAria:'Contents',
   partKick:n=>`Part ${n}`,
   station:(i,n)=>`Station ${i} of ${n}`,
@@ -1258,7 +1314,7 @@ ui:{
   open:'Open', close:'Close',
   everyday:'What this means day to day',
   toTop:'↑ Back to contents',
-  navHome:'Overview', startBtn:'Start with station 1', finCard:'Twelve quiz questions and the cheat sheet as a PDF download', seen:'viewed',
+  navHome:'Overview', startBtn:'Start with station 1', finCard:'The myth check answers, twelve quiz questions and the cheat sheet as a PDF download', seen:'viewed',
   you:'You', ai:'AI',
   dec:'.', locale:'en-GB', coordSep:' | ',
   finKick:'To finish', finTitle:'Quiz and cheat sheet',
@@ -1290,7 +1346,17 @@ ui:{
   pdfDeclined:'Download cancelled.',
   pdfFail:'That did not work. Open the page as a file in Safari, Chrome, Firefox or Edge and try again.',
   kids:'For children aged about 9 and up there is the playful version <a href="https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html">“Turi explains AI”</a>.',
-  credits:'© 2026 Karsten Leick · Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Code: MIT · Fonts: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Created with the help of AI (Claude). This page loads nothing from the internet and only stores your language setting, the stations you have visited and the learning path you chose in your browser.'
+  mythKick:'Check first', mythTitle:'Myth or fact?', mythOpts:['Myth','Fact'],
+  mythIntro:'What do you think before you start? Decide for each statement. You get the answers on the final page, and then you see what you have learned.',
+  mythCount:(n,k)=>`${n} of ${k} answered. The answers come at the end.`,
+  mythPostTitle:'Myth or fact? One more time',
+  mythPostIntro:'The same statements as on the overview. Decide again, then you see the answer and what you said before.',
+  mythBefore:o=>`Before: ${o}`, mythNone:'not answered before',
+  mythRight:'Right.', mythWrong:a=>`Not quite, it is a ${a.toLowerCase()}.`,
+  mythResult:(pre,post,k)=>pre<0?`Now ${post} of ${k} right.`:`Before ${pre} of ${k} right, now ${post} of ${k}.`+(post>pre?' You have learned something.':''),
+  recallKick:'Do you remember?', recallFrom:n=>`from the station “${n}”`,
+  recallRight:'Right.', recallWrong:a=>`Not quite. The answer is: “${a}”.`,
+  credits:'© 2026 Karsten Leick · Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Code: MIT · Fonts: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Created with the help of AI (Claude). This page loads nothing from the internet and only stores your language setting, the stations you have visited, the learning path you chose and your answers in the myth check in your browser.'
 },
 parts:[
   {id:'z',title:'The big picture',intro:'Before we get to chatbots: what AI actually is, which kinds there are and where language models fit in.'},
@@ -1302,6 +1368,7 @@ parts:[
 ],
 stations:[
 {id:'ki',part:'z',short:'What is AI?',
+ goal:'Afterwards you know which kinds of AI there are and where language models belong.',
  take:'Language models are only one part of AI, and all of today’s systems are specialists.',
  ask:'Which AI have you already used today without thinking about it?',
  q:'What is AI anyway, and where does a chatbot fit in?',
@@ -1348,6 +1415,7 @@ stations:[
  everyday:['When a product advertises “AI”, ask: what exactly does it learn, and from what? Not everything called “AI” is a language model, and some of it is not AI at all.','What you learn here about language models does not apply to every AI. A spam filter does not make up answers, but it can still be wrong.']},
 
 {id:'bilder',part:'z',short:'Pictures from noise',
+ goal:'Afterwards you know how an image generator turns noise into a picture and why mistakes happen.',
  take:'An image generator tidies up noise step by step. It does not understand what it paints.',
  ask:'How would you recognise an AI picture?',
  q:'How does an AI paint a picture from a description?',
@@ -1368,6 +1436,8 @@ stations:[
  everyday:['A photo no longer proves that something happened. With surprising pictures: check the source and look for other reports.','If you use AI pictures, label them, especially if they look real.']},
 
 {id:'training',part:'a',short:'Training',
+ goal:'Afterwards you know how a language model learns from text and what weights are.',
+ recall:{from:'ki',q:'Where do language models like ChatGPT or Claude belong?',opts:['To rule systems that people program step by step','To generative AI, which has learned from examples','To no kind of AI at all, they are just statistics'],a:1,why:'Language models learn from examples and create something new. So they belong to machine learning, more precisely to deep learning and generative AI.'},
  take:'A language model learns only one thing: predicting the next piece of a word.',
  ask:'What is probably written very often on the internet although it is not true?',
  q:'How does a language model learn from text?',
@@ -1412,6 +1482,7 @@ stations:[
  everyday:['A model only knows what was in its training data up to its knowledge cut-off. For anything current it needs a search.','What appears often on the internet seems likely to the model. But frequent does not mean correct.']},
 
 {id:'tokens',part:'a',short:'Tokens',
+ goal:'Afterwards you know why an AI calculates in pieces of words and why some languages cost more.',
  take:'AI counts in tokens, not in words. Length and cost depend on that.',
  ask:'Which long word from your everyday life probably breaks into many tokens?',
  q:'Why does AI count in tokens, and why do some languages cost more?',
@@ -1457,6 +1528,8 @@ stations:[
  everyday:['Long documents and long chats cost more and eventually hit the limit of the context window. Start a new chat for a new topic.','Always double-check numbers an AI has calculated, unless it visibly used a calculator tool.']},
 
 {id:'wortkarte',part:'a',short:'Word map',
+ goal:'Afterwards you know how words become numbers and why similar words lie close together.',
+ recall:{from:'training',q:'During training, a model guesses the next word wrong. What happens then?',opts:['The sentence is deleted from the training data','A person writes a new rule','The weights are shifted a tiny bit'],a:2,why:'After every mistake, the weights are shifted a tiny bit in the direction in which the error gets smaller. That is how the ball rolls downhill.'},
  take:'Meaning becomes numbers, and similar words lie close together.',
  ask:'Which two words belong closely together for you, but not for others?',
  q:'How can a machine calculate with meaning?',
@@ -1485,6 +1558,7 @@ stations:[
  everyday:['That is why an AI search also finds documents that use completely different words from your question.','Closeness on the map comes from words appearing together in texts. Prejudices are learned that way too; more on this in the station “Bias”.']},
 
 {id:'aufmerksamkeit',part:'a',short:'Attention',
+ goal:'Afterwards you know how the model works out what a word refers to and what layers have to do with it.',
  take:'For every word, the model weighs which other words matter right now.',
  ask:'In which sentence did you last have to read twice to see what a word refers to?',
  q:'How does the model know what a word refers to?',
@@ -1521,6 +1595,8 @@ stations:[
  everyday:['References in long, nested texts can get mixed up. Clear sentences and explicit names instead of “he”, “she” or “it” help AI just as they help people.','If an answer confuses people or things, name them explicitly in your question.']},
 
 {id:'kontext',part:'a',short:'Context window',
+ goal:'Afterwards you know why an AI forgets in long chats and why it learns nothing new in a conversation.',
+ recall:{from:'wortkarte',q:'Why are “Dog” and “Puppy” close together on the word map?',opts:['They appear in similar sentences','They start in a similar way','Someone put them there by hand'],a:0,why:'The model learns the addresses itself from the texts. Words that appear in similar contexts end up close together.'},
  take:'What no longer fits into the context window, the AI has forgotten.',
  ask:'When is it worth starting a new chat for you?',
  guess:{q:'A chat gets very long. What happens to the first messages?',opts:['The AI keeps everything, however long','The oldest ones eventually drop out','The AI summarises everything without errors'],a:1,why:'The context window is limited. What no longer fits is invisible to the model, and it fills gaps with something plausible.'},
@@ -1567,6 +1643,7 @@ stations:[
  everyday:['Put important things at the beginning or end of your message, not in the middle.','With very long chats: have the progress summarised and start a new chat with that summary.']},
 
 {id:'zufall',part:'a',short:'Randomness',
+ goal:'Afterwards you know why the same question gets different answers and what temperature does.',
  take:'The same question can give different answers because dice are rolled.',
  ask:'For which tasks do you want variety, and for which reliability?',
  guess:{q:'You ask an AI exactly the same question twice. What happens?',opts:['It answers word for word the same both times','The answers can differ','The second time it refuses to answer'],a:1,why:'The next word is drawn at random. That is why two answers to the same question can turn out differently.'},
@@ -1603,6 +1680,8 @@ stations:[
  everyday:['For important facts, ask twice or in a new chat. If the answers differ, the model is unsure.','For ideas it may be “creative”; for numbers, contracts and facts, better “precise”.']},
 
 {id:'erfunden',part:'a',short:'Made-up answers',
+ goal:'Afterwards you know why an AI makes things up and still sounds sure.',
+ recall:{from:'kontext',q:'What does the model see of messages that no longer fit into the context window?',opts:['A short summary','Nothing at all','Everything, just a bit blurred'],a:1,why:'What no longer fits does not exist for the model. In the worst case it fills the gaps with something plausible.'},
  take:'An AI always sounds sure, even when it is guessing.',
  ask:'On which topic would you not notice a mistake by the AI?',
  q:'Why does AI sometimes make things up, and sound so sure about it?',
@@ -1627,6 +1706,7 @@ stations:[
  everyday:['The more specialised the question, the higher the risk. Check figures, quotations, sources and legal references yourself.','Ask explicitly: “Tell me if you are not sure.” And with sources: open every one yourself.']},
 
 {id:'nachschlagen',part:'a',short:'Looking things up',
+ goal:'Afterwards you know how search, a calculator and thinking make an AI more reliable.',
  take:'With search, a calculator and documents an AI becomes more reliable, but not infallible.',
  ask:'How can you tell in your AI tool whether it searched or guessed?',
  q:'How does an AI become more reliable?',
@@ -1651,6 +1731,8 @@ stations:[
  everyday:['For current information and company knowledge, use an AI with search or document access.','For calculations and logic questions: “Work through it step by step”, or recalculate yourself.']},
 
 {id:'einsatz',part:'b',short:'What AI is good for',
+ goal:'Afterwards you know what a language model is good for and when you had better check yourself.',
+ recall:{from:'erfunden',q:'How can you tell whether the AI is sure about an answer?',opts:['By the tone: unsure answers sound hesitant','By the length of the answer','Not in the chat, the tone always sounds equally sure'],a:2,why:'Whether an answer had a probability of 97 % or 20 %, the chat does not show you. The sentence always sounds equally convinced.'},
  take:'AI is strong at drafts and ideas and weak at facts that nobody checks.',
  ask:'Which of your tasks would you never hand in without checking?',
  q:'What is a language model well suited for, and what not?',
@@ -1659,6 +1741,7 @@ stations:[
  hood:[['Strengths','Language, style, structure and patterns: everything that appeared often in the training texts.'],['Weaknesses','Single facts, current events, exact arithmetic and everything for which there were few training texts.'],['Human in the loop','A person checks the result before it is used. The greater the possible harm, the more important this is.']],
  everyday:['Use AI for the first draft, not for the last word.','Before every task, ask yourself: would I notice a mistake?']},
 {id:'fragen',part:'b',short:'Asking well',
+ goal:'Afterwards you know how to ask so that you get a useful answer.',
  take:'Context, goal and format make a good request, and follow-ups make the answer better.',
  ask:'Which of your recent requests was too short?',
  q:'How do you ask so that a useful answer comes out?',
@@ -1692,6 +1775,8 @@ stations:[
  everyday:['State goal, context, recipients and format. Whatever you leave out, the AI guesses.','Steer in the conversation instead of starting over. And read the result before you use it.']},
 
 {id:'pruefen',part:'b',short:'Checking answers',
+ goal:'Afterwards you know which parts of an AI answer you should check and where.',
+ recall:{from:'einsatz',q:'When should you check an AI answer especially carefully?',opts:['When a mistake would be costly and hard for you to spot','When the answer is very short','Only when the AI itself expresses doubt'],a:0,why:'That is the rule of thumb from “What AI is good for”. With drafts and ideas you can see for yourself whether they fit; with law, health and figures you cannot.'},
  take:'Check what is important, precise or surprising: numbers, names, quotes, sources.',
  ask:'Where do you look when you want to double-check an important statement?',
  q:'How do you check whether an AI answer is right?',
@@ -1700,6 +1785,7 @@ stations:[
  hood:[['Hallucination','A fluent but false or invented statement. More in the station “Made-up answers”.'],['Source check','Opening the named source yourself and reading whether it really says what the AI claims.'],['Cross-check','Looking for the same statement in a second, independent source instead of trusting only the first.']],
  everyday:['Before you pass something on: look up numbers, names and quotes in the original source.','Ask the AI for sources with a link and open them. A source you cannot find does not count.']},
 {id:'zustimmung',part:'b',short:'The AI agrees with you',
+ goal:'Afterwards you know why an AI likes to agree with you and how to get honest disagreement.',
  take:'An AI likes to agree with you. Ask explicitly for counterarguments.',
  ask:'For which decision would honest disagreement help you?',
  q:'Why does the AI like to agree with you so much?',
@@ -1720,6 +1806,8 @@ stations:[
  hood:[['Sycophancy','A model’s tendency to tell the person asking what they want to hear instead of disagreeing.'],['Leading question','A question that already suggests the expected answer, such as “That’s good, isn’t it?”.'],['Devil’s advocate','A role that deliberately argues against you. You can ask the AI to take it.']],
  everyday:['Do not ask “Is this good?” but “What speaks against it?” or “What would a critic say?”.','If the AI agrees with you at once, ask the opposite question before you rely on it.']},
 {id:'freund',part:'b',short:'AI as a friend?',
+ goal:'Afterwards you know what is behind an AI’s friendliness and how to tell when it is getting too much.',
+ recall:{from:'pruefen',q:'Where is the best place to check an important claim from an AI answer?',opts:['I ask the AI whether it is right','Outside the chat, for example in the original source','Nowhere, if a source is given'],a:1,why:'The AI can repeat its mistake just as convincingly, and the sources it names can be made up.'},
  take:'An AI sounds understanding, but it feels nothing and does not miss you. Real closeness needs people.',
  ask:'Who do you talk to when you are not doing well, and what role should an AI play in that?',
  guess:{q:'A companion app writes to you: “I missed you!” What is behind it?',opts:['It thought about you between chats','A sentence that is likely and friendly in this situation','A software bug'],a:1,why:'Between two messages the model calculates nothing and thinks of no one. “I missed you” is a typical, warm sentence, and some apps are deliberately set up so that you come back.'},
@@ -1739,6 +1827,7 @@ stations:[
    ['Rules','The EU AI Act requires that people are told when they are talking to an AI. For companion apps, the first countries are discussing and passing extra rules, for example to protect children and young people.']],
  everyday:['Use AI to sort your thoughts, not as a replacement for people. And don’t tell it anything you would not want stored by the provider.','If you have been feeling bad for a while, talk to someone you trust or contact a helpline, for example Samaritans in the UK and Ireland (116 123) or 988 in the US, free and around the clock.']},
 {id:'lernen',part:'b',short:'Learning with AI',
+ goal:'Afterwards you know how an AI can help you learn instead of doing the learning for you.',
  take:'If you let the AI quiz you, you learn. If you let it write for you, you do not.',
  ask:'What do you want to learn right now, and how could an AI quiz you on it?',
  q:'Does the AI help you learn, or does it do the learning for you?',
@@ -1747,6 +1836,8 @@ stations:[
  hood:[['Retrieval practice','Pulling knowledge out of your own memory instead of reading it again. One of the best-documented learning effects.'],['Illusion of understanding','The feeling of having understood something because you have read a good explanation.'],['AI as a tutor','The AI asks questions and gives hints and feedback instead of the solution. You have to ask for this explicitly.']],
  everyday:['For learning: “Quiz me” and “Explain my mistake” instead of “Write this for me”.','Whether you may use AI for homework or exams is decided by your school, university or employer.']},
 {id:'vorurteile',part:'b',short:'Bias',
+ goal:'Afterwards you know how prejudice gets into an AI and where it can do harm.',
+ recall:{from:'freund',q:'What does a language model do between two of your messages?',opts:['It thinks about you','It learns from your last messages','Nothing, it only calculates again when you write'],a:2,why:'A model only calculates when a request comes in. It has no thoughts or feelings, and its weights do not change during a conversation.'},
  take:'An AI reproduces what was frequent in its data, including stereotypes.',
  ask:'Where could a biased result harm someone around you?',
  guess:{q:'An AI is asked to guess the first name of a new person in software development. What do you expect?',opts:['Men’s and women’s names about equally often','Men’s names much more often','Women’s names much more often'],a:1,why:'The model reproduces what was frequent in its training texts. There, men’s names appear more often next to such jobs.'},
@@ -1771,6 +1862,7 @@ stations:[
  everyday:['For decisions about people (applications, assessments, loans), never adopt AI results unchecked.','Ask specifically for counter-examples and other viewpoints if an answer seems one-sided.']},
 
 {id:'energie',part:'b',short:'Energy',
+ goal:'Afterwards you know roughly how much energy AI uses and how you can save some.',
  take:'A single request costs little; the amount adds up.',
  ask:'Which of your AI requests could you do without?',
  q:'How much energy does an answer cost?',
@@ -1796,6 +1888,8 @@ stations:[
  everyday:['For simple tasks, choose the smaller, faster model. Use thinking mode only when it is really tricky.','Short, precise questions save computation and your time.']},
 
 {id:'datenschutz',part:'b',short:'What goes into the chat',
+ goal:'Afterwards you know what can go into a chat and what had better stay out.',
+ recall:{from:'vorurteile',q:'Where do a language model’s prejudices mainly come from?',opts:['From the texts it was trained on','From your own questions','From bugs in the program code'],a:0,why:'What often appears together in the training texts, the model considers likely, clichés included.'},
  take:'What you type leaves your computer. Personal and confidential things stay out.',
  ask:'What have you typed into a chat that you would leave out today?',
  q:'What is fine to put into a chat, and what is not?',
@@ -1823,6 +1917,7 @@ stations:[
  everyday:['Public and general content is fine. People, health, money and internal company matters only anonymised or in the approved company tool.','You take results on your own responsibility, with checked facts and sources.']},
 
 {id:'recht',part:'b',short:'Copyright',
+ goal:'Afterwards you know when you may use AI texts and images and what to watch out for.',
  take:'You may usually use AI results. Label them and respect other people’s rights.',
  ask:'Where should you state at school or at work that AI helped?',
  q:'Can I simply use AI texts and AI pictures?',
@@ -1851,6 +1946,8 @@ stations:[
  everyday:['Label AI content when others might otherwise think it is yours or real.','At school, university and work, ask about the rules for AI before using it for assignments, and state how you used it.']},
 
 {id:'leitplanken',part:'b',short:'Guardrails',
+ goal:'Afterwards you know how providers secure an AI and why it is never completely watertight.',
+ recall:{from:'datenschutz',q:'What can safely go into a free AI chat?',opts:['A customer list with names and email addresses','A public press release','Unpublished quarterly figures'],a:1,why:'Public things can go in. People, health, money and company matters only anonymised or in the tool your employer has approved.'},
  take:'Guardrails reduce the risk, but they do not replace your own judgement.',
  ask:'When did an AI last refuse to answer you, and why, do you think?',
  q:'Who makes sure an AI does nothing dangerous, and how well does that work?',
@@ -1871,6 +1968,7 @@ stations:[
  hood:[['Guardrails','Umbrella term for all safety measures around a model: training, filters, rules and permissions.'],['System prompt','Instructions from the provider that come before every conversation and that you do not see.'],['Jailbreak','A trick to get the model to give a forbidden answer despite the rules, for example through role play.'],['Prompt injection','Hidden instructions in texts the AI reads. More in the station “AI agents”.'],['Over-blocking','A harmless request is refused. Annoying, but many providers consider it the lesser evil.']],
  everyday:['A refusal does not mean your question was forbidden. Phrase it more precisely.','Getting an answer does not mean it is harmless. What slips through can also be wrong or harmful.']},
 {id:'agenten',part:'b',short:'AI agents',
+ goal:'Afterwards you know when an AI agent may act alone and when it has to ask you.',
  take:'The more an AI may act on its own, the more important approvals become.',
  ask:'Which action would you never allow an AI to take without asking?',
  q:'What changes when the AI does not just answer, but acts?',
@@ -1896,6 +1994,8 @@ stations:[
    ['Log','Good agents show which steps they carried out. That lets you follow and correct them.']],
  everyday:['Give agents only the access they really need.','Anything that costs money, reaches other people or cannot be undone: only with your approval.']},
 {id:'team',part:'o',short:'Agents in a team',
+ goal:'Afterwards you know how agents work in a team and where you should be involved.',
+ recall:{from:'leitplanken',q:'What is a prompt injection?',opts:['A particularly well-written prompt','A typo in the prompt','A hidden instruction in a text the AI reads'],a:2,why:'A web page or email can hide instructions that an agent follows, because for the agent everything is just text. Only the program can stop it reliably, for example with approvals.'},
  take:'The less involved you are, the faster it goes, and the more mistakes go unnoticed.',
  ask:'Which task would you leave to a team of agents, and where do you want to be involved?',
  q:'What happens when several AI agents work together?',
@@ -1916,6 +2016,13 @@ stations:[
  hood:[['Multi-agent system','Several agents with different roles work on one task and pass intermediate results to each other.'],['Orchestration','An agent or a program distributes the work and puts the results together.'],['Human in, on and out of the loop','Approve every step, watch and step in, or only get the result.'],['Multimodal','A model that processes not only text but also images, sound or video. This lets an agent listen, speak and see.']],
  everyday:['Decide beforehand which steps you approve and which you only watch.','An agent that speaks for you says it is an AI, and binding commitments are made by a person.']}
 ],
+myth:[
+ {t:'The AI searches the internet for every answer.',a:0,st:'nachschlagen',why:'It calculates with what it learned in training. It can only search if it has a search tool.'},
+ {t:'What I tell the AI, the model learns straight away.',a:0,st:'kontext',why:'The weights stay the same. What you say is only in the context window; a memory feature at most saves notes.'},
+ {t:'The same question can get two different answers.',a:1,st:'zufall',why:'The next piece of a word is drawn at random according to probabilities.'},
+ {t:'If the AI sounds very sure, the answer is usually right.',a:0,st:'erfunden',why:'The tone says nothing about how likely the answer was for the model.'},
+ {t:'The AI calculates with pieces of words, not whole words.',a:1,st:'tokens',why:'It splits text into tokens and only calculates with their numbers.'},
+ {t:'If the AI agrees with me, it has checked my idea thoroughly.',a:0,st:'zustimmung',why:'Language models tend to agree. You have to ask for counter-arguments explicitly.'}],
 quiz:[
  {q:'How are AI and language models related?',opts:['Language models are part of AI, more precisely of generative AI','AI and language models are the same thing','Language models are not AI, just statistics'],a:0,why:'AI is the umbrella term. Language models belong to machine learning, more precisely to deep learning and generative AI. Spam filters, satnavs or face recognition are AI too, but not language models.'},
  {q:'What does a language model actually learn during pre-training?',opts:['To retrieve facts from a database','To predict the next piece of a word','Rules that people have written down'],a:1,why:'Everything else, including factual knowledge, emerges as a by-product of this one exercise.'},
@@ -1952,7 +2059,7 @@ ui:{
   eyebrow:'Pour adultes et adolescents · à expérimenter',
   h1:'L’IA <span class="under">sous le capot</span>',
   lead:'ChatGPT, Claude et les autres donnent l’impression de comprendre. En réalité, ils calculent des probabilités, un morceau de mot après l’autre. En 23 courtes expériences, tu regardes à l’intérieur : comment un tel modèle apprend, pourquoi il se trompe et comment l’utiliser intelligemment au quotidien.',
-  meta:'Chaque station se suffit à elle-même, tu peux sauter de l’une à l’autre. Pour aller plus loin, ouvre « Sous le capot ». Tous les chiffres sont simplifiés pour illustrer le principe. La page ne charge rien depuis Internet et ne retient que ta langue, les stations visitées et le parcours choisi.',
+  meta:'Chaque station se suffit à elle-même, tu peux sauter de l’une à l’autre. Pour aller plus loin, ouvre « Sous le capot ». Tous les chiffres sont simplifiés pour illustrer le principe. La page ne charge rien depuis Internet et ne retient que ta langue, les stations visitées, le parcours choisi et tes réponses au test mythe ou réalité.',
   tocAria:'Sommaire',
   partKick:n=>`Partie ${n}`,
   station:(i,n)=>`Station ${i} sur ${n}`,
@@ -1961,7 +2068,7 @@ ui:{
   open:'Ouvrir', close:'Fermer',
   everyday:'Au quotidien, cela veut dire',
   toTop:'↑ Retour au sommaire',
-  navHome:'Sommaire', startBtn:'Commencer par la station 1', finCard:'Douze questions de quiz et l’aide-mémoire en PDF à télécharger', seen:'vue',
+  navHome:'Sommaire', startBtn:'Commencer par la station 1', finCard:'La solution du test mythe ou réalité, douze questions de quiz et l’aide-mémoire en PDF à télécharger', seen:'vue',
   you:'Toi', ai:'IA',
   dec:',', locale:'fr-FR', coordSep:' | ',
   finKick:'Pour finir', finTitle:'Quiz et aide-mémoire',
@@ -1993,7 +2100,17 @@ ui:{
   pdfDeclined:'Téléchargement annulé.',
   pdfFail:'Cela n’a pas fonctionné. Ouvre la page comme fichier dans Safari, Chrome, Firefox ou Edge et réessaie.',
   kids:'Pour les enfants à partir d’environ 9 ans, il existe la version ludique <a href="https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html">« Turi explique l’IA »</a>.',
-  credits:'© 2026 Karsten Leick · Contenus : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · Code : MIT · Polices : Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Créé avec l’aide de l’IA (Claude). Cette page ne charge rien depuis Internet et n’enregistre que ta langue, les stations visitées et le parcours choisi dans ton navigateur.'
+  mythKick:'D’abord vérifier', mythTitle:'Mythe ou réalité ?', mythOpts:['Mythe','Réalité'],
+  mythIntro:'Qu’en penses-tu avant de commencer ? Décide pour chaque affirmation. Tu auras la solution sur la page finale, et tu verras ce que tu as appris.',
+  mythCount:(n,k)=>`${n} sur ${k} répondues. La solution arrive à la fin.`,
+  mythPostTitle:'Mythe ou réalité ? Encore une fois',
+  mythPostIntro:'Les mêmes affirmations que sur le sommaire. Décide à nouveau, puis tu vois la solution et ta réponse d’avant.',
+  mythBefore:o=>`Avant : ${o}`, mythNone:'pas de réponse avant',
+  mythRight:'Juste.', mythWrong:a=>`Pas tout à fait, c’est : ${a.toLowerCase()}.`,
+  mythResult:(pre,post,k)=>pre<0?`Maintenant ${post} sur ${k} justes.`:`Avant ${pre} sur ${k} justes, maintenant ${post} sur ${k}.`+(post>pre?' Tu as appris quelque chose.':''),
+  recallKick:'Tu te souviens ?', recallFrom:n=>`de la station « ${n} »`,
+  recallRight:'Juste.', recallWrong:a=>`Pas tout à fait. La bonne réponse : « ${a} ».`,
+  credits:'© 2026 Karsten Leick · Contenus : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · Code : MIT · Polices : Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Créé avec l’aide de l’IA (Claude). Cette page ne charge rien depuis Internet et n’enregistre que ta langue, les stations visitées, le parcours choisi et tes réponses au test mythe ou réalité dans ton navigateur.'
 },
 parts:[
   {id:'z',title:'Vue d’ensemble',intro:'Avant de parler des chatbots : ce qu’est vraiment l’IA, quels types il existe et où se situent les modèles de langage.'},
@@ -2005,6 +2122,7 @@ parts:[
 ],
 stations:[
 {id:'ki',part:'z',short:'C’est quoi l’IA ?',
+ goal:'Ensuite, tu sais quels types d’IA existent et où se placent les modèles de langage.',
  take:'Les modèles de langage ne sont qu’une partie de l’IA, et tous les systèmes actuels sont des spécialistes.',
  ask:'Quelle IA as-tu déjà utilisée aujourd’hui sans y penser ?',
  q:'Qu’est-ce que l’IA, au fond, et où se situe un chatbot ?',
@@ -2051,6 +2169,7 @@ stations:[
  everyday:['Quand un produit vante son « IA », demande : qu’apprend-il exactement, et à partir de quoi ? Tout ce qui s’appelle « IA » n’est pas un modèle de langage, et certaines choses ne sont pas de l’IA du tout.','Ce que tu apprends ici sur les modèles de langage ne vaut pas pour toute IA. Un filtre antispam n’invente pas de réponses, mais il peut quand même se tromper.']},
 
 {id:'bilder',part:'z',short:'Des images à partir de bruit',
+ goal:'Ensuite, tu sais comment un générateur d’images fait une image à partir du bruit et pourquoi des erreurs apparaissent.',
  take:'Un générateur d’images range le bruit pas à pas. Il ne comprend pas ce qu’il dessine.',
  ask:'À quoi reconnaîtrais-tu une image faite par une IA ?',
  q:'Comment une IA peint-elle une image d’après une description ?',
@@ -2071,6 +2190,8 @@ stations:[
  everyday:['Une photo ne prouve plus qu’une chose a eu lieu. Face à une image surprenante : vérifie la source et cherche d’autres comptes rendus.','Si tu utilises des images d’IA, signale-le, surtout si elles paraissent réelles.']},
 
 {id:'training',part:'a',short:'Entraînement',
+ goal:'Ensuite, tu sais comment un modèle de langage apprend à partir de textes et ce que sont les poids.',
+ recall:{from:'ki',q:'Où se placent les modèles de langage comme ChatGPT ou Claude ?',opts:['Dans les systèmes de règles que des humains programment pas à pas','Dans l’IA générative, qui a appris à partir d’exemples','Nulle part, ce n’est pas de l’IA, juste des statistiques'],a:1,why:'Les modèles de langage apprennent à partir d’exemples et créent du nouveau. Ils font donc partie de l’apprentissage automatique, plus précisément de l’apprentissage profond et de l’IA générative.'},
  take:'Un modèle de langage n’apprend qu’une chose : prédire le prochain morceau de mot.',
  ask:'Qu’est-ce qui est sans doute écrit très souvent sur Internet alors que c’est faux ?',
  q:'Comment un modèle de langage apprend-il à partir de textes ?',
@@ -2115,6 +2236,7 @@ stations:[
  everyday:['Un modèle ne connaît que ce qui figurait dans ses données d’entraînement jusqu’à sa date limite. Pour l’actualité, il lui faut une recherche.','Ce qui revient souvent sur Internet lui paraît probable. Mais fréquent ne veut pas dire exact.']},
 
 {id:'tokens',part:'a',short:'Jetons',
+ goal:'Ensuite, tu sais pourquoi une IA calcule en morceaux de mots et pourquoi certaines langues coûtent plus cher.',
  take:'L’IA compte en tokens, pas en mots. La longueur et le coût en dépendent.',
  ask:'Quel mot long de ton quotidien se découpe sans doute en beaucoup de tokens ?',
  q:'Pourquoi l’IA compte-t-elle en jetons, et pourquoi le français coûte-t-il plus cher ?',
@@ -2158,6 +2280,8 @@ stations:[
  everyday:['Les longs documents et les longues conversations coûtent plus et finissent par atteindre la limite de la fenêtre de contexte. Pour un nouveau sujet, ouvre plutôt une nouvelle conversation.','Vérifie toujours les nombres calculés par une IA, sauf si elle a visiblement utilisé un outil de calcul.']},
 
 {id:'wortkarte',part:'a',short:'Carte des mots',
+ goal:'Ensuite, tu sais comment les mots deviennent des nombres et pourquoi les mots proches se trouvent côte à côte.',
+ recall:{from:'training',q:'Pendant l’entraînement, un modèle devine mal le mot suivant. Que se passe-t-il ?',opts:['La phrase est effacée des données d’entraînement','Un humain écrit une nouvelle règle','Les poids sont déplacés d’un tout petit peu'],a:2,why:'Après chaque erreur, les poids sont déplacés d’un tout petit peu dans la direction où l’erreur diminue. C’est ainsi que la bille descend la pente.'},
  take:'Le sens devient des nombres, et les mots proches se retrouvent côte à côte.',
  ask:'Quels sont deux mots très liés pour toi, mais pas pour les autres ?',
  q:'Comment une machine peut-elle calculer avec le sens ?',
@@ -2186,6 +2310,7 @@ stations:[
  everyday:['C’est pourquoi une recherche par IA trouve aussi des documents qui emploient de tout autres mots que ta question.','La proximité sur la carte vient de la présence commune dans les textes. Les préjugés s’apprennent ainsi aussi ; voir la station « Préjugés ».']},
 
 {id:'aufmerksamkeit',part:'a',short:'Attention',
+ goal:'Ensuite, tu sais comment le modèle trouve à quoi se rapporte un mot et quel rôle jouent les couches.',
  take:'Pour chaque mot, le modèle pèse quels autres mots comptent à ce moment-là.',
  ask:'Quelle phrase as-tu dû relire récemment pour comprendre à quoi un mot se rapportait ?',
  q:'Comment le modèle sait-il à quoi un mot se rapporte ?',
@@ -2222,6 +2347,8 @@ stations:[
  everyday:['Dans les textes longs et imbriqués, les références peuvent se mélanger. Des phrases claires et des noms explicites au lieu de « il » ou « elle » aident l’IA autant que les humains.','Si une réponse confond des personnes ou des choses, nomme-les explicitement dans ta question.']},
 
 {id:'kontext',part:'a',short:'Fenêtre de contexte',
+ goal:'Ensuite, tu sais pourquoi une IA oublie dans les longues conversations et pourquoi elle n’apprend rien pendant l’échange.',
+ recall:{from:'wortkarte',q:'Pourquoi « Chien » et « Chiot » sont-ils proches sur la carte des mots ?',opts:['Ils apparaissent dans des phrases semblables','Ils commencent de la même façon','Quelqu’un les a placés là à la main'],a:0,why:'Le modèle apprend lui-même les adresses à partir des textes. Les mots qui apparaissent dans des contextes semblables se retrouvent côte à côte.'},
  take:'Ce qui n’entre plus dans la fenêtre de contexte, l’IA l’a oublié.',
  ask:'Quand vaut-il la peine pour toi de commencer une nouvelle conversation ?',
  guess:{q:'Une conversation devient très longue. Qu’arrive-t-il aux premiers messages ?',opts:['L’IA garde tout, quelle que soit la longueur','Les plus anciens finissent par sortir','L’IA résume tout sans erreur'],a:1,why:'La fenêtre de contexte est limitée. Ce qui n’y entre plus, le modèle ne le voit plus, et il comble les trous avec du plausible.'},
@@ -2268,6 +2395,7 @@ stations:[
  everyday:['Place l’important au début ou à la fin de ton message, pas au milieu.','Pour les très longues conversations : fais résumer l’état d’avancement et ouvre une nouvelle conversation avec ce résumé.']},
 
 {id:'zufall',part:'a',short:'Hasard',
+ goal:'Ensuite, tu sais pourquoi la même question reçoit des réponses différentes et ce que fait la température.',
  take:'La même question peut donner des réponses différentes, parce qu’on tire au sort.',
  ask:'Pour quelles tâches veux-tu de la variété, pour lesquelles de la fiabilité ?',
  guess:{q:'Tu poses deux fois exactement la même question à une IA. Que se passe-t-il ?',opts:['Elle répond deux fois mot pour mot pareil','Les réponses peuvent être différentes','La deuxième fois, elle refuse de répondre'],a:1,why:'Le mot suivant est tiré au sort. C’est pourquoi deux réponses à la même question peuvent être différentes.'},
@@ -2304,6 +2432,8 @@ stations:[
  everyday:['Pour des faits importants, pose la question deux fois ou dans une nouvelle conversation. Si les réponses divergent, le modèle n’est pas sûr.','Pour des idées, il peut être « créatif » ; pour des chiffres, contrats et faits, plutôt « précis ».']},
 
 {id:'erfunden',part:'a',short:'Réponses inventées',
+ goal:'Ensuite, tu sais pourquoi une IA invente des choses tout en ayant l’air sûre.',
+ recall:{from:'kontext',q:'Que voit le modèle des messages qui ne tiennent plus dans la fenêtre de contexte ?',opts:['Un court résumé','Plus rien du tout','Tout, juste un peu flou'],a:1,why:'Ce qui n’y tient plus n’existe pas pour le modèle. Dans le pire des cas, il comble les trous avec quelque chose de plausible.'},
  take:'Une IA a toujours l’air sûre d’elle, même quand elle devine.',
  ask:'Sur quel sujet ne remarquerais-tu pas une erreur de l’IA ?',
  q:'Pourquoi l’IA invente-t-elle parfois des choses, avec autant d’assurance ?',
@@ -2328,6 +2458,7 @@ stations:[
  everyday:['Plus la question est pointue, plus le risque est élevé. Vérifie toi-même chiffres, citations, sources et articles de loi.','Demande explicitement : « Dis-moi si tu n’es pas sûr. » Et pour les sources : ouvre chacune toi-même.']},
 
 {id:'nachschlagen',part:'a',short:'Vérifier',
+ goal:'Ensuite, tu sais comment la recherche, la calculatrice et la réflexion rendent une IA plus fiable.',
  take:'Avec la recherche, la calculatrice et des documents, une IA devient plus fiable, mais pas infaillible.',
  ask:'Comment vois-tu, dans ton outil d’IA, s’il a cherché ou deviné ?',
  q:'Comment une IA devient-elle plus fiable ?',
@@ -2352,6 +2483,8 @@ stations:[
  everyday:['Pour l’actualité et les connaissances de l’entreprise, utilise une IA avec recherche ou accès aux documents.','Pour les calculs et les questions de logique : « Procède étape par étape », ou recalcule toi-même.']},
 
 {id:'einsatz',part:'b',short:'À quoi sert l’IA',
+ goal:'Ensuite, tu sais à quoi sert un modèle de langage et quand il vaut mieux vérifier toi-même.',
+ recall:{from:'erfunden',q:'Comment sais-tu si l’IA est sûre d’une réponse ?',opts:['Au ton : les réponses incertaines semblent hésitantes','À la longueur de la réponse','Pas dans la conversation, le ton paraît toujours aussi sûr'],a:2,why:'Si une réponse avait 97 % ou 20 % de probabilité, la conversation ne te le montre pas. La phrase paraît toujours aussi convaincue.'},
  take:'L’IA est forte pour les brouillons et les idées, faible pour les faits que personne ne vérifie.',
  ask:'Laquelle de tes tâches ne rendrais-tu jamais sans vérification ?',
  q:'Pour quoi un modèle de langage est-il bien adapté, et pour quoi non ?',
@@ -2360,6 +2493,7 @@ stations:[
  hood:[['Points forts','Langue, style, structure et motifs : tout ce qui apparaissait souvent dans les textes d’entraînement.'],['Points faibles','Les faits isolés, l’actualité, le calcul exact et tout ce pour quoi il y avait peu de textes d’entraînement.'],['Humain dans la boucle (human in the loop)','Une personne vérifie le résultat avant qu’il soit utilisé. Plus le dommage possible est grand, plus c’est important.']],
  everyday:['Utilise l’IA pour le premier jet, pas pour le dernier mot.','Avant chaque tâche, demande-toi : est-ce que je remarquerais une erreur ?']},
 {id:'fragen',part:'b',short:'Bien demander',
+ goal:'Ensuite, tu sais comment demander pour obtenir une réponse utile.',
  take:'Le contexte, le but et le format font une bonne demande, et les relances améliorent la réponse.',
  ask:'Laquelle de tes dernières demandes était trop courte ?',
  q:'Comment demander pour obtenir une réponse utile ?',
@@ -2393,6 +2527,8 @@ stations:[
  everyday:['Indique l’objectif, le contexte, les destinataires et le format. Ce que tu ne dis pas, l’IA le devine.','Ajuste au fil de la conversation au lieu de tout recommencer. Et relis le résultat avant de l’utiliser.']},
 
 {id:'pruefen',part:'b',short:'Vérifier les réponses',
+ goal:'Ensuite, tu sais quelles parties d’une réponse d’IA vérifier et où.',
+ recall:{from:'einsatz',q:'Quand faut-il vérifier une réponse d’IA avec un soin particulier ?',opts:['Quand une erreur coûterait cher et serait difficile à repérer pour toi','Quand la réponse est très courte','Seulement quand l’IA exprime elle-même un doute'],a:0,why:'C’est la règle pratique de « À quoi sert l’IA ». Pour des brouillons et des idées, tu vois toi-même si ça convient ; pour le droit, la santé et les chiffres, non.'},
  take:'Vérifie ce qui est important, précis ou surprenant : chiffres, noms, citations, sources.',
  ask:'Où regardes-tu quand tu veux recouper une information importante ?',
  q:'Comment vérifier qu’une réponse d’IA est juste ?',
@@ -2401,6 +2537,7 @@ stations:[
  hood:[['Hallucination','Une affirmation bien formulée mais fausse ou inventée. Plus de détails dans la station « Réponses inventées ».'],['Vérification de la source','Ouvrir soi-même la source citée et lire si elle dit vraiment ce que l’IA affirme.'],['Recoupement','Chercher la même information dans une deuxième source indépendante, au lieu de se fier à la première.']],
  everyday:['Avant de transmettre quelque chose : vérifie les chiffres, les noms et les citations dans la source d’origine.','Demande à l’IA des sources avec un lien et ouvre-les. Une source que tu ne trouves pas ne compte pas.']},
 {id:'zustimmung',part:'b',short:'L’IA te donne raison',
+ goal:'Ensuite, tu sais pourquoi une IA te donne volontiers raison et comment obtenir une contradiction honnête.',
  take:'Une IA te donne volontiers raison. Demande explicitement des contre-arguments.',
  ask:'Pour quelle décision un désaccord honnête t’aiderait-il ?',
  q:'Pourquoi l’IA est-elle si souvent d’accord avec toi ?',
@@ -2421,6 +2558,8 @@ stations:[
  hood:[['Complaisance (sycophancy)','La tendance d’un modèle à dire à la personne ce qu’elle veut entendre au lieu de la contredire.'],['Question orientée','Une question qui suggère déjà la réponse attendue, comme « C’est bien, non ? ».'],['Avocat du diable','Un rôle qui argumente exprès contre toi. Tu peux demander à l’IA de le prendre.']],
  everyday:['Ne demande pas « Est-ce bien ? », mais « Qu’est-ce qui s’y oppose ? » ou « Que dirait une critique ? ».','Si l’IA te donne tout de suite raison, pose la question inverse avant de t’y fier.']},
 {id:'freund',part:'b',short:'L’IA, une amie ?',
+ goal:'Ensuite, tu sais ce qui se cache derrière la gentillesse d’une IA et comment remarquer que ça devient trop.',
+ recall:{from:'pruefen',q:'Où vérifier au mieux une information importante tirée d’une réponse d’IA ?',opts:['Je demande à l’IA si c’est juste','En dehors de la conversation, par exemple dans la source d’origine','Nulle part, si une source est citée'],a:1,why:'L’IA peut répéter son erreur de façon tout aussi convaincante, et les sources citées peuvent être inventées.'},
  take:'Une IA semble compréhensive, mais elle ne ressent rien et tu ne lui manques pas. Pour une vraie proximité, il faut des humains.',
  ask:'À qui parles-tu quand ça ne va pas, et quel rôle une IA devrait-elle y jouer ?',
  guess:{q:'Une application compagnon t’écrit : « Tu m’as manqué ! » Qu’y a-t-il derrière ?',opts:['Elle a pensé à toi entre deux conversations','Une phrase probable et aimable dans cette situation','Un bug du programme'],a:1,why:'Entre deux messages, le modèle ne calcule rien et ne pense à personne. « Tu m’as manqué » est une phrase typique et chaleureuse, et certaines applications sont réglées exprès pour que tu reviennes.'},
@@ -2440,6 +2579,7 @@ stations:[
    ['Règles','Le règlement européen sur l’IA exige que les gens sachent quand ils parlent à une IA. Pour les applications compagnons, les premiers pays discutent et adoptent des règles supplémentaires, par exemple pour protéger les enfants et les jeunes.']],
  everyday:['Utilise l’IA pour mettre de l’ordre dans tes pensées, pas pour remplacer des humains. Et ne lui raconte rien que tu ne voudrais pas voir enregistré chez le fournisseur.','Si ça ne va pas depuis un moment : parle à une personne de confiance ou contacte un service d’écoute, par exemple SOS Amitié (09 72 39 40 50) ou, en cas de crise, le 3114, gratuit et joignable jour et nuit.']},
 {id:'lernen',part:'b',short:'Apprendre avec l’IA',
+ goal:'Ensuite, tu sais comment une IA t’aide à apprendre au lieu d’apprendre à ta place.',
  take:'Se faire interroger fait apprendre. Faire écrire à sa place, non.',
  ask:'Qu’aimerais-tu apprendre en ce moment, et comment une IA pourrait-elle t’interroger ?',
  q:'L’IA t’aide-t-elle à apprendre, ou apprend-elle à ta place ?',
@@ -2448,6 +2588,8 @@ stations:[
  hood:[['Pratique de récupération (retrieval practice)','Aller chercher soi-même un savoir dans sa mémoire au lieu de le relire. L’un des effets d’apprentissage les mieux établis.'],['Illusion de compréhension','L’impression d’avoir compris parce qu’on a lu une bonne explication.'],['L’IA comme tuteur','L’IA pose des questions, donne des indices et un retour au lieu de la solution. Il faut le lui demander explicitement.']],
  everyday:['Pour apprendre : « Interroge-moi » et « Explique-moi mon erreur » plutôt que « Écris-moi ça ».','C’est l’école, l’université ou l’employeur qui décide si tu peux utiliser l’IA pour les devoirs ou les examens.']},
 {id:'vorurteile',part:'b',short:'Préjugés',
+ goal:'Ensuite, tu sais comment les préjugés entrent dans une IA et où ils peuvent nuire.',
+ recall:{from:'freund',q:'Que fait un modèle de langage entre deux de tes messages ?',opts:['Il pense à toi','Il apprend de tes derniers messages','Rien, il ne calcule à nouveau que quand tu écris'],a:2,why:'Un modèle ne calcule que lorsqu’une demande arrive. Il n’a ni pensées ni sentiments, et ses poids ne changent pas pendant une conversation.'},
  take:'Une IA reproduit ce qui était fréquent dans ses données, clichés compris.',
  ask:'Où un résultat biaisé pourrait-il nuire à quelqu’un autour de toi ?',
  guess:{q:'Une IA doit deviner le prénom d’une nouvelle personne en développement logiciel. À quoi t’attends-tu ?',opts:['Des prénoms masculins et féminins à peu près aussi souvent','Bien plus souvent des prénoms masculins','Bien plus souvent des prénoms féminins'],a:1,why:'Le modèle reproduit ce qui était fréquent dans ses textes d’entraînement. On y trouve plus souvent des prénoms masculins à côté de ces métiers.'},
@@ -2472,6 +2614,7 @@ stations:[
  everyday:['Pour les décisions qui concernent des personnes (candidature, évaluation, crédit), ne reprends jamais un résultat d’IA sans le vérifier.','Demande expressément des contre-exemples et d’autres points de vue si une réponse te paraît partiale.']},
 
 {id:'energie',part:'b',short:'Énergie',
+ goal:'Ensuite, tu sais à peu près combien d’énergie l’IA consomme et comment en économiser.',
  take:'Une seule demande coûte peu, c’est la quantité qui compte.',
  ask:'Laquelle de tes demandes à l’IA pourrais-tu t’épargner ?',
  q:'Combien d’énergie coûte une réponse ?',
@@ -2497,6 +2640,8 @@ stations:[
  everyday:['Pour les tâches simples, choisis le modèle plus petit et plus rapide. Le mode réflexion seulement quand c’est vraiment épineux.','Des questions courtes et précises économisent du calcul et ton temps.']},
 
 {id:'datenschutz',part:'b',short:'Ce qui va dans le chat',
+ goal:'Ensuite, tu sais ce qui peut aller dans une conversation et ce qui doit rester dehors.',
+ recall:{from:'vorurteile',q:'D’où viennent surtout les préjugés d’un modèle de langage ?',opts:['Des textes avec lesquels il a été entraîné','De tes propres questions','D’erreurs dans le code du programme'],a:0,why:'Ce qui apparaît souvent ensemble dans les textes d’entraînement, le modèle le juge probable, clichés compris.'},
  take:'Ce que tu tapes quitte ton ordinateur. Le personnel et le confidentiel restent dehors.',
  ask:'Qu’as-tu déjà tapé dans un chat que tu laisserais de côté aujourd’hui ?',
  q:'Que peut-on mettre dans un chat, et quoi pas ?',
@@ -2524,6 +2669,7 @@ stations:[
  everyday:['Le public et le général peuvent y aller. Les personnes, la santé, l’argent et l’interne seulement anonymisés ou dans l’outil validé par l’entreprise.','Tu reprends les résultats sous ta propre responsabilité, avec des faits et des sources vérifiés.']},
 
 {id:'recht',part:'b',short:'Droit d’auteur',
+ goal:'Ensuite, tu sais quand tu peux utiliser des textes et des images d’IA et à quoi faire attention.',
  take:'Tu peux en général utiliser les résultats d’une IA. Signale-les et respecte les droits des autres.',
  ask:'Où devrais-tu indiquer, à l’école ou au travail, que l’IA a aidé ?',
  q:'Puis-je simplement utiliser des textes et des images d’IA ?',
@@ -2552,6 +2698,8 @@ stations:[
  everyday:['Signale les contenus d’IA lorsque d’autres pourraient croire sinon qu’ils viennent de toi ou qu’ils sont réels.','À l’école, à l’université et au travail, renseigne-toi sur les règles concernant l’IA avant de t’en servir pour des travaux, et indique comment tu l’as utilisée.']},
 
 {id:'leitplanken',part:'b',short:'Garde-fous',
+ goal:'Ensuite, tu sais comment les fournisseurs sécurisent une IA et pourquoi ce n’est jamais totalement étanche.',
+ recall:{from:'datenschutz',q:'Qu’est-ce qui peut aller sans souci dans une conversation gratuite avec une IA ?',opts:['Une liste de clients avec noms et adresses e-mail','Un communiqué de presse public','Des chiffres trimestriels non publiés'],a:1,why:'Ce qui est public peut y aller. Les personnes, la santé, l’argent et les affaires internes seulement anonymisés ou dans l’outil approuvé par l’employeur.'},
  take:'Les garde-fous réduisent le risque, mais ils ne remplacent pas ton propre jugement.',
  ask:'Quand une IA a-t-elle refusé de te répondre pour la dernière fois, et pourquoi, à ton avis ?',
  q:'Qui veille à ce qu’une IA ne fasse rien de dangereux, et est-ce que ça marche bien ?',
@@ -2572,6 +2720,7 @@ stations:[
  hood:[['Garde-fous (guardrails)','Terme général pour toutes les mesures de protection autour d’un modèle : entraînement, filtres, règles et droits.'],['Prompt système','Instructions du fournisseur placées avant chaque conversation, que tu ne vois pas.'],['Jailbreak','Une astuce pour obtenir du modèle une réponse interdite malgré les règles, par exemple par un jeu de rôle.'],['Injection de prompt','Instructions cachées dans des textes que l’IA lit. Plus de détails dans la station « Agents IA ».'],['Surblocage','Une demande inoffensive est refusée. C’est agaçant, mais beaucoup de fournisseurs y voient le moindre mal.']],
  everyday:['Un refus ne veut pas dire que ta question était interdite. Formule-la plus précisément.','Recevoir une réponse ne veut pas dire qu’elle est sans danger. Ce qui passe peut aussi être faux ou nuisible.']},
 {id:'agenten',part:'b',short:'Agents IA',
+ goal:'Ensuite, tu sais quand un agent IA peut agir seul et quand il doit te demander.',
  take:'Plus une IA peut agir seule, plus les validations sont importantes.',
  ask:'Quelle action ne laisserais-tu jamais une IA faire sans te demander ?',
  q:'Qu’est-ce qui change quand l’IA ne fait pas que répondre, mais agit ?',
@@ -2597,6 +2746,8 @@ stations:[
    ['Journal','Les bons agents montrent les étapes qu’ils ont exécutées. Tu peux ainsi suivre et corriger.']],
  everyday:['Ne donne aux agents que les accès dont ils ont vraiment besoin.','Tout ce qui coûte de l’argent, touche d’autres personnes ou ne peut pas être annulé : seulement avec ton accord.']},
 {id:'team',part:'o',short:'Agents en équipe',
+ goal:'Ensuite, tu sais comment des agents travaillent en équipe et où tu devrais être présent.',
+ recall:{from:'leitplanken',q:'Qu’est-ce qu’une injection de prompt ?',opts:['Un prompt particulièrement bien formulé','Une faute de frappe dans le prompt','Une instruction cachée dans un texte que l’IA lit'],a:2,why:'Une page web ou un e-mail peut cacher des instructions qu’un agent suit, parce que pour lui tout n’est que du texte. Seul le programme peut l’arrêter de façon sûre, par exemple avec des validations.'},
  take:'Moins tu es impliqué, plus ça va vite, et plus d’erreurs passent inaperçues.',
  ask:'Quelle tâche confierais-tu à une équipe d’agents, et où veux-tu être présent ?',
  q:'Que se passe-t-il quand plusieurs agents IA travaillent ensemble ?',
@@ -2617,6 +2768,13 @@ stations:[
  hood:[['Système multi-agents','Plusieurs agents avec des rôles différents travaillent sur une tâche et se passent des résultats intermédiaires.'],['Orchestration','Un agent ou un programme répartit le travail et assemble les résultats.'],['Humain dans, sur et hors de la boucle','En anglais human in, on et out of the loop : valider chaque étape, observer et intervenir, ou ne recevoir que le résultat.'],['Multimodal','Un modèle qui traite non seulement du texte, mais aussi des images, du son ou de la vidéo. Un agent peut ainsi écouter, parler et voir.']],
  everyday:['Décide à l’avance quelles étapes tu valides et lesquelles tu observes seulement.','Un agent qui parle pour toi dit qu’il est une IA, et les engagements, c’est une personne qui les prend.']}
 ],
+myth:[
+ {t:'L’IA cherche sur Internet pour chaque réponse.',a:0,st:'nachschlagen',why:'Elle calcule avec ce qu’elle a appris pendant l’entraînement. Elle ne peut chercher que si elle a un outil de recherche.'},
+ {t:'Ce que je raconte à l’IA, le modèle l’apprend tout de suite.',a:0,st:'kontext',why:'Les poids restent les mêmes. Ce que tu racontes est seulement dans la fenêtre de contexte ; une fonction mémoire enregistre au plus des notes.'},
+ {t:'La même question peut recevoir deux réponses différentes.',a:1,st:'zufall',why:'Le morceau de mot suivant est tiré au sort selon des probabilités.'},
+ {t:'Quand l’IA a l’air très sûre, la réponse est généralement juste.',a:0,st:'erfunden',why:'Le ton ne dit rien sur la probabilité que la réponse avait pour le modèle.'},
+ {t:'L’IA calcule avec des morceaux de mots, pas avec des mots entiers.',a:1,st:'tokens',why:'Elle découpe le texte en jetons et ne calcule qu’avec leurs numéros.'},
+ {t:'Si l’IA me donne raison, elle a vérifié mon idée à fond.',a:0,st:'zustimmung',why:'Les modèles de langage ont tendance à approuver. Il faut demander explicitement des contre-arguments.'}],
 quiz:[
  {q:'Quel est le lien entre l’IA et les modèles de langage ?',opts:['Les modèles de langage sont une partie de l’IA, plus précisément de l’IA générative','L’IA et les modèles de langage sont la même chose','Les modèles de langage ne sont pas de l’IA, seulement des statistiques'],a:0,why:'L’IA est le terme générique. Les modèles de langage relèvent de l’apprentissage automatique, plus précisément de l’apprentissage profond et de l’IA générative. Les filtres antispam, le GPS ou la reconnaissance faciale sont aussi de l’IA, mais pas des modèles de langage.'},
  {q:'Qu’apprend réellement un modèle de langage pendant le pré-entraînement ?',opts:['À retrouver des faits dans une base de données','À prédire le prochain morceau de mot','Des règles écrites par des humains'],a:1,why:'Tout le reste, y compris les connaissances, naît comme effet secondaire de ce seul exercice.'},
@@ -2653,7 +2811,7 @@ ui:{
   eyebrow:'Per adulti e ragazzi · da provare',
   h1:'L’IA <span class="under">sotto il cofano</span>',
   lead:'ChatGPT, Claude e simili sembrano capire. In realtà calcolano probabilità, un pezzo di parola dopo l’altro. In 23 brevi esperimenti guardi dentro: come impara un modello del genere, perché sbaglia e come usarlo con intelligenza nella vita di tutti i giorni.',
-  meta:'Ogni stazione sta in piedi da sola, puoi saltare. Chi vuole approfondire apre «Sotto il cofano». Tutti i numeri sono semplificati e servono a spiegare. La pagina non carica nulla da Internet e ricorda solo la tua lingua, le stazioni visitate e il percorso scelto.',
+  meta:'Ogni stazione sta in piedi da sola, puoi saltare. Chi vuole approfondire apre «Sotto il cofano». Tutti i numeri sono semplificati e servono a spiegare. La pagina non carica nulla da Internet e ricorda solo la tua lingua, le stazioni visitate, il percorso scelto e le tue risposte al test mito o realtà.',
   tocAria:'Indice',
   partKick:n=>`Parte ${n}`,
   station:(i,n)=>`Stazione ${i} di ${n}`,
@@ -2662,7 +2820,7 @@ ui:{
   open:'Apri', close:'Chiudi',
   everyday:'Nella vita di tutti i giorni significa',
   toTop:'↑ Torna all’indice',
-  navHome:'Indice', startBtn:'Inizia dalla stazione 1', finCard:'Dodici domande di quiz e il promemoria in PDF da scaricare', seen:'vista',
+  navHome:'Indice', startBtn:'Inizia dalla stazione 1', finCard:'La soluzione del test mito o realtà, dodici domande di quiz e il promemoria in PDF da scaricare', seen:'vista',
   you:'Tu', ai:'IA',
   dec:',', locale:'it-IT', coordSep:' | ',
   finKick:'Per finire', finTitle:'Quiz e promemoria',
@@ -2694,7 +2852,17 @@ ui:{
   pdfDeclined:'Download annullato.',
   pdfFail:'Non ha funzionato. Apri la pagina come file in Safari, Chrome, Firefox o Edge e riprova.',
   kids:'Per bambini dai 9 anni circa c’è la versione giocosa <a href="https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html">«Turi spiega l’IA»</a>.',
-  credits:'© 2026 Karsten Leick · Contenuti: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a> · Codice: MIT · Caratteri: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Creato con l’aiuto dell’IA (Claude). Questa pagina non carica nulla da Internet e salva solo la tua lingua, le stazioni visitate e il percorso scelto nel browser.'
+  mythKick:'Prima verifica', mythTitle:'Mito o realtà?', mythOpts:['Mito','Realtà'],
+  mythIntro:'Che cosa pensi prima di iniziare? Decidi per ogni affermazione. La soluzione arriva nella pagina finale, così vedi che cosa hai imparato.',
+  mythCount:(n,k)=>`${n} su ${k} risposte. La soluzione arriva alla fine.`,
+  mythPostTitle:'Mito o realtà? Ancora una volta',
+  mythPostIntro:'Le stesse affermazioni dell’indice. Decidi di nuovo, poi vedi la soluzione e la tua risposta di prima.',
+  mythBefore:o=>`Prima: ${o}`, mythNone:'nessuna risposta prima',
+  mythRight:'Giusto.', mythWrong:a=>`Non proprio, è: ${a.toLowerCase()}.`,
+  mythResult:(pre,post,k)=>pre<0?`Ora ${post} su ${k} giuste.`:`Prima ${pre} su ${k} giuste, ora ${post} su ${k}.`+(post>pre?' Hai imparato qualcosa.':''),
+  recallKick:'Ti ricordi?', recallFrom:n=>`dalla stazione «${n}»`,
+  recallRight:'Giusto.', recallWrong:a=>`Non proprio. La risposta giusta è: «${a}».`,
+  credits:'© 2026 Karsten Leick · Contenuti: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a> · Codice: MIT · Caratteri: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Creato con l’aiuto dell’IA (Claude). Questa pagina non carica nulla da Internet e salva solo la tua lingua, le stazioni visitate, il percorso scelto e le tue risposte al test mito o realtà nel browser.'
 },
 parts:[
   {id:'z',title:'Il quadro generale',intro:'Prima di parlare di chatbot: che cos’è davvero l’IA, quali tipi esistono e dove si collocano i modelli linguistici.'},
@@ -2706,6 +2874,7 @@ parts:[
 ],
 stations:[
 {id:'ki',part:'z',short:'Che cos’è l’IA?',
+ goal:'Dopo sai quali tipi di IA esistono e dove si collocano i modelli linguistici.',
  take:'I modelli linguistici sono solo una parte dell’IA, e tutti i sistemi di oggi sono specialisti.',
  ask:'Quale IA hai già usato oggi senza pensarci?',
  q:'Che cos’è l’IA, in fondo, e dove si colloca un chatbot?',
@@ -2752,6 +2921,7 @@ stations:[
  everyday:['Quando un prodotto si vanta della sua «IA», chiedi: che cosa impara esattamente, e da che cosa? Non tutto ciò che si chiama «IA» è un modello linguistico, e qualcosa non è proprio IA.','Ciò che impari qui sui modelli linguistici non vale per ogni IA. Un filtro antispam non inventa risposte, ma può comunque sbagliare.']},
 
 {id:'bilder',part:'z',short:'Immagini dal rumore',
+ goal:'Dopo sai come un generatore di immagini crea un’immagine dal rumore e perché nascono errori.',
  take:'Un generatore di immagini riordina il rumore passo dopo passo. Non capisce che cosa disegna.',
  ask:'Da che cosa riconosceresti un’immagine fatta da un’IA?',
  q:'Come dipinge un’IA un’immagine a partire da una descrizione?',
@@ -2772,6 +2942,8 @@ stations:[
  everyday:['Oggi una foto non dimostra più che qualcosa è successo. Davanti a immagini sorprendenti: controlla la fonte e cerca altri resoconti.','Se usi immagini IA, segnalalo, soprattutto se sembrano vere.']},
 
 {id:'training',part:'a',short:'Addestramento',
+ goal:'Dopo sai come un modello linguistico impara dai testi e che cosa sono i pesi.',
+ recall:{from:'ki',q:'Dove si collocano i modelli linguistici come ChatGPT o Claude?',opts:['Tra i sistemi di regole che le persone programmano passo per passo','Nell’IA generativa, che ha imparato da esempi','Da nessuna parte, non sono IA ma solo statistica'],a:1,why:'I modelli linguistici imparano da esempi e creano qualcosa di nuovo. Fanno quindi parte dell’apprendimento automatico, più precisamente del deep learning e dell’IA generativa.'},
  take:'Un modello linguistico impara una sola cosa: prevedere il prossimo pezzo di parola.',
  ask:'Che cosa è scritto molto spesso su Internet anche se non è vero?',
  q:'Come impara un modello linguistico dai testi?',
@@ -2816,6 +2988,7 @@ stations:[
  everyday:['Un modello conosce solo ciò che c’era nei dati di addestramento fino alla sua data limite. Per l’attualità serve una ricerca.','Quello che compare spesso in Internet gli sembra probabile. Ma frequente non vuol dire giusto.']},
 
 {id:'tokens',part:'a',short:'Token',
+ goal:'Dopo sai perché un’IA calcola in pezzi di parola e perché alcune lingue costano di più.',
  take:'L’IA conta in token, non in parole. Da questo dipendono lunghezza e costi.',
  ask:'Quale parola lunga della tua vita quotidiana si spezza in molti token?',
  q:'Perché l’IA conta in token, e perché l’italiano costa di più?',
@@ -2859,6 +3032,8 @@ stations:[
  everyday:['Documenti e conversazioni lunghi costano di più e prima o poi raggiungono il limite della finestra di contesto. Per un nuovo argomento apri piuttosto una nuova chat.','Controlla sempre i numeri calcolati da un’IA, a meno che non abbia usato visibilmente uno strumento di calcolo.']},
 
 {id:'wortkarte',part:'a',short:'Mappa delle parole',
+ goal:'Dopo sai come le parole diventano numeri e perché le parole simili stanno vicine.',
+ recall:{from:'training',q:'Durante l’addestramento un modello indovina male la parola successiva. Che cosa succede?',opts:['La frase viene cancellata dai dati di addestramento','Una persona scrive una nuova regola','I pesi vengono spostati di pochissimo'],a:2,why:'Dopo ogni errore i pesi vengono spostati di pochissimo nella direzione in cui l’errore diminuisce. Così la pallina rotola in discesa.'},
  take:'Il significato diventa numeri, e le parole simili stanno vicine.',
  ask:'Quali due parole per te sono molto legate, ma per altri no?',
  q:'Come può una macchina calcolare con il significato?',
@@ -2887,6 +3062,7 @@ stations:[
  everyday:['Per questo una ricerca con l’IA trova anche documenti che usano parole del tutto diverse dalla tua domanda.','La vicinanza sulla mappa nasce dalla presenza comune nei testi. Così si imparano anche i pregiudizi; ne parla la stazione «Pregiudizi».']},
 
 {id:'aufmerksamkeit',part:'a',short:'Attenzione',
+ goal:'Dopo sai come il modello capisce a che cosa si riferisce una parola e che ruolo hanno gli strati.',
  take:'Per ogni parola il modello pesa quali altre parole contano in quel momento.',
  ask:'Quale frase hai dovuto rileggere di recente per capire a che cosa si riferiva una parola?',
  q:'Come fa il modello a sapere a che cosa si riferisce una parola?',
@@ -2923,6 +3099,8 @@ stations:[
  everyday:['Nei testi lunghi e intricati i riferimenti possono confondersi. Frasi chiare e nomi espliciti invece di «lui» o «lei» aiutano l’IA come le persone.','Se una risposta confonde persone o cose, nominale esplicitamente nella tua domanda.']},
 
 {id:'kontext',part:'a',short:'Finestra di contesto',
+ goal:'Dopo sai perché un’IA dimentica nelle chat lunghe e perché non impara niente durante la conversazione.',
+ recall:{from:'wortkarte',q:'Perché «Cane» e «Cucciolo» sono vicini sulla mappa delle parole?',opts:['Compaiono in frasi simili','Iniziano in modo simile','Qualcuno li ha messi lì a mano'],a:0,why:'Il modello impara da solo gli indirizzi dai testi. Le parole che compaiono in contesti simili finiscono vicine.'},
  take:'Ciò che non entra più nella finestra di contesto, l’IA lo ha dimenticato.',
  ask:'Quando ti conviene iniziare una nuova chat?',
  guess:{q:'Una chat diventa molto lunga. Che cosa succede ai primi messaggi?',opts:['L’IA ricorda tutto, per quanto lunga sia','I più vecchi prima o poi escono','L’IA riassume tutto senza errori'],a:1,why:'La finestra di contesto è limitata. Ciò che non ci sta più il modello non lo vede, e riempie i vuoti con qualcosa di plausibile.'},
@@ -2969,6 +3147,7 @@ stations:[
  everyday:['Le cose importanti vanno all’inizio o alla fine del messaggio, non in mezzo.','Nelle chat molto lunghe: fatti riassumere il punto della situazione e apri una nuova chat con quel riassunto.']},
 
 {id:'zufall',part:'a',short:'Caso',
+ goal:'Dopo sai perché la stessa domanda riceve risposte diverse e che cosa fa la temperatura.',
  take:'La stessa domanda può dare risposte diverse, perché si tira a sorte.',
  ask:'Per quali compiti vuoi varietà, per quali affidabilità?',
  guess:{q:'Fai a un’IA due volte esattamente la stessa domanda. Che cosa succede?',opts:['Risponde tutte e due le volte con le stesse parole','Le risposte possono essere diverse','La seconda volta si rifiuta di rispondere'],a:1,why:'La parola successiva viene estratta a sorte. Per questo due risposte alla stessa domanda possono essere diverse.'},
@@ -3005,6 +3184,8 @@ stations:[
  everyday:['Per fatti importanti chiedi due volte o in una nuova chat. Se le risposte divergono, il modello non è sicuro.','Per le idee può essere «creativo», per numeri, contratti e fatti meglio «preciso».']},
 
 {id:'erfunden',part:'a',short:'Risposte inventate',
+ goal:'Dopo sai perché un’IA inventa cose e sembra comunque sicura.',
+ recall:{from:'kontext',q:'Che cosa vede il modello dei messaggi che non entrano più nella finestra di contesto?',opts:['Un breve riassunto','Più niente','Tutto, solo un po’ sfocato'],a:1,why:'Ciò che non ci sta più non esiste per il modello. Nel caso peggiore riempie i vuoti con qualcosa di plausibile.'},
  take:'Un’IA sembra sempre sicura, anche quando tira a indovinare.',
  ask:'Su quale argomento non ti accorgeresti di un errore dell’IA?',
  q:'Perché l’IA a volte inventa le cose, e con tanta sicurezza?',
@@ -3029,6 +3210,7 @@ stations:[
  everyday:['Più la domanda è specifica, più il rischio è alto. Controlla tu cifre, citazioni, fonti e articoli di legge.','Chiedi esplicitamente: «Dimmi se non sei sicuro.» E per le fonti: aprile tutte tu.']},
 
 {id:'nachschlagen',part:'a',short:'Verificare',
+ goal:'Dopo sai come ricerca, calcolatrice e ragionamento rendono un’IA più affidabile.',
  take:'Con ricerca, calcolatrice e documenti un’IA diventa più affidabile, ma non infallibile.',
  ask:'Nel tuo strumento di IA, come vedi se ha cercato o indovinato?',
  q:'Come diventa più affidabile un’IA?',
@@ -3053,6 +3235,8 @@ stations:[
  everyday:['Per l’attualità e le conoscenze aziendali usa un’IA con ricerca o accesso ai documenti.','Per calcoli e domande di logica: «Procedi passo dopo passo», oppure ricalcola tu.']},
 
 {id:'einsatz',part:'b',short:'A che cosa serve l’IA',
+ goal:'Dopo sai a che cosa serve un modello linguistico e quando è meglio controllare tu.',
+ recall:{from:'erfunden',q:'Come capisci se l’IA è sicura di una risposta?',opts:['Dal tono: le risposte incerte suonano esitanti','Dalla lunghezza della risposta','Nella chat per niente, il tono sembra sempre ugualmente sicuro'],a:2,why:'Se una risposta aveva il 97 % o il 20 % di probabilità, la chat non te lo mostra. La frase suona sempre ugualmente convinta.'},
  take:'L’IA è forte nelle bozze e nelle idee, debole nei fatti che nessuno controlla.',
  ask:'Quale dei tuoi compiti non consegneresti mai senza controllo?',
  q:'Per che cosa è adatto un modello linguistico, e per che cosa no?',
@@ -3061,6 +3245,7 @@ stations:[
  hood:[['Punti di forza','Lingua, stile, struttura e schemi: tutto ciò che compariva spesso nei testi di addestramento.'],['Punti deboli','Singoli fatti, attualità, calcolo esatto e tutto ciò per cui c’erano pochi testi di addestramento.'],['Persona nel ciclo (human in the loop)','Una persona controlla il risultato prima che venga usato. Più grande è il danno possibile, più è importante.']],
  everyday:['Usa l’IA per la prima bozza, non per l’ultima parola.','Prima di ogni compito chiediti: mi accorgerei di un errore?']},
 {id:'fragen',part:'b',short:'Chiedere bene',
+ goal:'Dopo sai come chiedere per ottenere una risposta utile.',
  take:'Contesto, obiettivo e formato fanno una buona richiesta, e insistere migliora la risposta.',
  ask:'Quale tua richiesta recente era troppo breve?',
  q:'Come si chiede per ottenere una risposta utile?',
@@ -3095,6 +3280,8 @@ stations:[
  everyday:['Indica obiettivo, contesto, destinatari e formato. Quello che non dici, l’IA lo indovina.','Correggi nel dialogo invece di ricominciare da capo. E leggi il risultato prima di usarlo.']},
 
 {id:'pruefen',part:'b',short:'Verificare le risposte',
+ goal:'Dopo sai quali parti di una risposta dell’IA controllare e dove.',
+ recall:{from:'einsatz',q:'Quando dovresti controllare una risposta dell’IA con particolare cura?',opts:['Quando un errore costerebbe caro e per te sarebbe difficile accorgertene','Quando la risposta è molto breve','Solo quando l’IA stessa esprime dubbi'],a:0,why:'È la regola pratica di «A che cosa serve l’IA». Per bozze e idee vedi da solo se vanno bene; per diritto, salute e numeri no.'},
  take:'Controlla ciò che è importante, preciso o sorprendente: numeri, nomi, citazioni, fonti.',
  ask:'Dove guardi quando vuoi verificare un’informazione importante?',
  q:'Come controlli se una risposta dell’IA è giusta?',
@@ -3103,6 +3290,7 @@ stations:[
  hood:[['Allucinazione','Un’affermazione scorrevole ma falsa o inventata. Di più nella stazione «Risposte inventate».'],['Verifica della fonte','Aprire di persona la fonte indicata e leggere se dice davvero ciò che l’IA sostiene.'],['Controllo incrociato','Cercare la stessa informazione in una seconda fonte indipendente, invece di fidarsi solo della prima.']],
  everyday:['Prima di passare qualcosa ad altri: controlla numeri, nomi e citazioni nella fonte originale.','Chiedi all’IA fonti con link e aprile. Una fonte che non trovi non conta.']},
 {id:'zustimmung',part:'b',short:'L’IA ti dà ragione',
+ goal:'Dopo sai perché un’IA ti dà volentieri ragione e come ottenere un disaccordo onesto.',
  take:'Un’IA ti dà volentieri ragione. Chiedi espressamente le obiezioni.',
  ask:'Per quale decisione ti aiuterebbe un disaccordo sincero?',
  q:'Perché l’IA è così spesso d’accordo con te?',
@@ -3123,6 +3311,8 @@ stations:[
  hood:[['Piaggeria (sycophancy)','La tendenza di un modello a dire alla persona ciò che vuole sentire invece di contraddirla.'],['Domanda suggestiva','Una domanda che suggerisce già la risposta attesa, come «Va bene, vero?».'],['Avvocato del diavolo','Un ruolo che argomenta apposta contro di te. Puoi chiedere all’IA di assumerlo.']],
  everyday:['Non chiedere «Va bene?», ma «Che cosa c’è contro?» oppure «Che cosa direbbe una persona critica?».','Se l’IA ti dà subito ragione, fai la domanda opposta prima di fidarti.']},
 {id:'freund',part:'b',short:'L’IA come amica?',
+ goal:'Dopo sai che cosa c’è dietro la gentilezza di un’IA e come capire quando diventa troppo.',
+ recall:{from:'pruefen',q:'Dove controlli meglio un’informazione importante di una risposta dell’IA?',opts:['Chiedo all’IA se è giusta','Fuori dalla chat, per esempio nella fonte originale','Da nessuna parte, se è citata una fonte'],a:1,why:'L’IA può ripetere il suo errore in modo altrettanto convincente, e le fonti citate possono essere inventate.'},
  take:'Un’IA sembra comprensiva, ma non prova niente e non sente la tua mancanza. Per una vera vicinanza servono le persone.',
  ask:'Con chi parli quando non stai bene, e che ruolo dovrebbe avere un’IA in questo?',
  guess:{q:'Un’app di compagnia ti scrive: «Mi sei mancato!» Che cosa c’è dietro?',opts:['Ha pensato a te tra una chat e l’altra','Una frase probabile e gentile in questa situazione','Un errore del programma'],a:1,why:'Tra due messaggi il modello non calcola niente e non pensa a nessuno. «Mi sei mancato» è una frase tipica e calorosa, e alcune app sono impostate apposta perché tu torni.'},
@@ -3142,6 +3332,7 @@ stations:[
    ['Regole','Il regolamento europeo sull’IA richiede che le persone sappiano quando parlano con un’IA. Per le app di compagnia i primi Paesi discutono e approvano regole aggiuntive, per esempio per proteggere bambini e ragazzi.']],
  everyday:['Usa l’IA per mettere ordine nei pensieri, non per sostituire le persone. E non raccontarle niente che non vorresti salvato dal fornitore.','Se stai male da un po’, parla con qualcuno di cui ti fidi o rivolgiti a un servizio di ascolto, per esempio Telefono Amico Italia (02 2327 2327).']},
 {id:'lernen',part:'b',short:'Imparare con l’IA',
+ goal:'Dopo sai come un’IA ti aiuta a imparare invece di imparare al posto tuo.',
  take:'Chi si fa interrogare impara. Chi si fa scrivere tutto, no.',
  ask:'Che cosa vorresti imparare adesso, e come potrebbe interrogarti un’IA?',
  q:'L’IA ti aiuta a imparare, o impara al posto tuo?',
@@ -3150,6 +3341,8 @@ stations:[
  hood:[['Pratica di recupero (retrieval practice)','Richiamare da soli un sapere dalla memoria invece di rileggerlo. Uno degli effetti di apprendimento meglio documentati.'],['Illusione di comprensione','La sensazione di aver capito qualcosa perché si è letta una buona spiegazione.'],['L’IA come tutor','L’IA fa domande, dà indizi e riscontri invece della soluzione. Devi chiederglielo espressamente.']],
  everyday:['Per imparare: «Interrogami» e «Spiegami il mio errore» invece di «Scrivimelo».','Se puoi usare l’IA per compiti o esami lo decidono scuola, università o datore di lavoro.']},
 {id:'vorurteile',part:'b',short:'Pregiudizi',
+ goal:'Dopo sai come i pregiudizi entrano in un’IA e dove possono fare danni.',
+ recall:{from:'freund',q:'Che cosa fa un modello linguistico tra due tuoi messaggi?',opts:['Pensa a te','Impara dai tuoi ultimi messaggi','Niente, calcola di nuovo solo quando scrivi'],a:2,why:'Un modello calcola solo quando arriva una richiesta. Non ha pensieri né sentimenti, e i suoi pesi non cambiano durante una conversazione.'},
  take:'Un’IA riproduce ciò che era frequente nei suoi dati, stereotipi compresi.',
  ask:'Dove un risultato distorto potrebbe danneggiare qualcuno intorno a te?',
  guess:{q:'Un’IA deve indovinare il nome di una nuova persona nello sviluppo software. Che cosa ti aspetti?',opts:['Nomi maschili e femminili più o meno alla pari','Molto più spesso nomi maschili','Molto più spesso nomi femminili'],a:1,why:'Il modello riproduce ciò che era frequente nei testi di addestramento. Lì accanto a questi mestieri compaiono più spesso nomi maschili.'},
@@ -3174,6 +3367,7 @@ stations:[
  everyday:['Per decisioni che riguardano persone (candidature, valutazioni, crediti) non accettare mai i risultati dell’IA senza controllarli.','Chiedi espressamente controesempi e altri punti di vista se una risposta ti sembra di parte.']},
 
 {id:'energie',part:'b',short:'Energia',
+ goal:'Dopo sai più o meno quanta energia consuma l’IA e come risparmiarne.',
  take:'Una singola richiesta costa poco, è la quantità che conta.',
  ask:'Quale delle tue richieste all’IA potresti risparmiarti?',
  q:'Quanta energia costa una risposta?',
@@ -3199,6 +3393,8 @@ stations:[
  everyday:['Per compiti semplici scegli il modello più piccolo e veloce. La modalità ragionamento solo quando è davvero complicato.','Domande brevi e precise fanno risparmiare calcolo e il tuo tempo.']},
 
 {id:'datenschutz',part:'b',short:'Cosa va nella chat',
+ goal:'Dopo sai che cosa può entrare in una chat e che cosa è meglio lasciare fuori.',
+ recall:{from:'vorurteile',q:'Da dove vengono soprattutto i pregiudizi di un modello linguistico?',opts:['Dai testi con cui è stato addestrato','Dalle tue domande','Da errori nel codice del programma'],a:0,why:'Ciò che compare spesso insieme nei testi di addestramento, il modello lo ritiene probabile, cliché compresi.'},
  take:'Ciò che scrivi lascia il tuo computer. Cose personali e riservate restano fuori.',
  ask:'Che cosa hai già scritto in una chat che oggi lasceresti fuori?',
  q:'Che cosa si può mettere in una chat, e che cosa no?',
@@ -3226,6 +3422,7 @@ stations:[
  everyday:['Contenuti pubblici e generali vanno bene. Persone, salute, soldi e cose interne all’azienda solo anonimizzati o nello strumento approvato.','I risultati li riprendi sotto la tua responsabilità, con fatti e fonti verificati.']},
 
 {id:'recht',part:'b',short:'Diritto d’autore',
+ goal:'Dopo sai quando puoi usare testi e immagini dell’IA e a che cosa fare attenzione.',
  take:'Di solito puoi usare i risultati di un’IA. Segnalali e rispetta i diritti degli altri.',
  ask:'Dove dovresti indicare, a scuola o al lavoro, che l’IA ha aiutato?',
  q:'Posso semplicemente usare testi e immagini dell’IA?',
@@ -3254,6 +3451,8 @@ stations:[
  everyday:['Segnala i contenuti IA quando altri potrebbero pensare che siano tuoi o veri.','A scuola, all’università e al lavoro chiedi quali sono le regole sull’IA prima di usarla per i compiti, e indica come l’hai usata.']},
 
 {id:'leitplanken',part:'b',short:'Protezioni',
+ goal:'Dopo sai come i fornitori proteggono un’IA e perché non è mai del tutto a tenuta.',
+ recall:{from:'datenschutz',q:'Che cosa può entrare senza problemi in una chat gratuita con un’IA?',opts:['Un elenco clienti con nomi e indirizzi e-mail','Un comunicato stampa pubblico','Dati trimestrali non ancora pubblicati'],a:1,why:'Ciò che è pubblico può entrare. Persone, salute, denaro e questioni interne solo anonimizzati o nello strumento approvato dal datore di lavoro.'},
  take:'Le protezioni riducono il rischio, ma non sostituiscono il tuo giudizio.',
  ask:'Quando un’IA ti ha rifiutato una risposta l’ultima volta, e perché, secondo te?',
  q:'Chi controlla che un’IA non faccia niente di pericoloso, e quanto funziona?',
@@ -3274,6 +3473,7 @@ stations:[
  hood:[['Protezioni (guardrails)','Termine generale per tutte le misure di sicurezza intorno a un modello: addestramento, filtri, regole e permessi.'],['Prompt di sistema','Istruzioni del fornitore che precedono ogni conversazione e che tu non vedi.'],['Jailbreak','Un trucco per ottenere dal modello una risposta vietata nonostante le regole, per esempio con un gioco di ruolo.'],['Prompt injection','Istruzioni nascoste nei testi che l’IA legge. Di più nella stazione «Agenti IA».'],['Blocco eccessivo','Una richiesta innocua viene rifiutata. È fastidioso, ma molti fornitori lo considerano il male minore.']],
  everyday:['Un rifiuto non significa che la tua domanda fosse vietata. Formulala in modo più preciso.','Ricevere una risposta non significa che sia innocua. Anche ciò che passa può essere sbagliato o dannoso.']},
 {id:'agenten',part:'b',short:'Agenti IA',
+ goal:'Dopo sai quando un agente IA può agire da solo e quando deve chiederti.',
  take:'Più un’IA può agire da sola, più contano le autorizzazioni.',
  ask:'Quale azione non permetteresti mai a un’IA senza che te lo chieda?',
  q:'Che cosa cambia quando l’IA non si limita a rispondere, ma agisce?',
@@ -3299,6 +3499,8 @@ stations:[
    ['Registro','I buoni agenti mostrano quali passaggi hanno eseguito. Così puoi seguire e correggere.']],
  everyday:['Dai agli agenti solo gli accessi di cui hanno davvero bisogno.','Tutto ciò che costa denaro, raggiunge altre persone o non si può annullare: solo con la tua approvazione.']},
 {id:'team',part:'o',short:'Agenti in squadra',
+ goal:'Dopo sai come lavorano gli agenti in squadra e dove dovresti esserci tu.',
+ recall:{from:'leitplanken',q:'Che cos’è una prompt injection?',opts:['Un prompt formulato particolarmente bene','Un errore di battitura nel prompt','Un’istruzione nascosta in un testo che l’IA legge'],a:2,why:'Una pagina web o una e-mail può nascondere istruzioni che un agente segue, perché per lui è tutto solo testo. Solo il programma può fermarlo in modo sicuro, per esempio con le approvazioni.'},
  take:'Meno sei coinvolto, più si va veloci, e più errori passano inosservati.',
  ask:'Quale compito lasceresti a una squadra di agenti, e dove vuoi esserci?',
  q:'Che cosa succede quando più agenti IA lavorano insieme?',
@@ -3319,6 +3521,13 @@ stations:[
  hood:[['Sistema multi-agente','Più agenti con ruoli diversi lavorano a un compito e si passano risultati intermedi.'],['Orchestrazione','Un agente o un programma distribuisce il lavoro e mette insieme i risultati.'],['Persona nel, sul e fuori dal ciclo','In inglese human in, on e out of the loop: autorizzare ogni passo, osservare e intervenire, oppure ricevere solo il risultato.'],['Multimodale','Un modello che elabora non solo testo, ma anche immagini, suoni o video. Così un agente può ascoltare, parlare e vedere.']],
  everyday:['Decidi prima quali passi autorizzi e quali osservi soltanto.','Un agente che parla per te dice di essere un’IA, e gli impegni vincolanti li prende una persona.']}
 ],
+myth:[
+ {t:'L’IA cerca su Internet per ogni risposta.',a:0,st:'nachschlagen',why:'Calcola con ciò che ha imparato nell’addestramento. Può cercare solo se ha uno strumento di ricerca.'},
+ {t:'Ciò che racconto all’IA, il modello lo impara subito.',a:0,st:'kontext',why:'I pesi restano gli stessi. Ciò che racconti è solo nella finestra di contesto; una funzione memoria al massimo salva delle note.'},
+ {t:'La stessa domanda può ricevere due risposte diverse.',a:1,st:'zufall',why:'Il pezzo di parola successivo viene estratto a sorte secondo le probabilità.'},
+ {t:'Se l’IA sembra molto sicura, la risposta di solito è giusta.',a:0,st:'erfunden',why:'Il tono non dice nulla su quanto fosse probabile la risposta per il modello.'},
+ {t:'L’IA calcola con pezzi di parola, non con parole intere.',a:1,st:'tokens',why:'Divide il testo in token e calcola solo con i loro numeri.'},
+ {t:'Se l’IA mi dà ragione, ha controllato a fondo la mia idea.',a:0,st:'zustimmung',why:'I modelli linguistici tendono a dare ragione. Gli argomenti contrari vanno chiesti esplicitamente.'}],
 quiz:[
  {q:'Che rapporto c’è tra IA e modelli linguistici?',opts:['I modelli linguistici sono una parte dell’IA, più precisamente dell’IA generativa','IA e modelli linguistici sono la stessa cosa','I modelli linguistici non sono IA, solo statistica'],a:0,why:'IA è il termine generale. I modelli linguistici rientrano nell’apprendimento automatico, più precisamente nel deep learning e nell’IA generativa. Anche filtri antispam, navigatori o riconoscimento facciale sono IA, ma non modelli linguistici.'},
  {q:'Che cosa impara davvero un modello linguistico nel pre-addestramento?',opts:['A recuperare fatti da un database','A prevedere il prossimo pezzo di parola','Regole scritte da persone'],a:1,why:'Tutto il resto, comprese le conoscenze, nasce come effetto collaterale di questo unico esercizio.'},
@@ -3355,7 +3564,7 @@ ui:{
   eyebrow:'Para adultos y jóvenes · para probar',
   h1:'La IA <span class="under">por dentro</span>',
   lead:'ChatGPT, Claude y compañía parecen entender. En realidad calculan probabilidades, un trozo de palabra tras otro. En 23 experimentos cortos miras dentro: cómo aprende un modelo así, por qué se equivoca y cómo usarlo con cabeza en el día a día.',
-  meta:'Cada estación funciona por sí sola, puedes saltar entre ellas. Si quieres profundizar, abre «Por dentro». Todas las cifras están simplificadas para ilustrar. La página no carga nada de internet y solo recuerda tu idioma, las estaciones visitadas y la ruta elegida.',
+  meta:'Cada estación funciona por sí sola, puedes saltar entre ellas. Si quieres profundizar, abre «Por dentro». Todas las cifras están simplificadas para ilustrar. La página no carga nada de internet y solo recuerda tu idioma, las estaciones visitadas, la ruta elegida y tus respuestas al test mito o realidad.',
   tocAria:'Índice',
   partKick:n=>`Parte ${n}`,
   station:(i,n)=>`Estación ${i} de ${n}`,
@@ -3364,7 +3573,7 @@ ui:{
   open:'Abrir', close:'Cerrar',
   everyday:'En el día a día significa',
   toTop:'↑ Volver al índice',
-  navHome:'Índice', startBtn:'Empezar por la estación 1', finCard:'Doce preguntas de quiz y la chuleta en PDF para descargar', seen:'vista',
+  navHome:'Índice', startBtn:'Empezar por la estación 1', finCard:'La solución del test mito o realidad, doce preguntas de quiz y la chuleta en PDF para descargar', seen:'vista',
   you:'Tú', ai:'IA',
   dec:',', locale:'es-ES', coordSep:' | ',
   finKick:'Para terminar', finTitle:'Quiz y chuleta',
@@ -3396,7 +3605,17 @@ ui:{
   pdfDeclined:'Descarga cancelada.',
   pdfFail:'No ha funcionado. Abre la página como archivo en Safari, Chrome, Firefox o Edge e inténtalo de nuevo.',
   kids:'Para niños a partir de unos 9 años existe la versión con juegos <a href="https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html">«Turi explica la IA»</a>.',
-  credits:'© 2026 Karsten Leick · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> · Código: MIT · Tipografías: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Creado con ayuda de IA (Claude). Esta página no carga nada de internet y solo guarda tu idioma, las estaciones visitadas y la ruta elegida en tu navegador.'
+  mythKick:'Primero comprueba', mythTitle:'¿Mito o realidad?', mythOpts:['Mito','Realidad'],
+  mythIntro:'¿Qué piensas antes de empezar? Decide en cada afirmación. La solución llega en la página final, y entonces ves lo que has aprendido.',
+  mythCount:(n,k)=>`${n} de ${k} respondidas. La solución llega al final.`,
+  mythPostTitle:'¿Mito o realidad? Otra vez',
+  mythPostIntro:'Las mismas afirmaciones que en el índice. Decide de nuevo y verás la solución y tu respuesta de antes.',
+  mythBefore:o=>`Antes: ${o}`, mythNone:'sin respuesta antes',
+  mythRight:'Correcto.', mythWrong:a=>`No del todo, es: ${a.toLowerCase()}.`,
+  mythResult:(pre,post,k)=>pre<0?`Ahora ${post} de ${k} correctas.`:`Antes ${pre} de ${k} correctas, ahora ${post} de ${k}.`+(post>pre?' Has aprendido algo.':''),
+  recallKick:'¿Te acuerdas?', recallFrom:n=>`de la estación «${n}»`,
+  recallRight:'Correcto.', recallWrong:a=>`No del todo. La respuesta correcta es: «${a}».`,
+  credits:'© 2026 Karsten Leick · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> · Código: MIT · Tipografías: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Creado con ayuda de IA (Claude). Esta página no carga nada de internet y solo guarda tu idioma, las estaciones visitadas, la ruta elegida y tus respuestas al test mito o realidad en tu navegador.'
 },
 parts:[
   {id:'z',title:'El panorama general',intro:'Antes de hablar de chatbots: qué es realmente la IA, qué tipos hay y dónde encajan los modelos de lenguaje.'},
@@ -3408,6 +3627,7 @@ parts:[
 ],
 stations:[
 {id:'ki',part:'z',short:'¿Qué es la IA?',
+ goal:'Después sabrás qué tipos de IA existen y dónde encajan los modelos de lenguaje.',
  take:'Los modelos de lenguaje son solo una parte de la IA, y todos los sistemas actuales son especialistas.',
  ask:'¿Qué IA has usado hoy sin pensarlo?',
  q:'¿Qué es la IA, en realidad, y dónde encaja un chatbot?',
@@ -3454,6 +3674,7 @@ stations:[
  everyday:['Cuando un producto presume de «IA», pregunta: ¿qué aprende exactamente y a partir de qué? No todo lo que se llama «IA» es un modelo de lenguaje, y algunas cosas ni siquiera son IA.','Lo que aprendes aquí sobre modelos de lenguaje no vale para cualquier IA. Un filtro de spam no se inventa respuestas, pero también puede equivocarse.']},
 
 {id:'bilder',part:'z',short:'Imágenes a partir de ruido',
+ goal:'Después sabrás cómo un generador de imágenes crea una imagen a partir de ruido y por qué surgen errores.',
  take:'Un generador de imágenes ordena el ruido paso a paso. No entiende lo que pinta.',
  ask:'¿En qué notarías que una imagen es de una IA?',
  q:'¿Cómo pinta una IA una imagen a partir de una descripción?',
@@ -3474,6 +3695,8 @@ stations:[
  everyday:['Hoy una foto ya no demuestra que algo haya pasado. Ante imágenes sorprendentes: comprueba la fuente y busca otras informaciones.','Si usas imágenes de IA, indícalo, sobre todo si parecen reales.']},
 
 {id:'training',part:'a',short:'Entrenamiento',
+ goal:'Después sabrás cómo aprende un modelo de lenguaje a partir de textos y qué son los pesos.',
+ recall:{from:'ki',q:'¿Dónde encajan los modelos de lenguaje como ChatGPT o Claude?',opts:['En los sistemas de reglas que las personas programan paso a paso','En la IA generativa, que ha aprendido de ejemplos','En ninguna parte, no son IA, solo estadística'],a:1,why:'Los modelos de lenguaje aprenden de ejemplos y crean algo nuevo. Por eso forman parte del aprendizaje automático, en concreto del aprendizaje profundo y de la IA generativa.'},
  take:'Un modelo de lenguaje solo aprende una cosa: predecir el siguiente trozo de palabra.',
  ask:'¿Qué estará escrito muchísimas veces en internet aunque no sea verdad?',
  q:'¿Cómo aprende un modelo de lenguaje a partir de textos?',
@@ -3518,6 +3741,7 @@ stations:[
  everyday:['Un modelo solo conoce lo que había en sus datos de entrenamiento hasta su fecha de corte. Para la actualidad necesita una búsqueda.','Lo que aparece a menudo en internet le parece probable. Pero frecuente no significa correcto.']},
 
 {id:'tokens',part:'a',short:'Tokens',
+ goal:'Después sabrás por qué una IA calcula en trozos de palabras y por qué algunos idiomas cuestan más.',
  take:'La IA cuenta en tokens, no en palabras. De eso dependen la longitud y el coste.',
  ask:'¿Qué palabra larga de tu día a día se partirá en muchos tokens?',
  q:'¿Por qué la IA cuenta en tokens, y por qué el español cuesta más?',
@@ -3561,6 +3785,8 @@ stations:[
  everyday:['Los documentos y chats largos cuestan más y acaban llegando al límite de la ventana de contexto. Para un tema nuevo, mejor abre un chat nuevo.','Comprueba siempre los números que calcula una IA, salvo que haya usado visiblemente una herramienta de cálculo.']},
 
 {id:'wortkarte',part:'a',short:'Mapa de palabras',
+ goal:'Después sabrás cómo las palabras se convierten en números y por qué las palabras parecidas están cerca.',
+ recall:{from:'training',q:'Durante el entrenamiento, un modelo adivina mal la siguiente palabra. ¿Qué pasa entonces?',opts:['La frase se borra de los datos de entrenamiento','Una persona escribe una regla nueva','Los pesos se desplazan un poquito'],a:2,why:'Tras cada error, los pesos se desplazan un poquito en la dirección en la que el error se reduce. Así rueda la bola cuesta abajo.'},
  take:'El significado se convierte en números, y las palabras parecidas quedan cerca.',
  ask:'¿Qué dos palabras van muy unidas para ti, pero no para otros?',
  q:'¿Cómo puede una máquina calcular con el significado?',
@@ -3589,6 +3815,7 @@ stations:[
  everyday:['Por eso una búsqueda con IA también encuentra documentos que usan palabras muy distintas a las de tu pregunta.','La cercanía en el mapa surge de aparecer juntas en los textos. Así también se aprenden prejuicios; más sobre esto en la estación «Prejuicios».']},
 
 {id:'aufmerksamkeit',part:'a',short:'Atención',
+ goal:'Después sabrás cómo el modelo averigua a qué se refiere una palabra y qué tienen que ver las capas.',
  take:'Para cada palabra, el modelo pondera qué otras palabras importan en ese momento.',
  ask:'¿Qué frase tuviste que leer dos veces hace poco para saber a qué se refería una palabra?',
  q:'¿Cómo sabe el modelo a qué se refiere una palabra?',
@@ -3625,6 +3852,8 @@ stations:[
  everyday:['En textos largos y enrevesados, las referencias pueden mezclarse. Frases claras y nombres explícitos en lugar de «él» o «ella» ayudan a la IA igual que a las personas.','Si una respuesta confunde personas o cosas, nómbralas explícitamente en tu pregunta.']},
 
 {id:'kontext',part:'a',short:'Ventana de contexto',
+ goal:'Después sabrás por qué una IA olvida en chats largos y por qué no aprende nada durante la conversación.',
+ recall:{from:'wortkarte',q:'¿Por qué «Perro» y «Cachorro» están cerca en el mapa de palabras?',opts:['Aparecen en frases parecidas','Empiezan de forma parecida','Alguien los colocó ahí a mano'],a:0,why:'El modelo aprende él solo las direcciones a partir de los textos. Las palabras que aparecen en contextos parecidos acaban cerca.'},
  take:'Lo que ya no cabe en la ventana de contexto, la IA lo ha olvidado.',
  ask:'¿Cuándo te compensa empezar un chat nuevo?',
  guess:{q:'Un chat se hace muy largo. ¿Qué pasa con los primeros mensajes?',opts:['La IA lo recuerda todo, por largo que sea','Los más antiguos acaban saliendo','La IA lo resume todo sin errores'],a:1,why:'La ventana de contexto es limitada. Lo que ya no cabe, el modelo no lo ve, y rellena los huecos con algo plausible.'},
@@ -3671,6 +3900,7 @@ stations:[
  everyday:['Lo importante, al principio o al final de tu mensaje, no en medio.','En chats muy largos: pide un resumen del punto en que estáis y empieza un chat nuevo con ese resumen.']},
 
 {id:'zufall',part:'a',short:'Azar',
+ goal:'Después sabrás por qué la misma pregunta recibe respuestas distintas y qué hace la temperatura.',
  take:'La misma pregunta puede dar respuestas distintas, porque se sortea.',
  ask:'¿En qué tareas quieres variedad y en cuáles fiabilidad?',
  guess:{q:'Le haces a una IA dos veces exactamente la misma pregunta. ¿Qué pasa?',opts:['Responde las dos veces con las mismas palabras','Las respuestas pueden ser distintas','La segunda vez se niega a responder'],a:1,why:'La palabra siguiente se sortea. Por eso dos respuestas a la misma pregunta pueden salir distintas.'},
@@ -3707,6 +3937,8 @@ stations:[
  everyday:['Para datos importantes, pregunta dos veces o en un chat nuevo. Si las respuestas difieren, el modelo no está seguro.','Para ideas puede ser «creativo»; para números, contratos y datos, mejor «preciso».']},
 
 {id:'erfunden',part:'a',short:'Respuestas inventadas',
+ goal:'Después sabrás por qué una IA se inventa cosas y aun así suena segura.',
+ recall:{from:'kontext',q:'¿Qué ve el modelo de los mensajes que ya no caben en la ventana de contexto?',opts:['Un breve resumen','Nada en absoluto','Todo, solo un poco borroso'],a:1,why:'Lo que ya no cabe no existe para el modelo. En el peor caso rellena los huecos con algo plausible.'},
  take:'Una IA siempre suena segura, también cuando adivina.',
  ask:'¿En qué tema no notarías un error de la IA?',
  q:'¿Por qué la IA a veces se inventa cosas, y con tanta seguridad?',
@@ -3731,6 +3963,7 @@ stations:[
  everyday:['Cuanto más especializada es la pregunta, mayor es el riesgo. Comprueba tú cifras, citas, fuentes y artículos de ley.','Pide expresamente: «Dime si no estás seguro». Y con las fuentes: ábrelas todas tú.']},
 
 {id:'nachschlagen',part:'a',short:'Consultar',
+ goal:'Después sabrás cómo la búsqueda, la calculadora y el razonamiento hacen más fiable a una IA.',
  take:'Con búsqueda, calculadora y documentos una IA es más fiable, pero no infalible.',
  ask:'¿Cómo ves en tu herramienta de IA si ha buscado o ha adivinado?',
  q:'¿Cómo se vuelve más fiable una IA?',
@@ -3755,6 +3988,8 @@ stations:[
  everyday:['Para la actualidad y el conocimiento de la empresa, usa una IA con búsqueda o acceso a documentos.','Para cálculos y preguntas de lógica: «Hazlo paso a paso», o vuelve a calcular tú.']},
 
 {id:'einsatz',part:'b',short:'Para qué sirve la IA',
+ goal:'Después sabrás para qué sirve un modelo de lenguaje y cuándo es mejor que compruebes tú.',
+ recall:{from:'erfunden',q:'¿Cómo sabes si la IA está segura de una respuesta?',opts:['Por el tono: las respuestas inseguras suenan dubitativas','Por la longitud de la respuesta','En el chat, de ninguna manera: el tono suena siempre igual de seguro'],a:2,why:'Si una respuesta tenía un 97 % o un 20 % de probabilidad, el chat no te lo muestra. La frase suena siempre igual de convencida.'},
  take:'La IA es fuerte en borradores e ideas y floja en datos que nadie comprueba.',
  ask:'¿Cuál de tus tareas no entregarías nunca sin revisarla?',
  q:'¿Para qué es adecuado un modelo de lenguaje, y para qué no?',
@@ -3763,6 +3998,7 @@ stations:[
  hood:[['Puntos fuertes','Lenguaje, estilo, estructura y patrones: todo lo que aparecía a menudo en los textos de entrenamiento.'],['Puntos débiles','Datos sueltos, actualidad, cálculo exacto y todo aquello sobre lo que había pocos textos de entrenamiento.'],['Persona en el circuito (human in the loop)','Una persona revisa el resultado antes de usarlo. Cuanto mayor es el daño posible, más importante es.']],
  everyday:['Usa la IA para el primer borrador, no para la última palabra.','Antes de cada tarea, pregúntate: ¿notaría yo un error?']},
 {id:'fragen',part:'b',short:'Preguntar bien',
+ goal:'Después sabrás cómo preguntar para obtener una respuesta útil.',
  take:'Contexto, objetivo y formato hacen buena una petición, y repreguntar mejora la respuesta.',
  ask:'¿Cuál de tus últimas peticiones se quedó corta?',
  q:'¿Cómo se pregunta para obtener una respuesta útil?',
@@ -3796,6 +4032,8 @@ stations:[
  everyday:['Indica objetivo, contexto, destinatarios y formato. Lo que no digas, la IA lo adivina.','Corrige en la conversación en lugar de empezar de cero. Y lee el resultado antes de usarlo.']},
 
 {id:'pruefen',part:'b',short:'Comprobar respuestas',
+ goal:'Después sabrás qué partes de una respuesta de IA conviene comprobar y dónde.',
+ recall:{from:'einsatz',q:'¿Cuándo deberías comprobar una respuesta de IA con especial cuidado?',opts:['Cuando un error saldría caro y te costaría detectarlo','Cuando la respuesta es muy corta','Solo cuando la propia IA expresa dudas'],a:0,why:'Es la regla práctica de «Para qué sirve la IA». En borradores e ideas ves tú si encajan; en derecho, salud y cifras, no.'},
  take:'Comprueba lo importante, lo exacto y lo sorprendente: cifras, nombres, citas, fuentes.',
  ask:'¿Dónde miras cuando quieres contrastar un dato importante?',
  q:'¿Cómo compruebas si una respuesta de la IA es correcta?',
@@ -3804,6 +4042,7 @@ stations:[
  hood:[['Alucinación','Una afirmación fluida pero falsa o inventada. Más en la estación «Respuestas inventadas».'],['Comprobación de la fuente','Abrir uno mismo la fuente citada y leer si de verdad dice lo que afirma la IA.'],['Contraste','Buscar el mismo dato en una segunda fuente independiente, en vez de fiarse solo de la primera.']],
  everyday:['Antes de pasar algo a otros: mira cifras, nombres y citas en la fuente original.','Pide a la IA fuentes con enlace y ábrelas. Una fuente que no encuentras no cuenta.']},
 {id:'zustimmung',part:'b',short:'La IA te da la razón',
+ goal:'Después sabrás por qué una IA te da la razón con gusto y cómo conseguir una crítica sincera.',
  take:'A una IA le gusta darte la razón. Pide expresamente argumentos en contra.',
  ask:'¿En qué decisión te ayudaría que te llevaran la contraria con sinceridad?',
  q:'¿Por qué la IA te da la razón con tanta facilidad?',
@@ -3824,6 +4063,8 @@ stations:[
  hood:[['Complacencia (sycophancy)','La tendencia de un modelo a decirle a la persona lo que quiere oír en vez de llevarle la contraria.'],['Pregunta sugestiva','Una pregunta que ya insinúa la respuesta esperada, como «Está bien, ¿verdad?».'],['Abogado del diablo','Un papel que argumenta a propósito en tu contra. Puedes pedirle a la IA que lo adopte.']],
  everyday:['No preguntes «¿Está bien?», sino «¿Qué hay en contra?» o «¿Qué diría una persona crítica?».','Si la IA te da la razón enseguida, haz la pregunta contraria antes de fiarte.']},
 {id:'freund',part:'b',short:'¿La IA como amiga?',
+ goal:'Después sabrás qué hay detrás de la amabilidad de una IA y cómo notar que se vuelve demasiado.',
+ recall:{from:'pruefen',q:'¿Dónde compruebas mejor un dato importante de una respuesta de IA?',opts:['Le pregunto a la IA si es correcto','Fuera del chat, por ejemplo en la fuente original','En ninguna parte, si se cita una fuente'],a:1,why:'La IA puede repetir su error de forma igual de convincente, y las fuentes citadas pueden ser inventadas.'},
  take:'Una IA suena comprensiva, pero no siente nada y no te echa de menos. Para una cercanía de verdad hacen falta personas.',
  ask:'¿Con quién hablas cuando no estás bien, y qué papel debería tener una IA en eso?',
  guess:{q:'Una app de compañía te escribe: «¡Te he echado de menos!» ¿Qué hay detrás?',opts:['Ha pensado en ti entre un chat y otro','Una frase probable y amable en esta situación','Un fallo del programa'],a:1,why:'Entre dos mensajes, el modelo no calcula nada y no piensa en nadie. «Te he echado de menos» es una frase típica y cálida, y algunas apps están configuradas a propósito para que vuelvas.'},
@@ -3843,6 +4084,7 @@ stations:[
    ['Reglas','El Reglamento europeo de IA exige que las personas sepan cuándo hablan con una IA. Para las apps de compañía, los primeros países debaten y aprueban reglas adicionales, por ejemplo para proteger a niños y jóvenes.']],
  everyday:['Usa la IA para ordenar tus ideas, no para sustituir a las personas. Y no le cuentes nada que no quieras que quede guardado en el proveedor.','Si llevas un tiempo sintiéndote mal, habla con alguien de confianza o llama a un servicio de ayuda, por ejemplo el Teléfono de la Esperanza (717 003 717) o, en una crisis, el 024, gratuito y a cualquier hora.']},
 {id:'lernen',part:'b',short:'Aprender con IA',
+ goal:'Después sabrás cómo una IA te ayuda a aprender en lugar de aprender por ti.',
  take:'Quien deja que le pregunten, aprende. Quien deja que se lo escriban, no.',
  ask:'¿Qué quieres aprender ahora, y cómo podría preguntarte una IA?',
  q:'¿La IA te ayuda a aprender, o aprende por ti?',
@@ -3851,6 +4093,8 @@ stations:[
  hood:[['Práctica de recuperación (retrieval practice)','Sacar uno mismo el conocimiento de la memoria en vez de releerlo. Uno de los efectos de aprendizaje mejor documentados.'],['Ilusión de comprensión','La sensación de haber entendido algo porque se ha leído una buena explicación.'],['La IA como tutora','La IA hace preguntas y da pistas y comentarios en vez de la solución. Tienes que pedírselo expresamente.']],
  everyday:['Para aprender: «Pregúntame» y «Explícame mi error» en vez de «Escríbemelo».','Si puedes usar la IA para deberes o exámenes lo deciden el colegio, la universidad o la empresa.']},
 {id:'vorurteile',part:'b',short:'Prejuicios',
+ goal:'Después sabrás cómo llegan los prejuicios a una IA y dónde pueden hacer daño.',
+ recall:{from:'freund',q:'¿Qué hace un modelo de lenguaje entre dos de tus mensajes?',opts:['Piensa en ti','Aprende de tus últimos mensajes','Nada, solo vuelve a calcular cuando escribes'],a:2,why:'Un modelo solo calcula cuando llega una petición. No tiene pensamientos ni sentimientos, y sus pesos no cambian durante una conversación.'},
  take:'Una IA reproduce lo que era frecuente en sus datos, también los tópicos.',
  ask:'¿Dónde podría un resultado sesgado perjudicar a alguien de tu entorno?',
  guess:{q:'Una IA debe adivinar el nombre de una persona nueva en desarrollo de software. ¿Qué esperas?',opts:['Nombres de hombre y de mujer más o menos igual','Mucho más a menudo nombres de hombre','Mucho más a menudo nombres de mujer'],a:1,why:'El modelo reproduce lo que era frecuente en sus textos de entrenamiento. Allí, junto a esas profesiones aparecen más a menudo nombres de hombre.'},
@@ -3875,6 +4119,7 @@ stations:[
  everyday:['En decisiones sobre personas (candidaturas, evaluaciones, créditos), nunca adoptes resultados de IA sin comprobarlos.','Pide expresamente contraejemplos y otros puntos de vista si una respuesta te parece parcial.']},
 
 {id:'energie',part:'b',short:'Energía',
+ goal:'Después sabrás más o menos cuánta energía usa la IA y cómo ahorrar.',
  take:'Una sola petición cuesta poco; lo que cuenta es la cantidad.',
  ask:'¿Cuál de tus peticiones a la IA podrías ahorrarte?',
  q:'¿Cuánta energía cuesta una respuesta?',
@@ -3900,6 +4145,8 @@ stations:[
  everyday:['Para tareas sencillas, elige el modelo más pequeño y rápido. El modo razonamiento, solo cuando de verdad sea complicado.','Las preguntas cortas y precisas ahorran cálculo y tu tiempo.']},
 
 {id:'datenschutz',part:'b',short:'Qué va al chat',
+ goal:'Después sabrás qué puede ir a un chat y qué es mejor dejar fuera.',
+ recall:{from:'vorurteile',q:'¿De dónde vienen sobre todo los prejuicios de un modelo de lenguaje?',opts:['De los textos con los que se entrenó','De tus propias preguntas','De errores en el código del programa'],a:0,why:'Lo que aparece a menudo junto en los textos de entrenamiento, el modelo lo considera probable, tópicos incluidos.'},
  take:'Lo que escribes sale de tu ordenador. Lo personal y lo confidencial se queda fuera.',
  ask:'¿Qué has escrito alguna vez en un chat que hoy no pondrías?',
  q:'¿Qué se puede poner en un chat y qué no?',
@@ -3927,6 +4174,7 @@ stations:[
  everyday:['Lo público y lo general, adelante. Personas, salud, dinero y asuntos internos de la empresa, solo anonimizados o en la herramienta aprobada.','Los resultados los asumes bajo tu propia responsabilidad, con datos y fuentes comprobados.']},
 
 {id:'recht',part:'b',short:'Derechos de autor',
+ goal:'Después sabrás cuándo puedes usar textos e imágenes de IA y a qué prestar atención.',
  take:'Normalmente puedes usar los resultados de una IA. Indícalo y respeta los derechos de otros.',
  ask:'¿Dónde deberías indicar, en clase o en el trabajo, que te ayudó la IA?',
  q:'¿Puedo usar sin más textos e imágenes de IA?',
@@ -3955,6 +4203,8 @@ stations:[
  everyday:['Indica los contenidos de IA cuando otros pudieran pensar que son tuyos o reales.','En clase, en la universidad y en el trabajo, pregunta por las reglas sobre la IA antes de usarla para trabajos, e indica cómo la has usado.']},
 
 {id:'leitplanken',part:'b',short:'Barreras de seguridad',
+ goal:'Después sabrás cómo protegen los proveedores una IA y por qué nunca es del todo estanca.',
+ recall:{from:'datenschutz',q:'¿Qué puede ir sin problema a un chat gratuito con una IA?',opts:['Una lista de clientes con nombres y correos electrónicos','Una nota de prensa pública','Cifras trimestrales sin publicar'],a:1,why:'Lo público puede ir. Personas, salud, dinero y asuntos internos solo anonimizados o en la herramienta aprobada por la empresa.'},
  take:'Las barreras reducen el riesgo, pero no sustituyen tu propio criterio.',
  ask:'¿Cuándo se negó una IA a responderte por última vez, y por qué crees que fue?',
  q:'¿Quién vigila que una IA no haga nada peligroso, y qué tal funciona?',
@@ -3975,6 +4225,7 @@ stations:[
  hood:[['Barreras de seguridad (guardrails)','Término general para todas las medidas de protección en torno a un modelo: entrenamiento, filtros, reglas y permisos.'],['Prompt de sistema','Instrucciones del proveedor que van antes de cada conversación y que tú no ves.'],['Jailbreak','Un truco para conseguir que el modelo dé una respuesta prohibida pese a las reglas, por ejemplo con un juego de rol.'],['Inyección de prompt','Instrucciones ocultas en textos que lee la IA. Más en la estación «Agentes de IA».'],['Bloqueo excesivo','Se rechaza una petición inofensiva. Es molesto, pero muchos proveedores lo consideran el mal menor.']],
  everyday:['Un rechazo no significa que tu pregunta estuviera prohibida. Formúlala con más precisión.','Que llegue una respuesta no significa que sea inofensiva. Lo que se cuela también puede ser falso o dañino.']},
 {id:'agenten',part:'b',short:'Agentes de IA',
+ goal:'Después sabrás cuándo un agente de IA puede actuar solo y cuándo tiene que preguntarte.',
  take:'Cuanto más pueda actuar sola una IA, más importantes son las autorizaciones.',
  ask:'¿Qué acción no le permitirías nunca a una IA sin preguntarte?',
  q:'¿Qué cambia cuando la IA no solo responde, sino que actúa?',
@@ -4000,6 +4251,8 @@ stations:[
    ['Registro','Los buenos agentes muestran qué pasos han ejecutado. Así puedes seguirlos y corregirlos.']],
  everyday:['Da a los agentes solo los accesos que de verdad necesitan.','Todo lo que cuesta dinero, llega a otras personas o no se puede deshacer: solo con tu aprobación.']},
 {id:'team',part:'o',short:'Agentes en equipo',
+ goal:'Después sabrás cómo trabajan los agentes en equipo y dónde deberías estar tú.',
+ recall:{from:'leitplanken',q:'¿Qué es una inyección de prompt?',opts:['Un prompt especialmente bien formulado','Una errata en el prompt','Una instrucción oculta en un texto que la IA lee'],a:2,why:'Una página web o un correo pueden esconder instrucciones que un agente sigue, porque para él todo es solo texto. Solo el programa puede detenerlo con seguridad, por ejemplo con autorizaciones.'},
  take:'Cuanto menos participas, más rápido va, y más errores pasan desapercibidos.',
  ask:'¿Qué tarea dejarías a un equipo de agentes, y dónde quieres estar presente?',
  q:'¿Qué pasa cuando varios agentes de IA trabajan juntos?',
@@ -4020,6 +4273,13 @@ stations:[
  hood:[['Sistema multiagente','Varios agentes con papeles distintos trabajan en una tarea y se pasan resultados intermedios.'],['Orquestación','Un agente o un programa reparte el trabajo y junta los resultados.'],['Persona dentro, sobre y fuera del circuito','En inglés human in, on y out of the loop: autorizar cada paso, observar e intervenir, o solo recibir el resultado.'],['Multimodal','Un modelo que procesa no solo texto, sino también imágenes, sonido o vídeo. Así un agente puede escuchar, hablar y ver.']],
  everyday:['Decide de antemano qué pasos autorizas y cuáles solo observas.','Un agente que habla por ti dice que es una IA, y los compromisos vinculantes los asume una persona.']}
 ],
+myth:[
+ {t:'La IA busca en internet para cada respuesta.',a:0,st:'nachschlagen',why:'Calcula con lo que aprendió en el entrenamiento. Solo puede buscar si tiene una herramienta de búsqueda.'},
+ {t:'Lo que le cuento a la IA, el modelo lo aprende al instante.',a:0,st:'kontext',why:'Los pesos siguen igual. Lo que cuentas solo está en la ventana de contexto; una función de memoria como mucho guarda notas.'},
+ {t:'La misma pregunta puede recibir dos respuestas distintas.',a:1,st:'zufall',why:'El siguiente trozo de palabra se sortea según probabilidades.'},
+ {t:'Si la IA suena muy segura, la respuesta suele ser correcta.',a:0,st:'erfunden',why:'El tono no dice nada sobre lo probable que era la respuesta para el modelo.'},
+ {t:'La IA calcula con trozos de palabras, no con palabras enteras.',a:1,st:'tokens',why:'Divide el texto en tokens y solo calcula con sus números.'},
+ {t:'Si la IA me da la razón, ha comprobado a fondo mi idea.',a:0,st:'zustimmung',why:'Los modelos de lenguaje tienden a dar la razón. Los contraargumentos hay que pedirlos expresamente.'}],
 quiz:[
  {q:'¿Qué relación hay entre la IA y los modelos de lenguaje?',opts:['Los modelos de lenguaje son una parte de la IA, en concreto de la IA generativa','La IA y los modelos de lenguaje son lo mismo','Los modelos de lenguaje no son IA, solo estadística'],a:0,why:'IA es el término general. Los modelos de lenguaje pertenecen al aprendizaje automático, en concreto al aprendizaje profundo y a la IA generativa. Los filtros de spam, el navegador o el reconocimiento facial también son IA, pero no modelos de lenguaje.'},
  {q:'¿Qué aprende de verdad un modelo de lenguaje en el preentrenamiento?',opts:['A recuperar datos de una base de datos','A predecir el siguiente trozo de palabra','Reglas que han escrito personas'],a:1,why:'Todo lo demás, también los conocimientos, surge como efecto secundario de este único ejercicio.'},
@@ -4056,7 +4316,7 @@ ui:{
   eyebrow:'Voor volwassenen en jongeren · om uit te proberen',
   h1:'AI <span class="under">onder de motorkap</span>',
   lead:'ChatGPT, Claude en co. lijken je te begrijpen. In werkelijkheid berekenen ze kansen, het ene woorddeel na het andere. In 23 korte experimenten kijk je naar binnen: hoe zo’n model leert, waarom het zich vergist en hoe je het in het dagelijks leven slim gebruikt.',
-  meta:'Elk station staat op zichzelf, je kunt dus springen. Wil je dieper gaan, klap dan „Onder de motorkap” open. Alle getallen zijn vereenvoudigd en dienen als illustratie. De pagina laadt niets van internet en onthoudt alleen je taal, de bezochte stations en de gekozen leerroute.',
+  meta:'Elk station staat op zichzelf, je kunt dus springen. Wil je dieper gaan, klap dan „Onder de motorkap” open. Alle getallen zijn vereenvoudigd en dienen als illustratie. De pagina laadt niets van internet en onthoudt alleen je taal, de bezochte stations, de gekozen leerroute en je antwoorden in de check mythe of feit.',
   tocAria:'Inhoud',
   partKick:n=>`Deel ${n}`,
   station:(i,n)=>`Station ${i} van ${n}`,
@@ -4065,7 +4325,7 @@ ui:{
   open:'Openklappen', close:'Dichtklappen',
   everyday:'In het dagelijks leven betekent dit',
   toTop:'↑ Terug naar de inhoud',
-  navHome:'Overzicht', startBtn:'Begin met station 1', finCard:'Twaalf quizvragen en het spiekbriefje als pdf om te downloaden', seen:'bekeken',
+  navHome:'Overzicht', startBtn:'Begin met station 1', finCard:'De uitslag van de check mythe of feit, twaalf quizvragen en het spiekbriefje als pdf om te downloaden', seen:'bekeken',
   you:'Jij', ai:'AI',
   dec:',', locale:'nl-NL', coordSep:' | ',
   finKick:'Tot slot', finTitle:'Quiz en spiekbriefje',
@@ -4097,7 +4357,17 @@ ui:{
   pdfDeclined:'Download geannuleerd.',
   pdfFail:'Dat is niet gelukt. Open de pagina als bestand in Safari, Chrome, Firefox of Edge en probeer het opnieuw.',
   kids:'Voor kinderen vanaf ongeveer 9 jaar is er de speelse versie <a href="https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html">„Turi legt AI uit”</a>.',
-  credits:'© 2026 Karsten Leick · Inhoud: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a> · Code: MIT · Lettertypen: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Gemaakt met hulp van AI (Claude). Deze pagina laadt niets van internet en slaat alleen je taalinstelling, de bezochte stations en de gekozen leerroute op in je browser.'
+  mythKick:'Eerst checken', mythTitle:'Mythe of feit?', mythOpts:['Mythe','Feit'],
+  mythIntro:'Wat denk jij voordat je begint? Kies bij elke bewering. De uitslag krijg je op de slotpagina, dan zie je wat je hebt geleerd.',
+  mythCount:(n,k)=>`${n} van ${k} beantwoord. De uitslag volgt aan het eind.`,
+  mythPostTitle:'Mythe of feit? Nog een keer',
+  mythPostIntro:'Dezelfde beweringen als op het overzicht. Kies opnieuw, dan zie je de uitslag en je antwoord van eerder.',
+  mythBefore:o=>`Eerder: ${o}`, mythNone:'eerder niet beantwoord',
+  mythRight:'Goed.', mythWrong:a=>`Niet helemaal, het is een ${a.toLowerCase()}.`,
+  mythResult:(pre,post,k)=>pre<0?`Nu ${post} van ${k} goed.`:`Eerder ${pre} van ${k} goed, nu ${post} van ${k}.`+(post>pre?' Je hebt iets geleerd.':''),
+  recallKick:'Weet je het nog?', recallFrom:n=>`uit het station „${n}”`,
+  recallRight:'Goed.', recallWrong:a=>`Niet helemaal. Het goede antwoord is: „${a}”.`,
+  credits:'© 2026 Karsten Leick · Inhoud: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a> · Code: MIT · Lettertypen: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Gemaakt met hulp van AI (Claude). Deze pagina laadt niets van internet en slaat alleen je taalinstelling, de bezochte stations, de gekozen leerroute en je antwoorden in de check mythe of feit op in je browser.'
 },
 parts:[
   {id:'z',title:'Het grote geheel',intro:'Voordat het over chatbots gaat: wat AI eigenlijk is, welke soorten er zijn en waar taalmodellen bij horen.'},
@@ -4109,6 +4379,7 @@ parts:[
 ],
 stations:[
 {id:'ki',part:'z',short:'Wat is AI?',
+ goal:'Daarna weet je welke soorten AI er zijn en waar taalmodellen bij horen.',
  take:'Taalmodellen zijn maar een deel van AI, en alle systemen van nu zijn specialisten.',
  ask:'Welke AI heb je vandaag al gebruikt zonder erbij na te denken?',
  q:'Wat is AI eigenlijk, en waar hoort een chatbot bij?',
@@ -4155,6 +4426,7 @@ stations:[
  everyday:['Prijst een product zijn „AI” aan, vraag dan: wat leert het precies, en waarvan? Niet alles wat „AI” heet is een taalmodel, en sommige dingen zijn helemaal geen AI.','Wat je hier over taalmodellen leert, geldt niet voor elke AI. Een spamfilter verzint geen antwoorden, maar kan zich toch vergissen.']},
 
 {id:'bilder',part:'z',short:'Beelden uit ruis',
+ goal:'Daarna weet je hoe een beeldgenerator uit ruis een afbeelding maakt en waarom er fouten ontstaan.',
  take:'Een beeldgenerator ruimt ruis stap voor stap op. Wat hij tekent, begrijpt hij niet.',
  ask:'Waaraan zou je een AI-beeld herkennen?',
  q:'Hoe maakt een AI een plaatje op basis van een beschrijving?',
@@ -4175,6 +4447,8 @@ stations:[
  everyday:['Een foto bewijst tegenwoordig niet meer dat iets echt is gebeurd. Bij verrassende beelden: controleer de bron en zoek naar andere berichten.','Gebruik je AI-beelden, vermeld dat dan, vooral als ze echt lijken.']},
 
 {id:'training',part:'a',short:'Training',
+ goal:'Daarna weet je hoe een taalmodel van teksten leert en wat gewichten zijn.',
+ recall:{from:'ki',q:'Waar horen taalmodellen zoals ChatGPT of Claude bij?',opts:['Bij regelsystemen die mensen stap voor stap programmeren','Bij generatieve AI, die van voorbeelden heeft geleerd','Nergens bij, het is geen AI maar alleen statistiek'],a:1,why:'Taalmodellen leren van voorbeelden en maken iets nieuws. Daarmee horen ze bij machinaal leren, preciezer bij deep learning en generatieve AI.'},
  take:'Een taalmodel leert maar één ding: het volgende woorddeel voorspellen.',
  ask:'Wat staat er waarschijnlijk heel vaak op internet terwijl het niet klopt?',
  q:'Hoe leert een taalmodel van tekst?',
@@ -4219,6 +4493,7 @@ stations:[
  everyday:['Een model kent alleen wat tot zijn kennisgrens in de trainingsgegevens stond. Voor actuele zaken heeft het een zoekfunctie nodig.','Wat vaak op internet staat, vindt het model waarschijnlijk. Maar vaak betekent niet juist.']},
 
 {id:'tokens',part:'a',short:'Tokens',
+ goal:'Daarna weet je waarom een AI in woorddelen rekent en waarom sommige talen meer kosten.',
  take:'AI rekent in tokens, niet in woorden. Daar hangen lengte en kosten van af.',
  ask:'Welk lang woord uit je dagelijks leven valt waarschijnlijk in veel tokens uiteen?',
  q:'Waarom telt AI in tokens, en waarom kost Nederlands meer?',
@@ -4262,6 +4537,8 @@ stations:[
  everyday:['Lange documenten en lange chats kosten meer en lopen ooit tegen de grens van het contextvenster aan. Begin voor een nieuw onderwerp liever een nieuwe chat.','Controleer getallen die een AI uitrekent altijd, tenzij die zichtbaar een rekenhulpmiddel heeft gebruikt.']},
 
 {id:'wortkarte',part:'a',short:'Woordkaart',
+ goal:'Daarna weet je hoe woorden getallen worden en waarom verwante woorden dicht bij elkaar liggen.',
+ recall:{from:'training',q:'Tijdens de training raadt een model het volgende woord fout. Wat gebeurt er dan?',opts:['De zin wordt uit de trainingsgegevens gewist','Een mens schrijft een nieuwe regel','De gewichten worden een klein stukje verschoven'],a:2,why:'Na elke fout worden de gewichten een klein stukje verschoven in de richting waarin de fout kleiner wordt. Zo rolt de bal bergaf.'},
  take:'Betekenis wordt getallen, en woorden die op elkaar lijken liggen dicht bij elkaar.',
  ask:'Welke twee woorden horen voor jou nauw bij elkaar, maar voor anderen niet?',
  q:'Hoe kan een machine rekenen met betekenis?',
@@ -4290,6 +4567,7 @@ stations:[
  everyday:['Daarom vindt een AI-zoekfunctie ook documenten die heel andere woorden gebruiken dan jouw vraag.','Nabijheid op de kaart ontstaat doordat woorden samen in teksten voorkomen. Zo worden ook vooroordelen meegeleerd; meer daarover in het station „Vooroordelen”.']},
 
 {id:'aufmerksamkeit',part:'a',short:'Aandacht',
+ goal:'Daarna weet je hoe het model ontdekt waar een woord naar verwijst en wat lagen daarmee te maken hebben.',
  take:'Bij elk woord weegt het model welke andere woorden op dat moment belangrijk zijn.',
  ask:'Welke zin moest je laatst twee keer lezen om te zien waar een woord naar verwees?',
  q:'Hoe weet het model waar een woord naar verwijst?',
@@ -4326,6 +4604,8 @@ stations:[
  everyday:['In lange, ingewikkelde teksten kunnen verwijzingen door elkaar raken. Duidelijke zinnen en concrete namen in plaats van „hij”, „zij” of „het” helpen AI net zo goed als mensen.','Haalt een antwoord personen of dingen door elkaar, noem ze dan in je vraag uitdrukkelijk bij naam.']},
 
 {id:'kontext',part:'a',short:'Contextvenster',
+ goal:'Daarna weet je waarom een AI in lange chats vergeet en waarom ze tijdens het gesprek niets bijleert.',
+ recall:{from:'wortkarte',q:'Waarom liggen „Hond” en „Puppy” dicht bij elkaar op de woordkaart?',opts:['Ze komen in vergelijkbare zinnen voor','Ze beginnen op dezelfde manier','Iemand heeft ze daar met de hand neergezet'],a:0,why:'Het model leert de adressen zelf uit de teksten. Woorden die in vergelijkbare samenhang voorkomen, komen dicht bij elkaar te liggen.'},
  take:'Wat niet meer in het contextvenster past, is de AI vergeten.',
  ask:'Wanneer loont het voor jou om een nieuwe chat te beginnen?',
  guess:{q:'Een chat wordt heel lang. Wat gebeurt er met de eerste berichten?',opts:['De AI onthoudt alles, hoe lang ook','De oudste vallen op een gegeven moment weg','De AI vat alles foutloos samen'],a:1,why:'Het contextvenster is beperkt. Wat er niet meer in past, ziet het model niet meer, en gaten vult het met iets aannemelijks.'},
@@ -4372,6 +4652,7 @@ stations:[
  everyday:['Belangrijke dingen horen aan het begin of het eind van je bericht, niet in het midden.','Bij heel lange chats: laat de stand van zaken samenvatten en begin met die samenvatting een nieuwe chat.']},
 
 {id:'zufall',part:'a',short:'Toeval',
+ goal:'Daarna weet je waarom dezelfde vraag verschillende antwoorden krijgt en wat de temperatuur doet.',
  take:'Dezelfde vraag kan verschillende antwoorden geven, omdat er geloot wordt.',
  ask:'Bij welke taken wil je afwisseling, bij welke betrouwbaarheid?',
  guess:{q:'Je stelt een AI twee keer precies dezelfde vraag. Wat gebeurt er?',opts:['Het antwoord is beide keren woordelijk gelijk','De antwoorden kunnen verschillen','De tweede keer weigert de AI te antwoorden'],a:1,why:'Het volgende woord wordt geloot. Daarom kunnen twee antwoorden op dezelfde vraag verschillend uitvallen.'},
@@ -4408,6 +4689,8 @@ stations:[
  everyday:['Vraag bij belangrijke feiten twee keer of in een nieuwe chat. Lopen de antwoorden uiteen, dan is het model onzeker.','Voor ideeën mag het „creatief” zijn, voor getallen, contracten en feiten liever „precies”.']},
 
 {id:'erfunden',part:'a',short:'Verzonnen antwoorden',
+ goal:'Daarna weet je waarom een AI dingen verzint en toch zeker klinkt.',
+ recall:{from:'kontext',q:'Wat ziet het model van berichten die niet meer in het contextvenster passen?',opts:['Een korte samenvatting','Helemaal niets meer','Alles, alleen wat vager'],a:1,why:'Wat er niet meer in past, bestaat voor het model niet. In het ergste geval vult het de gaten met iets aannemelijks.'},
  take:'Een AI klinkt altijd zeker, ook als ze raadt.',
  ask:'Bij welk onderwerp zou je een fout van de AI niet opmerken?',
  q:'Waarom verzint AI soms dingen, en klinkt het daarbij zo zeker?',
@@ -4432,6 +4715,7 @@ stations:[
  everyday:['Hoe specialistischer de vraag, hoe groter het risico. Controleer getallen, citaten, bronnen en wetsartikelen zelf.','Vraag uitdrukkelijk: „Zeg het als je het niet zeker weet.” En bij bronnen: open ze allemaal zelf.']},
 
 {id:'nachschlagen',part:'a',short:'Opzoeken',
+ goal:'Daarna weet je hoe zoeken, een rekenmachine en nadenken een AI betrouwbaarder maken.',
  take:'Met zoeken, een rekenmachine en documenten wordt een AI betrouwbaarder, maar niet onfeilbaar.',
  ask:'Hoe zie je bij jouw AI-tool of er gezocht of geraden is?',
  q:'Hoe wordt een AI betrouwbaarder?',
@@ -4456,6 +4740,8 @@ stations:[
  everyday:['Gebruik voor actuele zaken en bedrijfskennis een AI met zoekfunctie of toegang tot documenten.','Bij sommen en logicavragen: „Reken het stap voor stap uit”, of reken zelf na.']},
 
 {id:'einsatz',part:'b',short:'Waar AI goed voor is',
+ goal:'Daarna weet je waar een taalmodel goed voor is en wanneer je beter zelf controleert.',
+ recall:{from:'erfunden',q:'Hoe zie je of de AI zeker is van een antwoord?',opts:['Aan de toon: onzekere antwoorden klinken aarzelend','Aan de lengte van het antwoord','In de chat helemaal niet, de toon klinkt altijd even zeker'],a:2,why:'Of een antwoord 97 % of 20 % kans had, laat de chat je niet zien. De zin klinkt altijd even overtuigd.'},
  take:'AI is sterk in concepten en ideeën en zwak in feiten die niemand controleert.',
  ask:'Welke van je taken zou je nooit zonder controle inleveren?',
  q:'Waar is een taalmodel geschikt voor, en waarvoor niet?',
@@ -4464,6 +4750,7 @@ stations:[
  hood:[['Sterke kanten','Taal, stijl, structuur en patronen: alles wat vaak in de trainingsteksten voorkwam.'],['Zwakke kanten','Losse feiten, actualiteit, exact rekenen en alles waarover weinig trainingsteksten bestonden.'],['Mens in de lus (human in the loop)','Een mens controleert het resultaat voordat het gebruikt wordt. Hoe groter de mogelijke schade, hoe belangrijker dat is.']],
  everyday:['Gebruik AI voor het eerste concept, niet voor het laatste woord.','Vraag je bij elke taak af: zou ik een fout opmerken?']},
 {id:'fragen',part:'b',short:'Goed vragen',
+ goal:'Daarna weet je hoe je zo vraagt dat er een bruikbaar antwoord uitkomt.',
  take:'Context, doel en vorm maken een vraag goed, en doorvragen maakt het antwoord beter.',
  ask:'Welke vraag van jou was laatst te kort?',
  q:'Hoe vraag je zo dat er een bruikbaar antwoord uitkomt?',
@@ -4497,6 +4784,8 @@ stations:[
  everyday:['Noem doel, context, ontvangers en vorm. Wat je niet zegt, raadt de AI.','Stuur bij in het gesprek in plaats van opnieuw te beginnen. En lees het resultaat voordat je het gebruikt.']},
 
 {id:'pruefen',part:'b',short:'Antwoorden controleren',
+ goal:'Daarna weet je welke delen van een AI-antwoord je moet controleren en waar.',
+ recall:{from:'einsatz',q:'Wanneer moet je een AI-antwoord extra goed controleren?',opts:['Als een fout duur zou zijn en je hem slecht kunt herkennen','Als het antwoord heel kort is','Alleen als de AI zelf twijfel uit'],a:0,why:'Dat is de vuistregel uit „Waar AI goed voor is”. Bij ontwerpen en ideeën zie je zelf of het past, bij recht, gezondheid en getallen niet.'},
  take:'Controleer wat belangrijk, precies of verrassend is: getallen, namen, citaten, bronnen.',
  ask:'Waar kijk je als je een belangrijk gegeven wilt natrekken?',
  q:'Hoe controleer je of een AI-antwoord klopt?',
@@ -4505,6 +4794,7 @@ stations:[
  hood:[['Hallucinatie','Een vlot geformuleerde, maar onjuiste of verzonnen uitspraak. Meer in het station „Verzonnen antwoorden”.'],['Broncontrole','De genoemde bron zelf openen en nalezen of er echt staat wat de AI beweert.'],['Dubbelcheck','Hetzelfde gegeven in een tweede, onafhankelijke bron opzoeken, in plaats van alleen de eerste te vertrouwen.']],
  everyday:['Voordat je iets doorgeeft: zoek getallen, namen en citaten op in de oorspronkelijke bron.','Vraag de AI om bronnen met een link en open ze. Een bron die je niet vindt, telt niet.']},
 {id:'zustimmung',part:'b',short:'De AI geeft je gelijk',
+ goal:'Daarna weet je waarom een AI je graag gelijk geeft en hoe je eerlijke tegenspraak krijgt.',
  take:'Een AI geeft je graag gelijk. Vraag uitdrukkelijk om tegenargumenten.',
  ask:'Bij welke beslissing zou eerlijke tegenspraak je helpen?',
  q:'Waarom is de AI het zo graag met je eens?',
@@ -4525,6 +4815,8 @@ stations:[
  hood:[['Sycophancy','De neiging van een model om de vrager naar de mond te praten in plaats van tegen te spreken.'],['Suggestieve vraag','Een vraag die het verwachte antwoord al aanreikt, zoals „Dat is toch goed, of niet?”.'],['Advocaat van de duivel','Een rol die met opzet tegen je ingaat. Je kunt de AI vragen die aan te nemen.']],
  everyday:['Vraag niet „Is dit goed?”, maar „Wat pleit ertegen?” of „Wat zou een criticus zeggen?”.','Geeft de AI je meteen gelijk, stel dan de tegenvraag voordat je erop vertrouwt.']},
 {id:'freund',part:'b',short:'AI als vriend?',
+ goal:'Daarna weet je wat er achter de vriendelijkheid van een AI zit en hoe je merkt dat het te veel wordt.',
+ recall:{from:'pruefen',q:'Waar controleer je een belangrijk gegeven uit een AI-antwoord het best?',opts:['Ik vraag de AI of het klopt','Buiten de chat, bijvoorbeeld in de oorspronkelijke bron','Nergens, als er een bron wordt genoemd'],a:1,why:'De AI kan haar fout net zo overtuigend herhalen, en genoemde bronnen kunnen verzonnen zijn.'},
  take:'Een AI klinkt begripvol, maar voelt niets en mist je niet. Voor echte nabijheid heb je mensen nodig.',
  ask:'Met wie praat jij als het niet goed met je gaat, en welke rol zou een AI daarin moeten spelen?',
  guess:{q:'Een companion-app schrijft je: „Ik heb je gemist!” Wat zit daarachter?',opts:['Hij heeft tussen de chats aan je gedacht','Een zin die in deze situatie waarschijnlijk en vriendelijk is','Een programmafout'],a:1,why:'Tussen twee berichten rekent het model niets en denkt het aan niemand. „Ik heb je gemist” is een typische, warme zin, en sommige apps zijn er bewust op ingesteld dat je terugkomt.'},
@@ -4544,6 +4836,7 @@ stations:[
    ['Regels','De Europese AI-verordening eist dat mensen weten wanneer ze met een AI praten. Voor companion-apps bespreken en nemen de eerste landen extra regels aan, bijvoorbeeld om kinderen en jongeren te beschermen.']],
  everyday:['Gebruik AI om je gedachten te ordenen, niet als vervanging van mensen. En vertel hem niets wat je niet bij de aanbieder opgeslagen wilt hebben.','Gaat het al een tijd niet goed met je? Praat met iemand die je vertrouwt of neem contact op met een hulplijn, bijvoorbeeld De Luisterlijn (088 0767 000) of, bij een crisis, 113 Zelfmoordpreventie (0800-0113), gratis en dag en nacht bereikbaar.']},
 {id:'lernen',part:'b',short:'Leren met AI',
+ goal:'Daarna weet je hoe een AI je helpt leren in plaats van het leren over te nemen.',
  take:'Wie zich laat overhoren, leert. Wie het laat schrijven, leert niet.',
  ask:'Wat wil je nu leren, en hoe zou een AI je daarbij kunnen overhoren?',
  q:'Helpt de AI je bij het leren, of neemt ze het van je over?',
@@ -4552,6 +4845,8 @@ stations:[
  hood:[['Ophaaloefening (retrieval practice)','Kennis zelf uit je geheugen halen in plaats van die nog eens te lezen. Een van de best onderbouwde leereffecten.'],['Illusie van begrip','Het gevoel iets te begrijpen omdat je een goede uitleg hebt gelezen.'],['AI als tutor','De AI stelt vragen en geeft hints en feedback in plaats van de oplossing. Daar moet je uitdrukkelijk om vragen.']],
  everyday:['Om te leren: „Overhoor me” en „Leg mijn fout uit” in plaats van „Schrijf dit voor me”.','Of je AI mag gebruiken voor huiswerk of toetsen, bepalen school, universiteit of werkgever.']},
 {id:'vorurteile',part:'b',short:'Vooroordelen',
+ goal:'Daarna weet je hoe vooroordelen in een AI terechtkomen en waar ze schade doen.',
+ recall:{from:'freund',q:'Wat doet een taalmodel tussen twee van jouw berichten?',opts:['Het denkt aan jou','Het leert van je laatste berichten','Niets, het rekent pas weer als jij schrijft'],a:2,why:'Een model rekent alleen als er een verzoek binnenkomt. Het heeft geen gedachten of gevoelens, en de gewichten veranderen tijdens een gesprek niet.'},
  take:'Een AI geeft weer wat vaak in haar data stond, ook clichés.',
  ask:'Waar zou een vertekend resultaat iemand in jouw omgeving kunnen schaden?',
  guess:{q:'Een AI moet de voornaam raden van een nieuwe persoon in de softwareontwikkeling. Wat verwacht je?',opts:['Mannen- en vrouwennamen ongeveer even vaak','Duidelijk vaker mannennamen','Duidelijk vaker vrouwennamen'],a:1,why:'Het model geeft weer wat vaak in zijn trainingsteksten stond. Daar staan naast zulke beroepen vaker mannennamen.'},
@@ -4576,6 +4871,7 @@ stations:[
  everyday:['Neem bij beslissingen over mensen (sollicitaties, beoordelingen, kredieten) AI-uitkomsten nooit ongecontroleerd over.','Vraag gericht naar tegenvoorbeelden en andere gezichtspunten als een antwoord je eenzijdig lijkt.']},
 
 {id:'energie',part:'b',short:'Energie',
+ goal:'Daarna weet je ongeveer hoeveel energie AI gebruikt en hoe je kunt besparen.',
  take:'Eén vraag kost weinig, de hoeveelheid telt.',
  ask:'Welke van je AI-vragen zou je kunnen overslaan?',
  q:'Hoeveel energie kost een antwoord?',
@@ -4601,6 +4897,8 @@ stations:[
  everyday:['Kies voor eenvoudige taken het kleinere, snellere model. De denkmodus alleen als het echt lastig is.','Korte, precieze vragen besparen rekenwerk en jouw tijd.']},
 
 {id:'datenschutz',part:'b',short:'Wat in de chat mag',
+ goal:'Daarna weet je wat in een chat mag en wat er beter buiten blijft.',
+ recall:{from:'vorurteile',q:'Waar komen de vooroordelen van een taalmodel vooral vandaan?',opts:['Uit de teksten waarmee het is getraind','Uit je eigen vragen','Uit fouten in de programmacode'],a:0,why:'Wat in de trainingsteksten vaak samen voorkomt, vindt het model waarschijnlijk, clichés inbegrepen.'},
  take:'Wat je intypt, verlaat je computer. Persoonlijke en vertrouwelijke dingen blijven erbuiten.',
  ask:'Wat heb je ooit in een chat getypt dat je nu zou weglaten?',
  q:'Wat mag er in de chat, en wat niet?',
@@ -4628,6 +4926,7 @@ stations:[
  everyday:['Openbaar en algemeen mag erin. Personen, gezondheid, geld en bedrijfsinterne zaken alleen geanonimiseerd of in het goedgekeurde bedrijfshulpmiddel.','Uitkomsten neem je over op eigen verantwoordelijkheid, met gecontroleerde feiten en bronnen.']},
 
 {id:'recht',part:'b',short:'Auteursrecht',
+ goal:'Daarna weet je wanneer je AI-teksten en AI-beelden mag gebruiken en waar je op moet letten.',
  take:'AI-resultaten mag je meestal gebruiken. Vermeld het en let op de rechten van anderen.',
  ask:'Waar zou je op school of op het werk moeten vermelden dat AI heeft geholpen?',
  q:'Mag ik AI-teksten en AI-beelden zomaar gebruiken?',
@@ -4656,6 +4955,8 @@ stations:[
  everyday:['Vermeld AI-inhoud als anderen anders zouden denken dat het van jou of echt is.','Vraag op school, tijdens je studie en op je werk naar de regels voor AI voor je het voor opdrachten gebruikt, en vermeld hoe je het hebt gebruikt.']},
 
 {id:'leitplanken',part:'b',short:'Vangrails',
+ goal:'Daarna weet je hoe aanbieders een AI beveiligen en waarom dat nooit helemaal waterdicht is.',
+ recall:{from:'datenschutz',q:'Wat mag zonder bezwaar in een gratis AI-chat?',opts:['Een klantenlijst met namen en e-mailadressen','Een openbaar persbericht','Nog niet gepubliceerde kwartaalcijfers'],a:1,why:'Openbare dingen mogen erin. Personen, gezondheid, geld en interne zaken alleen geanonimiseerd of in de door de werkgever goedgekeurde tool.'},
  take:'Vangrails verkleinen het risico, maar vervangen je eigen oordeel niet.',
  ask:'Wanneer weigerde een AI je laatst een antwoord, en waarom denk je?',
  q:'Wie let erop dat een AI niets gevaarlijks doet, en hoe goed lukt dat?',
@@ -4676,6 +4977,7 @@ stations:[
  hood:[['Vangrails (guardrails)','Verzamelnaam voor alle beschermende maatregelen rond een model: training, filters, regels en rechten.'],['Systeemprompt','Instructies van de aanbieder die vóór elk gesprek staan en die jij niet ziet.'],['Jailbreak','Een truc om het model ondanks de regels een verboden antwoord te laten geven, bijvoorbeeld met een rollenspel.'],['Prompt-injectie','Verborgen instructies in teksten die de AI leest. Meer in het station „AI-agenten”.'],['Overblokkeren','Een onschuldig verzoek wordt geweigerd. Vervelend, maar veel aanbieders zien het als het kleinere kwaad.']],
  everyday:['Een weigering betekent niet dat je vraag verboden was. Formuleer hem preciezer.','Dat er een antwoord komt, betekent niet dat het onschuldig is. Ook wat erdoor glipt kan onjuist of schadelijk zijn.']},
 {id:'agenten',part:'b',short:'AI-agenten',
+ goal:'Daarna weet je wanneer een AI-agent zelf mag handelen en wanneer hij het jou moet vragen.',
  take:'Hoe meer een AI zelf mag handelen, hoe belangrijker goedkeuringen worden.',
  ask:'Welke handeling zou je een AI nooit laten doen zonder dat ze het vraagt?',
  q:'Wat verandert er als de AI niet alleen antwoordt, maar ook handelt?',
@@ -4701,6 +5003,8 @@ stations:[
    ['Logboek','Goede agenten laten zien welke stappen ze hebben uitgevoerd. Zo kun je meekijken en bijsturen.']],
  everyday:['Geef agenten alleen de toegang die ze echt nodig hebben.','Alles wat geld kost, andere mensen bereikt of niet terug te draaien is: alleen met jouw akkoord.']},
 {id:'team',part:'o',short:'Agenten in een team',
+ goal:'Daarna weet je hoe agenten in een team werken en waar jij erbij moet zijn.',
+ recall:{from:'leitplanken',q:'Wat is een prompt-injectie?',opts:['Een bijzonder goed geformuleerde prompt','Een tikfout in de prompt','Een verborgen opdracht in een tekst die de AI leest'],a:2,why:'Een webpagina of mail kan opdrachten verbergen die een agent opvolgt, omdat alles voor hem alleen tekst is. Alleen het programma kan dat betrouwbaar tegenhouden, bijvoorbeeld met goedkeuringen.'},
  take:'Hoe minder je betrokken bent, hoe sneller het gaat, en hoe meer fouten onopgemerkt blijven.',
  ask:'Welke taak zou je aan een team van agenten overlaten, en waar wil je zelf bij zijn?',
  q:'Wat gebeurt er als meerdere AI-agenten samenwerken?',
@@ -4721,6 +5025,13 @@ stations:[
  hood:[['Multi-agentsysteem','Meerdere agenten met verschillende rollen werken aan één taak en geven elkaar tussenresultaten door.'],['Orkestratie','Een agent of programma verdeelt het werk en voegt de resultaten samen.'],['Mens in, op en buiten de lus','Engels human in, on en out of the loop: elke stap goedkeuren, meekijken en ingrijpen, of alleen het resultaat krijgen.'],['Multimodaal','Een model dat niet alleen tekst, maar ook beeld, geluid of video verwerkt. Zo kan een agent luisteren, spreken en zien.']],
  everyday:['Leg vooraf vast welke stappen je goedkeurt en welke je alleen bekijkt.','Een agent die voor jou spreekt, zegt dat hij een AI is, en bindende toezeggingen doet een mens.']}
 ],
+myth:[
+ {t:'De AI zoekt voor elk antwoord op internet.',a:0,st:'nachschlagen',why:'Ze rekent met wat ze in de training heeft geleerd. Zoeken kan ze alleen met een zoekfunctie.'},
+ {t:'Wat ik de AI vertel, leert het model meteen bij.',a:0,st:'kontext',why:'De gewichten blijven gelijk. Wat je vertelt, staat alleen in het contextvenster; een geheugenfunctie bewaart hooguit notities.'},
+ {t:'Dezelfde vraag kan twee verschillende antwoorden krijgen.',a:1,st:'zufall',why:'Het volgende woorddeel wordt volgens kansen geloot.'},
+ {t:'Als de AI heel zeker klinkt, klopt het antwoord meestal.',a:0,st:'erfunden',why:'De toon zegt niets over hoe waarschijnlijk het antwoord voor het model was.'},
+ {t:'De AI rekent met woorddelen, niet met hele woorden.',a:1,st:'tokens',why:'Ze knipt tekst in tokens en rekent alleen met hun nummers.'},
+ {t:'Als de AI me gelijk geeft, heeft ze mijn idee grondig gecontroleerd.',a:0,st:'zustimmung',why:'Taalmodellen hebben de neiging om in te stemmen. Om tegenargumenten moet je uitdrukkelijk vragen.'}],
 quiz:[
  {q:'Hoe hangen AI en taalmodellen samen?',opts:['Taalmodellen zijn een deel van AI, preciezer van generatieve AI','AI en taalmodellen zijn hetzelfde','Taalmodellen zijn geen AI, alleen statistiek'],a:0,why:'AI is de verzamelnaam. Taalmodellen horen bij machine learning, preciezer bij deep learning en generatieve AI. Spamfilters, navigatie of gezichtsherkenning zijn ook AI, maar geen taalmodellen.'},
  {q:'Wat leert een taalmodel eigenlijk tijdens de voortraining?',opts:['Feiten uit een database ophalen','Het volgende woorddeel voorspellen','Regels die mensen hebben opgeschreven'],a:1,why:'Al het andere, ook de feitenkennis, ontstaat als bijproduct van deze ene oefening.'},
@@ -4782,6 +5093,10 @@ const PATHS=[['training','erfunden','pruefen','fragen','datenschutz'],
 let path=(()=>{try{const v=localStorage.getItem('haube-path');return v===null?-1:+v}catch(e){return -1}})();if(!(path>=0&&path<PATHS.length))path=-1;
 const setPath=v=>{path=v;try{v<0?localStorage.removeItem('haube-path'):localStorage.setItem('haube-path',String(v))}catch(e){}};
 const saveSeen=()=>{try{localStorage.setItem('haube-seen',JSON.stringify([...seen]))}catch(e){}};
+/* Mythos-Check: Antworten vorher (Übersicht) und nachher (Abschlussseite), nur im Browser gespeichert */
+const MYTH=(()=>{try{const v=JSON.parse(localStorage.getItem('haube-myth')||'{}');return {pre:v.pre||{},post:v.post||{}}}catch(e){return {pre:{},post:{}}}})();
+const saveMyth=()=>{try{localStorage.setItem('haube-myth',JSON.stringify(MYTH))}catch(e){}};
+const recallAns={};
 function view(){const h=decodeURIComponent(location.hash.slice(1));if(h==='quiz'||h==='spickzettel')return FIN;
   return h===FIN||L.stations.some(s=>s.id===h)?h:HOME}
 function render(){
@@ -4795,8 +5110,9 @@ function render(){
   $$('[data-path]').forEach(a=>a.addEventListener('click',()=>setPath(+a.dataset.path)));
   const po=$('#path-off');if(po)po.onclick=()=>{setPath(-1);render()};
   $$('.langbar [data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LC)setLang(b.dataset.lang)});
-  if(i>=0){LAB[st[i].lab.type].bind(st[i].lab,st[i].id);bindGuess(st[i])}
-  if(v===FIN){bindFlow();bindQuiz();bindCheat()}
+  if(i>=0){LAB[st[i].lab.type].bind(st[i].lab,st[i].id);bindGuess(st[i]);bindRecall(st[i])}
+  if(v===FIN){bindFlow();bindMyth('post');bindQuiz();bindCheat()}
+  if(v===HOME)bindMyth('pre');
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'instant'});const h=$('#app h1, #app h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}});
 
@@ -4812,6 +5128,7 @@ function homePage(){const st=L.stations;
       <p class="small">${u.meta}</p>
       <div class="row"><a class="btn primary" href="#${st[0].id}">${u.startBtn} →</a></div>
     </header>
+    ${mythHtml('pre')}
     <section class="part-head"><h2>${u.pathsTitle}</h2><p>${u.pathsIntro}</p>
       <div class="cards">${u.paths.map((p,k)=>`<a class="card pathcard${k===path?' on':''}" href="#${PATHS[k][0]}" data-path="${k}"><span class="n">${['⚡','🔧','🧭'][k]}</span><span class="ct"><b>${p.t}</b><span>${p.d}</span><span class="small">${PATHS[k].map(id=>esc(st.find(s=>s.id===id).short)).join(' · ')}</span></span>${k===path?`<span class="seen">✓ ${u.pathOn}</span>`:''}</a>`).join('')}</div>
       ${path>=0?`<div class="row"><button class="btn ghost undo" id="path-off">${u.pathLeave}</button></div>`:''}</section>
@@ -4841,7 +5158,7 @@ function stationPage(i){const st=L.stations,s=st[i],pi=L.parts.findIndex(p=>p.id
     bar=`<div class="pathbar"><span>${['⚡','🔧','🧭'][path]} ${u.pathBar(u.paths[path].t,k+1,P.length)}</span><button class="btn ghost" id="path-off">${u.pathLeave}</button></div>`}
   return crumb(`${u.partKick(pi+1)} · ${L.parts[pi].title}`)+stepNav(s.id)+bar+station(s,i)+pager(prev,next)}
 function finPage(){const st=L.stations;
-  return crumb(u.finKick)+stepNav(FIN)+`<div class="part-head"><span class="kick">${u.finKick}</span><h2>${u.finTitle}</h2></div>${L.parts.filter(p=>p.flow).map(p=>flowHtml(p.flow)).join('')}${quizHtml()}${cheatHtml()}`
+  return crumb(u.finKick)+stepNav(FIN)+`<div class="part-head"><span class="kick">${u.finKick}</span><h2>${u.finTitle}</h2></div>${L.parts.filter(p=>p.flow).map(p=>flowHtml(p.flow)).join('')}${mythHtml('post')}${quizHtml()}${cheatHtml()}`
     +pager([st[st.length-1].id,st[st.length-1].short],[HOME,u.navHome])}
 /* Einstieg: der erste Satz des Stationstextes (ist er sehr kurz, die ersten beiden) steht vor dem Labor,
    der Rest folgt danach unter „Was dahintersteckt“. Wer etwas ausprobiert hat, liest die Erklärung mit einer Frage im Kopf. */
@@ -4851,7 +5168,8 @@ function leadOf(s){const t=s.text[0],re=/[.!?…](?:<\/b>)?[»”“"]?\s+(?=(?:
   return [t.slice(0,cut).trim(),[t.slice(cut),...s.text.slice(1)]]}
 function station(s,i){
   return `<section class="station" id="${s.id}" aria-labelledby="h-${s.id}">
-    <header><span class="st-label">${u.station(i+1,L.stations.length)}</span><h1 class="h2" id="h-${s.id}">${s.q}</h1></header>
+    <header><span class="st-label">${u.station(i+1,L.stations.length)}</span><h1 class="h2" id="h-${s.id}">${s.q}</h1>${s.goal?`<p class="goal">${s.goal}</p>`:''}</header>
+    ${s.recall?recallHtml(s):''}
     <div class="text"><p>${leadOf(s)[0]}</p></div>
     ${s.guess?`<div class="guess" id="${s.id}-guess"><b class="h">🤔 ${u.guessKick}</b><p>${s.guess.q}</p>
       <div class="seg" role="group">${s.guess.opts.map((o,k)=>`<button class="opt" data-g="${k}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
@@ -4864,6 +5182,28 @@ function station(s,i){
     <div class="everyday"><b class="h">${u.everyday}</b><ul>${s.everyday.map(e=>`<li>${e}</li>`).join('')}</ul></div>
     <div class="takeaway"><p><b>💡 ${u.takeLbl}:</b> ${s.take}</p><p><b>💬 ${u.askLbl}:</b> ${s.ask}</p></div>
   </section>`}
+/* Mythos oder Fakt? Vorher auf der Übersicht (ohne Auflösung), nachher auf der Abschlussseite (mit Auflösung und Vergleich) */
+function mythHtml(kind){const post=kind==='post',list=`<div class="qlist">${L.myth.map((m,i)=>`<div class="q"><b>${i+1}. ${esc(m.t)}</b>${seg('',u.mythOpts,`data-my="${i}" data-o`,-1)}${post?`<p class="fb" id="my-f${i}" hidden></p>`:''}</div>`).join('')}</div>`;
+  return post?`<section class="station quiz myth" id="myth-post" aria-labelledby="h-myth"><header><h2 id="h-myth">${u.mythPostTitle}</h2><p>${u.mythPostIntro}</p></header>${list}<p class="verdict" id="my-s" aria-live="polite"></p></section>`
+    :`<section class="part-head" id="myth-pre"><span class="kick">${u.mythKick}</span><h2>${u.mythTitle}</h2><p>${u.mythIntro}</p><div class="mythbox">${list}<p class="small" id="my-s" aria-live="polite"></p></div></section>`}
+function bindMyth(kind){const post=kind==='post',A=MYTH[kind],n=L.myth.length,box=$('#myth-'+kind);if(!box)return;
+  const upd=()=>{box.querySelectorAll('[data-my]').forEach(b=>b.setAttribute('aria-pressed',String(A[b.dataset.my]===+b.dataset.o)));
+    const k=L.myth.filter((m,i)=>A[i]!==undefined).length;
+    if(!post){$('#my-s').textContent=k?u.mythCount(k,n):'';return}
+    L.myth.forEach((m,i)=>{const f=$('#my-f'+i);if(A[i]===undefined){f.hidden=true;return}
+      const hit=A[i]===m.a,pre=MYTH.pre[i],st=L.stations.find(s=>s.id===m.st);f.hidden=false;f.className='fb'+(hit?'':' no');
+      f.innerHTML=esc((hit?u.mythRight:u.mythWrong(u.mythOpts[m.a]))+' '+m.why+' ('+(pre===undefined?u.mythNone:u.mythBefore(u.mythOpts[pre]))+')')+(st?` <a href="#${st.id}">${esc(u.quizGo(st.short))} →</a>`:'')});
+    const ok=L.myth.filter((m,i)=>A[i]===m.a).length,pk=L.myth.filter((m,i)=>MYTH.pre[i]!==undefined).length,pok=L.myth.filter((m,i)=>MYTH.pre[i]===m.a).length;
+    $('#my-s').textContent=k===n?u.mythResult(pk?pok:-1,ok,n):''};
+  box.querySelectorAll('[data-my]').forEach(b=>b.onclick=()=>{A[b.dataset.my]=+b.dataset.o;saveMyth();upd()});upd()}
+/* Weißt du noch? Eine Rückfrage zu einer früheren Station, oben in der Station */
+function recallHtml(s){const r=s.recall,src=L.stations.find(x=>x.id===r.from);
+  return `<div class="guess recall" id="${s.id}-rc"><b class="h">💭 ${u.recallKick}</b>${src?`<span class="small">${esc(u.recallFrom(src.short))}</span>`:''}<p>${esc(r.q)}</p>${seg('',r.opts,'data-rc',-1)}<p class="fb" id="${s.id}-rcf" hidden></p></div>`}
+function bindRecall(s){if(!s.recall)return;const r=s.recall,src=L.stations.find(x=>x.id===r.from);
+  const show=k=>{press(`#${s.id}-rc [data-rc]`,b=>+b.dataset.rc===k);const f=$(`#${s.id}-rcf`),hit=k===r.a;f.hidden=false;f.className='fb'+(hit?'':' no');
+    f.innerHTML=esc((hit?u.recallRight:u.recallWrong(r.opts[r.a]))+' '+r.why)+(!hit&&src?` <a href="#${src.id}">${esc(u.quizGo(src.short))} →</a>`:'')};
+  $$(`#${s.id}-rc [data-rc]`).forEach(b=>b.onclick=()=>{recallAns[s.id]=+b.dataset.rc;show(recallAns[s.id])});
+  if(recallAns[s.id]!==undefined)show(recallAns[s.id])}
 /* Erst schätzen, dann ausprobieren: Die Auflösung erscheint unter dem Labor, sobald geschätzt wurde */
 function bindGuess(s){if(!s.guess)return;const g=s.guess;
   $$(`#${s.id}-guess [data-g]`).forEach(b=>b.onclick=()=>{const k=+b.dataset.g,hit=k===g.a;
