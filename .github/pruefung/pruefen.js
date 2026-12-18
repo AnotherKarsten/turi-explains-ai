@@ -280,6 +280,11 @@ function pruefeHaubePakete() {
       if (!(ids.indexOf(r.from) >= 0 && ids.indexOf(r.from) < i)) errs.push(`${l}: ${s.id}: Rückfrage zeigt nicht auf eine frühere Station (${r.from})`);
       if (!(r.a >= 0 && r.a < r.opts.length)) errs.push(`${l}: ${s.id}: Rückfrage ohne gültige Antwort`); });
     L.stations.forEach(s => { if (!s.pro || !s.pro.q || !s.pro.a) errs.push(`${l}: ${s.id}: Profi-Aufgabe fehlt`); });
+    const ki = (L.stations.find(s => s.id === 'ki') || {}).lab || {};
+    if (!ki.axes || ki.axes.rows.some(r => r.length !== ki.axes.cols.length)) errs.push(`${l}: Was ist KI?: Tabelle „Zwei Fragen“ unvollständig`);
+    if (!ki.levels || ki.levels.items.length !== 3) errs.push(`${l}: Was ist KI?: drei Stufen fehlen`);
+    const ko = (L.stations.find(s => s.id === 'kontext') || {}).lab || {};
+    if (!ko.long || ko.long.ways.some(w => w.length !== 3)) errs.push(`${l}: Kontextfenster: drei Wege unvollständig`);
     L.myth.forEach((m, k) => { if (![0, 1].includes(m.a) || !ids.includes(m.st)) errs.push(`${l}: Mythos-Check ${k + 1}: Antwort oder Station ungültig`); });
     L.parts.forEach(p => { if (!L.story.parts[p.id]) errs.push(`${l}: Fall: Text für Teil ${p.id} fehlt`); });
     L.story.cases.forEach((c, k) => { if (!(c.a >= 0 && c.a < c.opts.length) || !ids.includes(c.st)) errs.push(`${l}: Fall ${k + 1}: Antwort oder Station ungültig`); });
@@ -290,6 +295,14 @@ function pruefeHaubePakete() {
   return {sprachen: Object.keys(HAUBE_LANG), errs};
 }
 
+// Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
+const NAH = {
+  training: [['#training-s1s', '#training-s1m'], ['#training-s1s', '#training-lcv']],
+  ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
+  kontext: [['#kontext-mt', '#kontext-mo']],
+  aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
+  energie: [['#energie-cn', '#energie-cr']],
+};
 async function pruefeHaube(browser, lang, geraet, opt, melde) {
   const wo = `Haube ${lang} ${geraet}`;
   const ctx = await browser.newContext({...opt, acceptDownloads: true});
@@ -318,6 +331,13 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
       await p.evaluate(v => { location.hash = v; }, v);
       try { await p.waitForFunction(v => !!document.querySelector(v === 'abschluss' ? '#quiz' : '#' + v), v, {timeout: 5000}); }
       catch (e) { melde(wo2, 'Ansicht erscheint nicht'); continue; }
+    }
+    // Knopf und Ergebnis passen gemeinsam auf den Handy-Bildschirm (Ursache und Wirkung im selben Blickfeld)
+    if (geraet === 'Handy' && NAH[v]) for (const [k, e] of NAH[v]) {
+      const r = await p.evaluate(([k, e]) => { const b = document.querySelector(k), x = document.querySelector(e); if (!b || !x) return 'fehlt';
+        b.scrollIntoView({block: 'start'}); scrollBy(0, -12); b.click(); const B = b.getBoundingClientRect(), X = x.getBoundingClientRect(),
+        h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
+      if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
     }
     // Alle Regler bewegen, Text eingeben und jeden Knopf in Labor und Quiz einmal drücken
     await p.evaluate(() => {
