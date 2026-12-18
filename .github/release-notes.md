@@ -1,16 +1,17 @@
-**Version 1.8.2: Die Strichliste wird erst ohne KI erklärt.**
+**Version 1.8.3: Mehrere Übungen in einer Station sind klar getrennt.**
 
 | Datei | Für wen |
 |---|---|
 | `turi-explains-ai.html` | **Turi erklärt KI**: für Kinder ab etwa 9 Jahren, spielerisch mit dem Roboter Turi |
 | `ai-under-the-hood.html` | **KI unter der Haube**: für Jugendliche ab etwa 14 Jahren und Erwachsene |
 
-**KI unter der Haube, Station „Training“**
-- **Teil 1 beginnt ohne KI:** Du zählst Begrüßungen („Guten Morgen“, „Guten Tag“, „Guten Abend“) mit einer echten Strichliste, mit Fünferbündeln wie auf Papier. Daraus wird der Anteil: „5 von 10 = 50 %“.
-- **Danach dasselbe beim Mini-Modell:** Es führt dieselbe Strichliste für Sätze, und die Striche wachsen sichtbar mit jedem gelesenen Satz.
-- **Teil 2** knüpft ausdrücklich an: „Ein Regler statt der Strichliste“, mit dem Nachteil der Strichliste aus Teil 1.
+**KI unter der Haube**
+- **Jede Übung in einem eigenen Kasten:** Stationen mit mehreren Übungen (Training, Tokens, Aufmerksamkeit, Kontextfenster, Wofür KI taugt, Die KI gibt dir recht, Energie) zeigen jede Übung in einem eigenen „Ausprobieren“-Kasten.
+- **Fokus beim Scrollen:** Der Kasten in der Bildschirmmitte bleibt kräftig, die anderen werden blass. Antippen macht einen blassen Kasten wieder kräftig.
+- **Station „Was ist KI?“:** „Jede KI mit zwei Fragen einordnen“: Die beiden Fragen stehen jetzt sichtbar über der Tabelle, und Farben zeigen, welche Frage die Zeilen und welche die Spalten beantworten.
+- **Station „Training“ (seit 1.8.2):** Die Strichliste wird zuerst ohne KI erklärt, an Begrüßungen mit echten Strichen, und dann beim Mini-Modell verwendet.
 
-Alles aus Version 1.8 und 1.8.1 ist enthalten (neue Station „Training“ mit Regler und „Wörtern mit eigenem Regler“, roter Faden, KI-Werkstatt, Teilnahmebescheinigung und mehr).
+Alles aus Version 1.8 bis 1.8.2 ist enthalten (neue Station „Training“ mit Regler und „Wörtern mit eigenem Regler“, roter Faden, KI-Werkstatt, Teilnahmebescheinigung und mehr).
 
 **Für Lehrkräfte:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
@@ -20,19 +21,20 @@ Alles aus Version 1.8 und 1.8.1 ist enthalten (neue Station „Training“ mit R
 
 ---
 
-**Version 1.8.2: the tally is explained without AI first.**
+**Version 1.8.3: several exercises in one station are clearly separated.**
 
 | File | For whom |
 |---|---|
 | `turi-explains-ai.html` | **Turi explains AI**: for children aged about 9 and up, playful with the robot Turi |
 | `ai-under-the-hood.html` | **AI under the hood**: for teenagers aged about 14 and up and adults |
 
-**AI under the hood, station “Training”**
-- **Part 1 starts without AI:** you count greetings (“Good morning”, “Good afternoon”, “Good evening”) with a real tally, bundled in fives as on paper. That gives the share: “5 of 10 = 50 %”.
-- **Then the same in the mini model:** it keeps the same tally for sentences, and the marks visibly grow with every sentence read.
-- **Part 2** builds on it explicitly: “A slider instead of the tally”, starting from the drawback of the tally in part 1.
+**AI under the hood**
+- **Every exercise in its own box:** stations with several exercises (Training, Tokens, Attention, Context window, What AI is good for, The AI agrees with you, Energy) show each exercise in its own “Try it” box.
+- **Focus while scrolling:** the box in the middle of the screen stays bright, the others fade. Tapping a faded box brings it back.
+- **“What is AI?” station:** “Placing any AI with two questions”: both questions now stand visibly above the table, and colours show which question the rows and which the columns answer.
+- **“Training” station (since 1.8.2):** the tally is explained without AI first, with greetings and real tally marks, and then used in the mini model.
 
-Everything from versions 1.8 and 1.8.1 is included (new “Training” station with a slider and “words with a slider of their own”, common thread, AI workshop, certificate and more).
+Everything from versions 1.8 to 1.8.2 is included (new “Training” station with a slider and “words with a slider of their own”, common thread, AI workshop, certificate and more).
 
 **For teachers:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
