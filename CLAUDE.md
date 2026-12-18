@@ -113,9 +113,11 @@ sieht (Aussehen, Verständlichkeit, Aufgaben-Ablauf), zusätzlich von Hand bzw. 
 - Releases legt der Ablauf `.github/workflows/release.yml` an („Release erstellen“, `workflow_dispatch` mit dem Input
   `version` im Format `X.Y.Z`). Er setzt den Tag `vX.Y.Z` und hängt `turi-explains-ai.html` und
   `ai-under-the-hood.html` an; die Dateien heißen im Repository und im Release gleich. Ein Release enthält immer beide Seiten.
-- Ablauf: `.github/release-notes.md` für die neue Version anpassen (Deutsch und Englisch, was ist neu), per Pull Request
-  mergen, dann den Ablauf mit `mcp__github__actions_run_trigger` (`run_workflow`, `workflow_id: release.yml`,
-  `ref: main`) starten und das Ergebnis mit `mcp__github__get_release_by_tag` prüfen.
+- Ablauf: `.github/release-notes.md` für die neue Version anpassen (Deutsch und Englisch, was ist neu) und die
+  Versionsangabe `VERSION` und `STAND` in `turi-explains-ai.html`, `ai-under-the-hood.html` und `index.html` setzen
+  (erscheint in der Fußzeile; die Prüfung meldet, wenn sie fehlt oder sich unterscheidet). Per Pull Request mergen, dann den
+  Ablauf starten (`gh api -X POST repos/AnotherKarsten/turi-explains-ai/actions/workflows/release.yml/dispatches -f ref=main
+  -f 'inputs[version]=X.Y.Z'`, oder Actions → „Release erstellen“ → Run workflow) und das Ergebnis prüfen.
 - Versionsnummern: neue Stationen oder größere Inhalte → mittlere Stelle (1.1.0), Korrekturen → letzte Stelle (1.0.1).
 - Nur auf ausdrücklichen Wunsch einen Release erstellen.
 
