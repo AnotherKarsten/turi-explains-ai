@@ -326,12 +326,12 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
   // Jede Ansicht wird über ihre Adresse (#id) aufgerufen und geprüft.
   const karten = await p.$$eval('.card', c => c.length);
   if (karten < 14) melde(wo, `Übersicht zeigt nur ${karten} Karten`);
-  const ansichten = ['', ...await p.evaluate(() => HAUBE_LANG.de.stations.map(s => s.id)), 'abschluss'];
+  const ansichten = ['', 'vorab', ...await p.evaluate(() => HAUBE_LANG.de.stations.map(s => s.id)), 'abschluss'];
   for (const v of ansichten) {
     const wo2 = `${wo} ${v ? '#' + v : 'Übersicht'}`;
     if (v) {
       await p.evaluate(v => { location.hash = v; }, v);
-      try { await p.waitForFunction(v => !!document.querySelector(v === 'abschluss' ? '#quiz' : '#' + v), v, {timeout: 5000}); }
+      try { await p.waitForFunction(v => !!document.querySelector(v === 'abschluss' ? '#quiz' : v === 'vorab' ? '#myth-pre' : '#' + v), v, {timeout: 5000}); }
       catch (e) { melde(wo2, 'Ansicht erscheint nicht'); continue; }
     }
     // Knopf und Ergebnis passen gemeinsam auf den Handy-Bildschirm (Ursache und Wirkung im selben Blickfeld)

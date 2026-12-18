@@ -399,6 +399,7 @@ button,.tok,.mw,.step,.bankdot{-webkit-tap-highlight-color:transparent;-webkit-u
 /* Sprachumschalter */
 .langbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 .langbar .preset{padding:6px 12px 6px 10px;font-size:.9rem}
+.langbar .home{margin-right:auto;text-decoration:none}
 .langlbl{font-family:var(--f-display);font-weight:600;font-size:.9rem;color:var(--ink-soft);margin-right:2px}
 
 /* Hinweis ohne JavaScript (z. B. Vorschau im Mailprogramm): sichtbar, bis das Programm startet */
@@ -631,7 +632,7 @@ quiz:[
  ["Mit einem Such-Werkzeug kann eine KI Dinge nachschlagen, die nicht in ihren Trainingstexten standen.", true, "Das Suchergebnis kommt in ihr Kontextfenster, und sie kann es für die Antwort benutzen."],
  ["Eine KI rechnet große Zahlen immer exakt richtig aus.", false, "Ohne Taschenrechner-Werkzeug rät sie auch Zahlen Schnipsel für Schnipsel. Da kann eine Ziffer falsch sein."]],
 posS:["Hund beißt Mann", "Mann beißt Hund"],
-ui:{ver:(v,d)=>`Version ${v} · Stand: ${d}`,
+ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  lang:'Sprache', eyebrow:'Eine Reise ins Innere einer KI', h1:'Wie denkt ein <mark>Sprachmodell</mark>?',
  lead:'ChatGPT, Claude und Co. sind <b>KIs</b>, die mit Sprache arbeiten. Fachleute nennen so eine KI <b>Sprachmodell</b> oder kurz LLM (englisch <i>Large Language Model</i>). Auf dieser Seite sagen wir einfach <b>KI</b> oder <b>Modell</b>, gemeint ist immer dasselbe. Zuerst schaust du zu, wie so eine KI überhaupt lernt. Danach begleitest du eine Anfrage durch alle Stationen, bis daraus eine Antwort wird. Zum Schluss erfährst du, wie du KI klug und sicher benutzt.',
  pLabel:'Probier alle drei Anfragen aus!',
@@ -1014,7 +1015,7 @@ quiz:[
  ["With a search tool, an AI can look up things that were not in its training texts.", true, "The search result goes into its context window, and it can use it for the answer."],
  ["An AI always works out big numbers exactly right.", false, "Without a calculator tool it guesses numbers snippet by snippet too, so a digit can be wrong."]],
 posS:["Dog bites man", "Man bites dog"],
-ui:{ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
+ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  lang:'Language', eyebrow:'A journey inside an AI', h1:'How does a <mark>language model</mark> think?',
  lead:'ChatGPT, Claude and friends are <b>AIs</b> that work with language. Experts call such an AI a <b>language model</b>, or LLM for short (<i>Large Language Model</i>). On this page we simply say <b>AI</b> or <b>model</b>; both always mean the same thing. First you watch how such an AI learns at all. Then you follow a request through every station until it becomes an answer. At the end you find out how to use AI wisely and safely.',
  pLabel:'Try all three requests!',
@@ -1396,7 +1397,7 @@ quiz:[
  ["Avec un outil de recherche, une IA peut trouver des choses qui n’étaient pas dans ses textes d’entraînement.", true, "Le résultat de la recherche va dans sa fenêtre de contexte, et elle peut s’en servir pour répondre."],
  ["Une IA calcule toujours exactement les grands nombres.", false, "Sans outil de calcul, elle devine aussi les nombres morceau par morceau, alors un chiffre peut être faux."]],
 posS:["Le chien mord l’homme", "L’homme mord le chien"],
-ui:{ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
+ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  lang:'Langue', eyebrow:'Un voyage à l’intérieur d’une IA', h1:'Comment pense un <mark>modèle de langage</mark> ?',
  lead:'ChatGPT, Claude et les autres sont des <b>IA</b> qui travaillent avec la langue. Les spécialistes appellent une telle IA un <b>modèle de langage</b>, ou LLM en abrégé (en anglais <i>Large Language Model</i>). Sur cette page, on dit simplement <b>IA</b> ou <b>modèle</b> : c’est toujours la même chose. D’abord, tu regardes comment une telle IA apprend. Ensuite, tu suis une demande à travers toutes les étapes, jusqu’à ce qu’elle devienne une réponse. À la fin, tu découvres comment utiliser l’IA de façon maline et sûre.',
  pLabel:'Essaie les trois demandes !',
@@ -1778,7 +1779,7 @@ quiz:[
  ["Con uno strumento di ricerca un’IA può trovare cose che non erano nei suoi testi di allenamento.", true, "Il risultato della ricerca finisce nella sua finestra di contesto e lei può usarlo per rispondere."],
  ["Un’IA calcola sempre in modo esatto i numeri grandi.", false, "Senza calcolatrice indovina anche i numeri pezzetto per pezzetto, quindi una cifra può essere sbagliata."]],
 posS:["Il cane morde l’uomo", "L’uomo morde il cane"],
-ui:{ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
+ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  lang:'Lingua', eyebrow:'Un viaggio dentro un’IA', h1:'Come pensa un <mark>modello linguistico</mark>?',
  lead:'ChatGPT, Claude e compagnia sono <b>IA</b> che lavorano con la lingua. Gli esperti chiamano un’IA così <b>modello linguistico</b>, o in breve LLM (in inglese <i>Large Language Model</i>). In questa pagina diciamo semplicemente <b>IA</b> o <b>modello</b>: si intende sempre la stessa cosa. Prima guardi come impara un’IA del genere. Poi accompagni una richiesta attraverso tutte le tappe, finché diventa una risposta. Alla fine scopri come usare l’IA in modo furbo e sicuro.',
  pLabel:'Prova tutte e tre le richieste!',
@@ -2161,7 +2162,7 @@ quiz:[
  ["Con una herramienta de búsqueda, una IA puede encontrar cosas que no estaban en sus textos de entrenamiento.", true, "El resultado de la búsqueda va a su ventana de contexto y puede usarlo para responder."],
  ["Una IA siempre calcula números grandes de forma exacta.", false, "Sin calculadora también adivina los números trocito a trocito, así que una cifra puede estar mal."]],
 posS:["El perro muerde al hombre", "El hombre muerde al perro"],
-ui:{ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
+ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  lang:'Idioma', eyebrow:'Un viaje al interior de una IA', h1:'¿Cómo piensa un <mark>modelo de lenguaje</mark>?',
  lead:'ChatGPT, Claude y compañía son <b>IA</b> que trabajan con el lenguaje. Los expertos llaman a una IA así <b>modelo de lenguaje</b>, o LLM para abreviar (en inglés <i>Large Language Model</i>). En esta página decimos simplemente <b>IA</b> o <b>modelo</b>: siempre es lo mismo. Primero ves cómo aprende una IA así. Después acompañas una petición por todas las etapas hasta que se convierte en una respuesta. Al final descubres cómo usar la IA con cabeza y de forma segura.',
  pLabel:'¡Prueba las tres peticiones!',
@@ -2544,7 +2545,7 @@ quiz:[
  ["Met een zoekgereedschap kan een AI dingen opzoeken die niet in zijn trainingsteksten stonden.", true, "Het zoekresultaat komt in zijn contextvenster, en hij kan het voor zijn antwoord gebruiken."],
  ["Een AI rekent grote getallen altijd precies goed uit.", false, "Zonder rekenmachine raadt hij ook getallen stukje voor stukje, dus er kan een cijfer fout zijn."]],
 posS:["Hond bijt man", "Man bijt hond"],
-ui:{ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
+ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  lang:'Taal', eyebrow:'Een reis naar de binnenkant van een AI', h1:'Hoe denkt een <mark>taalmodel</mark>?',
  lead:'ChatGPT, Claude en anderen zijn <b>AI’s</b> die met taal werken. Deskundigen noemen zo’n AI een <b>taalmodel</b>, of kort LLM (Engels <i>Large Language Model</i>). Op deze pagina zeggen we gewoon <b>AI</b> of <b>model</b>; we bedoelen altijd hetzelfde. Eerst kijk je hoe zo’n AI eigenlijk leert. Daarna volg je een vraag langs alle stations tot er een antwoord uit komt. Aan het eind ontdek je hoe je AI slim en veilig gebruikt.',
  pLabel:'Probeer alle drie de vragen!',
@@ -2985,7 +2986,8 @@ $('#next').onclick=()=>tryGo(S.st+1);
 function renderStatic(){
   document.documentElement.lang=LC; document.title=L.title;
   $('#langbar').setAttribute('aria-label',u.lang);
-  $('#langbar').innerHTML=`<span class="langlbl" aria-hidden="true">🌐 ${esc(u.lang)}</span>`+LANGS.map(c=>`<button class="preset lang" data-lang="${c}" lang="${c}" aria-pressed="${c===LC}">${LNAME[c]}</button>`).join('');
+  /* Startseite (online), damit der Link auch im Artefakt und in der heruntergeladenen Datei funktioniert */
+  $('#langbar').innerHTML=`<a class="preset home" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=${LC}">⌂ ${esc(u.navStart)}</a><span class="langlbl" aria-hidden="true">🌐 ${esc(u.lang)}</span>`+LANGS.map(c=>`<button class="preset lang" data-lang="${c}" lang="${c}" aria-pressed="${c===LC}">${LNAME[c]}</button>`).join('');
   document.querySelectorAll('#langbar [data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LC)setLang(b.dataset.lang)});
   $('#eyebrow').textContent=u.eyebrow; $('#h1').innerHTML=u.h1; $('#lead').innerHTML=u.lead;
   $('#pLabel').textContent=u.pLabel; $('#pIntro').innerHTML=u.pIntro;
