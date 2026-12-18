@@ -298,7 +298,7 @@ function pruefeHaubePakete() {
 
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
-  training: [['#training-s1s', '#training-s1m'], ['#training-s1s', '#training-lcv']],
+  training: [['#training-rw', '#training-rm'], ['#training-r1', '#training-lcv'], ['#training-rt', '#training-ro']],
   ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
   kontext: [['#kontext-mt', '#kontext-mo']],
   aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
