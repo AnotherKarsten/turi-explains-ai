@@ -81,6 +81,14 @@ function pruefePakete() {
     });
     if (L.st.length !== document.querySelectorAll('.step').length) E(l, 'Anzahl der Stationsnamen (st) passt nicht zu den Stationen');
   }
+  // Lernziele, Was glaubst du? und Weißt du noch?: passende Längen und gültige Antworten
+  for (const [l, L] of Object.entries(TURI_LANG)) {
+    const u = L.ui;
+    if (u.goals.length !== L.st.length - 1) E(l, `ui.goals: ${u.goals.length} statt ${L.st.length - 1}`);
+    if (u.recall.length !== L.st.length) E(l, `ui.recall: ${u.recall.length} statt ${L.st.length}`);
+    u.recall.forEach((r, i) => { if (r && !(r.a >= 0 && r.a < r.opts.length)) E(l, `ui.recall.${i}: Antwort ${r.a} fehlt`); });
+    u.myth.forEach((m, i) => { if (typeof m[1] !== 'boolean') E(l, `ui.myth.${i}: wahr oder falsch fehlt`); });
+  }
   return {sprachen: Object.keys(TURI_LANG), errs};
 }
 
@@ -262,6 +270,14 @@ function pruefeHaubePakete() {
       // Bewerten: In jeder Runde ist genau eine der beiden Antworten die schmeichelnde
       if (s.lab.rate) s.lab.rate.rounds.forEach((r, k) => { if (r.a.length !== 2 || ![0, 1].includes(r.flat)) errs.push(`${l}: Bewerten Runde ${k + 1}: zwei Antworten und flat 0 oder 1 nötig`); });
     });
+  }
+  // Rückfragen zeigen auf eine frühere Station, Mythos-Check auf eine vorhandene Station
+  for (const [l, L] of Object.entries(HAUBE_LANG)) {
+    const ids = L.stations.map(s => s.id);
+    L.stations.forEach((s, i) => { const r = s.recall; if (!r) return;
+      if (!(ids.indexOf(r.from) >= 0 && ids.indexOf(r.from) < i)) errs.push(`${l}: ${s.id}: Rückfrage zeigt nicht auf eine frühere Station (${r.from})`);
+      if (!(r.a >= 0 && r.a < r.opts.length)) errs.push(`${l}: ${s.id}: Rückfrage ohne gültige Antwort`); });
+    L.myth.forEach((m, k) => { if (![0, 1].includes(m.a) || !ids.includes(m.st)) errs.push(`${l}: Mythos-Check ${k + 1}: Antwort oder Station ungültig`); });
   }
   return {sprachen: Object.keys(HAUBE_LANG), errs};
 }
