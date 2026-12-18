@@ -388,7 +388,7 @@ function renderWiz(L,lc){const w=document.getElementById('wiz');if(!w)return;
     else if(WIZ.a===1){txt=L.wizTeen;links=[[H(3),L.wizPath+': '+L.wizPaths[3]],[T,L.kidsGo]]}
     else if(WIZ.t===0){txt=L.wizAdult[0];links=[[H(0),L.wizPath+': '+L.wizPaths[0]]]}
     else if(WIZ.t===1){txt=L.wizAdult[1];links=[[H(1),L.wizPath+': '+L.wizPaths[1]],[H(2),L.wizPath+': '+L.wizPaths[2]]]}
-    else{txt=L.wizAdult[2];links=[['ai-under-the-hood.html?lang='+lc+'&path=all#ki',L.wizAll]]}
+    else{txt=L.wizAdult[2];links=[['ai-under-the-hood.html?lang='+lc+'&path=all#vorab',L.wizAll]]}
     res='<div class="wizres" aria-live="polite"><span class="rlabel">'+L.wizLbl+'</span><p>'+txt+'</p><div class="wizgo">'+links.map(([h,t])=>'<a class="go" href="'+h.replace(/&/g,'&amp;')+'">'+t+' <span aria-hidden="true">→</span></a>').join('')+'</div></div>'}
   w.innerHTML='<h2 id="wizT">'+L.wizTitle+'</h2><div class="wizq"><p class="wizl">'+L.wizAge+'</p>'+seg('a',L.wizAges)+'</div><div class="wizq"><p class="wizl">'+L.wizTime+'</p>'+seg('t',L.wizTimes)+'</div>'+res;
   w.hidden=false;

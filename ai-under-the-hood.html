@@ -584,6 +584,8 @@ a.btn.tryl{text-decoration:none}
 .fx-dim{opacity:.3}
 .fx-dim:hover,.fx-dim:focus-within{opacity:1}
 @media (prefers-reduced-motion:reduce){.fx-part{transition:none}}
+.crumb{position:sticky;top:0;z-index:30;background:var(--paper);padding:8px 0;box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+.crumb .cl{display:flex;flex-wrap:wrap;gap:4px 16px}
 .axq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .axq li{display:flex;gap:10px;align-items:center;font-family:var(--f-display);font-weight:600;font-size:1.1rem;line-height:1.25}
 .axq b,.axes th b{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;flex:none;font-size:.9rem;border:2px solid var(--edge)}
@@ -611,7 +613,7 @@ const HAUBE_LANG={};
 </script>
 <script>
 HAUBE_LANG.de={
-ui:{ver:(v,d)=>`Version ${v} · Stand: ${d}`,tryGoogle:'Bei Google suchen',tryGpt:'In ChatGPT öffnen',
+ui:{pathGo:n=>`Lernpfad „${n}“ starten`,preKick:'Vorab',navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,tryGoogle:'Bei Google suchen',tryGpt:'In ChatGPT öffnen',
   title:'KI unter der Haube',
   lang:'Sprache',
   eyebrow:'Für Erwachsene und Jugendliche · zum Ausprobieren',
@@ -626,7 +628,7 @@ ui:{ver:(v,d)=>`Version ${v} · Stand: ${d}`,tryGoogle:'Bei Google suchen',tryGp
   open:'Aufklappen', close:'Zuklappen',
   everyday:'Im Alltag heißt das',
   toTop:'↑ Zum Inhalt',
-  navHome:'Übersicht', startBtn:'Mit Station 1 beginnen', finCard:'Die Auflösung des Mythos-Checks, zwölf Quizfragen, der Spickzettel und eine Teilnahmebescheinigung als PDF', seen:'angesehen',
+  navHome:'Übersicht', startBtn:'Mit dem Mythos-Check beginnen', finCard:'Die Auflösung des Mythos-Checks, zwölf Quizfragen, der Spickzettel und eine Teilnahmebescheinigung als PDF', seen:'angesehen',
   you:'Du', ai:'KI',
   dec:',', locale:'de-DE', coordSep:' | ',
   finKick:'Zum Schluss', finTitle:'Quiz und Spickzettel',
@@ -1479,7 +1481,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.en={
-ui:{ver:(v,d)=>`Version ${v} · Last updated: ${d}`,tryGoogle:'Search on Google',tryGpt:'Open in ChatGPT',
+ui:{pathGo:n=>`Start the “${n}” path`,preKick:'Before you start',navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,tryGoogle:'Search on Google',tryGpt:'Open in ChatGPT',
   title:'AI under the hood',
   lang:'Language',
   eyebrow:'For adults and teenagers · hands-on',
@@ -1494,7 +1496,7 @@ ui:{ver:(v,d)=>`Version ${v} · Last updated: ${d}`,tryGoogle:'Search on Google'
   open:'Open', close:'Close',
   everyday:'What this means day to day',
   toTop:'↑ Back to contents',
-  navHome:'Overview', startBtn:'Start with station 1', finCard:'The myth check answers, twelve quiz questions, the cheat sheet and a certificate of participation as PDFs', seen:'viewed',
+  navHome:'Overview', startBtn:'Begin with the myth check', finCard:'The myth check answers, twelve quiz questions, the cheat sheet and a certificate of participation as PDFs', seen:'viewed',
   you:'You', ai:'AI',
   dec:'.', locale:'en-GB', coordSep:' | ',
   finKick:'To finish', finTitle:'Quiz and cheat sheet',
@@ -2345,7 +2347,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.fr={
-ui:{ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,tryGoogle:'Chercher sur Google',tryGpt:'Ouvrir dans ChatGPT',
+ui:{pathGo:n=>`Commencer le parcours « ${n} »`,preKick:'Avant de commencer',navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,tryGoogle:'Chercher sur Google',tryGpt:'Ouvrir dans ChatGPT',
   title:'L’IA sous le capot',
   lang:'Langue',
   eyebrow:'Pour adultes et adolescents · à expérimenter',
@@ -2360,7 +2362,7 @@ ui:{ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,tryGoogle:'Chercher sur Go
   open:'Ouvrir', close:'Fermer',
   everyday:'Au quotidien, cela veut dire',
   toTop:'↑ Retour au sommaire',
-  navHome:'Sommaire', startBtn:'Commencer par la station 1', finCard:'La solution du test mythe ou réalité, douze questions de quiz, l’aide-mémoire et une attestation de participation en PDF', seen:'vue',
+  navHome:'Sommaire', startBtn:'Commencer par « Mythe ou réalité ? »', finCard:'La solution du test mythe ou réalité, douze questions de quiz, l’aide-mémoire et une attestation de participation en PDF', seen:'vue',
   you:'Toi', ai:'IA',
   dec:',', locale:'fr-FR', coordSep:' | ',
   finKick:'Pour finir', finTitle:'Quiz et aide-mémoire',
@@ -3209,7 +3211,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.it={
-ui:{ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,tryGoogle:'Cerca su Google',tryGpt:'Apri in ChatGPT',
+ui:{pathGo:n=>`Inizia il percorso «${n}»`,preKick:'Prima di iniziare',navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,tryGoogle:'Cerca su Google',tryGpt:'Apri in ChatGPT',
   title:'L’IA sotto il cofano',
   lang:'Lingua',
   eyebrow:'Per adulti e ragazzi · da provare',
@@ -3224,7 +3226,7 @@ ui:{ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,tryGoogle:'Cerca su Google',
   open:'Apri', close:'Chiudi',
   everyday:'Nella vita di tutti i giorni significa',
   toTop:'↑ Torna all’indice',
-  navHome:'Indice', startBtn:'Inizia dalla stazione 1', finCard:'La soluzione del test mito o realtà, dodici domande di quiz, il promemoria e un attestato di partecipazione in PDF', seen:'vista',
+  navHome:'Indice', startBtn:'Inizia con «Mito o realtà?»', finCard:'La soluzione del test mito o realtà, dodici domande di quiz, il promemoria e un attestato di partecipazione in PDF', seen:'vista',
   you:'Tu', ai:'IA',
   dec:',', locale:'it-IT', coordSep:' | ',
   finKick:'Per finire', finTitle:'Quiz e promemoria',
@@ -4074,7 +4076,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.es={
-ui:{ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,tryGoogle:'Buscar en Google',tryGpt:'Abrir en ChatGPT',
+ui:{pathGo:n=>`Empezar la ruta «${n}»`,preKick:'Antes de empezar',navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,tryGoogle:'Buscar en Google',tryGpt:'Abrir en ChatGPT',
   title:'La IA por dentro',
   lang:'Idioma',
   eyebrow:'Para adultos y jóvenes · para probar',
@@ -4089,7 +4091,7 @@ ui:{ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,tryGoogle:'Buscar en Googl
   open:'Abrir', close:'Cerrar',
   everyday:'En el día a día significa',
   toTop:'↑ Volver al índice',
-  navHome:'Índice', startBtn:'Empezar por la estación 1', finCard:'La solución del test mito o realidad, doce preguntas de quiz, la chuleta y un certificado de participación en PDF', seen:'vista',
+  navHome:'Índice', startBtn:'Empezar con «¿Mito o realidad?»', finCard:'La solución del test mito o realidad, doce preguntas de quiz, la chuleta y un certificado de participación en PDF', seen:'vista',
   you:'Tú', ai:'IA',
   dec:',', locale:'es-ES', coordSep:' | ',
   finKick:'Para terminar', finTitle:'Quiz y chuleta',
@@ -4938,7 +4940,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.nl={
-ui:{ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,tryGoogle:'Zoeken met Google',tryGpt:'Openen in ChatGPT',
+ui:{pathGo:n=>`Leerroute „${n}” starten`,preKick:'Vooraf',navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,tryGoogle:'Zoeken met Google',tryGpt:'Openen in ChatGPT',
   title:'AI onder de motorkap',
   lang:'Taal',
   eyebrow:'Voor volwassenen en jongeren · om uit te proberen',
@@ -4953,7 +4955,7 @@ ui:{ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,tryGoogle:'Zoeken met Google',t
   open:'Openklappen', close:'Dichtklappen',
   everyday:'In het dagelijks leven betekent dit',
   toTop:'↑ Terug naar de inhoud',
-  navHome:'Overzicht', startBtn:'Begin met station 1', finCard:'De uitslag van de check mythe of feit, twaalf quizvragen, het spiekbriefje en een deelnamebewijs als pdf', seen:'bekeken',
+  navHome:'Overzicht', startBtn:'Begin met „Mythe of feit?”', finCard:'De uitslag van de check mythe of feit, twaalf quizvragen, het spiekbriefje en een deelnamebewijs als pdf', seen:'bekeken',
   you:'Jij', ai:'AI',
   dec:',', locale:'nl-NL', coordSep:' | ',
   finKick:'Tot slot', finTitle:'Quiz en spiekbriefje',
@@ -5826,7 +5828,9 @@ function setLang(c){
 
 /* ---------- Ansichten: Übersicht, je Station eine eigene Seite, Abschluss ----------
    Alles bleibt in einer Datei; die Adresse (#tokens, #abschluss …) wählt die Ansicht, so funktionieren auch Lesezeichen. */
-const HOME='uebersicht',FIN='abschluss';
+const HOME='uebersicht',FIN='abschluss',PRE='vorab';
+/* Startseite (online), damit der Link auch im Artefakt und in der heruntergeladenen Datei funktioniert */
+const startUrl=()=>'https://anotherkarsten.github.io/turi-explains-ai/?lang='+LC;
 /* Besuchte Stationen bleiben im Browser gespeichert (nur die Stations-ids, sonst nichts) */
 const seen=new Set((()=>{try{return JSON.parse(localStorage.getItem('haube-seen')||'[]')}catch(e){return []}})());
 /* Lernpfade: eine Auswahl von Stationen in fester Reihenfolge. Der gewählte Pfad bleibt im Browser gespeichert. */
@@ -5844,10 +5848,10 @@ const MYTH=(()=>{try{const v=JSON.parse(localStorage.getItem('haube-myth')||'{}'
 const saveMyth=()=>{try{localStorage.setItem('haube-myth',JSON.stringify(MYTH))}catch(e){}};
 const recallAns={};
 function view(){const h=decodeURIComponent(location.hash.slice(1));if(['quiz','spickzettel','fall','bescheinigung'].includes(h))return FIN;
-  return h===FIN||L.stations.some(s=>s.id===h)?h:HOME}
+  return h===FIN||h===PRE||L.stations.some(s=>s.id===h)?h:HOME}
 function render(){
   const v=view(),st=L.stations,i=st.findIndex(s=>s.id===v);if(!seen.has(v)){seen.add(v);saveSeen()}
-  const body=i>=0?stationPage(i):v===FIN?finPage():homePage();
+  const body=i>=0?stationPage(i):v===FIN?finPage():v===PRE?prePage():homePage();
   $('#app').innerHTML=`<div class="wrap">
     <nav class="langbar" aria-label="${esc(u.lang)}"><span class="lbl" aria-hidden="true">🌐 ${u.lang}</span>${LANGS.map(c=>`<button data-lang="${c}" lang="${c}" aria-pressed="${c===LC}">${LNAME[c]}</button>`).join('')}</nav>
     ${body}
@@ -5858,23 +5862,24 @@ function render(){
   $$('.langbar [data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LC)setLang(b.dataset.lang)});
   if(i>=0){LAB[st[i].lab.type].bind(st[i].lab,st[i].id);bindGuess(st[i]);bindRecall(st[i]);bindTry(st[i]);fxSplit(st[i].id)}
   if(v===FIN){bindFlow();bindMyth('post');bindCase();bindQuiz();bindCheat();bindCert()}
-  if(v===HOME)bindMyth('pre');
+  if(v===PRE)bindMyth('pre');
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'instant'});const h=$('#app h1, #app h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}});
 
 /* Leiste mit allen Stationen: zeigt, wo man ist und was man schon angesehen hat */
 function stepNav(cur){const st=L.stations;
-  return `<nav class="steps" aria-label="${esc(u.tocAria)}">${st.map((s,k)=>`<a href="#${s.id}" class="${s.id===cur?'cur':''}${seen.has(s.id)&&s.id!==cur?' seen':''}"${s.id===cur?' aria-current="page"':''} title="${esc(s.short)}">${k+1}</a>`).join('')}<a href="#${FIN}" class="${cur===FIN?'cur':''}${seen.has(FIN)&&cur!==FIN?' seen':''}"${cur===FIN?' aria-current="page"':''} title="${esc(u.finTitle)}">✓</a></nav>`}
+  return `<nav class="steps" aria-label="${esc(u.tocAria)}"><a href="#${PRE}" class="${cur===PRE?'cur':''}${seen.has(PRE)&&cur!==PRE?' seen':''}"${cur===PRE?' aria-current="page"':''} title="${esc(u.mythTitle)}">0</a>${st.map((s,k)=>`<a href="#${s.id}" class="${s.id===cur?'cur':''}${seen.has(s.id)&&s.id!==cur?' seen':''}"${s.id===cur?' aria-current="page"':''} title="${esc(s.short)}">${k+1}</a>`).join('')}<a href="#${FIN}" class="${cur===FIN?'cur':''}${seen.has(FIN)&&cur!==FIN?' seen':''}"${cur===FIN?' aria-current="page"':''} title="${esc(u.finTitle)}">✓</a></nav>`}
 function homePage(){const st=L.stations;
+  return `<nav class="crumb"><span class="cl"><a href="${startUrl()}">⌂ ${u.navStart}</a></span></nav>`+homeBody(st)}
+function homeBody(st){
   const card=(s,k)=>`<a class="card" href="#${s.id}"><span class="n">${k+1}</span><span class="ct"><b>${s.short}</b><span>${s.q}</span></span>${seen.has(s.id)?`<span class="seen">✓ ${u.seen}</span>`:''}</a>`;
   return `<header class="hero">
       <div class="eyebrow">${u.eyebrow}</div>
       <h1>${u.h1}</h1>
       <p class="lead">${u.lead}</p>
       <p class="small">${u.meta}</p>
-      <div class="row"><a class="btn primary" href="#${st[0].id}">${u.startBtn} →</a></div>
+      <div class="row"><a class="btn primary" href="#${path>=0?PATHS[path][0]:PRE}">${path>=0?u.pathGo(u.paths[path].t):u.startBtn} →</a></div>
     </header>
-    ${mythHtml('pre')}
     <section class="part-head"><h2>${u.pathsTitle}</h2><p>${u.pathsIntro}</p>
       <div class="cards">${u.paths.map((p,k)=>`<a class="card pathcard${k===path?' on':''}" href="#${PATHS[k][0]}" data-path="${k}"><span class="n">${['⚡','🔧','🧭','🔬'][k]}</span><span class="ct"><b>${p.t}</b><span>${p.d}</span><span class="small">${PATHS[k].map(id=>esc(st.find(s=>s.id===id).short)).join(' · ')}</span></span>${k===path?`<span class="seen">✓ ${u.pathOn}</span>`:''}</a>`).join('')}</div>
       ${path>=0?`<div class="row"><button class="btn ghost undo" id="path-off">${u.pathLeave}</button></div>`:''}</section>
@@ -5895,9 +5900,11 @@ function bindFlow(){const b=$('#flow-play');if(!b)return;let t=null;
     step();t=setInterval(()=>{if(!b.isConnected){clearInterval(t);return}step()},900)}}
 function pager(prev,next){const a=(v,lbl,cls)=>v?`<a class="btn ${cls}" href="#${v[0]}">${lbl}</a>`:'<span></span>';
   return `<nav class="pager">${a(prev,`← ${esc(prev?prev[1]:'')}`,'')}${a(next,`${esc(next?next[1]:'')} →`,'primary')}</nav>`}
-function crumb(label){return `<nav class="crumb"><a href="#${HOME}">← ${u.navHome}</a><span class="small">${label}</span></nav>`}
+function crumb(label){return `<nav class="crumb"><span class="cl"><a href="${startUrl()}">⌂ ${u.navStart}</a><a href="#${HOME}">☰ ${u.navHome}</a></span><span class="small">${label}</span></nav>`}
+/* Vorstation: Mythos-Check vor Station 1, Antworten werden auf der Abschlussseite aufgelöst */
+function prePage(){const st=L.stations;return crumb(u.preKick)+stepNav(PRE)+mythHtml('pre')+pager([HOME,u.navHome],[st[0].id,st[0].short])}
 function stationPage(i){const st=L.stations,s=st[i],pi=L.parts.findIndex(p=>p.id===s.part);
-  let prev=i>0?[st[i-1].id,st[i-1].short]:[HOME,u.navHome],next=i<st.length-1?[st[i+1].id,st[i+1].short]:[FIN,u.finTitle],bar='';
+  let prev=i>0?[st[i-1].id,st[i-1].short]:[PRE,u.mythTitle],next=i<st.length-1?[st[i+1].id,st[i+1].short]:[FIN,u.finTitle],bar='';
   /* Im Lernpfad führen Zurück und Weiter durch die Stationen des Pfads */
   const P=path>=0?PATHS[path]:null,k=P?P.indexOf(s.id):-1;
   if(k>=0){const nm=id=>st.find(x=>x.id===id).short;prev=k>0?[P[k-1],nm(P[k-1])]:[HOME,u.navHome];next=k<P.length-1?[P[k+1],nm(P[k+1])]:[FIN,u.finTitle];
@@ -5934,7 +5941,7 @@ function station(s,i){
 /* Mythos oder Fakt? Vorher auf der Übersicht (ohne Auflösung), nachher auf der Abschlussseite (mit Auflösung und Vergleich) */
 function mythHtml(kind){const post=kind==='post',list=`<div class="qlist">${L.myth.map((m,i)=>`<div class="q"><b>${i+1}. ${esc(m.t)}</b>${seg('',u.mythOpts,`data-my="${i}" data-o`,-1)}${post?`<p class="fb" id="my-f${i}" hidden></p>`:''}</div>`).join('')}</div>`;
   return post?`<section class="station quiz myth" id="myth-post" aria-labelledby="h-myth"><header><h2 id="h-myth">${u.mythPostTitle}</h2><p>${u.mythPostIntro}</p></header>${list}<p class="verdict" id="my-s" aria-live="polite"></p></section>`
-    :`<section class="part-head" id="myth-pre"><span class="kick">${u.mythKick}</span><h2>${u.mythTitle}</h2><p>${u.mythIntro}</p><div class="mythbox">${list}<p class="small" id="my-s" aria-live="polite"></p></div></section>`}
+    :`<section class="station myth" id="myth-pre" aria-labelledby="h-myth"><header><span class="st-label">${u.preKick}</span><h1 class="h2" id="h-myth">${u.mythTitle}</h1><p class="goal">${u.mythIntro}</p></header><div class="mythbox">${list}<p class="small" id="my-s" aria-live="polite"></p></div></section>`}
 function bindMyth(kind){const post=kind==='post',A=MYTH[kind],n=L.myth.length,box=$('#myth-'+kind);if(!box)return;
   const upd=()=>{box.querySelectorAll('[data-my]').forEach(b=>b.setAttribute('aria-pressed',String(A[b.dataset.my]===+b.dataset.o)));
     const k=L.myth.filter((m,i)=>A[i]!==undefined).length;
