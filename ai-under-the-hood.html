@@ -754,7 +754,7 @@ stations:[
  task:'Drück „Nächsten Satz lesen“. Das Modell liest einen Satz und vergleicht mit seiner Erwartung. Dann rückt es den Regler zu dem Wort, das wirklich dasteht, und zwar um ein Fünftel von dem, was bis 100 % fehlte. Je mehr fehlte, desto größer das Stück.',
  oneB:'Nächsten Satz lesen',runB:'40 Sätze lesen',stopB:'Anhalten',newB:'Zurück auf Anfang',msgLbl:'Was gerade passiert ist',
  start:(a,b)=>`Noch nichts gelesen. Der Regler steht in der Mitte: Das Modell erwartet „${a}“ und „${b}“ gleich stark. Es weiß noch nichts.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Satz ${k}: „${s}“ Vorher hatte das Modell „${w}“ zu ${pc} erwartet. Ganz sicher wären 100 % gewesen, es fehlten also ${m}. Der Regler rückt um ein Fünftel davon in Richtung „${w}“, also um ${d}. Jetzt: ${pa} „${a}“, ${pb} „${b}“.`,
+ step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Satz ${k}: „${s}“ Vorher erwartete das Modell „${w}“ zu ${pc}, bis 100 % fehlten also ${m}. Ein Fünftel davon ist ${d}: So weit rückt der Regler in Richtung „${w}“. Jetzt: ${pa} „${a}“, ${pb} „${b}“.`,
  run:k=>`Das Modell liest … (${k} Sätze gelesen)`,
  aha:(a,b,pc,ma,mb,da,db,na)=>`Der Regler pendelt jetzt um ${pc} „${a}“, mal etwas darüber, mal darunter. Auf dasselbe Ergebnis kommt auch die Strichliste. Warum gerade hier? Bei ${pc} fehlen bei einem „${a}“-Satz noch ${ma}, der Regler rückt also um ${da} nach rechts. Beim „${b}“-Satz erwartet das Modell „${b}“ nur zu ${ma} %, es fehlen ${mb}, der Regler rückt um ${db} nach links. ${na} × ${da} = ${na*da} nach rechts und 1 × ${db} nach links: Das gleicht sich genau aus. So kommt das Training zum selben Ergebnis wie das Zählen.`,
  lc:w=>`So stark erwartet das Modell „${w}“. Der Punkt zeigt den Stand jetzt.`,lcX:'gelesene Sätze',target:pc=>`Strichliste: ${pc}`,
@@ -1607,7 +1607,7 @@ stations:[
  task:'Press “Read next sentence”. The model reads one sentence and compares it with what it expected. Then it moves the slider towards the word that is actually there, by one fifth of what was missing to 100 %. The more was missing, the bigger the step.',
  oneB:'Read next sentence',runB:'Read 40 sentences',stopB:'Stop',newB:'Back to the start',msgLbl:'What just happened',
  start:(a,b)=>`Nothing read yet. The slider is in the middle: the model expects “${a}” and “${b}” equally. It knows nothing yet.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Sentence ${k}: “${s}” Before, the model expected “${w}” at ${pc}. Completely sure would have been 100 %, so ${m} was missing. The slider moves one fifth of that towards “${w}”, so by ${d}. Now: ${pa} “${a}”, ${pb} “${b}”.`,
+ step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Sentence ${k}: “${s}” Before, the model expected “${w}” at ${pc}, so ${m} was missing to 100 %. One fifth of that is ${d}: that is how far the slider moves towards “${w}”. Now: ${pa} “${a}”, ${pb} “${b}”.`,
  run:k=>`The model is reading … (${k} sentences read)`,
  aha:(a,b,pc,ma,mb,da,db,na)=>`The slider now swings around ${pc} “${a}”, sometimes a little above, sometimes below. The tally comes to the same result. Why right here? At ${pc}, a “${a}” sentence still has ${ma} missing, so the slider moves ${da} to the right. With the “${b}” sentence the model expects “${b}” at only ${ma} %, ${mb} is missing, and the slider moves ${db} to the left. ${na} × ${da} = ${na*da} to the right and 1 × ${db} to the left: that balances out exactly. So training reaches the same result as counting.`,
  lc:w=>`How strongly the model expects “${w}”. The dot shows where it is now.`,lcX:'sentences read',target:pc=>`Tally: ${pc}`,
@@ -2458,7 +2458,7 @@ stations:[
  task:'Appuie sur « Lire la phrase suivante ». Le modèle lit une phrase et la compare avec ce qu’il attendait. Puis il pousse le curseur vers le mot qui est vraiment écrit, d’un cinquième de ce qui manquait pour arriver à 100 %. Plus il manquait, plus le pas est grand.',
  oneB:'Lire la phrase suivante',runB:'Lire 40 phrases',stopB:'Arrêter',newB:'Retour au début',msgLbl:'Ce qui vient de se passer',
  start:(a,b)=>`Rien lu pour l’instant. Le curseur est au milieu : le modèle s’attend autant à « ${a} » qu’à « ${b} ». Il ne sait encore rien.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Phrase ${k} : « ${s} » Avant, le modèle s’attendait à « ${w} » à ${pc}. Être tout à fait sûr, cela aurait été 100 % : il manquait donc ${m}. Le curseur avance d’un cinquième de cela vers « ${w} », donc de ${d}. Maintenant : ${pa} « ${a} », ${pb} « ${b} ».`,
+ step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Phrase ${k} : « ${s} » Avant, le modèle attendait « ${w} » à ${pc}, il manquait donc ${m} jusqu’à 100 %. Un cinquième, c’est ${d} : le curseur avance d’autant vers « ${w} ». À présent : ${pa} « ${a} », ${pb} « ${b} ».`,
  run:k=>`Le modèle lit … (${k} phrases lues)`,
  aha:(a,b,pc,ma,mb,da,db,na)=>`Le curseur oscille maintenant autour de ${pc} pour « ${a} », parfois un peu au-dessus, parfois en dessous. Le comptage arrive au même résultat. Pourquoi justement ici ? À ${pc}, il manque encore ${ma} pour une phrase « ${a} » : le curseur avance donc de ${da} vers la droite. Avec la phrase « ${b} », le modèle ne s’attend à « ${b} » qu’à ${ma} %, il manque ${mb}, et le curseur recule de ${db} vers la gauche. ${na} × ${da} = ${na*da} vers la droite et 1 × ${db} vers la gauche : cela s’équilibre exactement. Ainsi, l’entraînement arrive au même résultat que le comptage.`,
  lc:w=>`À quel point le modèle s’attend à « ${w} ». Le point montre où il en est.`,lcX:'phrases lues',target:pc=>`Comptage : ${pc}`,
@@ -3307,7 +3307,7 @@ stations:[
  task:'Premi «Leggi la frase successiva». Il modello legge una frase e la confronta con quello che si aspettava. Poi sposta il cursore verso la parola che c’è davvero, di un quinto di quello che mancava per arrivare a 100 %. Più mancava, più grande è il passo.',
  oneB:'Leggi la frase successiva',runB:'Leggi 40 frasi',stopB:'Ferma',newB:'Torna all’inizio',msgLbl:'Che cosa è appena successo',
  start:(a,b)=>`Ancora niente letto. Il cursore è al centro: il modello si aspetta «${a}» e «${b}» allo stesso modo. Non sa ancora niente.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Frase ${k}: «${s}» Prima il modello si aspettava «${w}» ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}. Essere del tutto sicuro sarebbe stato 100 %, quindi mancavano ${m}. Il cursore si sposta di un quinto verso «${w}», cioè di ${d}. Ora: ${pa} «${a}», ${pb} «${b}».`,
+ step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Frase ${k}: «${s}» Prima il modello si aspettava «${w}» ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}, quindi per arrivare a 100 % mancavano ${m}. Un quinto è ${d}: di tanto si sposta il cursore verso «${w}». Ora: ${pa} «${a}», ${pb} «${b}».`,
  run:k=>`Il modello legge … (${k} frasi lette)`,
  aha:(a,b,pc,ma,mb,da,db,na)=>`Ora il cursore oscilla intorno al valore ${pc} «${a}», a volte un po’ sopra, a volte sotto. Allo stesso risultato arriva anche il conteggio. Perché proprio qui? A ${pc}, con una frase con «${a}» mancano ancora ${ma}: il cursore si sposta di ${da} a destra. Con la frase con «${b}» il modello si aspetta «${b}» solo al ${ma} %, mancano ${mb}, e il cursore si sposta di ${db} a sinistra. ${na} × ${da} = ${na*da} a destra e 1 × ${db} a sinistra: si compensano esattamente. Così l’addestramento arriva allo stesso risultato del conteggio.`,
  lc:w=>`Quanto il modello si aspetta «${w}». Il punto mostra dove si trova ora.`,lcX:'frasi lette',target:pc=>`Conteggio: ${pc}`,
@@ -4157,7 +4157,7 @@ stations:[
  task:'Pulsa «Leer la siguiente frase». El modelo lee una frase y la compara con lo que esperaba. Después mueve el regulador hacia la palabra que de verdad aparece, una quinta parte de lo que faltaba para llegar al 100 %. Cuanto más faltaba, mayor es el paso.',
  oneB:'Leer la siguiente frase',runB:'Leer 40 frases',stopB:'Parar',newB:'Volver al principio',msgLbl:'Lo que acaba de pasar',
  start:(a,b)=>`Todavía no ha leído nada. El regulador está en el centro: el modelo espera «${a}» y «${b}» por igual. Aún no sabe nada.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Frase ${k}: «${s}» Antes, el modelo esperaba «${w}» en un ${pc}. Estar del todo seguro habría sido un 100 %, así que faltaban ${m}. El regulador avanza una quinta parte de eso hacia «${w}», o sea, ${d}. Ahora: ${pa} «${a}», ${pb} «${b}».`,
+ step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Frase ${k}: «${s}» Antes, el modelo esperaba «${w}» en un ${pc}, así que faltaban ${m} para el 100 %. Una quinta parte es ${d}: eso avanza el regulador hacia «${w}». Ahora: ${pa} «${a}», ${pb} «${b}».`,
  run:k=>`El modelo está leyendo … (${k} frases leídas)`,
  aha:(a,b,pc,ma,mb,da,db,na)=>`Ahora el regulador oscila alrededor de un ${pc} «${a}», a veces un poco por encima, a veces por debajo. Al mismo resultado llega también el conteo. ¿Por qué justo aquí? Con un ${pc}, a una frase con «${a}» aún le faltan ${ma}: el regulador avanza ${da} a la derecha. Con la frase con «${b}» el modelo solo espera «${b}» en un ${ma} %, faltan ${mb}, y el regulador retrocede ${db} a la izquierda. ${na} × ${da} = ${na*da} a la derecha y 1 × ${db} a la izquierda: se equilibran exactamente. Así el entrenamiento llega al mismo resultado que contar.`,
  lc:w=>`Cuánto espera el modelo «${w}». El punto muestra dónde está ahora.`,lcX:'frases leídas',target:pc=>`Conteo: ${pc}`,
@@ -5006,7 +5006,7 @@ stations:[
  task:'Druk op „Volgende zin lezen”. Het model leest een zin en vergelijkt die met wat het verwachtte. Dan schuift het het schuifje naar het woord dat er echt staat, met een vijfde van wat er tot 100 % ontbrak. Hoe meer er ontbrak, hoe groter het stuk.',
  oneB:'Volgende zin lezen',runB:'40 zinnen lezen',stopB:'Stoppen',newB:'Terug naar het begin',msgLbl:'Wat er net gebeurde',
  start:(a,b)=>`Nog niets gelezen. Het schuifje staat in het midden: het model verwacht „${a}” en „${b}” even sterk. Het weet nog niets.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Zin ${k}: „${s}” Eerst verwachtte het model „${w}” voor ${pc}. Helemaal zeker was 100 % geweest, er ontbrak dus ${m}. Het schuifje schuift een vijfde daarvan richting „${w}”, dus ${d}. Nu: ${pa} „${a}”, ${pb} „${b}”.`,
+ step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Zin ${k}: „${s}” Eerst verwachtte het model „${w}” voor ${pc}, er ontbrak dus ${m} tot 100 %. Een vijfde daarvan is ${d}: zo ver schuift het schuifje richting „${w}”. Nu: ${pa} „${a}”, ${pb} „${b}”.`,
  run:k=>`Het model leest … (${k} zinnen gelezen)`,
  aha:(a,b,pc,ma,mb,da,db,na)=>`Het schuifje schommelt nu rond ${pc} „${a}”, soms iets erboven, soms eronder. Op hetzelfde komt ook de turflijst uit. Waarom juist hier? Bij ${pc} ontbreekt bij een „${a}”-zin nog ${ma}: het schuifje schuift ${da} naar rechts. Bij de „${b}”-zin verwacht het model „${b}” maar voor ${ma} %, er ontbreekt ${mb}, en het schuifje schuift ${db} naar links. ${na} × ${da} = ${na*da} naar rechts en 1 × ${db} naar links: dat heft elkaar precies op. Zo komt de training op hetzelfde uit als het tellen.`,
  lc:w=>`Hoe sterk het model „${w}” verwacht. De stip laat zien waar het nu staat.`,lcX:'gelezen zinnen',target:pc=>`Turflijst: ${pc}`,
@@ -5998,9 +5998,10 @@ const landHtml=(d,id)=>{const L=d.land,R=L.rg,A=L.words[0],B=L.words[1];
     <div class="rgl"><div class="rgends" aria-hidden="true"><span>← ${esc(B)}</span><span>${esc(A)} →</span></div>
       <input type="range" id="${id}-rw" min="2" max="98" step="1" value="50" aria-label="${esc(R.w)}"></div>
     <div class="bars" id="${id}-rp"></div><p class="small" id="${id}-rh" aria-live="polite"></p>
-    <div class="row"><button class="btn primary go" id="${id}-r1">${R.oneB}</button><button class="btn" id="${id}-rr">${R.runB}</button><button class="btn ghost undo" id="${id}-rn">${R.newB}</button></div>
+    <div class="row"><button class="btn primary go" id="${id}-r1">${R.oneB}</button><button class="btn" id="${id}-rr">${R.runB}</button></div>
     <div class="outbox"><span class="rlabel">${R.msgLbl}</span><p class="mres" id="${id}-rm" aria-live="polite"></p></div>
-    <p class="small"><b>${R.lc(esc(A))}</b></p><svg class="lcurve" id="${id}-lcv" viewBox="0 0 320 116" role="img" aria-label="${esc(R.lc(A))}"></svg>
+    <p class="small"><b>${R.lc(esc(A))}</b></p><svg class="lcurve" id="${id}-lcv" viewBox="0 0 320 98" role="img" aria-label="${esc(R.lc(A))}"></svg>
+    <div class="row"><button class="btn ghost undo" id="${id}-rn">${R.newB}</button></div>
     <h4>${R.tt}</h4><p class="small">${R.tp}</p>
     <div class="row"><button class="btn" id="${id}-rt">${R.testB(esc(R.tq))}</button></div>
     <div class="outbox" id="${id}-ro" aria-live="polite" hidden></div></div>
@@ -6023,8 +6024,8 @@ function reglerBind(d,id){const L=d.land,R=L.rg,A=L.words[0],B=L.words[1],stem=L
   const P=x=>pct(x/100),sent=i=>`${L.s1.ctx[i]} ${stem} ${L.words[RSENT[i]]}.`,mA=Math.round((1-share)*100),mB=Math.round(share*100);
   const aha=()=>R.aha(A,B,pct(share),mA,mB,Math.round(mA/5),Math.round(mB/5),nA);
   /* Lernkurve: wie stark das Modell mit Wort A rechnet, nach jedem gelesenen Satz; gestrichelt das Ergebnis der Strichliste */
-  const lc=()=>{const sv=$(`#${id}-lcv`),n=Math.max(10,hist.length-1),X=i=>46+i/n*260,Y=p=>92-p/100*80;
-    sv.innerHTML=`<path class="ax" d="M46 8V92H310"/><text x="42" y="16" text-anchor="end">100 %</text><text x="42" y="96" text-anchor="end">0 %</text><path class="tg" d="M46 ${Y(share*100).toFixed(1)}H310"/><text x="306" y="${(Y(share*100)-6).toFixed(1)}" text-anchor="end">${esc(R.target(pct(share)))}</text><text x="46" y="110">0</text><text x="${X(n).toFixed(1)}" y="110" text-anchor="end">${n}</text><text x="178" y="110" text-anchor="middle">${esc(R.lcX)}</text>`+
+  const lc=()=>{const sv=$(`#${id}-lcv`),n=Math.max(10,hist.length-1),X=i=>46+i/n*260,Y=p=>76-p/100*66;
+    sv.innerHTML=`<path class="ax" d="M46 8V76H310"/><text x="42" y="16" text-anchor="end">100 %</text><text x="42" y="80" text-anchor="end">0 %</text><path class="tg" d="M46 ${Y(share*100).toFixed(1)}H310"/><text x="306" y="${(Y(share*100)-6).toFixed(1)}" text-anchor="end">${esc(R.target(pct(share)))}</text><text x="46" y="94">0</text><text x="${X(n).toFixed(1)}" y="94" text-anchor="end">${n}</text><text x="178" y="94" text-anchor="middle">${esc(R.lcX)}</text>`+
       (hist.length>1?`<polyline points="${hist.map((p,i)=>X(i).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}"/>`:'')+`<circle cx="${X(hist.length-1).toFixed(1)}" cy="${Y(hist.at(-1)).toFixed(1)}" r="4"/>`};
   /* Test mit einem nie gelesenen Anfang: Die Strichliste ist leer, der Regler gilt trotzdem */
   const test=()=>{out.hidden=false;out.innerHTML=R.test(esc(R.tq),esc(A),P(w),w!==50)};
