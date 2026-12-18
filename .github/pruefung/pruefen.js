@@ -87,6 +87,7 @@ function pruefePakete() {
     if (u.goals.length !== L.st.length - 1) E(l, `ui.goals: ${u.goals.length} statt ${L.st.length - 1}`);
     if (u.recall.length !== L.st.length) E(l, `ui.recall: ${u.recall.length} statt ${L.st.length}`);
     u.recall.forEach((r, i) => { if (r && !(r.a >= 0 && r.a < r.opts.length)) E(l, `ui.recall.${i}: Antwort ${r.a} fehlt`); });
+    if (u.pro.length !== L.st.length) E(l, `ui.pro: ${u.pro.length} statt ${L.st.length}`);
     u.myth.forEach((m, i) => { if (typeof m[1] !== 'boolean') E(l, `ui.myth.${i}: wahr oder falsch fehlt`); });
   }
   return {sprachen: Object.keys(TURI_LANG), errs};
@@ -277,6 +278,7 @@ function pruefeHaubePakete() {
     L.stations.forEach((s, i) => { const r = s.recall; if (!r) return;
       if (!(ids.indexOf(r.from) >= 0 && ids.indexOf(r.from) < i)) errs.push(`${l}: ${s.id}: Rückfrage zeigt nicht auf eine frühere Station (${r.from})`);
       if (!(r.a >= 0 && r.a < r.opts.length)) errs.push(`${l}: ${s.id}: Rückfrage ohne gültige Antwort`); });
+    L.stations.forEach(s => { if (!s.pro || !s.pro.q || !s.pro.a) errs.push(`${l}: ${s.id}: Profi-Aufgabe fehlt`); });
     L.myth.forEach((m, k) => { if (![0, 1].includes(m.a) || !ids.includes(m.st)) errs.push(`${l}: Mythos-Check ${k + 1}: Antwort oder Station ungültig`); });
   }
   return {sprachen: Object.keys(HAUBE_LANG), errs};

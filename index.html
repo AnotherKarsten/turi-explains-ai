@@ -85,6 +85,20 @@ footer a{display:inline-block;padding:10px 0}
 @media (hover:hover){.go:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--edge)}.langbar button:hover{background:var(--key)}.langbar button[aria-pressed="true"]:hover{background:var(--ink)}}
 @media (max-width:520px){.tool .pic{width:68px}.tool{padding:18px;box-shadow:6px 6px 0 var(--edge)}}
 
+.wiz{background:var(--card);border:3px solid var(--edge);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.wiz[hidden]{display:none}
+.wiz h2{margin:0}
+.wizq{display:flex;flex-direction:column;gap:8px}
+.wizl{margin:0;font-weight:700}
+.wiz .seg{display:flex;flex-wrap:wrap;gap:8px}
+.wiz .opt{min-height:44px;border:2px solid var(--edge);border-radius:999px;padding:6px 16px;background:var(--card);color:var(--ink);font:700 .95rem var(--f-body);display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-align:left}
+.wiz .opt::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid currentColor}
+.wiz .opt[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.wiz .opt[aria-pressed="true"]::before{background:currentColor;box-shadow:inset 0 0 0 3px var(--ink)}
+.wizres{border:2px dashed var(--ink-soft);border-radius:14px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.wizres .rlabel{font-size:.8rem;color:var(--ink-soft)}
+.wizres p{margin:0}
+.wizgo{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -95,6 +109,7 @@ footer a{display:inline-block;padding:10px 0}
     <h1 data-k="h1">Wie <mark>denkt</mark> eine KI?</h1>
     <p class="lead" data-k="lead">ChatGPT, Claude und Co. schreiben Texte, die klingen, als hätte ein Mensch sie geschrieben. Diese zwei Lernseiten zeigen Schritt für Schritt, was dabei wirklich passiert, warum KI sich manchmal irrt und wie du sie klug und sicher nutzt.</p>
   </header>
+  <section class="wiz" id="wiz" hidden aria-labelledby="wizT"></section>
   <main class="tools">
     <section class="tool kids" aria-labelledby="kidsName">
       <div class="top"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true">
@@ -121,7 +136,7 @@ footer a{display:inline-block;padding:10px 0}
   <circle cx="82" cy="82" r="9" fill="var(--coral)" stroke="var(--edge)" stroke-width="4"/>
 </svg></div>
         <div><span class="aud" data-k="adultAud">Für Jugendliche und Erwachsene</span><h2 id="adultName" data-k="adultName">KI unter der Haube</h2></div></div>
-      <p class="txt" data-k="adultText">23 kurze Experimente in vier Teilen: wie ein Sprachmodell lernt und rechnet, warum es erfindet, und wie du im Alltag gute Anfragen stellst, Daten schützt und Agenten im Griff behältst. Mit Fachbegriffen zum Aufklappen und Spickzettel als PDF.</p>
+      <p class="txt" data-k="adultText">24 kurze Experimente in vier Teilen: wie ein Sprachmodell lernt und rechnet, warum es erfindet, und wie du im Alltag gute Anfragen stellst, Daten schützt und Agenten im Griff behältst. Mit Fachbegriffen zum Aufklappen und Spickzettel als PDF.</p>
       <a class="go" id="goAdult" href="ai-under-the-hood.html"><span data-k="adultGo">Unter die Haube schauen</span> <span aria-hidden="true">→</span></a>
     </section>
   </main>
@@ -157,7 +172,7 @@ INDEX_LANG.de={
  kidsGo:'Mit Turi starten',
  adultAud:'Für Jugendliche und Erwachsene',
  adultName:'KI unter der Haube',
- adultText:'23 kurze Experimente in vier Teilen: wie ein Sprachmodell lernt und rechnet, warum es erfindet, und wie du im Alltag gute Anfragen stellst, Daten schützt und Agenten im Griff behältst. Mit Fachbegriffen zum Aufklappen und Spickzettel als PDF.',
+ adultText:'24 kurze Experimente in vier Teilen: wie ein Sprachmodell lernt und rechnet, warum es erfindet, und wie du im Alltag gute Anfragen stellst, Daten schützt und Agenten im Griff behältst. Mit Fachbegriffen zum Aufklappen und Spickzettel als PDF.',
  adultGo:'Unter die Haube schauen',
  f1:'Läuft im Browser, ohne Anmeldung und ohne Werbung',
  f2:'Lädt nichts aus dem Internet und speichert nur deine Sprache',
@@ -169,7 +184,12 @@ INDEX_LANG.de={
  dlGo:'Dateien herunterladen',
  name:'Turi ist nach Alan Turing benannt, einem der Väter der Informatik und Vordenker der künstlichen Intelligenz.',
  footer:'© 2026 Karsten Leick · Programmcode: MIT · Inhalte: CC BY-SA 4.0 · Schriften: SIL OFL 1.1 · Erstellt mit Unterstützung von KI (Claude)',
- source:'Quellcode auf GitHub'
+ source:'Quellcode auf GitHub',
+ wizTitle:'Welche Seite passt zu dir?', wizAge:'Wie alt bist du?', wizAges:['9 bis 11','12 oder 13','14 und älter'], wizTime:'Wie viel Zeit hast du?', wizTimes:['etwa 15 Minuten','etwa 30 Minuten','45 Minuten oder mehr'], wizLbl:'Unsere Empfehlung',
+ wizKids:['Starte mit <b>Turi erklärt KI</b> und schaffe heute die ersten drei Stationen.','Starte mit <b>Turi erklärt KI</b> und schaffe heute die ersten fünf Stationen.','Starte mit <b>Turi erklärt KI</b>: alle elf Stationen mit Quiz und Urkunde.'],
+ wizTeen:'Probier in <b>KI unter der Haube</b> den Lernpfad „Junge Forschende“: fünf Stationen in etwa 25 Minuten. Magst du es lieber spielerisch, passt auch <b>Turi erklärt KI</b>.',
+ wizAdult:['Nimm in <b>KI unter der Haube</b> den Lernpfad „Das Wichtigste“: fünf Stationen in etwa 15 Minuten.','Wähle in <b>KI unter der Haube</b> einen Lernpfad: „Wie es funktioniert“ für die Technik oder „Klug damit arbeiten“ für den Alltag.','Nimm dir <b>KI unter der Haube</b> ganz vor: 24 Stationen, Quiz und Spickzettel.'],
+ wizPaths:['Das Wichtigste','Wie es funktioniert','Klug damit arbeiten','Junge Forschende'], wizPath:'Lernpfad', wizAll:'Mit Station 1 beginnen'
 };
 INDEX_LANG.en={
  title:'Turi explains AI · AI under the hood',
@@ -183,7 +203,7 @@ INDEX_LANG.en={
  kidsGo:'Start with Turi',
  adultAud:'For teenagers and adults',
  adultName:'AI under the hood',
- adultText:'23 short experiments in four parts: how a language model learns and calculates, why it makes things up, and how to write good prompts, protect your data and keep agents under control. With technical terms to fold out and a PDF cheat sheet.',
+ adultText:'24 short experiments in four parts: how a language model learns and calculates, why it makes things up, and how to write good prompts, protect your data and keep agents under control. With technical terms to fold out and a PDF cheat sheet.',
  adultGo:'Look under the hood',
  f1:'Runs in the browser, no sign-up and no ads',
  f2:'Loads nothing from the internet and only remembers your language',
@@ -195,7 +215,12 @@ INDEX_LANG.en={
  dlGo:'Download the files',
  name:'Turi is named after Alan Turing, one of the fathers of computer science and a pioneer of artificial intelligence.',
  footer:'© 2026 Karsten Leick · Code: MIT · Content: CC BY-SA 4.0 · Fonts: SIL OFL 1.1 · Made with the help of AI (Claude)',
- source:'Source code on GitHub'
+ source:'Source code on GitHub',
+ wizTitle:'Which page suits you?', wizAge:'How old are you?', wizAges:['9 to 11','12 or 13','14 and older'], wizTime:'How much time do you have?', wizTimes:['about 15 minutes','about 30 minutes','45 minutes or more'], wizLbl:'Our suggestion',
+ wizKids:['Start with <b>Turi explains AI</b> and do the first three stations today.','Start with <b>Turi explains AI</b> and do the first five stations today.','Start with <b>Turi explains AI</b>: all eleven stations with quiz and certificate.'],
+ wizTeen:'Try the learning path “Young researchers” in <b>AI under the hood</b>: five stations in about 25 minutes. If you prefer something more playful, <b>Turi explains AI</b> suits you too.',
+ wizAdult:['Take the learning path “The essentials” in <b>AI under the hood</b>: five stations in about 15 minutes.','Choose a learning path in <b>AI under the hood</b>: “How it works” for the technology or “Working wisely” for everyday life.','Go through all of <b>AI under the hood</b>: 24 stations, quiz and cheat sheet.'],
+ wizPaths:['The essentials','How it works','Working wisely','Young researchers'], wizPath:'Learning path', wizAll:'Start with station 1'
 };
 INDEX_LANG.fr={
  title:'Turi explique l’IA · L’IA sous le capot',
@@ -209,7 +234,7 @@ INDEX_LANG.fr={
  kidsGo:'Commencer avec Turi',
  adultAud:'Pour les adolescents et les adultes',
  adultName:'L’IA sous le capot',
- adultText:'23 courtes expériences en quatre parties : comment un modèle de langage apprend et calcule, pourquoi il invente, et comment bien formuler ses demandes, protéger ses données et garder le contrôle sur les agents. Avec des termes techniques à déplier et un aide-mémoire en PDF.',
+ adultText:'24 courtes expériences en quatre parties : comment un modèle de langage apprend et calcule, pourquoi il invente, et comment bien formuler ses demandes, protéger ses données et garder le contrôle sur les agents. Avec des termes techniques à déplier et un aide-mémoire en PDF.',
  adultGo:'Regarder sous le capot',
  f1:'Fonctionne dans le navigateur, sans inscription ni publicité',
  f2:'Ne charge rien depuis Internet et ne retient que ta langue',
@@ -221,7 +246,12 @@ INDEX_LANG.fr={
  dlGo:'Télécharger les fichiers',
  name:'Turi doit son nom à Alan Turing, l’un des pères de l’informatique et un pionnier de l’intelligence artificielle.',
  footer:'© 2026 Karsten Leick · Code : MIT · Contenus : CC BY-SA 4.0 · Polices : SIL OFL 1.1 · Réalisé avec l’aide de l’IA (Claude)',
- source:'Code source sur GitHub'
+ source:'Code source sur GitHub',
+ wizTitle:'Quelle page te convient ?', wizAge:'Quel âge as-tu ?', wizAges:['9 à 11 ans','12 ou 13 ans','14 ans et plus'], wizTime:'Combien de temps as-tu ?', wizTimes:['environ 15 minutes','environ 30 minutes','45 minutes ou plus'], wizLbl:'Notre conseil',
+ wizKids:['Commence par <b>Turi explique l’IA</b> et fais aujourd’hui les trois premières étapes.','Commence par <b>Turi explique l’IA</b> et fais aujourd’hui les cinq premières étapes.','Commence par <b>Turi explique l’IA</b> : les onze étapes avec quiz et diplôme.'],
+ wizTeen:'Essaie dans <b>L’IA sous le capot</b> le parcours « Jeunes chercheurs » : cinq stations en environ 25 minutes. Si tu préfères jouer, <b>Turi explique l’IA</b> te convient aussi.',
+ wizAdult:['Prends dans <b>L’IA sous le capot</b> le parcours « L’essentiel » : cinq stations en environ 15 minutes.','Choisis un parcours dans <b>L’IA sous le capot</b> : « Comment ça marche » pour la technique ou « Bien l’utiliser » pour le quotidien.','Fais <b>L’IA sous le capot</b> en entier : 24 stations, quiz et aide-mémoire.'],
+ wizPaths:['L’essentiel','Comment ça marche','Bien l’utiliser','Jeunes chercheurs'], wizPath:'Parcours', wizAll:'Commencer par la station 1'
 };
 INDEX_LANG.it={
  title:'Turi spiega l’IA · L’IA sotto il cofano',
@@ -235,7 +265,7 @@ INDEX_LANG.it={
  kidsGo:'Inizia con Turi',
  adultAud:'Per ragazzi e adulti',
  adultName:'L’IA sotto il cofano',
- adultText:'23 brevi esperimenti in quattro parti: come un modello linguistico impara e calcola, perché inventa, e come scrivere buone richieste, proteggere i dati e tenere sotto controllo gli agenti. Con termini tecnici da aprire e un promemoria in PDF.',
+ adultText:'24 brevi esperimenti in quattro parti: come un modello linguistico impara e calcola, perché inventa, e come scrivere buone richieste, proteggere i dati e tenere sotto controllo gli agenti. Con termini tecnici da aprire e un promemoria in PDF.',
  adultGo:'Guarda sotto il cofano',
  f1:'Funziona nel browser, senza registrazione e senza pubblicità',
  f2:'Non carica nulla da Internet e ricorda solo la tua lingua',
@@ -247,7 +277,12 @@ INDEX_LANG.it={
  dlGo:'Scarica i file',
  name:'Turi prende il nome da Alan Turing, uno dei padri dell’informatica e pioniere dell’intelligenza artificiale.',
  footer:'© 2026 Karsten Leick · Codice: MIT · Contenuti: CC BY-SA 4.0 · Caratteri: SIL OFL 1.1 · Realizzato con l’aiuto dell’IA (Claude)',
- source:'Codice sorgente su GitHub'
+ source:'Codice sorgente su GitHub',
+ wizTitle:'Quale pagina fa per te?', wizAge:'Quanti anni hai?', wizAges:['da 9 a 11','12 o 13','14 o più'], wizTime:'Quanto tempo hai?', wizTimes:['circa 15 minuti','circa 30 minuti','45 minuti o più'], wizLbl:'Il nostro consiglio',
+ wizKids:['Inizia con <b>Turi spiega l’IA</b> e fai oggi le prime tre tappe.','Inizia con <b>Turi spiega l’IA</b> e fai oggi le prime cinque tappe.','Inizia con <b>Turi spiega l’IA</b>: tutte le undici tappe con quiz e attestato.'],
+ wizTeen:'Prova in <b>L’IA sotto il cofano</b> il percorso «Giovani ricercatori»: cinque stazioni in circa 25 minuti. Se preferisci giocare, va bene anche <b>Turi spiega l’IA</b>.',
+ wizAdult:['Scegli in <b>L’IA sotto il cofano</b> il percorso «L’essenziale»: cinque stazioni in circa 15 minuti.','Scegli un percorso in <b>L’IA sotto il cofano</b>: «Come funziona» per la tecnica o «Usarla con intelligenza» per la vita di tutti i giorni.','Fai tutta <b>L’IA sotto il cofano</b>: 24 stazioni, quiz e promemoria.'],
+ wizPaths:['L’essenziale','Come funziona','Usarla con intelligenza','Giovani ricercatori'], wizPath:'Percorso', wizAll:'Inizia dalla stazione 1'
 };
 INDEX_LANG.es={
  title:'Turi explica la IA · La IA por dentro',
@@ -261,7 +296,7 @@ INDEX_LANG.es={
  kidsGo:'Empezar con Turi',
  adultAud:'Para jóvenes y adultos',
  adultName:'La IA por dentro',
- adultText:'23 experimentos cortos en cuatro partes: cómo aprende y calcula un modelo de lenguaje, por qué inventa, y cómo escribir buenas peticiones, proteger tus datos y mantener a los agentes bajo control. Con términos técnicos desplegables y una chuleta en PDF.',
+ adultText:'24 experimentos cortos en cuatro partes: cómo aprende y calcula un modelo de lenguaje, por qué inventa, y cómo escribir buenas peticiones, proteger tus datos y mantener a los agentes bajo control. Con términos técnicos desplegables y una chuleta en PDF.',
  adultGo:'Mirar por dentro',
  f1:'Funciona en el navegador, sin registro y sin publicidad',
  f2:'No carga nada de Internet y solo recuerda tu idioma',
@@ -273,7 +308,12 @@ INDEX_LANG.es={
  dlGo:'Descargar los archivos',
  name:'Turi se llama así por Alan Turing, uno de los padres de la informática y pionero de la inteligencia artificial.',
  footer:'© 2026 Karsten Leick · Código: MIT · Contenidos: CC BY-SA 4.0 · Fuentes: SIL OFL 1.1 · Hecho con ayuda de IA (Claude)',
- source:'Código fuente en GitHub'
+ source:'Código fuente en GitHub',
+ wizTitle:'¿Qué página te va mejor?', wizAge:'¿Cuántos años tienes?', wizAges:['de 9 a 11','12 o 13','14 o más'], wizTime:'¿Cuánto tiempo tienes?', wizTimes:['unos 15 minutos','unos 30 minutos','45 minutos o más'], wizLbl:'Nuestra recomendación',
+ wizKids:['Empieza con <b>Turi explica la IA</b> y haz hoy las tres primeras estaciones.','Empieza con <b>Turi explica la IA</b> y haz hoy las cinco primeras estaciones.','Empieza con <b>Turi explica la IA</b>: las once estaciones con quiz y diploma.'],
+ wizTeen:'Prueba en <b>La IA por dentro</b> la ruta «Jóvenes investigadores»: cinco estaciones en unos 25 minutos. Si te gusta más jugar, también te va <b>Turi explica la IA</b>.',
+ wizAdult:['Elige en <b>La IA por dentro</b> la ruta «Lo esencial»: cinco estaciones en unos 15 minutos.','Elige una ruta en <b>La IA por dentro</b>: «Cómo funciona» para la técnica o «Usarla con cabeza» para el día a día.','Haz <b>La IA por dentro</b> entera: 24 estaciones, quiz y chuleta.'],
+ wizPaths:['Lo esencial','Cómo funciona','Usarla con cabeza','Jóvenes investigadores'], wizPath:'Ruta', wizAll:'Empezar por la estación 1'
 };
 INDEX_LANG.nl={
  title:'Turi legt AI uit · AI onder de motorkap',
@@ -287,7 +327,7 @@ INDEX_LANG.nl={
  kidsGo:'Begin met Turi',
  adultAud:'Voor jongeren en volwassenen',
  adultName:'AI onder de motorkap',
- adultText:'23 korte experimenten in vier delen: hoe een taalmodel leert en rekent, waarom het dingen verzint, en hoe je goede vragen stelt, je gegevens beschermt en agents onder controle houdt. Met vaktermen om open te klappen en een spiekbriefje als pdf.',
+ adultText:'24 korte experimenten in vier delen: hoe een taalmodel leert en rekent, waarom het dingen verzint, en hoe je goede vragen stelt, je gegevens beschermt en agents onder controle houdt. Met vaktermen om open te klappen en een spiekbriefje als pdf.',
  adultGo:'Onder de motorkap kijken',
  f1:'Werkt in de browser, zonder account en zonder reclame',
  f2:'Laadt niets van internet en onthoudt alleen je taal',
@@ -299,7 +339,12 @@ INDEX_LANG.nl={
  dlGo:'Bestanden downloaden',
  name:'Turi is vernoemd naar Alan Turing, een van de grondleggers van de informatica en een pionier van kunstmatige intelligentie.',
  footer:'© 2026 Karsten Leick · Code: MIT · Inhoud: CC BY-SA 4.0 · Lettertypen: SIL OFL 1.1 · Gemaakt met hulp van AI (Claude)',
- source:'Broncode op GitHub'
+ source:'Broncode op GitHub',
+ wizTitle:'Welke pagina past bij jou?', wizAge:'Hoe oud ben je?', wizAges:['9 tot 11','12 of 13','14 en ouder'], wizTime:'Hoeveel tijd heb je?', wizTimes:['ongeveer 15 minuten','ongeveer 30 minuten','45 minuten of meer'], wizLbl:'Ons advies',
+ wizKids:['Begin met <b>Turi legt AI uit</b> en doe vandaag de eerste drie stations.','Begin met <b>Turi legt AI uit</b> en doe vandaag de eerste vijf stations.','Begin met <b>Turi legt AI uit</b>: alle elf stations met quiz en oorkonde.'],
+ wizTeen:'Probeer in <b>AI onder de motorkap</b> de leerroute „Jonge onderzoekers”: vijf stations in ongeveer 25 minuten. Hou je meer van spelen, dan past ook <b>Turi legt AI uit</b>.',
+ wizAdult:['Kies in <b>AI onder de motorkap</b> de leerroute „Het belangrijkste”: vijf stations in ongeveer 15 minuten.','Kies een leerroute in <b>AI onder de motorkap</b>: „Hoe het werkt” voor de techniek of „Er slim mee werken” voor het dagelijks leven.','Doe <b>AI onder de motorkap</b> helemaal: 24 stations, quiz en spiekbriefje.'],
+ wizPaths:['Het belangrijkste','Hoe het werkt','Er slim mee werken','Jonge onderzoekers'], wizPath:'Leerroute', wizAll:'Begin met station 1'
 };
 </script>
 <script>
@@ -319,7 +364,24 @@ function apply(lc){
   document.getElementById('goKids').href='turi-explains-ai.html?lang='+lc;
   document.getElementById('goAdult').href='ai-under-the-hood.html?lang='+lc;
   document.getElementById('goTeach').href='teachers.html?lang='+lc;
+  renderWiz(L,lc);
 }
+/* Einstieg mit zwei Fragen: Alter und Zeit ergeben eine Empfehlung (Seite und Lernpfad) */
+const WIZ={a:-1,t:-1};
+function renderWiz(L,lc){const w=document.getElementById('wiz');if(!w)return;
+  const seg=(k,items)=>'<div class="seg" role="group">'+items.map((x,i)=>'<button type="button" class="opt" data-w="'+k+'" data-i="'+i+'" aria-pressed="'+(WIZ[k]===i)+'">'+x+'</button>').join('')+'</div>';
+  const T='turi-explains-ai.html?lang='+lc,H=p=>'ai-under-the-hood.html?lang='+lc+'&path='+p+'#'+['training','training','einsatz','ki'][p];
+  let res='';
+  if(WIZ.a>=0&&WIZ.t>=0){let txt,links;
+    if(WIZ.a===0){txt=L.wizKids[WIZ.t];links=[[T,L.kidsGo]]}
+    else if(WIZ.a===1){txt=L.wizTeen;links=[[H(3),L.wizPath+': '+L.wizPaths[3]],[T,L.kidsGo]]}
+    else if(WIZ.t===0){txt=L.wizAdult[0];links=[[H(0),L.wizPath+': '+L.wizPaths[0]]]}
+    else if(WIZ.t===1){txt=L.wizAdult[1];links=[[H(1),L.wizPath+': '+L.wizPaths[1]],[H(2),L.wizPath+': '+L.wizPaths[2]]]}
+    else{txt=L.wizAdult[2];links=[['ai-under-the-hood.html?lang='+lc+'&path=all#ki',L.wizAll]]}
+    res='<div class="wizres" aria-live="polite"><span class="rlabel">'+L.wizLbl+'</span><p>'+txt+'</p><div class="wizgo">'+links.map(([h,t])=>'<a class="go" href="'+h.replace(/&/g,'&amp;')+'">'+t+' <span aria-hidden="true">→</span></a>').join('')+'</div></div>'}
+  w.innerHTML='<h2 id="wizT">'+L.wizTitle+'</h2><div class="wizq"><p class="wizl">'+L.wizAge+'</p>'+seg('a',L.wizAges)+'</div><div class="wizq"><p class="wizl">'+L.wizTime+'</p>'+seg('t',L.wizTimes)+'</div>'+res;
+  w.hidden=false;
+  w.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{WIZ[b.dataset.w]=+b.dataset.i;renderWiz(L,lc)})}
 document.getElementById('langbar').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;store.set(b.dataset.lang);apply(b.dataset.lang)});
 apply(pick());
 </script>

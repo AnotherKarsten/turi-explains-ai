@@ -13,7 +13,7 @@ Anmeldung oder Internetverbindung.
 |---|---|---|
 | Für wen | Kinder ab etwa 9 Jahren, Schulklassen, Familien | Jugendliche ab etwa 14 Jahren und Erwachsene, Fortbildungen, Teams |
 | Ton | Spielerisch, mit dem Roboter Turi als Begleiter | Spielerisch, aber sachlich und genauer, mit Fachbegriffen zum Aufklappen |
-| Inhalt | 11 Stationen mit Aufgaben, Quiz und Urkunde | 23 Experimente in vier Teilen, Quiz und Spickzettel als PDF |
+| Inhalt | 11 Stationen mit Aufgaben, Quiz und Urkunde | 24 Experimente in vier Teilen, Quiz und Spickzettel als PDF |
 | Datei | [`turi-explains-ai.html`](turi-explains-ai.html) | [`ai-under-the-hood.html`](ai-under-the-hood.html) |
 
 Beide Fassungen gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Niederländisch. Sie haben das
@@ -71,6 +71,7 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 - **Ziel vorweg:** In jeder Sprechblase steht zuerst, was man an der Station lernt („Hier lernst du …“).
 - **Vorher und nachher:** Zu Beginn fragt Turi vier Sätze ab („Was glaubst du?“), am Ende dieselben noch einmal, mit Auflösung und Vergleich.
 - **Weißt du noch?** Ab Station 3 steht oben eine kurze Frage zu einer früheren Station; Wiederholen hilft beim Behalten.
+- **Profi-Frage:** Für Schnelle gibt es an jeder Station eine Zusatzfrage mit Lösung zum Aufdecken; am Ende zeigt Turi Kindern ab 12 den Weg zu „KI unter der Haube“.
 - **Vorlesen:** Turis Sprechblase lässt sich mit der Stimme des Browsers vorlesen (wenn das Gerät Stimmen hat).
 - **Tablet-tauglich:** große Tippflächen, eindeutige Knöpfe, auf dem iPad im Hoch- und Querformat getestet.
 
@@ -88,7 +89,7 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 
 ## KI unter der Haube (für Jugendliche und Erwachsene)
 
-Die Fassung für Erwachsene zeigt in 23 Experimenten, was zwischen einer Frage und der Antwort passiert, und was das für
+Die Fassung für Erwachsene zeigt in 24 Experimenten, was zwischen einer Frage und der Antwort passiert, und was das für
 Alltag und Beruf bedeutet. Der Ton ist locker (Du-Form), die Inhalte gehen tiefer als bei Turi, und wer noch mehr wissen
 will, klappt bei jeder Station „Unter der Haube“ auf.
 
@@ -122,14 +123,15 @@ will, klappt bei jeder Station „Unter der Haube“ auf.
 | 14. Die KI gibt dir recht | Warum stimmt dir die KI so gern zu? | Dieselbe Idee suggestiv, neutral und kritisch erfragen und die Antworten vergleichen; dazu selbst wie im Feinschliff bewerten und sehen, wie Zustimmung das Modell zum Schmeicheln bringt. |
 | 15. KI als Freund? | Kann eine KI ein Freund sein? | Dieselbe Nachricht an eine auf Bindung getrimmte und an eine ehrliche KI; dazu Warnzeichen, wann es zu viel wird, und wo es Hilfe gibt. |
 | 16. Lernen mit KI | Hilft dir die KI beim Lernen, oder nimmt sie es dir ab? | Abnehmen lassen, abfragen lassen oder erklären lassen: drei Aufträge im Vergleich. |
-| 17. Vorurteile | Hat eine KI Vorurteile? | Welche Vornamen das Modell für einen Beruf erwartet, vor und nach dem Ausgleich, und warum Verzerrungen in der Praxis schaden. |
-| 18. Energie | Wie viel Energie kostet eine Antwort? | Den eigenen KI-Alltag abschätzen: zuerst Wattstunden und Milliliter Wasser, danach Vergleiche mit Handy-Ladungen, LED-Lampe, Esslöffeln Wasser und Haushaltsstrom. |
-| 19. Was in den Chat darf | Was darf in den Chat, und was nicht? | Ampel-Spiel mit acht Situationen aus dem Berufsalltag. |
-| 20. Urheberrecht | Darf ich KI-Texte und KI-Bilder einfach verwenden? | Ampel-Spiel mit acht Situationen rund um Schutz, Kennzeichnung und fremde Werke; keine Rechtsberatung. |
-| 21. Leitplanken | Wer passt auf, dass eine KI nichts Gefährliches tut, und wie gut klappt das? | Sieben Anfragen durch fünf Schutzschichten schicken (Eingangsfilter, Modell, Regeln des Anbieters, Werkzeug-Rechte, Ausgangsfilter): vorher schätzen, dann sehen, wo sie hängen bleiben, was zu streng gestoppt wird und was durchrutscht. |
-| 22. KI-Agenten | Was ändert sich, wenn die KI handelt? | Entscheiden, welche Schritte ein Agent nur mit Freigabe tun darf; dazu Tipps und eine Prompt-Vorlage, damit die KI vorher fragt, und warum eine Anweisung im Prompt keine echte Sperre ist. |
+| 17. KI-Texte erkennen? | Kann man erkennen, ob ein Text von einer KI stammt? | Bei fünf kurzen Texten schätzen, ob ein Mensch oder eine KI schrieb, und sehen, wo ein Detektor falsch liegt (einfache Sätze, bekannte Gesetzestexte, umgeschriebene KI-Texte). |
+| 18. Vorurteile | Hat eine KI Vorurteile? | Welche Vornamen das Modell für einen Beruf erwartet, vor und nach dem Ausgleich, und warum Verzerrungen in der Praxis schaden. |
+| 19. Energie | Wie viel Energie kostet eine Antwort? | Den eigenen KI-Alltag abschätzen: zuerst Wattstunden und Milliliter Wasser, danach Vergleiche mit Handy-Ladungen, LED-Lampe, Esslöffeln Wasser und Haushaltsstrom. |
+| 20. Was in den Chat darf | Was darf in den Chat, und was nicht? | Ampel-Spiel mit acht Situationen aus dem Berufsalltag. |
+| 21. Urheberrecht | Darf ich KI-Texte und KI-Bilder einfach verwenden? | Ampel-Spiel mit acht Situationen rund um Schutz, Kennzeichnung und fremde Werke; keine Rechtsberatung. |
+| 22. Leitplanken | Wer passt auf, dass eine KI nichts Gefährliches tut, und wie gut klappt das? | Sieben Anfragen durch fünf Schutzschichten schicken (Eingangsfilter, Modell, Regeln des Anbieters, Werkzeug-Rechte, Ausgangsfilter): vorher schätzen, dann sehen, wo sie hängen bleiben, was zu streng gestoppt wird und was durchrutscht. |
+| 23. KI-Agenten | Was ändert sich, wenn die KI handelt? | Entscheiden, welche Schritte ein Agent nur mit Freigabe tun darf; dazu Tipps und eine Prompt-Vorlage, damit die KI vorher fragt, und warum eine Anweisung im Prompt keine echte Sperre ist. |
 | **Teil 4: Ausblick** | | |
-| 23. Agenten im Team | Was passiert, wenn mehrere KI-Agenten zusammenarbeiten? | Fünf Agenten bereiten ein Kundenmeeting vor; pro Rolle einstellen, ob man freigibt, zuschaut oder nur das Ergebnis bekommt, und sehen, welche Fehler entdeckt werden. Dazu, was gilt, wenn ein Agent per Stimme an einem Meeting teilnimmt (Stand 2026). |
+| 24. Agenten im Team | Was passiert, wenn mehrere KI-Agenten zusammenarbeiten? | Fünf Agenten bereiten ein Kundenmeeting vor; pro Rolle einstellen, ob man freigibt, zuschaut oder nur das Ergebnis bekommt, und sehen, welche Fehler entdeckt werden. Dazu, was gilt, wenn ein Agent per Stimme an einem Meeting teilnimmt (Stand 2026). |
 
 Zum Schluss zeigt „Der Weg deiner Frage“ alle Schritte vom Text zur Antwort noch einmal als Kette (jeder Schritt
 führt zur passenden Station), dann gibt es ein Quiz mit zwölf Fragen und einen **Spickzettel als PDF** (eine A4-Seite mit den wichtigsten
@@ -139,10 +141,12 @@ Regeln und einer Vorlage für gute Anfragen), den die Seite selbst erzeugt.
 
 - **Mythos oder Fakt?** Auf der Übersicht entscheidet man vorab bei sechs Aussagen; die Auflösung mit Vergleich steht auf der Abschlussseite.
 - **Ziel vorweg:** Unter jeder Leitfrage steht, was man danach weiß.
-- **Weißt du noch?** Jede zweite Station beginnt mit einer kurzen Frage zu einer früheren Station, mit Link dorthin bei falscher Antwort.
+- **Profi-Aufgabe:** Jede Station endet mit einer freiwilligen Knobelaufgabe; eine Lösungsidee lässt sich aufklappen.
+- **Mit echter KI ausprobieren:** An sieben Stationen gibt es einen Prompt zum Kopieren und einen Beobachtungsauftrag für eine KI, die man nutzen darf.
+- **Weißt du noch?** Etwa jede zweite Station beginnt mit einer kurzen Frage zu einer früheren Station, mit Link dorthin bei falscher Antwort.
 - **Ausprobieren:** Jede Station hat ein Labor zum Anfassen, mit Rückmeldung zu jeder Entscheidung.
 - **Erst ausprobieren, dann lesen:** Vor dem Labor steht nur ein kurzer Einstieg, die Erklärung folgt danach unter „Was dahintersteckt“.
-- **Lernpfade:** Auf der Übersicht stehen drei Wege zur Wahl: „Das Wichtigste“ (etwa 15 Minuten), „Wie es funktioniert“ und „Klug damit arbeiten“ (je etwa 30 Minuten). Zurück und Weiter führen dann durch die Stationen des Pfads.
+- **Lernpfade:** Auf der Übersicht stehen vier Wege zur Wahl: „Das Wichtigste“ (etwa 15 Minuten), „Wie es funktioniert“ und „Klug damit arbeiten“ (je etwa 30 Minuten) und „Junge Forschende“ für 12- bis 13-Jährige (etwa 25 Minuten). Die Startseite empfiehlt nach zwei Fragen (Alter, Zeit) die passende Seite und den Lernpfad. Zurück und Weiter führen dann durch die Stationen des Pfads.
 - **Tiefe nach Wahl:** „Unter der Haube“ erklärt die Fachbegriffe (zum Beispiel Embedding, Softmax, RAG,
   Prompt-Injection). Wer es eilig hat, lässt die Klappe zu.
 - **Praxis:** Jede Station endet mit „Im Alltag heißt das“, zwei konkreten Regeln für Beruf und Privatleben.
