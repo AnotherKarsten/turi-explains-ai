@@ -13,7 +13,7 @@ Anmeldung oder Internetverbindung.
 |---|---|---|
 | Für wen | Kinder ab etwa 9 Jahren, Schulklassen, Familien | Jugendliche ab etwa 14 Jahren und Erwachsene, Fortbildungen, Teams |
 | Ton | Spielerisch, mit dem Roboter Turi als Begleiter | Spielerisch, aber sachlich und genauer, mit Fachbegriffen zum Aufklappen |
-| Inhalt | 11 Stationen mit Aufgaben, Quiz und Urkunde | 24 Experimente in vier Teilen, Quiz und Spickzettel als PDF |
+| Inhalt | 11 Stationen mit Aufgaben, Quiz und Urkunde | 24 Experimente in vier Teilen, Quiz, Spickzettel und Teilnahmebescheinigung als PDF |
 | Datei | [`turi-explains-ai.html`](turi-explains-ai.html) | [`ai-under-the-hood.html`](ai-under-the-hood.html) |
 
 Beide Fassungen gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Niederländisch. Sie haben das
@@ -72,6 +72,7 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 - **Vorher und nachher:** Zu Beginn fragt Turi vier Sätze ab („Was glaubst du?“), am Ende dieselben noch einmal, mit Auflösung und Vergleich.
 - **Weißt du noch?** Ab Station 3 steht oben eine kurze Frage zu einer früheren Station; Wiederholen hilft beim Behalten.
 - **Profi-Frage:** Für Schnelle gibt es an jeder Station eine Zusatzfrage mit Lösung zum Aufdecken; am Ende zeigt Turi Kindern ab 12 den Weg zu „KI unter der Haube“.
+- **Schulfest-Mission:** Eine kleine Geschichte zieht sich durch alle Stationen: Turi soll beim Schulfest die Fragen der Gäste beantworten.
 - **Vorlesen:** Turis Sprechblase lässt sich mit der Stimme des Browsers vorlesen (wenn das Gerät Stimmen hat).
 - **Tablet-tauglich:** große Tippflächen, eindeutige Knöpfe, auf dem iPad im Hoch- und Querformat getestet.
 
@@ -135,7 +136,8 @@ will, klappt bei jeder Station „Unter der Haube“ auf.
 
 Zum Schluss zeigt „Der Weg deiner Frage“ alle Schritte vom Text zur Antwort noch einmal als Kette (jeder Schritt
 führt zur passenden Station), dann gibt es ein Quiz mit zwölf Fragen und einen **Spickzettel als PDF** (eine A4-Seite mit den wichtigsten
-Regeln und einer Vorlage für gute Anfragen), den die Seite selbst erzeugt.
+Regeln und einer Vorlage für gute Anfragen), den die Seite selbst erzeugt. Eine **Teilnahmebescheinigung als PDF** listet die angesehenen
+Stationen, das Quiz-Ergebnis und den Mythos-Check auf; der Name darauf ist freiwillig und wird nicht gespeichert.
 
 ### So lernt man mit der Seite
 
@@ -143,6 +145,8 @@ Regeln und einer Vorlage für gute Anfragen), den die Seite selbst erzeugt.
 - **Ziel vorweg:** Unter jeder Leitfrage steht, was man danach weiß.
 - **Profi-Aufgabe:** Jede Station endet mit einer freiwilligen Knobelaufgabe; eine Lösungsidee lässt sich aufklappen.
 - **Mit echter KI ausprobieren:** An sieben Stationen gibt es einen Prompt zum Kopieren und einen Beobachtungsauftrag für eine KI, die man nutzen darf.
+- **Der Fall:** Ein durchgehender Fall begleitet alle vier Teile: deine Woche im Team von Jana beim Projekt „Leuchtturm“. Auf der Abschlussseite entscheidet man sechs Situationen aus dieser Woche, jede mit Link zur passenden Station.
+- **KI-Werkstatt:** In der Station „Wofür KI taugt“ liefert die KI zu vier Alltagsaufgaben (Zusammenfassen, Übersetzen, Lernplan, Text überarbeiten) ein Ergebnis; man findet den Satz, der geprüft werden muss, und lernt den passenden Prüfschritt.
 - **Weißt du noch?** Etwa jede zweite Station beginnt mit einer kurzen Frage zu einer früheren Station, mit Link dorthin bei falscher Antwort.
 - **Ausprobieren:** Jede Station hat ein Labor zum Anfassen, mit Rückmeldung zu jeder Entscheidung.
 - **Erst ausprobieren, dann lesen:** Vor dem Labor steht nur ein kurzer Einstieg, die Erklärung folgt danach unter „Was dahintersteckt“.
@@ -193,7 +197,7 @@ Die Seiten zeigen dann eine Erklärung, wie man die Datei im richtigen Browser �
 
 Beide Seiten laden nichts aus dem Internet (auch keine Schriften), setzen keine Cookies und haben kein Tracking. Im
 Browser (`localStorage`) werden nur die gewählte Sprache und bei „KI unter der Haube“ die besuchten Stationen, der gewählte Lernpfad und die Antworten im Mythos-Check gespeichert; diese Informationen verlassen das Gerät nicht. Das Vorlesen bei Turi nutzt nur Stimmen, die auf dem Gerät installiert sind. Der
-Spickzettel wird im Browser erzeugt und nirgendwohin gesendet. Wer die Seiten auf einer eigenen Webseite veröffentlicht, braucht dort je nach Land trotzdem ein Impressum und eine Datenschutzerklärung
+Spickzettel und die Teilnahmebescheinigung werden im Browser erzeugt und nirgendwohin gesendet; der Name auf der Bescheinigung wird nicht gespeichert. Wer die Seiten auf einer eigenen Webseite veröffentlicht, braucht dort je nach Land trotzdem ein Impressum und eine Datenschutzerklärung
 für den eigenen Webserver.
 
 ## Lizenz
