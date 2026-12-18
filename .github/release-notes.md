@@ -1,19 +1,33 @@
-**Version 1.7: neue Station „KI als Freund?“ und mehr Blick unter die Haube.**
+**Version 1.8: Schritt für Schritt lernen, mit rotem Faden, Werkstatt und Bescheinigung.**
 
 | Datei | Für wen |
 |---|---|
 | `turi-explains-ai.html` | **Turi erklärt KI**: für Kinder ab etwa 9 Jahren, spielerisch mit dem Roboter Turi |
 | `ai-under-the-hood.html` | **KI unter der Haube**: für Jugendliche ab etwa 14 Jahren und Erwachsene |
 
-**KI unter der Haube** (jetzt 23 Stationen)
-- **Neue Station „KI als Freund?“:** Was hinter „Ich habe dich vermisst“ steckt, dieselbe Nachricht an eine auf Bindung getrimmte und an eine ehrliche KI, Warnzeichen und Hilfsangebote.
-- **Schicht für Schicht:** Ein mehrdeutiges Wort wie „Bank“ findet über die Schichten eines Transformers seine Bedeutung.
-- **Lernt die KI aus unserem Gespräch?** Mit und ohne Gedächtnisfunktion: Das Modell ändert sich nicht, nur eine Notiz kommt ins Kontextfenster.
-- **Bewerte selbst:** Wie im Feinschliff zwei Antworten vergleichen und sehen, wie Zustimmung das Modell zum Schmeicheln bringt.
-- **Und Bilder?** Ein Bild in Kacheln zerlegen und sehen, wie viele Tokens es kostet.
+**KI unter der Haube** (jetzt 24 Stationen)
+- **Mythos oder Fakt?** Vorher sechs Aussagen einschätzen, am Ende auflösen und vergleichen.
+- **Lernziel, Rückfrage, Profi-Aufgabe:** Jede Station sagt, was man danach weiß; etwa jede zweite fragt eine frühere Station ab; jede endet mit einer Knobelaufgabe.
+- **Neue Station „KI-Texte erkennen?“:** Was Detektoren können und warum ihr Urteil kein Beweis ist.
+- **Der Fall „Leuchtturm“:** Eine Woche im Team von Jana zieht sich durch alle Teile; am Ende entscheidest du sechs Situationen.
+- **KI-Werkstatt:** Vier Alltagsaufgaben, bei denen du den Satz findest, den man prüfen muss.
+- **Teilnahmebescheinigung als PDF:** angesehene Stationen, Quiz und Mythos-Check auf einer Seite; der Name wird nicht gespeichert.
+- **Training neu erklärt:** Ein Gewicht lernt Schritt für Schritt aus fünf Sätzen, mit Lernkurve; die Fehler-Landschaft steht als Vertiefung dahinter.
+- **Was ist KI?** Der Weg durch die Kreise zu jeder Antwort, „Zwei Fragen an jede KI“ und drei Stufen von Spezialist bis Bewusstsein.
+- **Aufmerksamkeit:** Schalter „Ohne Aufmerksamkeit“, kurze Geschichte, Schichten zum Weiterklicken.
+- **Kontextfenster:** drei Wege, wenn ein Chat zu lang wird, und eine Übergabe-Notiz für einen neuen Chat oder eine andere KI.
+- **Energie:** warum lange Chats teurer werden, und eine Spar-Liste.
+- **Mit echter KI ausprobieren:** an acht Stationen, mit Knöpfen zu ChatGPT und zur Google-Suche.
+- **Lernpfad „Junge Forschende“** ab 12 Jahren, direkt verlinkbar.
+- **Faktenprüfung:** Aussagen präzisiert und aktualisiert, etwa zur EU-KI-Verordnung und zu Kontextfenstern in Chat-Apps.
 
 **Turi erklärt KI**
-- **Aufmerksamkeit:** ein Satz mehr dazu, dass ein Wort mit jeder Schicht besser versteht, was es im Satz bedeutet.
+- **Was glaubst du?** Vier Sätze am Anfang und am Ende, mit Vergleich.
+- **Lernziel, „Weißt du noch?“, Profi-Frage** in jeder Station.
+- **Turis Schulfest-Mission** als kleine Geschichte durch alle Stationen.
+- Ab 12 Jahren der Weg zum Lernpfad „Junge Forschende“.
+
+**Startseite und Lehrkräfte:** Einstieg mit zwei Fragen, der zur passenden Seite führt; Arbeitsblätter passen beim Drucken auf eine Seite; Hinweise zum Vorführen mit echter KI.
 
 **Für Lehrkräfte:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
@@ -23,22 +37,36 @@
 
 ---
 
-**Version 1.7: new station “AI as a friend?” and a deeper look under the hood.**
+**Version 1.8: learning step by step, with a common thread, a workshop and a certificate.**
 
 | File | For whom |
 |---|---|
 | `turi-explains-ai.html` | **Turi explains AI**: for children aged about 9 and up, playful with the robot Turi |
 | `ai-under-the-hood.html` | **AI under the hood**: for teenagers aged about 14 and up and adults |
 
-**AI under the hood** (now 23 stations)
-- **New station “AI as a friend?”:** what is behind “I missed you”, the same message to an AI built for attachment and to an honest one, warning signs and where to find help.
-- **Layer by layer:** an ambiguous word like “bank” finds its meaning through the layers of a Transformer.
-- **Does the AI learn from our conversation?** With and without memory: the model does not change, only a note is put into the context window.
-- **Rate it yourself:** compare two answers as in fine-tuning and see how agreement pushes the model towards flattery.
-- **And pictures?** Cut a picture into tiles and see how many tokens it costs.
+**AI under the hood** (now 24 stations)
+- **Myth or fact?** Rate six statements first, see the answers and the comparison at the end.
+- **Goal, recall question, pro task:** every station says what you will know afterwards; about every second one asks about an earlier station; each ends with a puzzle.
+- **New station “Spotting AI text?”:** what detectors can do and why their verdict is not proof.
+- **The “Lighthouse” case:** a week in Jana’s team runs through all parts; at the end you decide six situations.
+- **AI workshop:** four everyday tasks where you find the sentence that needs checking.
+- **Certificate of participation as a PDF:** stations viewed, quiz and myth check on one page; the name is not stored.
+- **Training explained anew:** one weight learns step by step from five sentences, with a learning curve; the error landscape follows as a deeper dive.
+- **What is AI?** The path through the circles for every answer, “Two questions for any AI” and three levels from specialist to consciousness.
+- **Attention:** a “Without attention” switch, a short history, layers to click through.
+- **Context window:** three ways forward when a chat gets too long, and a handover note for a new chat or another AI.
+- **Energy:** why long chats cost more, and a list of ways to save.
+- **Try it with a real AI:** at eight stations, with buttons for ChatGPT and Google Search.
+- **“Young researchers” learning path** from age 12, with a direct link.
+- **Fact check:** statements made more precise and updated, for example on the EU AI Act and on context windows in chat apps.
 
 **Turi explains AI**
-- **Attention:** one more sentence on how a word understands its meaning in the sentence a little better with every layer.
+- **What do you think?** Four statements at the start and at the end, with a comparison.
+- **Goal, “Do you remember?”, pro question** in every station.
+- **Turi’s school fair mission** as a small story through all stations.
+- From age 12, the way to the “Young researchers” learning path.
+
+**Start page and teachers:** a start with two questions that leads to the right page; worksheets fit on one printed page; tips for demonstrating with a real AI.
 
 **For teachers:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 

@@ -164,6 +164,7 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
   const htmlLang = await p.evaluate(() => document.documentElement.lang);
   if (htmlLang !== lang) melde(wo, `Seite meldet Sprache „${htmlLang}“`);
   if (await p.$('#nojs')) melde(wo, 'Hinweis #nojs wurde nicht entfernt');
+  if (!/\d+\.\d+\.\d+/.test(await p.$eval('#ver', e => e.textContent).catch(() => ''))) melde(wo, 'Versionsangabe fehlt in der Fußzeile');
 
   if (geraet === 'Desktop' && lang === SPRACHEN[0]) {
     const {sprachen, errs} = await p.evaluate(pruefePakete);
@@ -496,6 +497,10 @@ async function pruefeStartOhneJs(browser, geraet, opt, melde) {
   }));
   await browser.close();
   const probleme = ergebnisse.flat();
+  // Versionsangabe: auf allen Seiten vorhanden und gleich (Format 1.2.3)
+  const versionen = [DATEI, HAUBE, START].filter(f => fs.existsSync(f)).map(f => [path.basename(f), (fs.readFileSync(f, 'utf8').match(/const VERSION='(\d+\.\d+\.\d+)'/) || [])[1]]);
+  versionen.forEach(([f, v]) => { if (!v) probleme.push(`${f}: Versionsangabe VERSION fehlt`); });
+  if (new Set(versionen.map(x => x[1])).size > 1) probleme.push('Versionsangabe unterscheidet sich: ' + versionen.map(x => x.join(' ')).join(', '));
 
   const ergebnis = probleme.length
     ? `❌ ${probleme.length} Problem(e) gefunden:\n\n` + probleme.map(x => '- ' + x).join('\n')
