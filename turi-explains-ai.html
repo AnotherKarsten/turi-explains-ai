@@ -459,6 +459,9 @@ footer a{color:inherit}
 .panel.myth,.panel.recall{border-style:dashed;border-color:var(--edge);background:var(--card)}
 .panel.recall{margin-bottom:14px}
 .panel.myth{margin-bottom:14px}
+.panel.pro,.panel.bridge{border-style:dashed;border-color:var(--edge);background:var(--card);margin-top:14px}
+.panel.pro p,.panel.bridge p{margin:0}
+.panel.bridge a.btn{text-decoration:none}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -876,6 +879,19 @@ ui:{
   {q:'Kann beim Raten auch mal ein komisches Wort herauskommen?',opts:['Ja, auch seltene Wörter haben eine kleine Chance','Nein, Turi nimmt immer das beste Wort','Nur wenn Turi kaputt ist'],a:0,why:'Turi würfelt. Auch ein Wort mit nur 1 % Chance kommt manchmal dran.'},
   {q:'Wie schreibt Turi eine lange Antwort?',opts:['Die ganze Antwort auf einmal','Wort für Wort, immer das nächste','Er schreibt sie aus einem Buch ab'],a:1,why:'Turi rät ein Wort, hängt es an und rät das nächste, bis die Antwort fertig ist.'},
   null],
+ proTitle:'Profi-Frage', proShow:'Lösung zeigen', proHide:'Lösung verstecken',
+ pro:[['Turi hat nur Sätze über Katzen gelesen. Was passiert, wenn du ihn nach Dinosauriern fragst?','Turi weiß nichts darüber und rät nur. Ein Modell kann nur, was in seinen Texten vorkam.'],
+  ['Warum schneidet Turi ein langes, seltenes Wort in Stücke, ein kurzes, häufiges Wort wie „Hund“ aber nicht?','„Hund“ kommt sehr oft vor und bekommt einen eigenen Schnipsel. Seltene, lange Wörter setzt Turi aus Stücken zusammen.'],
+  ['Zwei Wörter bekommen die Nummern 17 und 18. Heißt das, dass sie etwas Ähnliches bedeuten?','Nein. Die Nummern sind nur Etiketten. Was ein Wort bedeutet, zeigt erst die Landkarte.'],
+  ['Wo würdest du das Wort „Welpe“ auf die Landkarte legen?','Ganz nah bei „Hund“, denn es kommt in ähnlichen Sätzen vor.'],
+  ['„Lisa gibt Tom den Ball, weil er ihn haben will.“ Auf wen schaut „er“?','Auf Tom. Das findet Turi heraus, weil „er“ auf die Wörter davor schaut.'],
+  ['Du sagst Turi am Anfang eines langen Chats deinen Namen. Warum weiß Turi ihn am Ende vielleicht nicht mehr?','Der Notizzettel ist voll geworden, und der Anfang wurde weggewischt.'],
+  ['Warum nimmt Turi meistens das wahrscheinlichste Wort, aber nicht jedes Mal?','Turi würfelt. Das wahrscheinlichste Wort kommt am häufigsten dran, aber ab und zu auch ein anderes.'],
+  ['Warum kann Turi nicht zum Anfang seiner Antwort zurückgehen und ihn verbessern?','Turi schreibt nur nach vorne: Jedes Wort wird angehängt, dann geht es weiter. Verbessern geht nur, wenn man noch einmal fragt.'],
+  ['Turi soll sagen, wie morgen das Wetter wird. Was braucht er dafür?','Ein Werkzeug, das im Internet nachschaut. Aus seinen alten Texten kann er das Wetter von morgen nicht kennen.'],
+  ['Ein Freund schickt dir ein Foto von einem Hai mitten auf einer Straße in der Stadt. Was tust du, bevor du es weiterschickst?','Nachprüfen: Berichten Zeitungen darüber? Solche Bilder sind oft gefälscht oder mit KI gemacht.'],
+  null],
+ bridgeTitle:'Wie geht es weiter?', bridge:'Du bist 12 oder älter und willst mehr wissen? In „KI unter der Haube“ gibt es einen Lernpfad für dich: „Junge Forschende“, fünf Stationen in etwa 25 Minuten.', bridgeGo:'Zu „KI unter der Haube“',
  tAllDone:'Alle Aufgaben erledigt!', tYour:'Deine Aufgaben auf dieser Station', tCount:(o,n)=>`${o} von ${n} erledigt`,
  tSpread:m=>`${m?'Die Aufgaben sind über die ganze Station verteilt, auch weiter unten.':'Die Aufgabe findest du auf dieser Station.'} Achte auf die Schilder <b>🎯 Aufgabe 1</b>${m?', <b>🎯 Aufgabe 2</b> …':''} oder tippe auf eine Aufgabe, dann springst du hin.`,
  tJump:'Hinspringen', tBadge:k=>`Aufgabe ${k}`, tBadgeDone:k=>`Aufgabe ${k} geschafft`,
@@ -1234,6 +1250,19 @@ ui:{
   {q:'Can a strange word come out when Turi guesses?',opts:['Yes, even rare words have a small chance','No, Turi always takes the best word','Only when Turi is broken'],a:0,why:'Turi rolls the dice. Even a word with only a 1 % chance comes up sometimes.'},
   {q:'How does Turi write a long answer?',opts:['The whole answer at once','Word by word, always the next one','By copying it from a book'],a:1,why:'Turi guesses a word, adds it and guesses the next one, until the answer is finished.'},
   null],
+ proTitle:'Pro question', proShow:'Show the answer', proHide:'Hide the answer',
+ pro:[['Turi has only read sentences about cats. What happens if you ask Turi about dinosaurs?','Turi knows nothing about them and just guesses. A model can only do what appeared in its texts.'],
+  ['Why does Turi cut a long, rare word into pieces but not a short, common word like “dog”?','“dog” appears very often and gets its own snippet. Turi builds rare, long words out of pieces.'],
+  ['Two words get the numbers 17 and 18. Does that mean they mean something similar?','No. The numbers are only labels. What a word means is shown by the map.'],
+  ['Where would you put the word “puppy” on the map?','Very close to “dog”, because it appears in similar sentences.'],
+  ['“Lisa gives Tom the ball because he wants it.” Who does “he” look at?','At Tom. Turi works that out because “he” looks at the words before it.'],
+  ['You tell Turi your name at the start of a long chat. Why might Turi not know it any more at the end?','The sticky note got full, and the beginning was wiped away.'],
+  ['Why does Turi usually take the most likely word, but not every time?','Turi rolls the dice. The most likely word comes up most often, but now and then another one does.'],
+  ['Why can Turi not go back to the start of its answer and improve it?','Turi only writes forwards: each word is added, then it goes on. Improving only works if you ask again.'],
+  ['Turi is supposed to say what the weather will be like tomorrow. What does Turi need for that?','A tool that looks it up on the internet. From old texts Turi cannot know tomorrow’s weather.'],
+  ['A friend sends you a photo of a shark in the middle of a city street. What do you do before passing it on?','Check: do newspapers report it? Pictures like that are often fake or made with AI.'],
+  null],
+ bridgeTitle:'What next?', bridge:'Are you 12 or older and want to know more? “AI under the hood” has a learning path for you: “Young researchers”, five stations in about 25 minutes.', bridgeGo:'Go to “AI under the hood”',
  tAllDone:'All tasks done!', tYour:'Your tasks at this station', tCount:(o,n)=>`${o} of ${n} done`,
  tSpread:m=>`${m?'The tasks are spread across the whole station, further down too.':'You will find the task at this station.'} Look for the signs <b>🎯 Task 1</b>${m?', <b>🎯 Task 2</b> …':''} or tap a task to jump there.`,
  tJump:'Jump there', tBadge:k=>`Task ${k}`, tBadgeDone:k=>`Task ${k} done`,
@@ -1591,6 +1620,19 @@ ui:{
   {q:'Un mot bizarre peut-il sortir quand Turi devine ?',opts:['Oui, même les mots rares ont une petite chance','Non, Turi prend toujours le meilleur mot','Seulement si Turi est en panne'],a:0,why:'Turi tire au sort. Même un mot avec seulement 1 % de chance sort parfois.'},
   {q:'Comment Turi écrit-il une longue réponse ?',opts:['Toute la réponse d’un coup','Mot à mot, toujours le suivant','Il la recopie dans un livre'],a:1,why:'Turi devine un mot, l’ajoute et devine le suivant, jusqu’à ce que la réponse soit finie.'},
   null],
+ proTitle:'Question d’expert', proShow:'Voir la réponse', proHide:'Cacher la réponse',
+ pro:[['Turi n’a lu que des phrases sur les chats. Que se passe-t-il si tu lui poses une question sur les dinosaures ?','Turi n’en sait rien et devine seulement. Un modèle ne sait faire que ce qui était dans ses textes.'],
+  ['Pourquoi Turi coupe-t-il un mot long et rare en morceaux, mais pas un mot court et fréquent comme « chien » ?','« chien » revient très souvent et reçoit son propre morceau. Les mots longs et rares, Turi les assemble avec des morceaux.'],
+  ['Deux mots reçoivent les numéros 17 et 18. Est-ce qu’ils veulent dire quelque chose de proche ?','Non. Les numéros ne sont que des étiquettes. Ce qu’un mot veut dire, c’est la carte qui le montre.'],
+  ['Où placerais-tu le mot « chiot » sur la carte ?','Tout près de « chien », parce qu’il apparaît dans des phrases semblables.'],
+  ['« Lisa donne le ballon à Tom parce qu’il le veut. » Vers qui regarde « il » ?','Vers Tom. Turi le trouve parce que « il » regarde les mots d’avant.'],
+  ['Tu dis ton prénom à Turi au début d’une longue conversation. Pourquoi ne le sait-il peut-être plus à la fin ?','Le pense-bête est devenu plein, et le début a été effacé.'],
+  ['Pourquoi Turi prend-il le plus souvent le mot le plus probable, mais pas à chaque fois ?','Turi tire au sort. Le mot le plus probable sort le plus souvent, mais de temps en temps, c’est un autre.'],
+  ['Pourquoi Turi ne peut-il pas revenir au début de sa réponse pour l’améliorer ?','Turi écrit seulement vers l’avant : chaque mot est ajouté, puis ça continue. Pour améliorer, il faut redemander.'],
+  ['Turi doit dire le temps qu’il fera demain. De quoi a-t-il besoin ?','D’un outil qui cherche sur Internet. Avec ses vieux textes, il ne peut pas connaître la météo de demain.'],
+  ['Un ami t’envoie la photo d’un requin au milieu d’une rue en ville. Que fais-tu avant de la partager ?','Vérifier : est-ce que des journaux en parlent ? Ce genre d’image est souvent truqué ou fait avec une IA.'],
+  null],
+ bridgeTitle:'Et ensuite ?', bridge:'Tu as 12 ans ou plus et tu veux en savoir plus ? « L’IA sous le capot » propose un parcours pour toi : « Jeunes chercheurs », cinq stations en environ 25 minutes.', bridgeGo:'Vers « L’IA sous le capot »',
  tAllDone:'Toutes les missions sont faites !', tYour:'Tes missions à cette étape', tCount:(o,n)=>`${o} sur ${n} faites`,
  tSpread:m=>`${m?'Les missions sont réparties dans toute l’étape, aussi plus bas.':'Tu trouveras la mission à cette étape.'} Cherche les panneaux <b>🎯 Mission 1</b>${m?', <b>🎯 Mission 2</b> …':''} ou touche une mission pour y aller directement.`,
  tJump:'Y aller', tBadge:k=>`Mission ${k}`, tBadgeDone:k=>`Mission ${k} faite`,
@@ -1948,6 +1990,19 @@ ui:{
   {q:'Quando Turi indovina, può uscire anche una parola strana?',opts:['Sì, anche le parole rare hanno una piccola possibilità','No, Turi prende sempre la parola migliore','Solo se Turi è rotto'],a:0,why:'Turi tira a sorte. Anche una parola con solo l’1 % di possibilità esce ogni tanto.'},
   {q:'Come scrive Turi una risposta lunga?',opts:['Tutta la risposta in una volta','Parola per parola, sempre la successiva','La copia da un libro'],a:1,why:'Turi indovina una parola, la aggiunge e indovina la successiva, finché la risposta è finita.'},
   null],
+ proTitle:'Domanda da esperti', proShow:'Mostra la risposta', proHide:'Nascondi la risposta',
+ pro:[['Turi ha letto solo frasi sui gatti. Che cosa succede se gli chiedi dei dinosauri?','Turi non ne sa niente e tira solo a indovinare. Un modello sa fare solo ciò che c’era nei suoi testi.'],
+  ['Perché Turi taglia in pezzi una parola lunga e rara, ma non una parola corta e frequente come «cane»?','«cane» compare molto spesso e riceve un pezzetto tutto suo. Le parole lunghe e rare Turi le compone con dei pezzi.'],
+  ['Due parole ricevono i numeri 17 e 18. Vuol dire che hanno un significato simile?','No. I numeri sono solo etichette. Che cosa significa una parola lo mostra la mappa.'],
+  ['Dove metteresti la parola «cucciolo» sulla mappa?','Vicinissima a «cane», perché compare in frasi simili.'],
+  ['«Lisa dà la palla a Tom perché lui la vuole.» Verso chi guarda «lui»?','Verso Tom. Turi lo capisce perché «lui» guarda le parole prima.'],
+  ['All’inizio di una lunga chat dici a Turi il tuo nome. Perché alla fine forse non lo sa più?','Il foglietto si è riempito e l’inizio è stato cancellato.'],
+  ['Perché Turi di solito prende la parola più probabile, ma non ogni volta?','Turi tira a sorte. La parola più probabile esce più spesso, ma ogni tanto ne esce un’altra.'],
+  ['Perché Turi non può tornare all’inizio della risposta e migliorarla?','Turi scrive solo in avanti: ogni parola viene aggiunta e si va avanti. Per migliorare bisogna chiedere di nuovo.'],
+  ['Turi deve dire che tempo farà domani. Che cosa gli serve?','Uno strumento che cerca su Internet. Dai suoi vecchi testi non può sapere il tempo di domani.'],
+  ['Un amico ti manda la foto di uno squalo in mezzo a una strada di città. Che cosa fai prima di inoltrarla?','Controllare: ne parlano i giornali? Immagini così sono spesso false o fatte con l’IA.'],
+  null],
+ bridgeTitle:'E adesso?', bridge:'Hai 12 anni o più e vuoi saperne di più? In «L’IA sotto il cofano» c’è un percorso per te: «Giovani ricercatori», cinque stazioni in circa 25 minuti.', bridgeGo:'Vai a «L’IA sotto il cofano»',
  tAllDone:'Tutti i compiti fatti!', tYour:'I tuoi compiti in questa tappa', tCount:(o,n)=>`${o} di ${n} fatti`,
  tSpread:m=>`${m?'I compiti sono sparsi in tutta la tappa, anche più in basso.':'Il compito lo trovi in questa tappa.'} Cerca i cartelli <b>🎯 Compito 1</b>${m?', <b>🎯 Compito 2</b> …':''} oppure tocca un compito per saltarci.`,
  tJump:'Vai lì', tBadge:k=>`Compito ${k}`, tBadgeDone:k=>`Compito ${k} fatto`,
@@ -2306,6 +2361,19 @@ ui:{
   {q:'¿Puede salir una palabra rara cuando Turi adivina?',opts:['Sí, también las palabras raras tienen una pequeña oportunidad','No, Turi siempre elige la mejor palabra','Solo si Turi está roto'],a:0,why:'Turi sortea. Incluso una palabra con solo un 1 % de probabilidad sale a veces.'},
   {q:'¿Cómo escribe Turi una respuesta larga?',opts:['Toda la respuesta de golpe','Palabra a palabra, siempre la siguiente','La copia de un libro'],a:1,why:'Turi adivina una palabra, la añade y adivina la siguiente, hasta que la respuesta está terminada.'},
   null],
+ proTitle:'Pregunta experta', proShow:'Ver la respuesta', proHide:'Ocultar la respuesta',
+ pro:[['Turi solo ha leído frases sobre gatos. ¿Qué pasa si le preguntas por los dinosaurios?','Turi no sabe nada de ellos y solo adivina. Un modelo solo sabe lo que había en sus textos.'],
+  ['¿Por qué Turi corta en trozos una palabra larga y rara, pero no una palabra corta y frecuente como «perro»?','«perro» aparece muchísimo y tiene su propio trocito. Las palabras largas y raras, Turi las forma con trozos.'],
+  ['Dos palabras reciben los números 17 y 18. ¿Significa que quieren decir algo parecido?','No. Los números son solo etiquetas. Lo que significa una palabra lo muestra el mapa.'],
+  ['¿Dónde pondrías la palabra «cachorro» en el mapa?','Muy cerca de «perro», porque aparece en frases parecidas.'],
+  ['«Lisa le da la pelota a Tom porque él la quiere.» ¿Hacia quién mira «él»?','Hacia Tom. Turi lo averigua porque «él» mira las palabras de antes.'],
+  ['Al principio de un chat largo le dices a Turi tu nombre. ¿Por qué quizá no lo sepa al final?','La nota adhesiva se llenó y se borró el principio.'],
+  ['¿Por qué Turi suele elegir la palabra más probable, pero no siempre?','Turi sortea. La palabra más probable sale más a menudo, pero de vez en cuando sale otra.'],
+  ['¿Por qué Turi no puede volver al principio de su respuesta para mejorarla?','Turi solo escribe hacia delante: cada palabra se añade y sigue. Para mejorar hay que volver a preguntar.'],
+  ['Turi tiene que decir qué tiempo hará mañana. ¿Qué necesita para eso?','Una herramienta que busque en internet. Con sus textos viejos no puede saber el tiempo de mañana.'],
+  ['Un amigo te manda una foto de un tiburón en medio de una calle de la ciudad. ¿Qué haces antes de reenviarla?','Comprobar: ¿lo cuentan los periódicos? Esas imágenes suelen ser falsas o estar hechas con IA.'],
+  null],
+ bridgeTitle:'¿Y ahora qué?', bridge:'¿Tienes 12 años o más y quieres saber más? En «La IA por dentro» hay una ruta para ti: «Jóvenes investigadores», cinco estaciones en unos 25 minutos.', bridgeGo:'Ir a «La IA por dentro»',
  tAllDone:'¡Todas las tareas hechas!', tYour:'Tus tareas en esta etapa', tCount:(o,n)=>`${o} de ${n} hechas`,
  tSpread:m=>`${m?'Las tareas están repartidas por toda la etapa, también más abajo.':'La tarea está en esta etapa.'} Busca los carteles <b>🎯 Tarea 1</b>${m?', <b>🎯 Tarea 2</b> …':''} o toca una tarea para saltar hasta ella.`,
  tJump:'Ir allí', tBadge:k=>`Tarea ${k}`, tBadgeDone:k=>`Tarea ${k} hecha`,
@@ -2664,6 +2732,19 @@ ui:{
   {q:'Kan er bij het raden ook een raar woord uitkomen?',opts:['Ja, ook zeldzame woorden hebben een kleine kans','Nee, Turi neemt altijd het beste woord','Alleen als Turi kapot is'],a:0,why:'Turi loot. Zelfs een woord met maar 1 % kans komt soms aan de beurt.'},
   {q:'Hoe schrijft Turi een lang antwoord?',opts:['Het hele antwoord in één keer','Woord voor woord, steeds het volgende','Turi schrijft het over uit een boek'],a:1,why:'Turi raadt een woord, plakt het erachter en raadt het volgende, tot het antwoord af is.'},
   null],
+ proTitle:'Expertvraag', proShow:'Toon het antwoord', proHide:'Verberg het antwoord',
+ pro:[['Turi heeft alleen zinnen over katten gelezen. Wat gebeurt er als je Turi iets over dinosaurussen vraagt?','Turi weet er niets van en raadt alleen. Een model kan alleen wat in zijn teksten voorkwam.'],
+  ['Waarom knipt Turi een lang, zeldzaam woord in stukjes, maar een kort, veelgebruikt woord als „hond” niet?','„hond” komt heel vaak voor en krijgt een eigen stukje. Lange, zeldzame woorden zet Turi in elkaar uit stukjes.'],
+  ['Twee woorden krijgen de nummers 17 en 18. Betekent dat dat ze iets vergelijkbaars betekenen?','Nee. De nummers zijn alleen etiketten. Wat een woord betekent, laat de kaart zien.'],
+  ['Waar zou jij het woord „puppy” op de kaart leggen?','Heel dicht bij „hond”, want het komt in vergelijkbare zinnen voor.'],
+  ['„Lisa geeft Tom de bal, omdat hij hem wil hebben.” Naar wie kijkt „hij”?','Naar Tom. Dat ontdekt Turi doordat „hij” naar de woorden ervoor kijkt.'],
+  ['Je vertelt Turi aan het begin van een lange chat je naam. Waarom weet Turi die aan het eind misschien niet meer?','Het briefje is vol geraakt, en het begin is uitgeveegd.'],
+  ['Waarom neemt Turi meestal het waarschijnlijkste woord, maar niet elke keer?','Turi loot. Het waarschijnlijkste woord komt het vaakst aan de beurt, maar af en toe een ander.'],
+  ['Waarom kan Turi niet terug naar het begin van zijn antwoord om het te verbeteren?','Turi schrijft alleen vooruit: elk woord wordt erachter geplakt en dan gaat het verder. Verbeteren lukt alleen door opnieuw te vragen.'],
+  ['Turi moet zeggen wat voor weer het morgen wordt. Wat heeft Turi daarvoor nodig?','Een hulpmiddel dat op internet zoekt. Uit oude teksten kan Turi het weer van morgen niet weten.'],
+  ['Een vriend stuurt je een foto van een haai midden op een straat in de stad. Wat doe je voordat je hem doorstuurt?','Controleren: schrijven kranten erover? Zulke foto’s zijn vaak nep of met AI gemaakt.'],
+  null],
+ bridgeTitle:'Hoe gaat het verder?', bridge:'Ben je 12 of ouder en wil je meer weten? In „AI onder de motorkap” is er een leerroute voor jou: „Jonge onderzoekers”, vijf stations in ongeveer 25 minuten.', bridgeGo:'Naar „AI onder de motorkap”',
  tAllDone:'Alle opdrachten klaar!', tYour:'Jouw opdrachten bij dit station', tCount:(o,n)=>`${o} van ${n} klaar`,
  tSpread:m=>`${m?'De opdrachten staan verspreid over het hele station, ook verderop.':'De opdracht vind je bij dit station.'} Let op de bordjes <b>🎯 Opdracht 1</b>${m?', <b>🎯 Opdracht 2</b> …':''} of tik op een opdracht om erheen te springen.`,
  tJump:'Ga erheen', tBadge:k=>`Opdracht ${k}`, tBadgeDone:k=>`Opdracht ${k} klaar`,
@@ -2812,9 +2893,10 @@ function render(){
     const t=new SpeechSynthesisUtterance($('#say h2').textContent+'. '+$('#say p').textContent);t.voice=v;t.lang=v.lang;t.rate=.95;
     t.onend=t.onerror=()=>{reading=false;if(b.isConnected){b.textContent='🔊 '+u.read;b.setAttribute('aria-pressed','false')}};
     reading=true;b.textContent='⏹ '+u.readStop;b.setAttribute('aria-pressed','true');speechSynthesis.speak(t)};
-  $('#content').innerHTML=(S.st===0?mythHtml('pre'):u.recall[S.st]?recallHtml():'')+r.html;
+  $('#content').innerHTML=(S.st===0?mythHtml('pre'):u.recall[S.st]?recallHtml():'')+r.html+(u.pro[S.st]?proHtml():'');
   r.bind&&r.bind();
   if(S.st===0)bindMyth('pre');else bindRecall();
+  bindPro();
   $('#prev').disabled=S.st===0;
   $('#next').hidden=S.st===STATIONS.length-1;
   $('#pos').textContent=u.pos(S.st+1,STATIONS.length);
@@ -3496,6 +3578,7 @@ function stEnd(){
    html:`<ol class="recap">${u.recap.map(r=>`<li><b>${r[0]}</b><br>${r[1]}</li>`).join('')}</ol>
     ${mythHtml('post')}
     <div class="panel"><div class="panel-title">${u.quizTitle}</div><div class="quiz" id="quiz"></div><div class="score" id="score"></div></div>
+    <div class="panel bridge"><div class="panel-title">${u.bridgeTitle}</div><p>${u.bridge}</p><div class="row"><a class="btn primary" href="https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html?lang=${LC}&amp;path=3#ki">${u.bridgeGo} →</a></div></div>
     <div class="fact">${u.endFact}</div>
     <div class="row"><button class="btn" id="again">${u.again}</button></div>`,
    bind(){
@@ -3533,6 +3616,11 @@ function bindRecall(){const r=u.recall[S.st],box=$('#recall');if(!r||!box)return
     f.hidden=false;f.className='fb '+(hit?'ok':'no');f.textContent=(hit?u.qRight:u.qWrong)+' '+r.why};
   box.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{S.rc[S.st]=+b.dataset.rc;show(S.rc[S.st])});
   if(S.rc[S.st]!==undefined)show(S.rc[S.st])}
+
+/* Profi-Frage für Schnelle: Antwort erst auf Knopfdruck */
+function proHtml(){const p=u.pro[S.st];
+  return `<div class="panel pro" id="pro"><div class="panel-title">⭐ ${u.proTitle}</div><div>${esc(p[0])}</div><div class="row"><button class="btn" id="proBtn" aria-expanded="false">${u.proShow}</button></div><p id="proA" hidden>${esc(p[1])}</p></div>`}
+function bindPro(){const b=$('#proBtn');if(!b)return;b.onclick=()=>{const a=$('#proA'),open=a.hidden;a.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?u.proHide:u.proShow}}
 
 /* ---------- Aufgaben je Station & Hinweis ---------- */
 S.done={cut:false,sandbox:false,map:new Set(),regions:new Set(),att:new Set(),bank:new Set([1]),feel:new Set([0]),forgot:false,qs:new Set([0]),pairs:new Set([0]),rolled:false,temp:false};
