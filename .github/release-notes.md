@@ -12,7 +12,7 @@
 - **Der Fall „Leuchtturm“:** Eine Woche im Team von Jana zieht sich durch alle Teile; am Ende entscheidest du sechs Situationen.
 - **KI-Werkstatt:** Vier Alltagsaufgaben, bei denen du den Satz findest, den man prüfen muss.
 - **Teilnahmebescheinigung als PDF:** angesehene Stationen, Quiz und Mythos-Check auf einer Seite; der Name wird nicht gespeichert.
-- **Training neu erklärt:** Ein Gewicht lernt Schritt für Schritt aus fünf Sätzen, mit Lernkurve; die Fehler-Landschaft steht als Vertiefung dahinter.
+- **Training neu erklärt:** vom Zählen mit Strichliste zum Regler (Gewicht), der aus jedem Satz lernt. Jeder Schritt lässt sich nachrechnen, und ein Test zeigt, was der Regler bei nie gelesenen Sätzen kann. Im dritten Teil bekommen Wörter eigene Regler: Himmel und Meer rücken von allein zusammen, und was das Modell über den Himmel lernt, gilt dann auch fürs Meer. Geprüft mit Testpersonen ohne technisches Vorwissen.
 - **Was ist KI?** Der Weg durch die Kreise zu jeder Antwort, „Zwei Fragen an jede KI“ und drei Stufen von Spezialist bis Bewusstsein.
 - **Aufmerksamkeit:** Schalter „Ohne Aufmerksamkeit“, kurze Geschichte, Schichten zum Weiterklicken.
 - **Kontextfenster:** drei Wege, wenn ein Chat zu lang wird, und eine Übergabe-Notiz für einen neuen Chat oder eine andere KI.
@@ -51,7 +51,7 @@
 - **The “Lighthouse” case:** a week in Jana’s team runs through all parts; at the end you decide six situations.
 - **AI workshop:** four everyday tasks where you find the sentence that needs checking.
 - **Certificate of participation as a PDF:** stations viewed, quiz and myth check on one page; the name is not stored.
-- **Training explained anew:** one weight learns step by step from five sentences, with a learning curve; the error landscape follows as a deeper dive.
+- **Training explained anew:** from counting with a tally to a slider (weight) that learns from every sentence. Every step can be recalculated, and a test shows what the slider can do with sentences it has never read. In the third part, words get sliders of their own: sky and sea move together by themselves, and what the model learns about the sky then also applies to the sea. Checked with test readers without a technical background.
 - **What is AI?** The path through the circles for every answer, “Two questions for any AI” and three levels from specialist to consciousness.
 - **Attention:** a “Without attention” switch, a short history, layers to click through.
 - **Context window:** three ways forward when a chat gets too long, and a handover note for a new chat or another AI.
