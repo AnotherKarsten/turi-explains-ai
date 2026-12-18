@@ -752,7 +752,7 @@ stations:[
  q:'Wie lernt ein Sprachmodell aus Text?',
  text:['Ein Sprachmodell lernt eine einzige Aufgabe: das nächste Wortstück vorherzusagen. Es liest riesige Mengen Text. Dabei ist jeweils verdeckt, was als Nächstes kommt: Das Modell rät es und vergleicht dann. Danach rücken seine Milliarden Regler (<b>Gewichte</b>) in die richtige Richtung, wie im Mini-Modell: Je mehr fehlte, desto weiter. Echte Modelle machen dabei jeden Schritt winzig. Sonst würden die Regler wie im Mini-Modell nach jedem Satz hin und her pendeln, und der zuletzt gelesene Satz hätte zu viel Gewicht.',
        'Aus dieser schlichten Übung entsteht erstaunlich viel: Grammatik, Faktenwissen, Stil. Danach folgt ein <b>Feinschliff</b> mit Menschen, die Antworten bewerten. Erst dadurch wird aus dem Textvervollständiger ein hilfsbereiter Assistent. Wie solche Bewertungen ein Modell formen, probierst du in der Station <a href="#zustimmung">„Die KI gibt dir recht“</a> aus.'],
- lab:{countT:'1. Zählen',type:'train',land:{wk:{t:'3. Wörter mit eigenem Regler',
+ lab:{tally:(l,items,top,n,tot,pc)=>`Strichliste für „${l}“: ${items}. ${tot===1?'Das ist 1 Strich':`Das sind ${tot} Striche`}, davon ${n} für „${top}“: ${n} von ${tot} = ${pc}.`,tally0:l=>`Strichliste für „${l}“: noch kein Strich. Darum ist jedes Wort gleich wahrscheinlich.`,countT:'1. Zählen',type:'train',land:{wk:{t:'3. Wörter mit eigenem Regler',
  p:'Echte Modelle haben Milliarden Regler, und einige davon gehören zu den Wörtern selbst. Das zeigt dieses Mini-Modell: Die Wörter Himmel, Meer, Kaffee und Tee haben je einen eigenen Regler. Alle vier liegen auf derselben Linie wie der Regler in Teil 2. Anders als dort steht an den Enden nichts: Was ein Platz bedeutet, legt niemand fest, das lernt das Modell selbst. Am Anfang liegen die Wörter irgendwo, das Training verschiebt sie.',
  t1:'Schritt 1: Vier Sätze',p1:'Das Modell liest diese vier Sätze 10-mal:',
  s:['Der Himmel ist weit.','Das Meer ist weit.','Der Kaffee ist heiß.','Der Tee ist heiß.'],
@@ -766,12 +766,13 @@ stations:[
  start:'Noch nichts gelesen. Die Wörter liegen irgendwo, und das Modell erwartet nach jedem Wort alles gleich stark. Drück „Schritt 1“.',
  run:r=>`Das Modell liest … (Runde ${r} von 10). Schau dabei auf Linie und Tabelle.`,
  done:'Fertig: „Himmel“ und „Meer“ liegen jetzt nah beieinander, „Kaffee“ und „Tee“ auch. Festgelegt hat das niemand: Nach beiden kam dasselbe Wort. Jetzt Schritt 2.',
- cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Strichliste</b> für „${qm}“: ${n}-mal „${w1}“ (beide Schritte zusammen), nie „${w2}“. Also 0 % „${w2}“.</p><p><b>Regler:</b> ${pb} „${w2}“, obwohl das Modell „${qmb}“ nie gelesen hat. Das Meer liegt nah beim Himmel, darum gilt, was das Modell über den Himmel lernt, auch fürs Meer. Beim Tee steigt „${w2}“ dagegen nicht (${pt}), denn er liegt weit weg.</p><p>Weil Himmel und Meer fast an derselben Stelle liegen, hält das Mini-Modell sie kaum noch auseinander: Bei beiden erwartet es jetzt „${w1}“ und „${w2}“ etwa gleich stark, beim Himmel sogar etwas zu viel „${w2}“. Mit nur einem Regler pro Wort ist es dafür zu grob.</p>`,
+ cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Strichliste</b> (Tabelle unten): Für „${qm}“ hat sie ${n}-mal „${w1}“ und nie „${w2}“, also 0 % „${w2}“.</p><p><b>Regler:</b> ${pb} „${w2}“, obwohl das Modell „${qmb}“ nie gelesen hat. Das Meer liegt nah beim Himmel, darum gilt, was das Modell über den Himmel lernt, auch fürs Meer. Beim Tee steigt „${w2}“ dagegen nicht (${pt}), denn er liegt weit weg.</p><p>Weil Himmel und Meer fast an derselben Stelle liegen, hält das Mini-Modell sie kaum noch auseinander: Bei beiden erwartet es jetzt „${w1}“ und „${w2}“ etwa gleich stark, beim Himmel sogar etwas zu viel „${w2}“. Mit nur einem Regler pro Wort ist es dafür zu grob.</p>`,
+ tallyT:'Zum Vergleich: nur gezählt, mit einer Strichliste wie in Teil 1 (Anzahl Striche)',
  outro:'Ein echtes Modell arbeitet nach demselben Prinzip, nur hat jedes Wort sehr viele solcher Regler statt eines einzigen. Damit kann es Himmel und Meer ähnlich finden und trotzdem auseinanderhalten. Wie das mit zwei Reglern pro Wort aussieht, zeigt die Station „Wortkarte“: Dort liegt jedes Wort auf einer Karte statt auf einer Linie. Im Modell steht also keine Liste von Sätzen, nur wie all diese Regler stehen.',
  newB:'Zurück auf Anfang'},rg:{t:'2. Ein Regler statt Strichliste',
  p:(a,b)=>`Jetzt bauen wir das Mini-Modell um: Es kennt nur noch „${a}“ und „${b}“, und statt einer Strichliste hat es einen Regler. Warum? Eine Strichliste hilft nur bei Satzanfängen, die das Modell schon gelesen hat. Bei einem neuen Anfang ist sie leer, und neue Anfänge gibt es ständig. Echte Modelle haben deshalb keine Strichlisten, sondern Regler. Fachleute nennen sie <b>Gewichte</b> (gemeint sind keine Kilos: Sie legen fest, wie stark das Modell ein Wort erwartet). Unser Mini-Modell hat einen einzigen Regler. Wir haben festgelegt, dass er zum Wort „Himmel“ gehört. Er gilt also für jeden Satz über den Himmel. Was Regler darüber hinaus können, zeigt Teil 3.`,
  t2:'Das liest das Modell',sentT:(a,b)=>`Fünf Sätze, immer wieder von vorn. Für das Mini-Modell zählt nur, ob am Ende „${a}“ oder „${b}“ steht:`,
- count:(k,m,a,b,pc)=>`Mit einer Strichliste gezählt: ${k}-mal „${a}“, ${m}-mal „${b}“. Also ${pc} „${a}“.`,
+ count:(k,m,a,b,pc)=>`Mit einer Strichliste wie in Teil 1 gezählt: ${k}-mal „${a}“, ${m}-mal „${b}“. Also ${k} von ${k+m} = ${pc} „${a}“.`,
  t4:'Der Regler',
  rp:(a,b)=>`Links erwartet das Modell eher „${b}“, rechts eher „${a}“, in der Mitte beide gleich stark. Schieb ihn ruhig hin und her und sieh dir die Balken an. Beim Training verschieben ihn die Sätze.`,
  w:'Regler',hand:'Von Hand verschoben. Drückst du jetzt „Nächsten Satz lesen“, lernt das Modell von hier aus weiter.',
@@ -801,7 +802,7 @@ stations:[
    probeLbl:'Satzanfang:',
    only:(l,x)=>`Gezählt wird nur das Wort direkt nach „${l}“. In den gelesenen Sätzen ist es markiert.`+(x?` Beispiel: In „${x.s}“ zählt hier nur „${x.w}“. „${x.n}“ kommt auf eine andere Strichliste, nämlich die für die zwei Wörter „${x.p}“. Die zeigt das Mini-Modell hier nicht.`:''),
    title:'Ausprobieren: Ein Mini-Modell trainieren',
-   intro:'Das Mini-Modell schaut nur auf die letzten zwei Wörter vor der Lücke (bei „Der Himmel ist …“ also auf „Himmel ist“) und zählt, welches Wort danach kommt. Lass es Sätze lesen: Am Anfang ist jedes Wort gleich wahrscheinlich. Mit jedem passenden Satz wird klarer, welches Wort meistens folgt.',
+   intro:'Das Mini-Modell führt eine Strichliste. Es schaut nur auf die letzten zwei Wörter vor der Lücke (bei „Der Himmel ist …“ also auf „Himmel ist“) und macht für das Wort danach einen Strich. Aus den Strichen werden Prozente: Hat „blau“ 2 von 4 Strichen, erwartet das Modell „blau“ zu 50 %. Lass es Sätze lesen und sieh zu, wie die Striche wachsen.',
    corpus:['Der Himmel ist blau.','Der Kaffee ist heiß.','Der Himmel ist heute grau.','Das Meeting ist verschoben.','Der Kaffee ist alle.','Der Himmel ist blau und klar.','Der Kaffee ist heiß und stark.','Das Meeting ist abgesagt.','Der Himmel ist wolkenlos.','Das Meeting ist verschoben, sagt die Chefin.'],
    probes:[{label:'Der Himmel ist …',ctx:['himmel','ist']},{label:'Der Kaffee ist …',ctx:['kaffee','ist']},{label:'Das Meeting ist …',ctx:['meeting','ist']}],
    one:'Nächsten Satz lesen', all:'Alle lesen', reset:'Zurück auf Anfang',
@@ -1619,7 +1620,7 @@ stations:[
  q:'How does a language model learn from text?',
  text:['A language model learns one single task: predicting the next piece of a word. It reads huge amounts of text, covers up the next piece each time, guesses and compares. Then its billions of sliders (<b>weights</b>) move in the right direction, as in the mini model: the more was missing, the further. Real models make every step tiny. Otherwise the sliders would swing back and forth after every sentence, as in the mini model, and the last sentence read would carry too much weight.',
        'A surprising amount comes out of this simple exercise: grammar, factual knowledge, style. Then comes <b>fine-tuning</b> with people who rate answers. Only that turns the text completer into a helpful assistant. You can try out how such ratings shape a model in the station <a href="#zustimmung">“The AI agrees with you”</a>.'],
- lab:{countT:'1. Counting',type:'train',land:{wk:{t:'3. Words with a slider of their own',
+ lab:{tally:(l,items,top,n,tot,pc)=>`Tally for “${l}”: ${items}. ${tot===1?'That is 1 mark':`That is ${tot} marks`}, ${n} of them for “${top}”: ${n} of ${tot} = ${pc}.`,tally0:l=>`Tally for “${l}”: no marks yet. So every word is equally likely.`,countT:'1. Counting',type:'train',land:{wk:{t:'3. Words with a slider of their own',
  p:'Real models have billions of sliders, and some of them belong to the words themselves. This mini model shows how: the words sky, sea, coffee and tea each have a slider of their own. All four lie on the same line as the slider in part 2. Unlike there, nothing is written at the ends: nobody decides what a place means, the model learns that itself. At first the words lie somewhere, and training moves them.',
  t1:'Step 1: Four sentences',p1:'The model reads these four sentences 10 times:',
  s:['The sky is vast.','The sea is vast.','The coffee is hot.','The tea is hot.'],
@@ -1633,12 +1634,13 @@ stations:[
  start:'Nothing read yet. The words lie somewhere, and after every word the model expects everything equally. Press “Start step 1”.',
  run:r=>`The model is reading … (round ${r} of 10). Watch the line and the table.`,
  done:'Done: “sky” and “sea” now lie close together, and so do “coffee” and “tea”. Nobody decided that: the same word came after both. Now step 2.',
- cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Tally</b> for “${qm}”: “${w1}” ${n} times (both steps together), never “${w2}”. So 0 % “${w2}”.</p><p><b>Sliders:</b> ${pb} “${w2}”, even though the model has never read “${qmb}”. The sea lies close to the sky, so what the model learns about the sky also applies to the sea. For the tea, on the other hand, “${w2}” does not rise (${pt}), because it lies far away.</p><p>Because sky and sea are at almost the same spot, the mini model can hardly tell them apart any more: for both it now expects “${w1}” and “${w2}” about equally, for the sky even a bit too much “${w2}”. With only one slider per word it is too coarse for that.</p>`,
+ cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Tally</b> (table below): for “${qm}” it has “${w1}” ${n} times and never “${w2}”, so 0 % “${w2}”.</p><p><b>Sliders:</b> ${pb} “${w2}”, even though the model has never read “${qmb}”. The sea lies close to the sky, so what the model learns about the sky also applies to the sea. For the tea, on the other hand, “${w2}” does not rise (${pt}), because it lies far away.</p><p>Because sky and sea are at almost the same spot, the mini model can hardly tell them apart any more: for both it now expects “${w1}” and “${w2}” about equally, for the sky even a bit too much “${w2}”. With only one slider per word it is too coarse for that.</p>`,
+ tallyT:'For comparison: only counted, with a tally as in part 1 (number of marks)',
  outro:'A real model works on the same principle, except that every word has very many such sliders instead of just one. That way it can find sky and sea similar and still tell them apart. What this looks like with two sliders per word is shown in the station “Word map”: there every word lies on a map instead of a line. So the model contains no list of sentences, only how all these sliders are set.',
  newB:'Back to the start'},rg:{t:'2. A slider instead of a tally',
  p:(a,b)=>`Now we rebuild the mini model: it only knows “${a}” and “${b}”, and instead of a tally it has a slider. Why? A tally only helps with sentence starts the model has already read. For a new start it is empty, and new starts come up all the time. That is why real models have no tallies but sliders. Experts call them <b>weights</b> (not kilos: they set how strongly the model expects a word). Our mini model has a single slider. We decided that it belongs to the word “sky”. So it applies to every sentence about the sky. What else sliders can do is shown in part 3.`,
  t2:'What the model reads',sentT:(a,b)=>`Five sentences, over and over again. For the mini model the only thing that matters is whether “${a}” or “${b}” comes at the end:`,
- count:(k,m,a,b,pc)=>`Counted with a tally: “${a}” ${k} times, “${b}” ${m===1?'once':m+' times'}. So ${pc} “${a}”.`,
+ count:(k,m,a,b,pc)=>`Counted with a tally as in part 1: “${a}” ${k} times, “${b}” ${m===1?'once':m+' times'}. So ${k} of ${k+m} = ${pc} “${a}”.`,
  t4:'The slider',
  rp:(a,b)=>`To the left the model expects “${b}” more, to the right “${a}”; in the middle both equally. Feel free to slide it back and forth and watch the bars. In training, the sentences move it.`,
  w:'Slider',hand:'Moved by hand. If you now press “Read next sentence”, the model keeps learning from here.',
@@ -1668,7 +1670,7 @@ stations:[
    probeLbl:'Sentence start:',
    only:(l,x)=>`Only the word directly after “${l}” is counted. It is highlighted in the sentences read.`+(x?` Example: in “${x.s}” only “${x.w}” counts here. “${x.n}” goes on a different tally, namely the one for the two words “${x.p}”. The mini model does not show that one here.`:''),
    title:'Try it: train a mini model',
-   intro:'The mini model only looks at the last two words before the gap (for “The sky is …” that is “sky is”) and counts which word comes next. Let it read sentences: at first every word is equally likely. With every matching sentence it becomes clearer which word usually follows.',
+   intro:'The mini model keeps a tally. It only looks at the last two words before the gap (for “The sky is …” that is “sky is”) and makes a mark for the word that follows. The marks become percentages: if “blue” has 2 of 4 marks, the model expects “blue” at 50 %. Let it read sentences and watch the marks grow.',
    corpus:['The sky is blue.','The coffee is hot.','The sky is grey today.','The meeting is postponed.','The coffee is gone.','The sky is blue and clear.','The coffee is hot and strong.','The meeting is cancelled.','The sky is cloudless.','The meeting is postponed, says the boss.'],
    probes:[{label:'The sky is …',ctx:['sky','is']},{label:'The coffee is …',ctx:['coffee','is']},{label:'The meeting is …',ctx:['meeting','is']}],
    one:'Read next sentence', all:'Read all', reset:'Back to the start',
@@ -2484,7 +2486,7 @@ stations:[
  q:'Comment un modèle de langage apprend-il à partir de textes ?',
  text:['Un modèle de langage apprend une seule tâche : prédire le prochain morceau de mot. Il lit d’énormes quantités de texte, cache à chaque fois le morceau suivant, devine et compare. Ensuite, ses milliards de curseurs (<b>poids</b>) avancent dans la bonne direction, comme dans le mini-modèle : plus il manquait, plus loin. Les vrais modèles rendent chaque pas minuscule. Sinon, les curseurs oscilleraient après chaque phrase, comme dans le mini-modèle, et la dernière phrase lue compterait trop.',
        'De cet exercice tout simple naît une quantité étonnante de choses : grammaire, connaissances, style. Vient ensuite un <b>réglage fin</b> avec des personnes qui évaluent les réponses. C’est seulement ainsi que le compléteur de texte devient un assistant serviable. Comment de telles évaluations façonnent un modèle, tu peux l’essayer dans la station <a href="#zustimmung">« L’IA te donne raison »</a>.'],
- lab:{countT:'1. Compter',type:'train',land:{wk:{t:'3. Des mots avec leur propre curseur',
+ lab:{tally:(l,items,top,n,tot,pc)=>`Comptage pour « ${l} » : ${items}. ${tot===1?'Cela fait 1 bâton':`Cela fait ${tot} bâtons`}, dont ${n} pour « ${top} » : ${n} sur ${tot} = ${pc}.`,tally0:l=>`Comptage pour « ${l} » : pas encore de bâton. Donc chaque mot est aussi probable.`,countT:'1. Compter',type:'train',land:{wk:{t:'3. Des mots avec leur propre curseur',
  p:'Les vrais modèles ont des milliards de curseurs, et certains appartiennent aux mots eux-mêmes. Ce mini-modèle le montre : les mots ciel, océan, café et thé ont chacun leur propre curseur. Les quatre sont sur la même ligne que le curseur de la partie 2. Contrairement à là-bas, rien n’est écrit aux deux bouts : personne ne fixe ce que signifie une place, le modèle l’apprend lui-même. Au début, les mots sont n’importe où, et l’entraînement les déplace.',
  t1:'Étape 1 : quatre phrases',p1:'Le modèle lit ces quatre phrases 10 fois :',
  s:['Le ciel est immense.','L’océan est immense.','Le café est chaud.','Le thé est chaud.'],
@@ -2498,12 +2500,13 @@ stations:[
  start:'Rien lu pour l’instant. Les mots sont n’importe où, et après chaque mot, le modèle attend tout autant. Appuie sur « Lancer l’étape 1 ».',
  run:r=>`Le modèle lit … (tour ${r} sur 10). Regarde la ligne et le tableau.`,
  done:'Terminé : « ciel » et « océan » sont maintenant proches, « café » et « thé » aussi. Personne ne l’a décidé : le même mot venait après les deux. Maintenant, l’étape 2.',
- cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Comptage</b> pour « ${qm} » : ${n} fois « ${w1} » (les deux étapes ensemble), jamais « ${w2} ». Donc 0 % « ${w2} ».</p><p><b>Curseurs :</b> ${pb} « ${w2} », alors que le modèle n’a jamais lu « ${qmb} ». L’océan est proche du ciel, donc ce que le modèle apprend sur le ciel vaut aussi pour l’océan. Pour le thé, en revanche, « ${w2} » ne monte pas (${pt}), car il est loin.</p><p>Comme le ciel et l’océan sont presque au même endroit, le mini-modèle ne les distingue presque plus : pour les deux, il attend maintenant « ${w1} » et « ${w2} » à peu près autant, pour le ciel même un peu trop « ${w2} ». Avec un seul curseur par mot, il est trop grossier pour cela.</p>`,
+ cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Comptage</b> (tableau ci-dessous) : pour « ${qm} », il a ${n} fois « ${w1} » et jamais « ${w2} », donc 0 % « ${w2} ».</p><p><b>Curseurs :</b> ${pb} « ${w2} », alors que le modèle n’a jamais lu « ${qmb} ». L’océan est proche du ciel, donc ce que le modèle apprend sur le ciel vaut aussi pour l’océan. Pour le thé, en revanche, « ${w2} » ne monte pas (${pt}), car il est loin.</p><p>Comme le ciel et l’océan sont presque au même endroit, le mini-modèle ne les distingue presque plus : pour les deux, il attend maintenant « ${w1} » et « ${w2} » à peu près autant, pour le ciel même un peu trop « ${w2} ». Avec un seul curseur par mot, il est trop grossier pour cela.</p>`,
+ tallyT:'Pour comparer : seulement compté, avec des bâtons comme dans la partie 1 (nombre de bâtons)',
  outro:'Un vrai modèle fonctionne selon le même principe, sauf que chaque mot a énormément de curseurs au lieu d’un seul. Il peut ainsi trouver le ciel et l’océan semblables tout en les distinguant. À quoi cela ressemble avec deux curseurs par mot, tu le vois à l’étape « Carte des mots » : chaque mot y est sur une carte au lieu d’une ligne. Le modèle ne contient donc pas de liste de phrases, seulement la position de tous ces curseurs.',
  newB:'Retour au début'},rg:{t:'2. Un curseur au lieu de compter',
  p:(a,b)=>`Maintenant, nous transformons le mini-modèle : il ne connaît plus que « ${a} » et « ${b} », et au lieu d’un comptage, il a un curseur. Pourquoi ? Un comptage n’aide que pour les débuts de phrase que le modèle a déjà lus. Pour un nouveau début, il est vide, et de nouveaux débuts, il y en a sans arrêt. C’est pourquoi les vrais modèles n’ont pas de comptages, mais des curseurs. Les spécialistes les appellent des <b>poids</b> (pas des kilos : ils fixent à quel point le modèle s’attend à un mot). Notre mini-modèle a un seul curseur. Nous avons décidé qu’il appartient au mot « ciel ». Il vaut donc pour toutes les phrases sur le ciel. Ce que les curseurs savent faire de plus, tu le vois dans la partie 3.`,
  t2:'Ce que lit le modèle',sentT:(a,b)=>`Cinq phrases, encore et encore. Pour le mini-modèle, seule compte la question de savoir si la phrase finit par « ${a} » ou par « ${b} » :`,
- count:(k,m,a,b,pc)=>`Compté à la main : ${k} fois « ${a} », ${m} fois « ${b} ». Donc « ${a} » dans ${pc} des cas.`,
+ count:(k,m,a,b,pc)=>`Compté avec des bâtons comme dans la partie 1 : ${k} fois « ${a} », ${m} fois « ${b} ». Donc ${k} sur ${k+m} = ${pc} pour « ${a} ».`,
  t4:'Le curseur',
  rp:(a,b)=>`À gauche, le modèle s’attend plutôt à « ${b} », à droite plutôt à « ${a} », au milieu autant aux deux. Fais-le glisser dans un sens et dans l’autre et regarde les barres. Pendant l’entraînement, ce sont les phrases qui le déplacent.`,
  w:'Curseur',hand:'Déplacé à la main. Si tu appuies maintenant sur « Lire la phrase suivante », le modèle continue d’apprendre à partir d’ici.',
@@ -2533,7 +2536,7 @@ stations:[
    probeLbl:'Début de phrase :',
    only:(l,x)=>`Seul le mot qui suit directement « ${l} » est compté. Il est mis en évidence dans les phrases lues.`+(x?` Exemple : dans « ${x.s} », seul « ${x.w} » compte ici. « ${x.n} » va dans un autre comptage, celui des deux mots « ${x.p} ». Le mini-modèle ne le montre pas ici.`:''),
    title:'À essayer : entraîner un mini-modèle',
-   intro:'Le mini-modèle ne regarde que les deux derniers mots avant le trou (pour « Le ciel est … », donc « ciel est ») et compte quel mot vient ensuite. Fais-lui lire des phrases : au début, chaque mot est aussi probable. À chaque phrase qui correspond, on voit mieux quel mot suit le plus souvent.',
+   intro:'Le mini-modèle compte avec des bâtons. Il ne regarde que les deux derniers mots avant le trou (pour « Le ciel est … », donc « ciel est ») et fait un bâton pour le mot qui suit. Les bâtons deviennent des pourcentages : si « bleu » a 2 bâtons sur 4, le modèle attend « bleu » à 50 %. Fais-lui lire des phrases et regarde les bâtons s’ajouter.',
    corpus:['Le ciel est bleu.','Le café est chaud.','Le ciel est gris aujourd’hui.','La réunion est reportée.','Le café est fini.','Le ciel est bleu et clair.','Le café est chaud et fort.','La réunion est annulée.','Le ciel est dégagé.','La réunion est reportée, dit la cheffe.'],
    probes:[{label:'Le ciel est …',ctx:['ciel','est']},{label:'Le café est …',ctx:['café','est']},{label:'La réunion est …',ctx:['réunion','est']}],
    one:'Lire la phrase suivante', all:'Tout lire', reset:'Retour au début',
@@ -3347,7 +3350,7 @@ stations:[
  q:'Come impara un modello linguistico dai testi?',
  text:['Un modello linguistico impara un solo compito: prevedere il prossimo pezzo di parola. Legge enormi quantità di testo, ogni volta copre il pezzo successivo, indovina e confronta. Poi i suoi miliardi di cursori (<b>pesi</b>) si spostano nella direzione giusta, come nel mini-modello: più mancava, più lontano. I modelli veri rendono ogni passo minuscolo. Altrimenti i cursori oscillerebbero avanti e indietro dopo ogni frase, come nel mini-modello, e l’ultima frase letta conterebbe troppo.',
        'Da questo semplice esercizio nasce una quantità sorprendente di cose: grammatica, conoscenze, stile. Poi arriva una <b>rifinitura</b> con persone che valutano le risposte. Solo così il completatore di testi diventa un assistente disponibile. Come queste valutazioni plasmano un modello lo puoi provare nella stazione <a href="#zustimmung">«L’IA ti dà ragione»</a>.'],
- lab:{countT:'1. Contare',type:'train',land:{wk:{t:'3. Parole con un cursore tutto loro',
+ lab:{tally:(l,items,top,n,tot,pc)=>`Conteggio per «${l}»: ${items}. ${tot===1?'È 1 tacca':`Sono ${tot} tacche`}, ${n} per «${top}»: ${n} su ${tot} = ${pc}.`,tally0:l=>`Conteggio per «${l}»: ancora nessuna tacca. Quindi ogni parola è ugualmente probabile.`,countT:'1. Contare',type:'train',land:{wk:{t:'3. Parole con un cursore tutto loro',
  p:'I modelli veri hanno miliardi di cursori, e alcuni appartengono alle parole stesse. Questo mini-modello lo mostra: le parole cielo, mare, caffè e tè hanno ciascuna un cursore tutto suo. Tutte e quattro stanno sulla stessa linea del cursore della parte 2. A differenza di lì, alle estremità non c’è scritto niente: nessuno stabilisce che cosa significa un posto, lo impara il modello da solo. All’inizio le parole stanno da qualche parte, e l’addestramento le sposta.',
  t1:'Passo 1: quattro frasi',p1:'Il modello legge queste quattro frasi 10 volte:',
  s:['Il cielo è immenso.','Il mare è immenso.','Il caffè è caldo.','Il tè è caldo.'],
@@ -3361,12 +3364,13 @@ stations:[
  start:'Ancora niente letto. Le parole stanno da qualche parte, e dopo ogni parola il modello si aspetta tutto allo stesso modo. Premi «Avvia il passo 1».',
  run:r=>`Il modello legge … (giro ${r} di 10). Guarda la linea e la tabella.`,
  done:'Fatto: «cielo» e «mare» ora stanno vicini, e anche «caffè» e «tè». Nessuno l’ha stabilito: dopo entrambi veniva la stessa parola. Ora il passo 2.',
- cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Conteggio</b> per «${qm}»: ${n} volte «${w1}» (i due passi insieme), mai «${w2}». Quindi 0 % «${w2}».</p><p><b>Cursori:</b> ${pb} «${w2}», anche se il modello non ha mai letto «${qmb}». Il mare sta vicino al cielo, quindi quello che il modello impara sul cielo vale anche per il mare. Per il tè invece «${w2}» non sale (${pt}), perché sta lontano.</p><p>Siccome cielo e mare sono quasi nello stesso punto, il mini-modello non li distingue quasi più: per tutti e due ora si aspetta «${w1}» e «${w2}» più o meno allo stesso modo, per il cielo perfino un po’ troppo «${w2}». Con un solo cursore per parola è troppo grossolano per questo.</p>`,
+ cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Conteggio</b> (tabella sotto): per «${qm}» ha ${n} volte «${w1}» e mai «${w2}», quindi 0 % «${w2}».</p><p><b>Cursori:</b> ${pb} «${w2}», anche se il modello non ha mai letto «${qmb}». Il mare sta vicino al cielo, quindi quello che il modello impara sul cielo vale anche per il mare. Per il tè invece «${w2}» non sale (${pt}), perché sta lontano.</p><p>Siccome cielo e mare sono quasi nello stesso punto, il mini-modello non li distingue quasi più: per tutti e due ora si aspetta «${w1}» e «${w2}» più o meno allo stesso modo, per il cielo perfino un po’ troppo «${w2}». Con un solo cursore per parola è troppo grossolano per questo.</p>`,
+ tallyT:'Per confronto: solo contato, a tacche come nella parte 1 (numero di tacche)',
  outro:'Un modello vero funziona secondo lo stesso principio, solo che ogni parola ha moltissimi cursori invece di uno solo. Così può trovare simili cielo e mare e allo stesso tempo distinguerli. Come appare con due cursori per parola lo mostra la tappa «Mappa delle parole»: lì ogni parola sta su una mappa invece che su una linea. Nel modello quindi non c’è un elenco di frasi, ma solo la posizione di tutti questi cursori.',
  newB:'Torna all’inizio'},rg:{t:'2. Un cursore invece di contare',
  p:(a,b)=>`Ora trasformiamo il mini-modello: conosce solo «${a}» e «${b}», e invece di un conteggio ha un cursore. Perché? Un conteggio aiuta solo con gli inizi di frase che il modello ha già letto. Per un inizio nuovo è vuoto, e di inizi nuovi ce ne sono di continuo. Per questo i modelli veri non hanno conteggi, ma cursori. Gli esperti li chiamano <b>pesi</b> (non chili: stabiliscono quanto il modello si aspetta una parola). Il nostro mini-modello ha un solo cursore. Abbiamo deciso noi che appartiene alla parola «cielo». Quindi vale per ogni frase sul cielo. Che cos’altro sanno fare i cursori lo mostra la parte 3.`,
  t2:'Che cosa legge il modello',sentT:(a,b)=>`Cinque frasi, sempre da capo. Per il mini-modello conta solo se alla fine c’è «${a}» o «${b}»:`,
- count:(k,m,a,b,pc)=>`Contato a mano: ${k} volte «${a}», ${m} ${m===1?'volta':'volte'} «${b}». Quindi: ${pc} «${a}».`,
+ count:(k,m,a,b,pc)=>`Contato a tacche come nella parte 1: ${k} volte «${a}», ${m} ${m===1?'volta':'volte'} «${b}». Quindi ${k} su ${k+m} = ${pc} «${a}».`,
  t4:'Il cursore',
  rp:(a,b)=>`A sinistra il modello si aspetta piuttosto «${b}», a destra piuttosto «${a}», al centro tutte e due allo stesso modo. Spostalo pure avanti e indietro e guarda le barre. Durante l’addestramento lo spostano le frasi.`,
  w:'Cursore',hand:'Spostato a mano. Se ora premi «Leggi la frase successiva», il modello continua a imparare da qui.',
@@ -3396,7 +3400,7 @@ stations:[
    probeLbl:'Inizio della frase:',
    only:(l,x)=>`Si conta solo la parola subito dopo «${l}». Nelle frasi lette è evidenziata.`+(x?` Esempio: in «${x.s}» qui conta solo «${x.w}». «${x.n}» va in un altro conteggio, quello per le due parole «${x.p}». Il mini-modello qui non lo mostra.`:''),
    title:'Prova: addestra un mini-modello',
-   intro:'Il mini-modello guarda solo le ultime due parole prima del buco (per «Il cielo è …» quindi «cielo è») e conta quale parola viene dopo. Fagli leggere delle frasi: all’inizio ogni parola è ugualmente probabile. A ogni frase adatta diventa più chiaro quale parola segue di solito.',
+   intro:'Il mini-modello tiene un conteggio a tacche. Guarda solo le ultime due parole prima del buco (per «Il cielo è …» quindi «cielo è») e fa una tacca per la parola che segue. Le tacche diventano percentuali: se «blu» ha 2 tacche su 4, il modello si aspetta «blu» al 50 %. Fagli leggere delle frasi e guarda crescere le tacche.',
    corpus:['Il cielo è blu.','Il caffè è caldo.','Il cielo è grigio oggi.','La riunione è rimandata.','Il caffè è finito.','Il cielo è blu e limpido.','Il caffè è caldo e forte.','La riunione è annullata.','Il cielo è sereno.','La riunione è rimandata, dice la capa.'],
    probes:[{label:'Il cielo è …',ctx:['cielo','è']},{label:'Il caffè è …',ctx:['caffè','è']},{label:'La riunione è …',ctx:['riunione','è']}],
    one:'Leggi la frase successiva', all:'Leggi tutto', reset:'Torna all’inizio',
@@ -4211,7 +4215,7 @@ stations:[
  q:'¿Cómo aprende un modelo de lenguaje a partir de textos?',
  text:['Un modelo de lenguaje aprende una sola tarea: predecir el siguiente trozo de palabra. Lee cantidades enormes de texto, tapa cada vez el trozo siguiente, adivina y compara. Después, sus miles de millones de reguladores (<b>pesos</b>) avanzan en la dirección correcta, como en el minimodelo: cuanto más faltaba, más lejos. Los modelos de verdad hacen cada paso diminuto. Si no, los reguladores oscilarían después de cada frase, como en el minimodelo, y la última frase leída pesaría demasiado.',
        'De este ejercicio tan sencillo surge muchísimo: gramática, conocimientos, estilo. Después llega un <b>ajuste fino</b> con personas que valoran las respuestas. Solo así el completador de textos se convierte en un asistente servicial. Cómo moldean estas valoraciones un modelo lo puedes probar en la estación <a href="#zustimmung">«La IA te da la razón»</a>.'],
- lab:{countT:'1. Contar',type:'train',land:{wk:{t:'3. Palabras con su propio regulador',
+ lab:{tally:(l,items,top,n,tot,pc)=>`Conteo para «${l}»: ${items}. ${tot===1?'Es 1 raya':`Son ${tot} rayas`}, ${n} para «${top}»: ${n} de ${tot} = ${pc}.`,tally0:l=>`Conteo para «${l}»: todavía ninguna raya. Por eso todas las palabras son igual de probables.`,countT:'1. Contar',type:'train',land:{wk:{t:'3. Palabras con su propio regulador',
  p:'Los modelos de verdad tienen miles de millones de reguladores, y algunos pertenecen a las propias palabras. Este minimodelo lo muestra: las palabras cielo, mar, café y té tienen cada una su propio regulador. Las cuatro están en la misma línea que el regulador de la parte 2. A diferencia de allí, en los extremos no pone nada: nadie decide qué significa un lugar, eso lo aprende el modelo solo. Al principio las palabras están en cualquier sitio, y el entrenamiento las mueve.',
  t1:'Paso 1: cuatro frases',p1:'El modelo lee estas cuatro frases 10 veces:',
  s:['El cielo está tranquilo.','El mar está tranquilo.','El café está caliente.','El té está caliente.'],
@@ -4225,12 +4229,13 @@ stations:[
  start:'Todavía no ha leído nada. Las palabras están en cualquier sitio, y después de cada palabra el modelo lo espera todo por igual. Pulsa «Empezar el paso 1».',
  run:r=>`El modelo está leyendo … (vuelta ${r} de 10). Mira la línea y la tabla.`,
  done:'Listo: «cielo» y «mar» están ahora cerca, y «café» y «té» también. Nadie lo ha decidido: después de los dos venía la misma palabra. Ahora, el paso 2.',
- cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Conteo</b> para «${qm}»: ${n} veces «${w1}» (los dos pasos juntos), nunca «${w2}». O sea, 0 % «${w2}».</p><p><b>Reguladores:</b> ${pb} «${w2}», aunque el modelo nunca ha leído «${qmb}». El mar está cerca del cielo, así que lo que el modelo aprende sobre el cielo también vale para el mar. Para el té, en cambio, «${w2}» no sube (${pt}), porque está lejos.</p><p>Como el cielo y el mar están casi en el mismo sitio, el minimodelo apenas los distingue ya: para los dos espera ahora «${w1}» y «${w2}» más o menos igual, para el cielo incluso un poco demasiado «${w2}». Con un solo regulador por palabra es demasiado tosco para eso.</p>`,
+ cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Conteo</b> (tabla de abajo): para «${qm}» tiene ${n} veces «${w1}» y nunca «${w2}», o sea, 0 % «${w2}».</p><p><b>Reguladores:</b> ${pb} «${w2}», aunque el modelo nunca ha leído «${qmb}». El mar está cerca del cielo, así que lo que el modelo aprende sobre el cielo también vale para el mar. Para el té, en cambio, «${w2}» no sube (${pt}), porque está lejos.</p><p>Como el cielo y el mar están casi en el mismo sitio, el minimodelo apenas los distingue ya: para los dos espera ahora «${w1}» y «${w2}» más o menos igual, para el cielo incluso un poco demasiado «${w2}». Con un solo regulador por palabra es demasiado tosco para eso.</p>`,
+ tallyT:'Para comparar: solo contado, con rayas como en la parte 1 (número de rayas)',
  outro:'Un modelo de verdad funciona con el mismo principio, solo que cada palabra tiene muchísimos reguladores en lugar de uno solo. Así puede ver parecidos el cielo y el mar y, aun así, distinguirlos. Cómo se ve eso con dos reguladores por palabra lo muestra la estación «Mapa de palabras»: allí cada palabra está en un mapa en lugar de en una línea. Así que en el modelo no hay una lista de frases, solo la posición de todos esos reguladores.',
  newB:'Volver al principio'},rg:{t:'2. Un regulador en lugar de contar',
  p:(a,b)=>`Ahora transformamos el minimodelo: solo conoce «${a}» y «${b}», y en lugar de un conteo tiene un regulador. ¿Por qué? Un conteo solo ayuda con los comienzos de frase que el modelo ya ha leído. Para un comienzo nuevo está vacío, y comienzos nuevos aparecen todo el rato. Por eso los modelos de verdad no tienen conteos, sino reguladores. Los especialistas los llaman <b>pesos</b> (no kilos: fijan cuánto espera el modelo una palabra). Nuestro minimodelo tiene un solo regulador. Hemos decidido que pertenece a la palabra «cielo». Así que vale para todas las frases sobre el cielo. Qué más saben hacer los reguladores lo muestra la parte 3.`,
  t2:'Lo que lee el modelo',sentT:(a,b)=>`Cinco frases, una y otra vez. Al minimodelo solo le importa si al final pone «${a}» o «${b}»:`,
- count:(k,m,a,b,pc)=>`Contado a mano: ${k} veces «${a}», ${m} ${m===1?'vez':'veces'} «${b}». O sea, un ${pc} «${a}».`,
+ count:(k,m,a,b,pc)=>`Contado con rayas como en la parte 1: ${k} veces «${a}», ${m} ${m===1?'vez':'veces'} «${b}». O sea, ${k} de ${k+m} = un ${pc} «${a}».`,
  t4:'El regulador',
  rp:(a,b)=>`A la izquierda el modelo espera más bien «${b}», a la derecha más bien «${a}», en el centro las dos por igual. Muévelo tranquilamente a un lado y a otro y mira las barras. En el entrenamiento lo mueven las frases.`,
  w:'Regulador',hand:'Movido a mano. Si ahora pulsas «Leer la siguiente frase», el modelo sigue aprendiendo desde aquí.',
@@ -4260,7 +4265,7 @@ stations:[
    probeLbl:'Inicio de frase:',
    only:(l,x)=>`Solo se cuenta la palabra que va justo después de «${l}». En las frases leídas está resaltada.`+(x?` Ejemplo: en «${x.s}» aquí solo cuenta «${x.w}». «${x.n}» va a otro conteo, el de las dos palabras «${x.p}». El minimodelo no lo muestra aquí.`:''),
    title:'Pruébalo: entrena un minimodelo',
-   intro:'El minimodelo solo mira las dos últimas palabras antes del hueco (en «El cielo está …», o sea, «cielo está») y cuenta qué palabra viene después. Hazle leer frases: al principio todas las palabras son igual de probables. Con cada frase que encaja se ve más claro qué palabra suele seguir.',
+   intro:'El minimodelo lleva un conteo con rayas. Solo mira las dos últimas palabras antes del hueco (en «El cielo está …», o sea, «cielo está») y hace una raya para la palabra que sigue. Las rayas se convierten en porcentajes: si «azul» tiene 2 rayas de 4, el modelo espera «azul» en un 50 %. Hazle leer frases y mira cómo crecen las rayas.',
    corpus:['El cielo está azul.','El café está caliente.','El cielo está gris hoy.','La reunión está aplazada.','El café está frío.','El cielo está azul y despejado.','El café está caliente y fuerte.','La reunión está cancelada.','El cielo está nublado.','La reunión está aplazada, dice la jefa.'],
    probes:[{label:'El cielo está …',ctx:['cielo','está']},{label:'El café está …',ctx:['café','está']},{label:'La reunión está …',ctx:['reunión','está']}],
    one:'Leer la frase siguiente', all:'Leer todo', reset:'Volver al principio',
@@ -5074,7 +5079,7 @@ stations:[
  q:'Hoe leert een taalmodel van tekst?',
  text:['Een taalmodel leert één enkele taak: het volgende woorddeel voorspellen. Het leest enorme hoeveelheden tekst, dekt telkens het volgende stuk af, raadt en vergelijkt. Daarna verschuiven zijn miljarden schuifjes (<b>gewichten</b>) in de goede richting, net als bij het minimodel: hoe meer er ontbrak, hoe verder. Echte modellen maken elke stap piepklein. Anders zouden de schuifjes na elke zin heen en weer schommelen, zoals bij het minimodel, en zou de laatst gelezen zin te zwaar meewegen.',
        'Uit deze eenvoudige oefening ontstaat verrassend veel: grammatica, feitenkennis, stijl. Daarna volgt een <b>fijnafstemming</b> met mensen die antwoorden beoordelen. Pas daardoor wordt de tekstaanvuller een behulpzame assistent. Hoe zulke beoordelingen een model vormen, probeer je uit in het station <a href="#zustimmung">„De AI geeft je gelijk”</a>.'],
- lab:{countT:'1. Tellen',type:'train',land:{wk:{t:'3. Woorden met een eigen schuifje',
+ lab:{tally:(l,items,top,n,tot,pc)=>`Turflijst voor „${l}”: ${items}. ${tot===1?'Dat is 1 streepje':`Dat zijn ${tot} streepjes`}, waarvan ${n} voor „${top}”: ${n} van ${tot} = ${pc}.`,tally0:l=>`Turflijst voor „${l}”: nog geen streepje. Dus is elk woord even waarschijnlijk.`,countT:'1. Tellen',type:'train',land:{wk:{t:'3. Woorden met een eigen schuifje',
  p:'Echte modellen hebben miljarden schuifjes, en sommige horen bij de woorden zelf. Dit minimodel laat zien hoe: de woorden lucht, zee, koffie en thee hebben elk een eigen schuifje. Alle vier liggen op dezelfde lijn als het schuifje in deel 2. Anders dan daar staat er aan de uiteinden niets: niemand legt vast wat een plek betekent, dat leert het model zelf. Eerst liggen de woorden ergens, en de training verschuift ze.',
  t1:'Stap 1: vier zinnen',p1:'Het model leest deze vier zinnen 10 keer:',
  s:['De lucht is weids.','De zee is weids.','De koffie is heet.','De thee is heet.'],
@@ -5088,12 +5093,13 @@ stations:[
  start:'Nog niets gelezen. De woorden liggen ergens, en na elk woord verwacht het model alles even sterk. Druk op „Stap 1 starten”.',
  run:r=>`Het model leest … (ronde ${r} van 10). Kijk naar de lijn en de tabel.`,
  done:'Klaar: „lucht” en „zee” liggen nu dicht bij elkaar, „koffie” en „thee” ook. Niemand heeft dat bepaald: na allebei kwam hetzelfde woord. Nu stap 2.',
- cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Turflijst</b> voor „${qm}”: ${n} keer „${w1}” (beide stappen samen), nooit „${w2}”. Dus 0 % „${w2}”.</p><p><b>Schuifjes:</b> ${pb} „${w2}”, hoewel het model „${qmb}” nooit heeft gelezen. De zee ligt dicht bij de lucht, dus wat het model over de lucht leert, geldt ook voor de zee. Bij de thee stijgt „${w2}” daarentegen niet (${pt}), want die ligt ver weg.</p><p>Omdat lucht en zee bijna op dezelfde plek liggen, kan het minimodel ze nauwelijks nog uit elkaar houden: bij allebei verwacht het nu „${w1}” en „${w2}” ongeveer even sterk, bij de lucht zelfs iets te veel „${w2}”. Met maar één schuifje per woord is het daarvoor te grof.</p>`,
+ cmp:(qm,qmb,n,w1,w2,pb,pt)=>`<p><b>Turflijst</b> (tabel hieronder): voor „${qm}” staat er ${n} keer „${w1}” en nooit „${w2}”, dus 0 % „${w2}”.</p><p><b>Schuifjes:</b> ${pb} „${w2}”, hoewel het model „${qmb}” nooit heeft gelezen. De zee ligt dicht bij de lucht, dus wat het model over de lucht leert, geldt ook voor de zee. Bij de thee stijgt „${w2}” daarentegen niet (${pt}), want die ligt ver weg.</p><p>Omdat lucht en zee bijna op dezelfde plek liggen, kan het minimodel ze nauwelijks nog uit elkaar houden: bij allebei verwacht het nu „${w1}” en „${w2}” ongeveer even sterk, bij de lucht zelfs iets te veel „${w2}”. Met maar één schuifje per woord is het daarvoor te grof.</p>`,
+ tallyT:'Ter vergelijking: alleen geteld, met een turflijst zoals in deel 1 (aantal streepjes)',
  outro:'Een echt model werkt volgens hetzelfde principe, alleen heeft elk woord heel veel van zulke schuifjes in plaats van één. Zo kan het lucht en zee op elkaar vinden lijken en ze toch uit elkaar houden. Hoe dat eruitziet met twee schuifjes per woord, laat het station „Woordkaart” zien: daar ligt elk woord op een kaart in plaats van op een lijn. In het model staat dus geen lijst met zinnen, alleen hoe al die schuifjes staan.',
  newB:'Terug naar het begin'},rg:{t:'2. Een schuifje in plaats van een turflijst',
  p:(a,b)=>`Nu bouwen we het minimodel om: het kent alleen nog „${a}” en „${b}”, en in plaats van een turflijst heeft het een schuifje. Waarom? Een turflijst helpt alleen bij zinsbeginnen die het model al heeft gelezen. Bij een nieuw begin is hij leeg, en nieuwe beginnen komen steeds voor. Daarom hebben echte modellen geen turflijsten, maar schuifjes. Vakmensen noemen ze <b>gewichten</b> (geen kilo’s: ze bepalen hoe sterk het model een woord verwacht). Ons minimodel heeft één schuifje. Wij hebben bepaald dat het bij het woord „lucht” hoort. Het geldt dus voor elke zin over de lucht. Wat schuifjes nog meer kunnen, laat deel 3 zien.`,
  t2:'Dit leest het model',sentT:(a,b)=>`Vijf zinnen, steeds weer opnieuw. Voor het minimodel telt alleen of er aan het eind „${a}” of „${b}” staat:`,
- count:(k,m,a,b,pc)=>`Met een turflijst geteld: ${k} keer „${a}”, ${m} keer „${b}”. Dus ${pc} „${a}”.`,
+ count:(k,m,a,b,pc)=>`Met een turflijst geteld, net als in deel 1: ${k} keer „${a}”, ${m} keer „${b}”. Dus ${k} van ${k+m} = ${pc} „${a}”.`,
  t4:'Het schuifje',
  rp:(a,b)=>`Links verwacht het model eerder „${b}”, rechts eerder „${a}”, in het midden allebei even sterk. Schuif het gerust heen en weer en kijk naar de balken. Bij de training verschuiven de zinnen het.`,
  w:'Schuifje',hand:'Met de hand verschoven. Druk je nu op „Volgende zin lezen”, dan leert het model vanaf hier verder.',
@@ -5123,7 +5129,7 @@ stations:[
    probeLbl:'Begin van de zin:',
    only:(l,x)=>`Alleen het woord direct na „${l}” wordt geteld. In de gelezen zinnen is het gemarkeerd.`+(x?` Voorbeeld: in „${x.s}” telt hier alleen „${x.w}”. „${x.n}” komt op een andere turflijst, namelijk die voor de twee woorden „${x.p}”. Die laat het minimodel hier niet zien.`:''),
    title:'Probeer het: train een minimodel',
-   intro:'Het minimodel kijkt alleen naar de laatste twee woorden voor het gat (bij „De lucht is …” dus naar „lucht is”) en telt welk woord daarna komt. Laat het zinnen lezen: eerst is elk woord even waarschijnlijk. Met elke passende zin wordt duidelijker welk woord meestal volgt.',
+   intro:'Het minimodel houdt een turflijst bij. Het kijkt alleen naar de laatste twee woorden voor het gat (bij „De lucht is …” dus naar „lucht is”) en zet een streepje voor het woord dat volgt. De streepjes worden percentages: heeft „blauw” 2 van de 4 streepjes, dan verwacht het model „blauw” voor 50 %. Laat het zinnen lezen en kijk hoe de streepjes groeien.',
    corpus:['De lucht is blauw.','De koffie is heet.','De lucht is vandaag grijs.','De vergadering is uitgesteld.','De koffie is op.','De lucht is blauw en helder.','De koffie is heet en sterk.','De vergadering is afgelast.','De lucht is onbewolkt.','De vergadering is uitgesteld, zegt de baas.'],
    probes:[{label:'De lucht is …',ctx:['lucht','is']},{label:'De koffie is …',ctx:['koffie','is']},{label:'De vergadering is …',ctx:['vergadering','is']}],
    one:'Volgende zin lezen', all:'Alles lezen', reset:'Terug naar het begin',
@@ -5782,7 +5788,7 @@ cheat:{
 /* KI unter der Haube – Programmcode. Alle Texte stehen in den Sprachpaketen HAUBE_LANG.xx.
    Die Seite lädt nichts aus dem Internet; im Browser wird nur die gewählte Sprache gespeichert. */
 /* Versionsangabe in der Fußzeile: bei jedem Release hier und in den anderen beiden Seiten anpassen */
-const VERSION='1.8.0',STAND=[2026,12];
+const VERSION='1.8.1',STAND=[2026,12];
 const standText=()=>new Date(STAND[0],STAND[1]-1,1).toLocaleDateString(document.documentElement.lang||'de',{month:'long',year:'numeric'});
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -6098,13 +6104,14 @@ const wortHtml=(d,id)=>{const W=d.land.wk;
     <table class="wt" id="${id}-wt"></table>
     <div class="row"><button class="btn primary go" id="${id}-w1">${W.b1}</button><button class="btn primary go" id="${id}-w2">${W.b2}</button></div>
     <div class="outbox"><span class="rlabel">${W.msgLbl}</span><div class="mres" id="${id}-wm" aria-live="polite"></div></div>
+    <p class="small"><b>${W.tallyT}</b></p><table class="wt" id="${id}-wz"></table>
     <p class="small">${W.outro}</p>
     <div class="row"><button class="btn ghost undo" id="${id}-wn">${W.newB}</button></div></div>`};
 function wortBind(d,id){const W=d.land.wk,box=$(`#${id}-wl`),msg=$(`#${id}-wm`),b2=$(`#${id}-w2`);
-  let f,a,b,kA,kB,nM,cur,timer=null;   /* nM: wie oft ein Satz mit „Meer“ gelesen wurde */
+  let f,a,b,kA,kB,nM,cur,cnt,timer=null;   /* nM: wie oft ein Satz mit „Meer“ gelesen wurde; cnt: Strichliste je Tabellenzeile */
   const P=x=>{const sc=W.pred.map((_,v)=>Math.exp(a[v]*(x-.5)*4+b[v])),t=sc.reduce((p,q)=>p+q,0);return sc.map(q=>q/t)};
   /* ein Satz: Antwort-Regler um ein Stück dessen, was fehlte; das vordere Wort rückt langsam (mit der Zeit immer weniger) dorthin, wo sein Wort erwartet wird */
-  const learn=([w,v])=>{if(w===1)nM++;const p=P(f[w]);let df=0;W.pred.forEach((_,u)=>{const e=(u===v?1:0)-p[u];df+=e*a[u];a[u]+=.5*e*(f[w]-.5)*4;b[u]+=.5*e});
+  const learn=([w,v])=>{if(w===1)nM++;if(WQ.includes(w))cnt[WQ.indexOf(w)][v]++;const p=P(f[w]);let df=0;W.pred.forEach((_,u)=>{const e=(u===v?1:0)-p[u];df+=e*a[u];a[u]+=.5*e*(f[w]-.5)*4;b[u]+=.5*e});
     const r=.15/(1+(kA+kB)/10);f[w]=Math.min(1,Math.max(0,f[w]+Math.max(-.06,Math.min(.06,r*df))))};
   /* Linie: die Wörter an ihrem Platz; liegen sie zu nah für eine Reihe, stehen sie übereinander */
   const draw=()=>{const Wd=box.clientWidth||320,pad=18,X=x=>pad+x*(Wd-2*pad),
@@ -6118,10 +6125,11 @@ function wortBind(d,id){const W=d.land.wk,box=$(`#${id}-wl`),msg=$(`#${id}-wm`),
   const upd=()=>{draw();
     $(`#${id}-wt`).innerHTML=`<tr><th></th>${W.pred.map(w=>`<th>${esc(w)}</th>`).join('')}</tr>`+WQ.map((s,j)=>{const p=P(f[s]),m=Math.max(...p),top=p.filter(q=>m-q<.005).length>1?-1:p.indexOf(m);
       return `<tr><th>${esc(W.q[j])}</th>${p.map((q,v)=>`<td${v===top?' class="top"':''}>${pct(q)}</td>`).join('')}</tr>`}).join('');
+    $(`#${id}-wz`).innerHTML=`<tr><th></th>${W.pred.map(w=>`<th>${esc(w)}</th>`).join('')}</tr>`+WQ.map((s,j)=>`<tr><th>${esc(W.q[j])}</th>${cnt[j].map(n=>`<td>${n}</td>`).join('')}</tr>`).join('');
     $(`#${id}-ws`).innerHTML=W.s.map((t,i)=>`<li class="${i===cur?'on':''}"><span>${esc(t)}</span></li>`).join('');
     b2.disabled=kA<40};
   const stop=()=>{if(timer){clearInterval(timer);timer=null}};
-  const fresh=()=>{stop();f=WF0.slice();a=W.pred.map(()=>0);b=W.pred.map(()=>0);kA=0;kB=0;nM=0;cur=-1;msg.textContent=W.start;upd()};
+  const fresh=()=>{stop();f=WF0.slice();a=W.pred.map(()=>0);b=W.pred.map(()=>0);kA=0;kB=0;nM=0;cur=-1;cnt=WQ.map(()=>W.pred.map(()=>0));msg.textContent=W.start;upd()};
   const anim=(n,fn,end)=>{stop();if(reduce){for(let i=0;i<n;i++)fn();end();upd();return}let i=0;timer=setInterval(()=>{if(!box.isConnected){stop();return}fn();if(++i>=n){stop();end()}upd()},70)};
   /* Schritt 1: vier Sätze 10-mal (immer von vorn); Schritt 2: dazu der fünfte Satz, alle fünf 10-mal */
   $(`#${id}-w1`).onclick=()=>{fresh();anim(40,()=>{cur=kA%4;learn(WA[cur]);kA++;msg.textContent=W.run(Math.ceil(kA/4))},()=>{cur=-1;msg.textContent=W.done})};
@@ -6237,7 +6245,7 @@ function landBind(d,id){const L=d.land,rates=[.03,.08,.25],starts=[[-.9,-.85],[.
 LAB.train={
   html:(d,id)=>`<h3>${d.countT}</h3><p class="small">${d.intro}</p>
     ${seg(d.probeLbl,d.probes.map(p=>p.label),'data-probe',0)}
-    <div class="bars" id="${id}-bars"></div><p class="small" id="${id}-note" aria-live="polite"></p>
+    <div class="bars" id="${id}-bars"></div><p class="small" id="${id}-tally" aria-live="polite"></p><p class="small" id="${id}-note" aria-live="polite"></p>
     <p class="small only" id="${id}-only"></p>
     <div class="row"><button class="btn primary go" id="${id}-one">${d.one}</button><button class="btn" id="${id}-all">${d.all}</button><button class="btn ghost undo" id="${id}-reset">${d.reset}</button><span class="small mono" id="${id}-read"></span></div>
     <div class="corpus" id="${id}-corpus">${d.corpus.map((c,i)=>`<span data-i="${i}">${esc(c)}</span>`).join('')}</div>
@@ -6257,8 +6265,11 @@ LAB.train={
       return {hit:false,html:esc(c)}};
     const upd=()=>{const ctx=d.probes[probe].ctx,cs=cands(probe),cnt=new Map();
       d.corpus.slice(0,read).forEach(c=>{const w=words(c);for(let k=ctx.length;k<w.length;k++)if(ctx.every((x,j)=>w[k-ctx.length+j]===x))cnt.set(w[k],(cnt.get(w[k])||0)+1)});
-      const a=.3,tot=cs.reduce((s,w)=>s+(cnt.get(w)||0)+a,0);
-      $(`#${id}-bars`).innerHTML=bars(cs.map(w=>({w,p:((cnt.get(w)||0)+a)/tot})));
+      /* reines Zählen: Anteil = Striche des Worts / alle Striche; ohne Striche ist jedes Wort gleich wahrscheinlich */
+      const tot=cs.reduce((s,w)=>s+(cnt.get(w)||0),0),lbl=esc(d.probes[probe].label.replace(/\s*…\s*$/,''));
+      $(`#${id}-bars`).innerHTML=bars(cs.map(w=>({w,p:tot?(cnt.get(w)||0)/tot:1/cs.length})));
+      const top=cs.reduce((x,w)=>(cnt.get(w)||0)>(cnt.get(x)||0)?w:x,cs[0]);
+      $(`#${id}-tally`).innerHTML=tot?d.tally(lbl,cs.filter(w=>cnt.get(w)).map(w=>`${esc(w)} <span class="mono">${'|'.repeat(cnt.get(w))}</span>`).join(', '),esc(top),cnt.get(top),tot,pct(cnt.get(top)/tot)):d.tally0(lbl);
       const seen=cs.some(w=>cnt.get(w));
       $(`#${id}-note`).textContent=!read?d.noteNone:seen?d.noteSome:d.noteUnseen;
       $(`#${id}-only`).innerHTML=d.only(esc(d.probes[probe].label.replace(/\s*…\s*$/,'')),onlyEx(probe));
