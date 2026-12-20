@@ -465,7 +465,7 @@ footer a{color:inherit}
 .panel.bridge a.btn{text-decoration:none}
 .bubble .story{margin:0 0 10px;padding:6px 10px;border:2px dashed var(--track);border-radius:10px;font-size:.95rem}
 /* Knopfgruppen auf dem Handy: jeder Knopf in eigener Zeile, gleich breit; kurze Wörter und die Sprachwahl in zwei gleich breiten Spalten */
-@media (max-width:600px){.row>button,.presets>button,.probes>button,.amp>button{flex:1 1 100%}.probes[data-short]{display:grid;grid-template-columns:1fr 1fr}#langbar{display:grid;grid-template-columns:1fr 1fr}#langbar .langlbl{justify-self:end;align-self:center}#langbar .lang{justify-content:center}}
+@media (max-width:600px){.row>button,.presets>button,.probes>button,.amp>button{flex:1 1 100%}.probes[data-short]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#langbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#langbar .langlbl{justify-self:end;align-self:center}#langbar .lang{justify-content:center}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
