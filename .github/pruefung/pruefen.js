@@ -117,6 +117,17 @@ async function bediene(p) {
   await p.waitForTimeout(150);
 }
 
+// Gleichrangige Knöpfe einer Gruppe sind auf dem Handy gleich breit, damit keiner wichtiger wirkt (siehe CLAUDE.md)
+const GRUPPEN = '.seg, .row, .parts, .langbar, .presets, .probes, .amp';
+async function gleichBreit(p) {
+  return p.evaluate(sel => [...document.querySelectorAll(sel)].flatMap(g => {
+    const k = [...g.children].filter(x => x.matches('button') && x.getClientRects().length);
+    if (k.length < 2) return [];
+    const w = k.map(x => Math.round(x.getBoundingClientRect().width));
+    return Math.max(...w) - Math.min(...w) > 2 ? [`Knöpfe einer Gruppe unterschiedlich breit: ${k.map((x, i) => `„${x.textContent.trim().slice(0, 20)}“ ${w[i]} px`).join(', ')}`] : [];
+  }), GRUPPEN);
+}
+
 // Geht zu Station i. Beim Tippen kommt der Klick leicht verzögert an, und unter hoher Last (viele Prüfungen
 // gleichzeitig) geht ein Tippen manchmal ganz verloren oder trifft das Fenster „Moment mal!“, bevor es bereit ist.
 // Deshalb wird in einer Schleife nachgesehen: Ist die Station erreicht, ist es gut; ist der Hinweis offen, wird
@@ -184,6 +195,7 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
 
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > breite + 1) melde(`${wo} ${st}`, `läuft horizontal über (${sw} px statt ${breite} px)`);
+    if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(`${wo} ${st}`, e));
 
     if (geraet.startsWith('iPad')) {
       const klein = await p.$$eval('button, input, select, [role=button]', (els, erlaubt) => els
@@ -343,6 +355,7 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
     }
+    if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(wo2, e));
     // Beobachtungsaufträge („Achte auf“-Zeilen): richtige Anzahl, direkt über einem Bedienelement, sichtbar, kurz
     if (v) {
       const r = await p.evaluate(([v, soll, lang]) => {

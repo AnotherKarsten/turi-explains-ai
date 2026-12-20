@@ -45,7 +45,10 @@ Sprache der Seite, der Commits und der Pull Requests: Deutsch.
   stehen in Kästen (`callout()`). Gruppen sind sauber ausgerichtet: Die Beschriftung einer Auswahl (`.seglbl`) steht in eigener Zeile;
   auf dem Handy (bis 600 px) steht jede Option und jeder Knopf einer `.row` in eigener Zeile in voller Breite, Auswahlen aus ganz kurzen
   Optionen (höchstens 3 Zeichen, `data-short`, z. B. Nummern) gleich breit in einer Zeile; auf Tablet und PC behalten Knöpfe ihre Breite.
-  Turi macht es bei Knöpfen untereinander genauso (`.row>.btn`). Beim Tippen bleibt das angetippte Element an seiner Stelle (`hold()`), Ergebnisflächen
+  Gleichrangige Knöpfe einer Gruppe sind auf dem Handy immer gleich breit, keiner darf wichtiger wirken: das gilt auch für Antwortknöpfe im Quiz
+  (`.row>button`), Prompt-Bausteine (`.parts`) und die Sprachwahl (zwei gleich breite Spalten). Turi macht es genauso (`.row`, `.presets`,
+  `.probes`, `.amp`; kurze Wörter mit `data-short` und die Sprachwahl in zwei Spalten). Keine Gruppen in diesem Sinn: Wort-Chips auf Karten,
+  Tokens eines Satzes, Stationsleiste. `pruefen.js` prüft auf dem Handy, dass alle Knöpfe einer Gruppe gleich breit sind (`gleichBreit`, Gruppen in `GRUPPEN`). Beim Tippen bleibt das angetippte Element an seiner Stelle (`hold()`), Ergebnisflächen
   haben reservierten Platz, damit nichts springt. Anzeigen (Schnipsel, Chips, Schichten) sind flach, ohne Kreis und
   ohne Schatten; Ergebnisse zu einer Auswahl stehen in einer beschrifteten Fläche (`.outbox`).
 - Turi: In der Sprechblase steht zuerst das Lernziel (`ui.goals`, eins je Station außer der letzten). Station 1 beginnt mit „Was glaubst du?“ (`ui.myth`, vier Sätze als `[Text, wahr?, Erklärung]`), die letzte Station fragt dieselben Sätze noch einmal ab (Aufgabe) und vergleicht. Ab Station 3 steht oben „Weißt du noch?“ (`ui.recall`, je Station ein Eintrag oder `null`), unten eine Profi-Frage (`ui.pro`, `[Frage, Antwort]` oder `null`). Unter dem Lernziel steht die Schulfest-Mission (`ui.story`, ein Satz je Station, `ui.storyKick` mit Doppelpunkt). Die letzte Station verweist Kinder ab 12 auf den Lernpfad „Junge Forschende“ (`ui.bridge`). Die Antworten bleiben nur im Speicher der Seite.
