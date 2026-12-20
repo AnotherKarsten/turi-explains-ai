@@ -127,7 +127,7 @@ will, klappt bei jeder Station „Unter der Haube“ auf.
 | 17. KI-Texte erkennen? | Kann man erkennen, ob ein Text von einer KI stammt? | Bei fünf kurzen Texten schätzen, ob ein Mensch oder eine KI schrieb, und sehen, wo ein Detektor falsch liegt (einfache Sätze, bekannte Gesetzestexte, umgeschriebene KI-Texte). |
 | 18. Vorurteile | Hat eine KI Vorurteile? | Welche Vornamen das Modell für einen Beruf erwartet, vor und nach dem Ausgleich, und warum Verzerrungen in der Praxis schaden. |
 | 19. Energie | Wie viel Energie kostet eine Antwort? | Den eigenen KI-Alltag abschätzen: zuerst Wattstunden und Milliliter Wasser, danach Vergleiche mit Handy-Ladungen, LED-Lampe, Esslöffeln Wasser und Haushaltsstrom; dazu „Warum lange Chats teurer werden“ (ein langer Chat gegen einen Chat je Thema) und eine Spar-Liste nach Wirkung. |
-| 20. Was in den Chat darf | Was darf in den Chat, und was nicht? | Ampel-Spiel mit acht Situationen aus dem Berufsalltag. |
+| 20. Was in den Chat darf | Was darf in den Chat, und was nicht? | Ampel-Spiel mit neun Situationen aus Beruf und Alltag. |
 | 21. Urheberrecht | Darf ich KI-Texte und KI-Bilder einfach verwenden? | Ampel-Spiel mit acht Situationen rund um Schutz, Kennzeichnung und fremde Werke; keine Rechtsberatung. |
 | 22. Leitplanken | Wer passt auf, dass eine KI nichts Gefährliches tut, und wie gut klappt das? | Sieben Anfragen durch fünf Schutzschichten schicken (Eingangsfilter, Modell, Regeln des Anbieters, Werkzeug-Rechte, Ausgangsfilter): vorher schätzen, dann sehen, wo sie hängen bleiben, was zu streng gestoppt wird und was durchrutscht. |
 | 23. KI-Agenten | Was ändert sich, wenn die KI handelt? | Entscheiden, welche Schritte ein Agent nur mit Freigabe tun darf; dazu Tipps und eine Prompt-Vorlage, damit die KI vorher fragt, und warum eine Anweisung im Prompt keine echte Sperre ist. |
@@ -146,7 +146,7 @@ Stationen, das Quiz-Ergebnis und den Mythos-Check auf; der Name darauf ist freiw
 - **Profi-Aufgabe:** Jede Station endet mit einer freiwilligen Knobelaufgabe; eine Lösungsidee lässt sich aufklappen.
 - **Mit echter KI ausprobieren:** An acht Stationen gibt es einen Prompt zum Kopieren und einen Beobachtungsauftrag für eine KI, die man nutzen darf; Knöpfe öffnen ihn direkt in ChatGPT oder in der Google-Suche (erst nach dem Klick geht der Text dorthin).
 - **Der Fall:** Ein durchgehender Fall begleitet alle vier Teile: deine Woche im Team von Jana beim Projekt „Leuchtturm“. Auf der Abschlussseite entscheidet man sechs Situationen aus dieser Woche, jede mit Link zur passenden Station.
-- **KI-Werkstatt:** In der Station „Wofür KI taugt“ liefert die KI zu vier Alltagsaufgaben (Zusammenfassen, Übersetzen, Lernplan, Text überarbeiten) ein Ergebnis; man findet den Satz, der geprüft werden muss, und lernt den passenden Prüfschritt.
+- **KI-Werkstatt:** In der Station „Wofür KI taugt“ liefert die KI zu fünf Alltagsaufgaben (Zusammenfassen, Übersetzen, Lernplan, Text überarbeiten, Rundbrief aus Stichpunkten) ein Ergebnis; man findet den Satz, der geprüft werden muss, und lernt den passenden Prüfschritt.
 - **Weißt du noch?** Etwa jede zweite Station beginnt mit einer kurzen Frage zu einer früheren Station, mit Link dorthin bei falscher Antwort.
 - **Ausprobieren:** Jede Station hat ein Labor zum Anfassen, mit Rückmeldung zu jeder Entscheidung.
 - **Erst ausprobieren, dann lesen:** Vor dem Labor steht nur ein kurzer Einstieg, die Erklärung folgt danach unter „Was dahintersteckt“.
