@@ -296,6 +296,8 @@ function pruefeHaubePakete() {
   return {sprachen: Object.keys(HAUBE_LANG), errs};
 }
 
+// Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe CLAUDE.md)
+const LOOK = {training: 2, ki: 1, bilder: 1, tokens: 1, aufmerksamkeit: 1, zufall: 1, nachschlagen: 3, zustimmung: 1, lernen: 1, energie: 2, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
   training: [['#training-g1', '#training-gt'], ['#training-g1', '#training-gm'], ['#training-rw', '#training-rm'], ['#training-r1', '#training-lcv'], ['#training-rt', '#training-ro'],
@@ -340,6 +342,22 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         b.scrollIntoView({block: 'start'}); scrollBy(0, -12); b.click(); const B = b.getBoundingClientRect(), X = x.getBoundingClientRect(),
         h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
+    }
+    // Beobachtungsaufträge („Achte auf“-Zeilen): richtige Anzahl, direkt über einem Bedienelement, sichtbar, kurz
+    if (v) {
+      const r = await p.evaluate(([v, soll, lang]) => {
+        const out = [], L = [...document.querySelectorAll('#' + v + ' .look')];
+        if (L.length !== (soll || 0)) out.push(`${L.length} „Achte auf“-Zeilen statt ${soll || 0}`);
+        for (const l of L) {
+          const n = l.nextElementSibling;
+          if (!n || !n.matches('button, input, .seg, .slider, .row') && !n.querySelector('button, input')) out.push(`„Achte auf“-Zeile ${l.id} steht nicht direkt über einem Bedienelement`);
+          if (!l.closest('details:not([open])') && !l.getClientRects().length) out.push(`„Achte auf“-Zeile ${l.id} ist nicht sichtbar`);
+          const wz = t => t.trim().split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length, w = wz(l.textContent) - (l.querySelector('b') ? wz(l.querySelector('b').textContent) : 0);
+          if (w > (lang === 'de' ? 15 : 20)) out.push(`„Achte auf“-Zeile ${l.id} hat ${w} Wörter`);
+        }
+        return out;
+      }, [v, LOOK[v], lang]);
+      r.forEach(e => melde(wo2, e));
     }
     // Alle Regler bewegen, Text eingeben und jeden Knopf in Labor und Quiz einmal drücken
     await p.evaluate(() => {

@@ -464,6 +464,8 @@ footer a{color:inherit}
 .panel.pro p,.panel.bridge p{margin:0}
 .panel.bridge a.btn{text-decoration:none}
 .bubble .story{margin:0 0 10px;padding:6px 10px;border:2px dashed var(--track);border-radius:10px;font-size:.95rem}
+/* Knöpfe untereinander auf dem Handy: jeder in eigener Zeile, gleich breit */
+@media (max-width:600px){.row>.btn{flex:1 1 100%}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
