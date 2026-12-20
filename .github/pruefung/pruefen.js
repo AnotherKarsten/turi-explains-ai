@@ -117,6 +117,17 @@ async function bediene(p) {
   await p.waitForTimeout(150);
 }
 
+// Gleichrangige Knöpfe einer Gruppe sind auf dem Handy gleich breit, damit keiner wichtiger wirkt (siehe CLAUDE.md)
+const GRUPPEN = '.seg, .row, .parts, .langbar, .presets, .probes, .amp';
+async function gleichBreit(p) {
+  return p.evaluate(sel => [...document.querySelectorAll(sel)].flatMap(g => {
+    const k = [...g.children].filter(x => x.matches('button') && x.getClientRects().length);
+    if (k.length < 2) return [];
+    const w = k.map(x => Math.round(x.getBoundingClientRect().width));
+    return Math.max(...w) - Math.min(...w) > 2 ? [`Knöpfe einer Gruppe unterschiedlich breit: ${k.map((x, i) => `„${x.textContent.trim().slice(0, 20)}“ ${w[i]} px`).join(', ')}`] : [];
+  }), GRUPPEN);
+}
+
 // Geht zu Station i. Beim Tippen kommt der Klick leicht verzögert an, und unter hoher Last (viele Prüfungen
 // gleichzeitig) geht ein Tippen manchmal ganz verloren oder trifft das Fenster „Moment mal!“, bevor es bereit ist.
 // Deshalb wird in einer Schleife nachgesehen: Ist die Station erreicht, ist es gut; ist der Hinweis offen, wird
@@ -184,6 +195,7 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
 
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > breite + 1) melde(`${wo} ${st}`, `läuft horizontal über (${sw} px statt ${breite} px)`);
+    if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(`${wo} ${st}`, e));
 
     if (geraet.startsWith('iPad')) {
       const klein = await p.$$eval('button, input, select, [role=button]', (els, erlaubt) => els
@@ -296,6 +308,8 @@ function pruefeHaubePakete() {
   return {sprachen: Object.keys(HAUBE_LANG), errs};
 }
 
+// Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe CLAUDE.md)
+const LOOK = {training: 2, ki: 1, bilder: 1, tokens: 1, aufmerksamkeit: 1, zufall: 1, nachschlagen: 3, zustimmung: 1, lernen: 1, energie: 2, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
   training: [['#training-g1', '#training-gt'], ['#training-g1', '#training-gm'], ['#training-rw', '#training-rm'], ['#training-r1', '#training-lcv'], ['#training-rt', '#training-ro'],
@@ -340,6 +354,23 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         b.scrollIntoView({block: 'start'}); scrollBy(0, -12); b.click(); const B = b.getBoundingClientRect(), X = x.getBoundingClientRect(),
         h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
+    }
+    if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(wo2, e));
+    // Beobachtungsaufträge („Achte auf“-Zeilen): richtige Anzahl, direkt über einem Bedienelement, sichtbar, kurz
+    if (v) {
+      const r = await p.evaluate(([v, soll, lang]) => {
+        const out = [], L = [...document.querySelectorAll('#' + v + ' .look')];
+        if (L.length !== (soll || 0)) out.push(`${L.length} „Achte auf“-Zeilen statt ${soll || 0}`);
+        for (const l of L) {
+          const n = l.nextElementSibling;
+          if (!n || !n.matches('button, input, .seg, .slider, .row') && !n.querySelector('button, input')) out.push(`„Achte auf“-Zeile ${l.id} steht nicht direkt über einem Bedienelement`);
+          if (!l.closest('details:not([open])') && !l.getClientRects().length) out.push(`„Achte auf“-Zeile ${l.id} ist nicht sichtbar`);
+          const wz = t => t.trim().split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length, w = wz(l.textContent) - (l.querySelector('b') ? wz(l.querySelector('b').textContent) : 0);
+          if (w > (lang === 'de' ? 15 : 20)) out.push(`„Achte auf“-Zeile ${l.id} hat ${w} Wörter`);
+        }
+        return out;
+      }, [v, LOOK[v], lang]);
+      r.forEach(e => melde(wo2, e));
     }
     // Alle Regler bewegen, Text eingeben und jeden Knopf in Labor und Quiz einmal drücken
     await p.evaluate(() => {

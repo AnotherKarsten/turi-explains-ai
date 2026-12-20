@@ -464,6 +464,8 @@ footer a{color:inherit}
 .panel.pro p,.panel.bridge p{margin:0}
 .panel.bridge a.btn{text-decoration:none}
 .bubble .story{margin:0 0 10px;padding:6px 10px;border:2px dashed var(--track);border-radius:10px;font-size:.95rem}
+/* Knopfgruppen auf dem Handy: jeder Knopf in eigener Zeile, gleich breit; kurze Wörter und die Sprachwahl in zwei gleich breiten Spalten */
+@media (max-width:600px){.row>button,.presets>button,.probes>button,.amp>button{flex:1 1 100%}.probes[data-short]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#langbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#langbar .langlbl{justify-self:end;align-self:center}#langbar .lang{justify-content:center}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -3197,7 +3199,7 @@ function stMap(){
       <div class="panel-title">${u.cardTitle}</div>
       <p>${u.cardP('<b id="cardWord"></b>')}</p>
       <div class="cardhint">👆 ${u.cardHint}</div>
-      <div class="probes" id="cardPick">${CARD_PICK.map(i=>`<button class="preset" data-cp="${i}">${esc(MAP[i][0])}</button>`).join('')}</div>
+      <div class="probes" id="cardPick"${CARD_PICK.every(i=>MAP[i][0].length<=14)?' data-short':''}>${CARD_PICK.map(i=>`<button class="preset" data-cp="${i}">${esc(MAP[i][0])}</button>`).join('')}</div>
       <div class="row"><button class="btn" id="toMap">↑ ${u.cardBack}</button></div>
       <div class="qcard" id="card"></div>
       <p class="small">${u.cardSmall}</p>
@@ -3322,7 +3324,7 @@ function stCtx(){
     <div class="panel">
       <div class="panel-title">${u.feelTitle}</div>
       <p>${u.feelP}</p>
-      <div class="probes" id="feelBtns">${FEEL.map((f,i)=>`<button class="preset" data-f="${i}">${esc(f.w)}</button>`).join('')}</div>
+      <div class="probes" id="feelBtns"${FEEL.every(f=>f.w.length<=14)?' data-short':''}>${FEEL.map((f,i)=>`<button class="preset" data-f="${i}">${esc(f.w)}</button>`).join('')}</div>
       <div class="feelq" id="feelQ"></div>
       <div class="bars" id="feelBars"></div>
     </div>
