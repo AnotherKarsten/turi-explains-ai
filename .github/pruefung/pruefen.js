@@ -533,6 +533,20 @@ async function pruefeStartOhneJs(browser, geraet, opt, melde) {
   const versionen = [DATEI, HAUBE, START].filter(f => fs.existsSync(f)).map(f => [path.basename(f), (fs.readFileSync(f, 'utf8').match(/const VERSION='(\d+\.\d+\.\d+)'/) || [])[1]]);
   versionen.forEach(([f, v]) => { if (!v) probleme.push(`${f}: Versionsangabe VERSION fehlt`); });
   if (new Set(versionen.map(x => x[1])).size > 1) probleme.push('Versionsangabe unterscheidet sich: ' + versionen.map(x => x.join(' ')).join(', '));
+  // Auffindbarkeit: Beschreibung, Sprachfassungen (hreflang), Vorschau für geteilte Links, Lernmaterial-Angaben, Sitemap
+  const BASIS = 'https://anotherkarsten.github.io/turi-explains-ai/', ORDNER = path.dirname(START);
+  const sitemap = fs.existsSync(path.join(ORDNER, 'sitemap.xml')) ? fs.readFileSync(path.join(ORDNER, 'sitemap.xml'), 'utf8') : '';
+  if (!sitemap) probleme.push('sitemap.xml fehlt');
+  for (const f of [DATEI, HAUBE, START, path.join(ORDNER, 'teachers.html')].filter(f => fs.existsSync(f))) {
+    const h = fs.readFileSync(f, 'utf8'), wo = path.basename(f), seite = wo === 'index.html' ? '' : wo;
+    if (!/<meta name="description" content="[^"]{50,}">/.test(h)) probleme.push(`${wo}: Beschreibung (meta description) fehlt oder ist zu kurz`);
+    for (const l of [...ALLE, 'x-default']) if (!h.includes(`hreflang="${l}" href="${BASIS}${seite}${l === 'x-default' ? '' : '?lang=' + l}"`)) probleme.push(`${wo}: Sprachfassung ${l} (hreflang) fehlt`);
+    for (const t of ['og:title', 'og:description', 'og:url', 'og:image']) if (!h.includes(`property="${t}"`)) probleme.push(`${wo}: Vorschau-Angabe ${t} fehlt`);
+    const bild = (h.match(/property="og:image" content="([^"]+)"/) || [])[1];
+    if (bild && !fs.existsSync(path.join(ORDNER, bild.replace(BASIS, '')))) probleme.push(`${wo}: Vorschaubild ${bild} fehlt im Repository`);
+    try { JSON.parse((h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]); } catch (e) { probleme.push(`${wo}: Lernmaterial-Angaben (JSON-LD) fehlen oder sind fehlerhaft`); }
+    if (sitemap && !sitemap.includes(`<loc>${BASIS}${seite}</loc>`)) probleme.push(`sitemap.xml: Eintrag für ${wo} fehlt`);
+  }
 
   const ergebnis = probleme.length
     ? `❌ ${probleme.length} Problem(e) gefunden:\n\n` + probleme.map(x => '- ' + x).join('\n')

@@ -6,8 +6,32 @@
      Programmcode: MIT-Lizenz · Inhalte (Texte, Turi-Figur): CC BY-SA 4.0
      Schriften: SIL Open Font License 1.1 · Erstellt mit Unterstützung von KI (Claude) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Turi erklärt KI · KI unter der Haube</title>
+<title>KI einfach erklärt, für Kinder und Erwachsene · Turi erklärt KI · KI unter der Haube</title>
 <meta name="description" content="ChatGPT, Claude und Co. schreiben Texte, die klingen, als hätte ein Mensch sie geschrieben. Diese zwei Lernseiten zeigen Schritt für Schritt, was dabei wirklich passiert, warum KI sich manchmal irrt und wie du sie klug und sicher nutzt.">
+<link rel="alternate" hreflang="de" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=de">
+<link rel="alternate" hreflang="en" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=it">
+<link rel="alternate" hreflang="es" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=es">
+<link rel="alternate" hreflang="nl" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=nl">
+<link rel="alternate" hreflang="x-default" href="https://anotherkarsten.github.io/turi-explains-ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Turi erklärt KI · KI unter der Haube">
+<meta property="og:title" content="KI einfach erklärt, für Kinder und Erwachsene · Turi erklärt KI · KI unter der Haube">
+<meta property="og:description" content="ChatGPT, Claude und Co. schreiben Texte, die klingen, als hätte ein Mensch sie geschrieben. Diese zwei Lernseiten zeigen Schritt für Schritt, was dabei wirklich passiert, warum KI sich manchmal irrt und wie du sie klug und sicher nutzt.">
+<meta property="og:url" content="https://anotherkarsten.github.io/turi-explains-ai/">
+<meta property="og:image" content="https://anotherkarsten.github.io/turi-explains-ai/share-start.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Der Roboter Turi neben dem Schriftzug „KI einfach erklärt“">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Turi erklärt KI · KI unter der Haube","alternateName":"KI einfach erklärt","url":"https://anotherkarsten.github.io/turi-explains-ai/","description":"ChatGPT, Claude und Co. schreiben Texte, die klingen, als hätte ein Mensch sie geschrieben. Diese zwei Lernseiten zeigen Schritt für Schritt, was dabei wirklich passiert, warum KI sich manchmal irrt und wie du sie klug und sicher nutzt.","inLanguage":["de","en","fr","it","es","nl"],"image":"https://anotherkarsten.github.io/turi-explains-ai/share-start.png","author":{"@type":"Person","name":"Karsten Leick"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","hasPart":[{"@type":"LearningResource","name":"Turi erklärt KI","url":"https://anotherkarsten.github.io/turi-explains-ai/turi-explains-ai.html","typicalAgeRange":"9-12"},{"@type":"LearningResource","name":"KI unter der Haube","url":"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html","typicalAgeRange":"14-"},{"@type":"LearningResource","name":"Für Lehrkräfte","url":"https://anotherkarsten.github.io/turi-explains-ai/teachers.html","audience":{"@type":"EducationalAudience","educationalRole":"teacher"}}]}</script>
 <meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="yboV0-Igo2BCKWXYkWL6QgOxsnlktW2fP-SwSBEEPqA">
 <style>
@@ -166,6 +190,7 @@ const VERSION='1.8.3',STAND=[2026,12];
 const standText=()=>new Date(STAND[0],STAND[1]-1,1).toLocaleDateString(document.documentElement.lang||'de',{month:'long',year:'numeric'});
 INDEX_LANG.de={
  ver:(v,d)=>`Version ${v} · Stand: ${d}`,
+ seo:'KI einfach erklärt, für Kinder und Erwachsene · ', desc:'ChatGPT, Claude und Co. schreiben Texte, die klingen, als hätte ein Mensch sie geschrieben. Diese zwei Lernseiten zeigen Schritt für Schritt, was dabei wirklich passiert, warum KI sich manchmal irrt und wie du sie klug und sicher nutzt.',
  title:'Turi erklärt KI · KI unter der Haube',
  lang:'Sprache',
  eyebrow:'Zwei Lernseiten zum Ausprobieren',
@@ -198,6 +223,7 @@ INDEX_LANG.de={
 };
 INDEX_LANG.en={
  ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
+ seo:'AI explained simply, for kids and adults · ', desc:'ChatGPT, Claude and co. write texts that sound as if a person wrote them. These two learning pages show step by step what really happens, why AI sometimes gets things wrong and how to use it wisely and safely.',
  title:'Turi explains AI · AI under the hood',
  lang:'Language',
  eyebrow:'Two hands-on learning pages',
@@ -230,6 +256,7 @@ INDEX_LANG.en={
 };
 INDEX_LANG.fr={
  ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
+ seo:'L’IA expliquée simplement, pour enfants et adultes · ', desc:'ChatGPT, Claude et les autres écrivent des textes qui semblent écrits par un humain. Ces deux pages montrent pas à pas ce qui se passe vraiment, pourquoi l’IA se trompe parfois et comment l’utiliser de façon intelligente et sûre.',
  title:'Turi explique l’IA · L’IA sous le capot',
  lang:'Langue',
  eyebrow:'Deux pages pour apprendre en essayant',
@@ -262,6 +289,7 @@ INDEX_LANG.fr={
 };
 INDEX_LANG.it={
  ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
+ seo:'L’IA spiegata in modo semplice, per bambini e adulti · ', desc:'ChatGPT, Claude e compagnia scrivono testi che sembrano scritti da una persona. Queste due pagine mostrano passo dopo passo che cosa succede davvero, perché l’IA a volte sbaglia e come usarla in modo intelligente e sicuro.',
  title:'Turi spiega l’IA · L’IA sotto il cofano',
  lang:'Lingua',
  eyebrow:'Due pagine per imparare provando',
@@ -294,6 +322,7 @@ INDEX_LANG.it={
 };
 INDEX_LANG.es={
  ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
+ seo:'La IA explicada de forma sencilla, para niños y adultos · ', desc:'ChatGPT, Claude y compañía escriben textos que parecen escritos por una persona. Estas dos páginas muestran paso a paso qué pasa de verdad, por qué la IA a veces se equivoca y cómo usarla con inteligencia y seguridad.',
  title:'Turi explica la IA · La IA por dentro',
  lang:'Idioma',
  eyebrow:'Dos páginas para aprender probando',
@@ -326,6 +355,7 @@ INDEX_LANG.es={
 };
 INDEX_LANG.nl={
  ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
+ seo:'AI eenvoudig uitgelegd, voor kinderen en volwassenen · ', desc:'ChatGPT, Claude en anderen schrijven teksten die klinken alsof een mens ze schreef. Deze twee leerpagina’s laten stap voor stap zien wat er echt gebeurt, waarom AI zich soms vergist en hoe je het slim en veilig gebruikt.',
  title:'Turi legt AI uit · AI onder de motorkap',
  lang:'Taal',
  eyebrow:'Twee leerpagina’s om uit te proberen',
@@ -367,7 +397,7 @@ function pick(){
   return 'de';
 }
 function apply(lc){
-  const L=INDEX_LANG[lc];document.documentElement.lang=lc;document.title=L.title;
+  const L=INDEX_LANG[lc];document.documentElement.lang=lc;document.title=L.seo+L.title;const md=document.querySelector('meta[name="description"]');if(md)md.content=L.desc;
   document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=L[el.dataset.k]});
   document.getElementById('ver').textContent=L.ver(VERSION,standText());
   const bar=document.getElementById('langbar');bar.setAttribute('aria-label',L.lang);
