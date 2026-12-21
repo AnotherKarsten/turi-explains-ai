@@ -591,6 +591,34 @@ a.btn.tryl{text-decoration:none}
 .rgl{display:flex;flex-direction:column;gap:4px}
 .rgl input{width:100%;min-height:44px}
 .rgends{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:.9rem}
+.rglbl{font-family:var(--f-display);font-weight:600;color:var(--ink)}
+.rgsvg{display:block;width:100%;height:108px;overflow:visible}
+.rgsvg .tr{fill:var(--track);stroke:var(--ink-soft);stroke-width:1}
+.rgsvg .gap{fill:var(--amber);fill-opacity:.35;stroke:var(--amber);stroke-width:1.5}
+.rgsvg .goal{fill:none;stroke:var(--amber);stroke-width:2.5}
+.rgsvg .kn{fill:var(--coral);stroke:var(--edge);stroke-width:2}
+.rgsvg .gh{fill:none;stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:3 3}
+.rgsvg .ar{stroke:var(--teal);stroke-width:3;fill:none}
+.rgsvg .ah{fill:var(--teal)}
+.rgsvg .br{stroke:var(--amber);stroke-width:2;fill:none}
+.rgsvg text{fill:var(--ink);font:600 13px var(--f-mono)}
+.rgsvg text.mu{fill:var(--ink-soft);font-weight:500;font-size:12px}
+.rgends span.on{color:var(--ink);font-weight:700}
+.pleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;color:var(--ink-soft)}
+.pleg i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.pleg i.dash{background:repeating-linear-gradient(90deg,var(--ink-soft) 0 5px,transparent 5px 9px);height:3px;border-radius:0}
+.pcv{max-width:520px}
+.pcv polyline{stroke-width:3}
+.pcv polyline.old{stroke-width:1.5;stroke-opacity:.55}
+.pcv .gl{stroke:var(--track);stroke-width:1}
+.bar.wa .fill{background:var(--blue)}
+.bar.wb .fill{background:var(--ink-soft)}
+.rgl input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.rgl input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--track);border:1px solid var(--ink-soft)}
+.rgl input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--track);border:1px solid var(--ink-soft)}
+.rgl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--coral);border:2px solid var(--edge)}
+.rgl input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--coral);border:2px solid var(--edge)}
+.rgl input[type=range]:focus-visible{outline:3px solid var(--hi);outline-offset:4px}
 .lcurve .tg{fill:none;stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:5 5}
 .lcurve text{font-size:13px}
 .sents li.on{outline:3px solid var(--ink);outline-offset:2px;background:var(--hi);color:var(--on-hi)}
@@ -822,23 +850,43 @@ stations:[
  tallyT:'Zum Vergleich: nur gezählt, mit einer Strichliste wie in Teil 1 (Anzahl Striche)',
  outro:'Ein echtes Modell arbeitet nach demselben Prinzip, nur hat jedes Wort sehr viele solcher Regler statt eines einzigen. Damit kann es Himmel und Meer ähnlich finden und trotzdem auseinanderhalten. Wie das mit zwei Reglern pro Wort aussieht, zeigt die Station „Wortkarte“: Dort liegt jedes Wort auf einer Karte statt auf einer Linie. Im Modell steht also keine Liste von Sätzen, nur wie all diese Regler stehen.',
  newB:'Zurück auf Anfang'},rg:{t:'2. Ein Regler statt der Strichliste',
- p:(a,b)=>`Die Strichliste aus Teil 1 hat einen Nachteil: Sie hilft nur bei Satzanfängen, die das Modell schon gelesen hat. Bei einem neuen Anfang ist sie leer, und neue Anfänge gibt es ständig. Echte Modelle haben deshalb keine Strichlisten, sondern Regler. Fachleute nennen sie <b>Gewichte</b> (gemeint sind keine Kilos: Sie legen fest, wie stark das Modell ein Wort erwartet). Für den Anfang bauen wir das Mini-Modell um: Es kennt nur noch „${a}“ und „${b}“ und hat einen einzigen Regler. Wir haben festgelegt, dass er zum Wort „Himmel“ gehört. Er gilt also für jeden Satz über den Himmel. Was Regler darüber hinaus können, zeigt Teil 3.`,
- t2:'Das liest das Modell',sentT:(a,b)=>`Fünf Sätze, immer wieder von vorn. Für das Mini-Modell zählt nur, ob am Ende „${a}“ oder „${b}“ steht:`,
- count:(k,m,a,b,pc)=>`Mit einer Strichliste wie in Teil 1 gezählt: ${k}-mal „${a}“, ${m}-mal „${b}“. Also ${k} von ${k+m} = ${pc} „${a}“.`,
+ p:(a,b,q)=>`Die Strichliste aus Teil 1 führt für jeden Satzanfang eine eigene Liste, zum Beispiel für „Der Himmel ist …“. Bei einem neuen Anfang wie „${q}“ ist die Liste leer: kein einziger Strich, das Modell weiß nichts. Und neue Anfänge gibt es ständig. Echte Modelle haben deshalb keine Strichlisten, sondern Regler. Fachleute nennen sie <b>Gewichte</b> (gemeint sind keine Kilos: Sie legen fest, wie stark das Modell ein Wort erwartet). Ein Regler gehört nicht zu einem ganzen Satzanfang, sondern zu einem einzelnen Wort. Für den Anfang bauen wir das Mini-Modell um: Es kennt nur noch „${a}“ und „${b}“ und hat einen einzigen Regler, und der gehört zum Wort „Himmel“. Jeder Satz mit „Himmel“ schiebt ihn, und er hilft bei jedem Satz mit „Himmel“, auch bei einem neuen. Was das bringt, zeigt gleich der Test mit „${q}“. Und in Teil 3 lernt das Modell mit Reglern aus einem Satz über den Himmel sogar etwas über das Meer, und das kann keine Strichliste.`,
  t4:'Der Regler',
- rp:(a,b)=>`Links erwartet das Modell eher „${b}“, rechts eher „${a}“, in der Mitte beide gleich stark. Schieb ihn ruhig hin und her und sieh dir die Balken an. Beim Training verschieben ihn die Sätze.`,
- w:'Regler',hand:'Von Hand verschoben. Drückst du jetzt „Nächsten Satz lesen“, lernt das Modell von hier aus weiter.',
- task:'Drück „Nächsten Satz lesen“. Das Modell liest einen Satz und vergleicht mit seiner Erwartung. Dann rückt es den Regler zu dem Wort, das wirklich dasteht, und zwar um ein Fünftel von dem, was bis 100 % fehlte. Je mehr fehlte, desto größer das Stück.',
- oneB:'Nächsten Satz lesen',runB:'40 Sätze lesen',stopB:'Anhalten',newB:'Zurück auf Anfang',msgLbl:'Was gerade passiert ist',
- start:(a,b)=>`Noch nichts gelesen. Der Regler steht in der Mitte: Das Modell erwartet „${a}“ und „${b}“ gleich stark. Es weiß noch nichts.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Satz ${k}: „${s}“ Vorher erwartete das Modell „${w}“ zu ${pc}, bis 100 % fehlten also ${m}. Ein Fünftel davon ist ${d}: So weit rückt der Regler in Richtung „${w}“. Jetzt: ${pa} „${a}“, ${pb} „${b}“.`,
- run:k=>`Das Modell liest … (${k} Sätze gelesen)`,
- aha:(a,b,pc,ma,mb,da,db,na)=>`Der Regler pendelt jetzt um ${pc} „${a}“, mal etwas darüber, mal darunter. Auf dasselbe Ergebnis kommt auch die Strichliste. Warum gerade hier? Bei ${pc} fehlen bei einem „${a}“-Satz noch ${ma}, der Regler rückt also um ${da} nach rechts. Beim „${b}“-Satz erwartet das Modell „${b}“ nur zu ${ma} %, es fehlen ${mb}, der Regler rückt um ${db} nach links. ${na} × ${da} = ${na*da} nach rechts und 1 × ${db} nach links: Das gleicht sich genau aus. So kommt das Training zum selben Ergebnis wie das Zählen.`,
- lc:w=>`So stark erwartet das Modell „${w}“. Der Punkt zeigt den Stand jetzt.`,lcX:'gelesene Sätze',target:pc=>`Strichliste: ${pc}`,
- tt:'Der Test: ein Anfang, den das Modell nie gelesen hat',
- tp:'Was der Regler kann, siehst du bei einem Satzanfang, der in den fünf Sätzen nicht vorkommt.',
- tq:'Der Himmel war …',testB:q=>`„${q}“ testen`,
- test:(q,a,pc,moved)=>`<p><b>Strichliste:</b> Einen Satz mit „${q}“ hat das Modell nie gelesen. Die Strichliste dafür ist leer und kann nichts sagen.</p><p><b>Regler:</b> `+(moved?`Er gehört zum Wort „Himmel“ und gilt deshalb auch hier. Das Modell erwartet „${a}“ zu ${pc}, obwohl es diesen Anfang nie gelesen hat.`:`Er gilt auch hier, steht aber noch in der Mitte, weil das Modell noch nichts gelesen hat. Lies erst ein paar Sätze und teste dann noch einmal.`)+'</p>',},deepP:'Mit einem einzigen Regler gibt es genau eine beste Stellung, und das Training findet sie immer. Echte Modelle haben viele Regler. Trägt man für jede Stellung den Fehler auf, entsteht eine verwinkelte Landschaft mit mehreren Tälern. Hier ein ausgedachtes Beispiel mit zwei Reglern: Das Training rollt wie eine Kugel bergab und kann in einer kleinen Mulde liegen bleiben.',deepT:'Vertiefung: Warum das Training manchmal nicht die beste Stellung findet',s1:{ctx:['Im Sommer:','Am Meer:','Nach dem Regen:','Über den Bergen:','Am Morgen:'],setLbl:'Trainingstexte:',most:w=>`meist „${w}“`,setNote:w=>`Andere Trainingstexte, andere Landschaft: Jetzt liegt das tiefe Tal bei „${w}“. Die Texte formen die Landschaft, das Training sucht darin das Tal.`},
+ rp:(a,b,s)=>`Das ganze Mini-Modell ist ein einziger Regler. Seine Stellung legt fest, wie stark das Modell in einem Satz mit „Himmel“ das Wort „${a}“ erwartet. Der Rest bleibt für „${b}“. Im Mini-Modell zeigen die Balken also nichts anderes als die Stellung des Reglers. In echten Modellen ergeben erst viele Regler zusammen die Balken. Damit du siehst, was er tut, darfst du ihn hier selbst schieben.`,
+ look:'die beiden Balken. Was passiert mit ihnen, wenn du den Regler nach rechts schiebst?',
+ w:'Regler zum Ausprobieren',aLbl:(p,a)=>`Regler zum Ausprobieren: ${p} „${a}“`,
+ hand:'Hier schiebst du von Hand, damit du siehst, was der Regler tut. Beim Training schiebt ihn niemand von Hand: Das erledigen die Trainingssätze.',
+ bt:'Ein Satz schiebt den Regler',
+ bp:(a,b)=>`Der Regler im Training beginnt in der Mitte. Nicht du schiebst ihn, sondern die Trainingssätze: Jeder gelesene Satz verändert ihn ein Stück. Bei jedem Satz prüft das Modell, wie stark es das Wort erwartet hat, das wirklich dasteht. Steht da „${a}“, wäre das Ziel 100 % „${a}“: ganz rechts. Steht da „${b}“, wäre das Ziel ganz links. Der Regler springt aber nicht ans Ziel, sonst wüsste das Modell nur noch, was im letzten Satz stand. Er rückt nur ein Stück: ein Fünftel von dem, was bis zum Ziel fehlt. Nach jedem Satz zeigt das Bild: gelb, was bis zum Ziel (Ring) fehlte, als Pfeil das Fünftel davon und gestrichelt, wo der Regler vorher stand.`,
+ why:'Warum ein Fünftel? Das haben wir so festgelegt. Ein Zehntel oder die Hälfte ginge auch, das kannst du gleich ausprobieren.',
+ blook:(a,b)=>`den gelben Abschnitt und den Pfeil. Rückt der Regler bei „${b}“ weiter als bei „${a}“?`,
+ oneB:'Nächsten Satz lesen',newB:p=>`Zurück auf ${p}`,
+ bLbl:(p,a)=>`Regler im Training: ${p} „${a}“`,bAlt:'Der Regler im Training und sein letzter Schritt',
+ gap:m=>`fehlte: ${m}`,fifth:d=>`ein Fünftel: ${d}`,
+ start:(a,b)=>`Noch nichts gelesen. Der Regler steht in der Mitte: Das Modell erwartet „${a}“ und „${b}“ gleich stark.`,
+ step:(k,s,w,pc,low,m,ex,d,right,from,to,a)=>`Satz ${k}: „${s}“ Das Modell hatte „${w}“ ${low?'nur ':''}zu ${pc} erwartet${right?'':`, denn der Regler stand bei ${from} % „${a}“`}. Bis ${right?100:0} % „${a}“, also ganz ${right?'rechts':'links'}, fehlten ${m} (gelb). Ein Fünftel davon ist ${ex===null?d:ex+', gerundet '+d} (Pfeil): Der Regler rückt ${d} nach ${right?'rechts':'links'}, von ${from} auf ${to} „${a}“.`+(right?'':` Bei „${w}“ fehlte mehr als bei den „${a}“-Sätzen, darum rückt der Regler diesmal ein größeres Stück.`),
+ tqH:'Der Himmel <b>war</b> …',
+ test:(q,a,pc,moved)=>`<p><b>Strichliste:</b> Einen Satz mit „${q}“ hat das Modell nie gelesen. Die Strichliste dafür ist leer und kann nichts sagen.</p><p><b>Regler im Training:</b> `+(moved?`Er gehört zum Wort „Himmel“ und gilt deshalb auch hier. Er steht gerade bei ${pc} „${a}“, also erwartet das Modell „${a}“ zu ${pc}, obwohl es diesen Anfang nie gelesen hat.`:`Er gilt auch hier, steht aber noch in der Mitte, weil das Modell noch keinen Satz gelesen hat. Lies erst ein paar Sätze und teste dann noch einmal.`)+'</p>',
+ ct:'Durchgänge: Wohin wandert der Regler?',
+ cp:'In einem Durchgang liest das Modell die fünf Sätze immer wieder von vorn, 40 Sätze lang (achtmal alle fünf), und rückt nach jedem Satz den Regler. Jeder Durchgang beginnt bei 50 % und bekommt eine eigene Kurve: Sie zeigt, wo der Regler nach jedem Satz stand: je höher, desto mehr „blau“. Probier mehrere Schrittweiten aus.',
+ clook:'die Kurven der Durchgänge. Um welchen Wert pendeln sie, und wie stark?',
+ cLbl:'Schrittweite:',cSteps:['ein Zehntel','ein Fünftel','die Hälfte'],
+ cRunB:'Durchgang starten',cClearB:'Durchgänge löschen',cAlt:'Wo der Regler in jedem Durchgang nach jedem Satz stand',cAxis:n=>`${n} Sätze`,
+ cEmpty:'Wähl eine Schrittweite und starte einen Durchgang.',cRun:n=>`Durchgang läuft … (${n} von 40 Sätzen gelesen)`,
+ cRes:(k,mn,mx,av,a,b)=>`Durchgang mit ${['einem Zehntel','einem Fünftel','der Hälfte'][k]}: In den letzten zehn Sätzen stand der Regler zwischen ${mn} und ${mx} „${a}“. Der Durchschnitt dieser zehn Stände ist ${av}. Tief liegt die Kurve nur direkt nach dem „${b}“-Satz.`,
+ cMore:'Starte noch einen Durchgang mit einer anderen Schrittweite.',
+ cAll:pc=>`Alle Durchgänge pendeln um ${pc}, so viel wie bei der Strichliste. Große Schritte sind schnell dort, zappeln aber stark. Kleine Schritte zappeln wenig, brauchen aber länger.`,
+ cLr:'Fachleute nennen die Schrittweite <b>Lernrate</b>. Echte Modelle machen winzige Schritte und lesen dafür Milliarden Sätze. Darum zappeln ihre Regler am Ende kaum noch.',
+ dt:pc=>`Warum gerade ${pc}?`,
+ dp:'Jeder Satz zieht den Regler zu seinem Wort, wie beim Tauziehen. Der Regler pendelt sich dort ein, wo die Züge nach rechts und nach links gleich stark sind. Wo das ist, kannst du mit einem Gedankenspiel nachrechnen: Stell eine Probe-Stellung ein. Die Balken zeigen, wie stark die fünf Sätze ziehen würden, wenn alle von genau dieser Stellung aus zögen, mit einem Fünftel als Schrittweite. Ist ein Zug stärker, wandert der Regler in diese Richtung.',
+ dlook:'die beiden Balken. Bei welcher Stellung sind sie gleich lang?',
+ dw:'Probe-Stellung',dBar:'So weit würden die Sätze ziehen (in % auf der Skala):',
+ dNote:(x5,pc,bl,a,b,g,g0)=>`Und warum stand der Regler im Training nach fünf Sätzen erst bei ${x5} und nicht bei ${pc}? Weil er nach jedem Satz rückt, und damit ändern sich die Züge. Von der Mitte aus zöge jeder Satz ${g0}. Im Training stand er meist schon weiter rechts: Die „${a}“-Sätze zogen nur ${bl.slice(0,-1).join(', ')} und ${bl[bl.length-1]} nach rechts, der „${b}“-Satz dafür ${g} nach links. Darum kommt er nicht in einem Rutsch an, sondern erst nach vielen Sätzen.`,dLbl:(p,a)=>`Probe-Stellung: ${p} „${a}“`,dR:(n,a)=>`→ ${n} × „${a}“`,dL:(n,b)=>`← ${n} × „${b}“`,dMsg:'Nachgerechnet',
+ dCalc:(p,a,b,mA,fA,nA,sum,mB,fB)=>`Bei ${p}: Bei einem „${a}“-Satz fehlen ${mA}, ein Fünftel davon ist ${fA}. Die ${nA} „${a}“-Sätze ziehen zusammen ${nA} × ${fA} = ${sum} nach rechts. Beim „${b}“-Satz fehlen ${mB}, ein Fünftel davon ist ${fB}: Er zieht ${fB} nach links.`,
+ dRight:(x,pc)=>`Der Zug nach rechts ist stärker. Von hier aus würde der Regler also nach rechts rücken, in Richtung ${pc}.`,
+ dLeft:(x,pc)=>`Der Zug nach links ist stärker. Von hier aus würde der Regler also nach links rücken, zurück in Richtung ${pc}.`,
+ dEq:(k,n,a,pc,z,zb,h,hb,b,mA,mB)=>`Beide Züge sind gleich stark: Hier halten sie sich die Waage. Das ist kein Zufall: Einem „${a}“-Satz fehlen hier ${mA}, dem „${b}“-Satz ${mB}, also ${k/(n-k)}-mal so viel. Dafür gibt es ${k/(n-k)}-mal so viele „${a}“-Sätze. Genau das hat auch die Strichliste gezählt: ${k} von ${n} Sätzen enden auf „${a}“, das sind ${pc}. Mit einem Zehntel wären es ${k} × ${z} = ${k*z} gegen ${zb}, mit der Hälfte ${k} × ${h} = ${k*h} gegen ${hb}: Gleich stark sind die Züge also auch dann. Darum pendeln alle Durchgänge um ${pc}.`,
+ t2:'Das liest das Modell',sentT:(a,b)=>`Fünf Sätze, immer wieder von vorn. Für das Mini-Modell zählt nur, ob am Ende „${a}“ oder „${b}“ steht:`,count:(k,m,a,b,pc)=>`Mit einer Strichliste wie in Teil 1 gezählt: ${k}-mal „${a}“, ${m}-mal „${b}“. Also ${k} von ${k+m} = ${pc} „${a}“.`,tt:'Der Test: ein Anfang, den das Modell nie gelesen hat',tp:'Was der Regler kann, siehst du bei einem Satzanfang, der in den fünf Sätzen nicht vorkommt.',tq:'Der Himmel war …',testB:q=>`„${q}“ testen`,msgLbl:'Was gerade passiert ist',target:pc=>`Strichliste: ${pc}`},deepP:'Mit einem einzigen Regler gibt es genau eine beste Stellung, und das Training findet sie immer. Echte Modelle haben viele Regler. Trägt man für jede Stellung den Fehler auf, entsteht eine verwinkelte Landschaft mit mehreren Tälern. Hier ein ausgedachtes Beispiel mit zwei Reglern: Das Training rollt wie eine Kugel bergab und kann in einer kleinen Mulde liegen bleiben.',deepT:'Vertiefung: Warum das Training manchmal nicht die beste Stellung findet',s1:{ctx:['Im Sommer:','Am Meer:','Nach dem Regen:','Über den Bergen:','Am Morgen:'],setLbl:'Trainingstexte:',most:w=>`meist „${w}“`,setNote:w=>`Andere Trainingstexte, andere Landschaft: Jetzt liegt das tiefe Tal bei „${w}“. Die Texte formen die Landschaft, das Training sucht darin das Tal.`},
      
      s3:{t:'Zwei Regler ergeben eine Landschaft',p:'Jeder Punkt der Landschaft ist eine Stellung beider Regler, die Höhe ist der Fehler: wie oft das Modell mit dieser Stellung danebenliegt. Echte Modelle haben Milliarden Regler. Ihre Landschaft kann niemand zeichnen, das Prinzip bleibt aber dasselbe.'},
      
@@ -1692,23 +1740,43 @@ stations:[
  tallyT:'For comparison: only counted, with a tally as in part 1 (number of marks)',
  outro:'A real model works on the same principle, except that every word has very many such sliders instead of just one. That way it can find sky and sea similar and still tell them apart. What this looks like with two sliders per word is shown in the station “Word map”: there every word lies on a map instead of a line. So the model contains no list of sentences, only how all these sliders are set.',
  newB:'Back to the start'},rg:{t:'2. A slider instead of the tally',
- p:(a,b)=>`The tally from part 1 has a drawback: it only helps with sentence starts the model has already read. For a new start it is empty, and new starts come up all the time. That is why real models have no tallies but sliders. Experts call them <b>weights</b> (not kilos: they set how strongly the model expects a word). To begin with, we rebuild the mini model: it only knows “${a}” and “${b}” and has a single slider. We decided that it belongs to the word “sky”. So it applies to every sentence about the sky. What else sliders can do is shown in part 3.`,
- t2:'What the model reads',sentT:(a,b)=>`Five sentences, over and over again. For the mini model the only thing that matters is whether “${a}” or “${b}” comes at the end:`,
- count:(k,m,a,b,pc)=>`Counted with a tally as in part 1: “${a}” ${k} times, “${b}” ${m===1?'once':m+' times'}. So ${k} of ${k+m} = ${pc} “${a}”.`,
+ p:(a,b,q)=>`The tally from part 1 keeps a separate list for every sentence start, for example for “The sky is …”. For a new start like “${q}” the list is empty: not a single mark, the model knows nothing. And new starts come up all the time. That is why real models have no tallies but sliders. Experts call them <b>weights</b> (not kilos: they set how strongly the model expects a word). A slider does not belong to a whole sentence start but to a single word. To begin with, we rebuild the mini model: it only knows “${a}” and “${b}” and has a single slider, and it belongs to the word “sky”. Every sentence with “sky” moves it, and it helps with every sentence with “sky”, even a new one. What that brings shows in the test with “${q}” in a moment. And in part 3, with sliders, the model even learns something about the sea from a sentence about the sky, which no tally can do.`,
  t4:'The slider',
- rp:(a,b)=>`To the left the model expects “${b}” more, to the right “${a}”; in the middle both equally. Feel free to slide it back and forth and watch the bars. In training, the sentences move it.`,
- w:'Slider',hand:'Moved by hand. If you now press “Read next sentence”, the model keeps learning from here.',
- task:'Press “Read next sentence”. The model reads one sentence and compares it with what it expected. Then it moves the slider towards the word that is actually there, by one fifth of what was missing to 100 %. The more was missing, the bigger the step.',
- oneB:'Read next sentence',runB:'Read 40 sentences',stopB:'Stop',newB:'Back to the start',msgLbl:'What just happened',
- start:(a,b)=>`Nothing read yet. The slider is in the middle: the model expects “${a}” and “${b}” equally. It knows nothing yet.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Sentence ${k}: “${s}” Before, the model expected “${w}” at ${pc}, so ${m} was missing to 100 %. One fifth of that is ${d}: that is how far the slider moves towards “${w}”. Now: ${pa} “${a}”, ${pb} “${b}”.`,
- run:k=>`The model is reading … (${k} sentences read)`,
- aha:(a,b,pc,ma,mb,da,db,na)=>`The slider now swings around ${pc} “${a}”, sometimes a little above, sometimes below. The tally comes to the same result. Why right here? At ${pc}, a “${a}” sentence still has ${ma} missing, so the slider moves ${da} to the right. With the “${b}” sentence the model expects “${b}” at only ${ma} %, ${mb} is missing, and the slider moves ${db} to the left. ${na} × ${da} = ${na*da} to the right and 1 × ${db} to the left: that balances out exactly. So training reaches the same result as counting.`,
- lc:w=>`How strongly the model expects “${w}”. The dot shows where it is now.`,lcX:'sentences read',target:pc=>`Tally: ${pc}`,
- tt:'The test: a start the model has never read',
- tp:'You can see what the slider can do with a sentence start that does not appear in the five sentences.',
- tq:'The sky was …',testB:q=>`Test “${q}”`,
- test:(q,a,pc,moved)=>`<p><b>Tally:</b> The model has never read a sentence with “${q}”. The tally for it is empty and cannot say anything.</p><p><b>Slider:</b> `+(moved?`It belongs to the word “sky”, so it applies here too. The model expects “${a}” at ${pc}, even though it has never read this start.`:`It applies here too, but it is still in the middle because the model has not read anything yet. Read a few sentences first, then test again.`)+'</p>',},deepP:'With a single slider there is exactly one best setting, and training always finds it. Real models have many sliders. If you plot the error for every setting, you get a winding landscape with several valleys. Here is a made-up example with two sliders: training rolls downhill like a ball and can get stuck in a small hollow.',deepT:'Going deeper: why training sometimes does not find the best setting',s1:{ctx:['In summer:','By the sea:','After the rain:','Above the mountains:','In the morning:'],setLbl:'Training texts:',most:w=>`mostly “${w}”`,setNote:w=>`Different training texts, different landscape: now the deep valley is at “${w}”. The texts shape the landscape, and training searches for the valley in it.`},
+ rp:(a,b,s)=>`The whole mini model is a single slider. Its position sets how strongly the model expects the word “${a}” in a sentence with “sky”. The rest is left for “${b}”. So in the mini model the bars show nothing but the position of the slider. In real models it takes many sliders together to make the bars. So that you can see what it does, you may move it yourself here.`,
+ look:'the two bars. What happens to them when you move the slider to the right?',
+ w:'Slider to try out',aLbl:(p,a)=>`Slider to try out: ${p} “${a}”`,
+ hand:'Here you move it by hand so you can see what the slider does. In training nobody moves it by hand: the training sentences do that.',
+ bt:'One sentence moves the slider',
+ bp:(a,b)=>`The training slider starts in the middle. You don’t move it, the training sentences do: every sentence read changes it a step. With each sentence the model checks how strongly it expected the word that is actually there. If it says “${a}”, the goal would be 100 % “${a}”: all the way to the right. If it says “${b}”, the goal would be all the way to the left. But the slider does not jump to the goal, otherwise the model would only know what the last sentence said. It only moves a step: one fifth of what is missing to the goal. After each sentence the picture shows: in yellow what was missing to the goal (ring), as an arrow one fifth of that, and dashed where the slider was before.`,
+ why:'Why one fifth? We simply decided so. One tenth or half would work too, you can try that in a moment.',
+ blook:(a,b)=>`the yellow section and the arrow. Does the slider move further with “${b}” than with “${a}”?`,
+ oneB:'Read next sentence',newB:p=>`Back to ${p}`,
+ bLbl:(p,a)=>`Training slider: ${p} “${a}”`,bAlt:'The training slider and its last step',
+ gap:m=>`missing: ${m}`,fifth:d=>`one fifth: ${d}`,
+ start:(a,b)=>`Nothing read yet. The slider is in the middle: the model expects “${a}” and “${b}” equally.`,
+ step:(k,s,w,pc,low,m,ex,d,right,from,to,a)=>`Sentence ${k}: “${s}” The model had expected “${w}” at ${low?'only ':''}${pc}${right?'':`, because the slider was at ${from} % “${a}”`}. ${m} was missing to ${right?100:0} % “${a}”, all the way ${right?'right':'left'} (yellow). One fifth of that is ${ex===null?d:ex+', rounded '+d} (arrow): the slider moves ${d} to the ${right?'right':'left'}, from ${from} to ${to} “${a}”.`+(right?'':` For “${w}” more was missing than for the “${a}” sentences, so the slider moves a bigger step this time.`),
+ tqH:'The sky <b>was</b> …',
+ test:(q,a,pc,moved)=>`<p><b>Tally:</b> The model has never read a sentence with “${q}”. The tally for it is empty and cannot say anything.</p><p><b>Training slider:</b> `+(moved?`It belongs to the word “sky”, so it applies here too. It is currently at ${pc} “${a}”, so the model expects “${a}” at ${pc}, even though it has never read this start.`:`It applies here too, but it is still in the middle because the model has not read a single sentence yet. Read a few sentences first, then test again.`)+'</p>',
+ ct:'Runs: where does the slider go?',
+ cp:'In a run the model reads the five sentences over and over again, 40 sentences in all (all five, eight times), and moves the slider after each one. Every run starts at 50 % and gets its own curve: it shows where the slider was after each sentence: the higher, the more “blue”. Try several step sizes.',
+ clook:'the curves of the runs. Around which value do they swing, and how strongly?',
+ cLbl:'Step size:',cSteps:['one tenth','one fifth','half'],
+ cRunB:'Start a run',cClearB:'Clear the runs',cAlt:'Where the slider was after each sentence in every run',cAxis:n=>`${n} sentences`,
+ cEmpty:'Pick a step size and start a run.',cRun:n=>`Run in progress … (${n} of 40 sentences read)`,
+ cRes:(k,mn,mx,av,a,b)=>`Run with ${['one tenth','one fifth','half'][k]}: in the last ten sentences the slider was between ${mn} and ${mx} “${a}”. The average of these ten positions is ${av}. The curve is only low right after the “${b}” sentence.`,
+ cMore:'Start another run with a different step size.',
+ cAll:pc=>`All runs swing around ${pc}, the same as the tally. Big steps get there fast but jitter a lot. Small steps jitter little but take longer.`,
+ cLr:'Experts call the step size the <b>learning rate</b>. Real models take tiny steps and read billions of sentences instead. That is why their sliders hardly jitter in the end.',
+ dt:pc=>`Why exactly ${pc}?`,
+ dp:'Every sentence pulls the slider towards its word, like a tug of war. The slider settles around the point where the pulls to the right and to the left are equally strong. You can work out where that is with a thought experiment: set a trial position. The bars show how strongly the five sentences would pull if they all pulled from exactly this position, with one fifth as the step size. If one pull is stronger, the slider wanders in that direction.',
+ dlook:'the two bars. At which position are they the same length?',
+ dw:'Trial position',dBar:'How far the sentences would pull (in % on the scale):',
+ dNote:(x5,pc,bl,a,b,g,g0)=>`So why was the training slider only at ${x5} after five sentences, and not at ${pc}? Because it moves after every sentence, and that changes the pulls. From the middle, every sentence would pull ${g0}. In training the slider was mostly further right already: the “${a}” sentences only pulled ${bl.slice(0,-1).join(', ')} and ${bl[bl.length-1]} to the right, while the “${b}” sentence pulled ${g} to the left. So it doesn't get there in one go, only after many sentences.`,dLbl:(p,a)=>`Trial position: ${p} “${a}”`,dR:(n,a)=>`→ ${n} × “${a}”`,dL:(n,b)=>`← ${n} × “${b}”`,dMsg:'Worked out',
+ dCalc:(p,a,b,mA,fA,nA,sum,mB,fB)=>`At ${p}: with a “${a}” sentence ${mA} is missing, one fifth of that is ${fA}. The ${nA} “${a}” sentences pull it ${nA} × ${fA} = ${sum} to the right in total. With the “${b}” sentence ${mB} is missing, one fifth of that is ${fB}: it pulls ${fB} to the left.`,
+ dRight:(x,pc)=>`The pull to the right is stronger. So from here the slider would move to the right, towards ${pc}.`,
+ dLeft:(x,pc)=>`The pull to the left is stronger. So from here the slider would move to the left, back towards ${pc}.`,
+ dEq:(k,n,a,pc,z,zb,h,hb,b,mA,mB)=>`Both pulls are equally strong: here they balance each other out. That is no coincidence: a “${a}” sentence is missing ${mA} here, the “${b}” sentence ${mB}, so ${k/(n-k)} times as much. In return there are ${k/(n-k)} times as many “${a}” sentences. That is exactly what the tally counted too: ${k} of ${n} sentences end in “${a}”, that is ${pc}. With one tenth it would be ${k} × ${z} = ${k*z} against ${zb}, with half ${k} × ${h} = ${k*h} against ${hb}: so the pulls are equally strong then too. That is why all runs swing around ${pc}.`,
+ t2:'What the model reads',sentT:(a,b)=>`Five sentences, over and over again. For the mini model the only thing that matters is whether “${a}” or “${b}” comes at the end:`,count:(k,m,a,b,pc)=>`Counted with a tally as in part 1: “${a}” ${k} times, “${b}” ${m===1?'once':m+' times'}. So ${k} of ${k+m} = ${pc} “${a}”.`,tt:'The test: a start the model has never read',tp:'You can see what the slider can do with a sentence start that does not appear in the five sentences.',tq:'The sky was …',testB:q=>`Test “${q}”`,msgLbl:'What just happened',target:pc=>`Tally: ${pc}`},deepP:'With a single slider there is exactly one best setting, and training always finds it. Real models have many sliders. If you plot the error for every setting, you get a winding landscape with several valleys. Here is a made-up example with two sliders: training rolls downhill like a ball and can get stuck in a small hollow.',deepT:'Going deeper: why training sometimes does not find the best setting',s1:{ctx:['In summer:','By the sea:','After the rain:','Above the mountains:','In the morning:'],setLbl:'Training texts:',most:w=>`mostly “${w}”`,setNote:w=>`Different training texts, different landscape: now the deep valley is at “${w}”. The texts shape the landscape, and training searches for the valley in it.`},
      
      s3:{t:'Two sliders make a landscape',p:'Every point of the landscape is a setting of both sliders, and the height is the error: how often the model is wrong with this setting. Real models have billions of sliders. Nobody can draw their landscape, but the principle stays the same.'},
      
@@ -2560,23 +2628,43 @@ stations:[
  tallyT:'Pour comparer : seulement compté, avec des bâtons comme dans la partie 1 (nombre de bâtons)',
  outro:'Un vrai modèle fonctionne selon le même principe, sauf que chaque mot a énormément de curseurs au lieu d’un seul. Il peut ainsi trouver le ciel et l’océan semblables tout en les distinguant. À quoi cela ressemble avec deux curseurs par mot, tu le vois à l’étape « Carte des mots » : chaque mot y est sur une carte au lieu d’une ligne. Le modèle ne contient donc pas de liste de phrases, seulement la position de tous ces curseurs.',
  newB:'Retour au début'},rg:{t:'2. Un curseur au lieu du comptage',
- p:(a,b)=>`Le comptage de la partie 1 a un défaut : il n’aide que pour les débuts de phrase que le modèle a déjà lus. Pour un nouveau début, il est vide, et de nouveaux débuts, il y en a sans arrêt. C’est pourquoi les vrais modèles n’ont pas de comptages, mais des curseurs. Les spécialistes les appellent des <b>poids</b> (pas des kilos : ils fixent à quel point le modèle s’attend à un mot). Pour commencer, nous transformons le mini-modèle : il ne connaît plus que « ${a} » et « ${b} » et a un seul curseur. Nous avons décidé qu’il appartient au mot « ciel ». Il vaut donc pour toutes les phrases sur le ciel. Ce que les curseurs savent faire de plus, tu le vois dans la partie 3.`,
- t2:'Ce que lit le modèle',sentT:(a,b)=>`Cinq phrases, encore et encore. Pour le mini-modèle, seule compte la question de savoir si la phrase finit par « ${a} » ou par « ${b} » :`,
- count:(k,m,a,b,pc)=>`Compté avec des bâtons comme dans la partie 1 : ${k} fois « ${a} », ${m} fois « ${b} ». Donc ${k} sur ${k+m} = ${pc} pour « ${a} ».`,
+ p:(a,b,q)=>`Le comptage de la partie 1 tient une liste à part pour chaque début de phrase, par exemple pour « Le ciel est … ». Pour un nouveau début comme « ${q} », la liste est vide : pas un seul bâton, le modèle ne sait rien. Et de nouveaux débuts, il y en a sans arrêt. C’est pourquoi les vrais modèles n’ont pas de comptages, mais des curseurs. Les spécialistes les appellent des <b>poids</b> (pas des kilos : ils fixent à quel point le modèle s’attend à un mot). Un curseur n’appartient pas à un début de phrase entier, mais à un seul mot. Pour commencer, nous transformons le mini-modèle : il ne connaît plus que « ${a} » et « ${b} » et a un seul curseur, qui appartient au mot « ciel ». Chaque phrase avec « ciel » le déplace, et il aide pour chaque phrase avec « ciel », même une nouvelle. Ce que ça apporte, le test avec « ${q} » le montre tout de suite. Et dans la partie 3, grâce aux curseurs, une phrase sur le ciel apprend même au modèle quelque chose sur la mer, ce qu’aucun comptage ne peut faire.`,
  t4:'Le curseur',
- rp:(a,b)=>`À gauche, le modèle s’attend plutôt à « ${b} », à droite plutôt à « ${a} », au milieu autant aux deux. Fais-le glisser dans un sens et dans l’autre et regarde les barres. Pendant l’entraînement, ce sont les phrases qui le déplacent.`,
- w:'Curseur',hand:'Déplacé à la main. Si tu appuies maintenant sur « Lire la phrase suivante », le modèle continue d’apprendre à partir d’ici.',
- task:'Appuie sur « Lire la phrase suivante ». Le modèle lit une phrase et la compare avec ce qu’il attendait. Puis il pousse le curseur vers le mot qui est vraiment écrit, d’un cinquième de ce qui manquait pour arriver à 100 %. Plus il manquait, plus le pas est grand.',
- oneB:'Lire la phrase suivante',runB:'Lire 40 phrases',stopB:'Arrêter',newB:'Retour au début',msgLbl:'Ce qui vient de se passer',
- start:(a,b)=>`Rien lu pour l’instant. Le curseur est au milieu : le modèle s’attend autant à « ${a} » qu’à « ${b} ». Il ne sait encore rien.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Phrase ${k} : « ${s} » Avant, le modèle attendait « ${w} » à ${pc}, il manquait donc ${m} jusqu’à 100 %. Un cinquième, c’est ${d} : le curseur avance d’autant vers « ${w} ». À présent : ${pa} « ${a} », ${pb} « ${b} ».`,
- run:k=>`Le modèle lit … (${k} phrases lues)`,
- aha:(a,b,pc,ma,mb,da,db,na)=>`Le curseur oscille maintenant autour de ${pc} pour « ${a} », parfois un peu au-dessus, parfois en dessous. Le comptage arrive au même résultat. Pourquoi justement ici ? À ${pc}, il manque encore ${ma} pour une phrase « ${a} » : le curseur avance donc de ${da} vers la droite. Avec la phrase « ${b} », le modèle ne s’attend à « ${b} » qu’à ${ma} %, il manque ${mb}, et le curseur recule de ${db} vers la gauche. ${na} × ${da} = ${na*da} vers la droite et 1 × ${db} vers la gauche : cela s’équilibre exactement. Ainsi, l’entraînement arrive au même résultat que le comptage.`,
- lc:w=>`À quel point le modèle s’attend à « ${w} ». Le point montre où il en est.`,lcX:'phrases lues',target:pc=>`Comptage : ${pc}`,
- tt:'Le test : un début que le modèle n’a jamais lu',
- tp:'Ce que sait faire le curseur, tu le vois avec un début de phrase qui n’apparaît pas dans les cinq phrases.',
- tq:'Le ciel était …',testB:q=>`Tester « ${q} »`,
- test:(q,a,pc,moved)=>`<p><b>Comptage :</b> le modèle n’a jamais lu de phrase avec « ${q} ». Le comptage est vide et ne peut rien dire.</p><p><b>Curseur :</b> `+(moved?`il appartient au mot « ciel » et vaut donc ici aussi. Le modèle s’attend à « ${a} » à ${pc}, alors qu’il n’a jamais lu ce début.`:`il vaut ici aussi, mais il est encore au milieu, parce que le modèle n’a encore rien lu. Lis d’abord quelques phrases, puis teste à nouveau.`)+'</p>',},deepP:'Avec un seul curseur, il y a exactement une meilleure position, et l’entraînement la trouve toujours. Les vrais modèles ont beaucoup de curseurs. Si l’on reporte l’erreur pour chaque réglage, on obtient un paysage tortueux avec plusieurs vallées. Voici un exemple inventé avec deux curseurs : l’entraînement roule vers le bas comme une bille et peut rester coincé dans un petit creux.',deepT:'Pour aller plus loin : pourquoi l’entraînement ne trouve pas toujours la meilleure position',s1:{ctx:['En été :','À la mer :','Après la pluie :','Au-dessus des montagnes :','Le matin :'],setLbl:'Textes d’entraînement :',most:w=>`surtout « ${w} »`,setNote:w=>`Autres textes d’entraînement, autre paysage : maintenant, la vallée profonde est à « ${w} ». Les textes façonnent le paysage, l’entraînement y cherche la vallée.`},
+ rp:(a,b,s)=>`Tout le mini-modèle est un seul curseur. Sa position fixe à quel point le modèle s’attend au mot « ${a} » dans une phrase avec « ciel ». Le reste va à « ${b} ». Dans le mini-modèle, les barres ne montrent donc rien d’autre que la position du curseur. Dans les vrais modèles, il faut beaucoup de curseurs ensemble pour donner les barres. Pour que tu voies ce qu’il fait, tu peux le déplacer toi-même ici.`,
+ look:'les deux barres. Que leur arrive-t-il quand tu pousses le curseur vers la droite ?',
+ w:'Curseur à essayer',aLbl:(p,a)=>`Curseur à essayer : ${p} « ${a} »`,
+ hand:'Ici, tu le déplaces à la main pour voir ce que fait le curseur. Pendant l’entraînement, personne ne le déplace à la main : ce sont les phrases d’entraînement qui s’en chargent.',
+ bt:'Une phrase déplace le curseur',
+ bp:(a,b)=>`Le curseur d’entraînement commence au milieu. Ce n’est pas toi qui le déplaces, mais les phrases d’entraînement : chaque phrase lue le change d’un pas. À chaque phrase, le modèle vérifie à quel point il s’attendait au mot qui est vraiment écrit. Si c’est « ${a} », le but serait 100 % « ${a} » : tout à droite. Si c’est « ${b} », le but serait tout à gauche. Mais le curseur ne saute pas jusqu’au but, sinon le modèle ne saurait plus que ce que disait la dernière phrase. Il n’avance que d’un pas : un cinquième de ce qui manque jusqu’au but. Après chaque phrase, l’image montre : en jaune ce qui manquait jusqu’au but (l’anneau), en flèche un cinquième de cela, et en pointillés l’endroit où était le curseur avant.`,
+ why:'Pourquoi un cinquième ? Nous l’avons décidé ainsi. Un dixième ou la moitié irait aussi, tu peux l’essayer juste après.',
+ blook:(a,b)=>`la partie jaune et la flèche. Le curseur va-t-il plus loin avec « ${b} » qu’avec « ${a} » ?`,
+ oneB:'Lire la phrase suivante',newB:p=>`Revenir à ${p}`,
+ bLbl:(p,a)=>`Curseur d’entraînement : ${p} « ${a} »`,bAlt:'Le curseur d’entraînement et son dernier pas',
+ gap:m=>`manquait : ${m}`,fifth:d=>`un cinquième : ${d}`,
+ start:(a,b)=>`Rien lu pour l’instant. Le curseur est au milieu : le modèle s’attend autant à « ${a} » qu’à « ${b} ».`,
+ step:(k,s,w,pc,low,m,ex,d,right,from,to,a)=>`Phrase ${k} : « ${s} » Le modèle attendait « ${w} » ${low?'seulement ':''}à ${pc}${right?'':`, car le curseur était à ${from} % « ${a} »`}. Il manquait ${m} jusqu’à ${right?100:0} % « ${a} », tout à ${right?'droite':'gauche'} (en jaune). Un cinquième, c’est ${ex===null?d:ex+', arrondi à '+d} (flèche) : le curseur ${right?'avance':'recule'} de ${d} vers la ${right?'droite':'gauche'}, de ${from} à ${to} « ${a} ».`+(right?'':` Pour « ${w} », il manquait plus que pour les phrases en « ${a} » : le curseur fait donc cette fois un plus grand pas.`),
+ tqH:'Le ciel <b>était</b> …',
+ test:(q,a,pc,moved)=>`<p><b>Comptage :</b> le modèle n’a jamais lu de phrase avec « ${q} ». Le comptage est vide et ne peut rien dire.</p><p><b>Curseur d’entraînement :</b> `+(moved?`il appartient au mot « ciel » et vaut donc ici aussi. Il est en ce moment à ${pc} « ${a} », donc le modèle s’attend à « ${a} » à ${pc}, alors qu’il n’a jamais lu ce début.`:`il vaut ici aussi, mais il est encore au milieu, parce que le modèle n’a encore lu aucune phrase. Lis d’abord quelques phrases, puis teste à nouveau.`)+'</p>',
+ ct:'Séries : où va le curseur ?',
+ cp:'Dans une série, le modèle lit les cinq phrases encore et encore, 40 phrases en tout (huit fois les cinq), et déplace le curseur après chaque phrase. Chaque série commence à 50 % et a sa propre courbe : elle montre où était le curseur après chaque phrase : plus elle est haute, plus c’est « bleu ». Essaie plusieurs tailles de pas.',
+ clook:'les courbes des séries. Autour de quelle valeur oscillent-elles, et avec quelle force ?',
+ cLbl:'Taille du pas :',cSteps:['un dixième','un cinquième','la moitié'],
+ cRunB:'Lancer une série',cClearB:'Effacer les séries',cAlt:'Où était le curseur après chaque phrase, dans chaque série',cAxis:n=>`${n} phrases`,
+ cEmpty:'Choisis une taille de pas et lance une série.',cRun:n=>`Série en cours … (${n} phrases lues sur 40)`,
+ cRes:(k,mn,mx,av,a,b)=>`Série avec un pas ${['d’un dixième','d’un cinquième','de la moitié'][k]} : pendant les dix dernières phrases, le curseur était entre ${mn} et ${mx} « ${a} ». La moyenne de ces dix positions est de ${av}. La courbe n’est basse que juste après la phrase en « ${b} ».`,
+ cMore:'Lance encore une série avec une autre taille de pas.',
+ cAll:pc=>`Toutes les séries oscillent autour de ${pc}, autant que le comptage. Les grands pas y arrivent vite, mais gigotent beaucoup. Les petits pas gigotent peu, mais il leur faut plus de temps.`,
+ cLr:'Les spécialistes appellent la taille du pas le <b>taux d’apprentissage</b>. Les vrais modèles font des pas minuscules, mais lisent des milliards de phrases. C’est pourquoi, à la fin, leurs curseurs ne gigotent presque plus.',
+ dt:pc=>`Pourquoi justement ${pc} ?`,
+ dp:'Chaque phrase tire le curseur vers son mot, comme au tir à la corde. Le curseur finit par osciller autour de l’endroit où les tractions vers la droite et vers la gauche sont aussi fortes l’une que l’autre. Tu peux calculer où c’est avec une expérience de pensée : choisis une position d’essai. Les barres montrent avec quelle force les cinq phrases tireraient si toutes tiraient à partir de cette position précise, avec un cinquième comme taille de pas. Si une traction est plus forte, le curseur se déplace dans cette direction.',
+ dlook:'les deux barres. À quelle position ont-elles la même longueur ?',
+ dw:'Position d’essai',dBar:'Jusqu’où les phrases tireraient (en % sur l’échelle) :',
+ dNote:(x5,pc,bl,a,b,g,g0)=>`Et pourquoi le curseur d’entraînement n’était-il qu’à ${x5} après cinq phrases, et pas à ${pc} ? Parce qu’il bouge après chaque phrase, et cela change les tractions. Depuis le milieu, chaque phrase tirerait de ${g0}. À l’entraînement, le curseur était le plus souvent déjà plus à droite : les phrases en « ${a} » n’ont tiré que de ${bl.slice(0,-1).join(', ')} et ${bl[bl.length-1]} vers la droite, la phrase en « ${b} » en revanche de ${g} vers la gauche. Il n’y arrive donc pas d’un coup, mais seulement après de nombreuses phrases.`,dLbl:(p,a)=>`Position d’essai : ${p} « ${a} »`,dR:(n,a)=>`→ ${n} × « ${a} »`,dL:(n,b)=>`← ${n} × « ${b} »`,dMsg:'Le calcul',
+ dCalc:(p,a,b,mA,fA,nA,sum,mB,fB)=>`À ${p} : pour une phrase « ${a} », il manque ${mA}, un cinquième, c’est ${fA}. Les ${nA} phrases « ${a} » le tirent en tout de ${nA} × ${fA} = ${sum} vers la droite. Pour la phrase « ${b} », il manque ${mB}, un cinquième, c’est ${fB} : elle le tire de ${fB} vers la gauche.`,
+ dRight:(x,pc)=>`La traction vers la droite est plus forte. À partir d’ici, le curseur avancerait donc vers la droite, en direction de ${pc}.`,
+ dLeft:(x,pc)=>`La traction vers la gauche est plus forte. À partir d’ici, le curseur reculerait donc vers la gauche, en direction de ${pc}.`,
+ dEq:(k,n,a,pc,z,zb,h,hb,b,mA,mB)=>`Les deux tractions sont aussi fortes l’une que l’autre : ici, elles s’équilibrent. Ce n’est pas un hasard : ici, il manque ${mA} à une phrase en « ${a} » et ${mB} à la phrase en « ${b} », donc ${k/(n-k)} fois plus. En échange, il y a ${k/(n-k)} fois plus de phrases en « ${a} ». C’est exactement ce qu’indiquait aussi le comptage : ${k} phrases sur ${n} finissent par « ${a} », cela fait ${pc}. Avec un dixième, ce serait ${k} × ${z} = ${k*z} contre ${zb}, avec la moitié ${k} × ${h} = ${k*h} contre ${hb} : les tractions restent donc aussi fortes l’une que l’autre. C’est pourquoi toutes les séries oscillent autour de ${pc}.`,
+ t2:'Ce que lit le modèle',sentT:(a,b)=>`Cinq phrases, encore et encore. Pour le mini-modèle, seule compte la question de savoir si la phrase finit par « ${a} » ou par « ${b} » :`,count:(k,m,a,b,pc)=>`Compté avec des bâtons comme dans la partie 1 : ${k} fois « ${a} », ${m} fois « ${b} ». Donc ${k} sur ${k+m} = ${pc} pour « ${a} ».`,tt:'Le test : un début que le modèle n’a jamais lu',tp:'Ce que sait faire le curseur, tu le vois avec un début de phrase qui n’apparaît pas dans les cinq phrases.',tq:'Le ciel était …',testB:q=>`Tester « ${q} »`,msgLbl:'Ce qui vient de se passer',target:pc=>`Comptage : ${pc}`},deepP:'Avec un seul curseur, il y a exactement une meilleure position, et l’entraînement la trouve toujours. Les vrais modèles ont beaucoup de curseurs. Si l’on reporte l’erreur pour chaque réglage, on obtient un paysage tortueux avec plusieurs vallées. Voici un exemple inventé avec deux curseurs : l’entraînement roule vers le bas comme une bille et peut rester coincé dans un petit creux.',deepT:'Pour aller plus loin : pourquoi l’entraînement ne trouve pas toujours la meilleure position',s1:{ctx:['En été :','À la mer :','Après la pluie :','Au-dessus des montagnes :','Le matin :'],setLbl:'Textes d’entraînement :',most:w=>`surtout « ${w} »`,setNote:w=>`Autres textes d’entraînement, autre paysage : maintenant, la vallée profonde est à « ${w} ». Les textes façonnent le paysage, l’entraînement y cherche la vallée.`},
      
      s3:{t:'Deux curseurs donnent un paysage',p:'Chaque point du paysage est une position des deux curseurs, et la hauteur est l’erreur : combien de fois le modèle se trompe avec ce réglage. Les vrais modèles ont des milliards de curseurs. Personne ne peut dessiner leur paysage, mais le principe reste le même.'},
      
@@ -3426,23 +3514,43 @@ stations:[
  tallyT:'Per confronto: solo contato, a tacche come nella parte 1 (numero di tacche)',
  outro:'Un modello vero funziona secondo lo stesso principio, solo che ogni parola ha moltissimi cursori invece di uno solo. Così può trovare simili cielo e mare e allo stesso tempo distinguerli. Come appare con due cursori per parola lo mostra la tappa «Mappa delle parole»: lì ogni parola sta su una mappa invece che su una linea. Nel modello quindi non c’è un elenco di frasi, ma solo la posizione di tutti questi cursori.',
  newB:'Torna all’inizio'},rg:{t:'2. Un cursore invece del conteggio',
- p:(a,b)=>`Il conteggio a tacche della parte 1 ha un difetto: aiuta solo con gli inizi di frase che il modello ha già letto. Per un inizio nuovo è vuoto, e di inizi nuovi ce ne sono di continuo. Per questo i modelli veri non hanno conteggi, ma cursori. Gli esperti li chiamano <b>pesi</b> (non chili: stabiliscono quanto il modello si aspetta una parola). Per cominciare trasformiamo il mini-modello: conosce solo «${a}» e «${b}» e ha un solo cursore. Abbiamo deciso noi che appartiene alla parola «cielo». Quindi vale per ogni frase sul cielo. Che cos’altro sanno fare i cursori lo mostra la parte 3.`,
- t2:'Che cosa legge il modello',sentT:(a,b)=>`Cinque frasi, sempre da capo. Per il mini-modello conta solo se alla fine c’è «${a}» o «${b}»:`,
- count:(k,m,a,b,pc)=>`Contato a tacche come nella parte 1: ${k} volte «${a}», ${m} ${m===1?'volta':'volte'} «${b}». Quindi ${k} su ${k+m} = ${pc} «${a}».`,
+ p:(a,b,q)=>`Il conteggio a tacche della parte 1 tiene una lista a parte per ogni inizio di frase, per esempio per «Il cielo è …». Per un inizio nuovo come «${q}» la lista è vuota: nemmeno una tacca, il modello non sa niente. E di inizi nuovi ce ne sono di continuo. Per questo i modelli veri non hanno conteggi, ma cursori. Gli esperti li chiamano <b>pesi</b> (non chili: stabiliscono quanto il modello si aspetta una parola). Un cursore non appartiene a un intero inizio di frase, ma a una singola parola. Per cominciare trasformiamo il mini-modello: conosce solo «${a}» e «${b}» e ha un solo cursore, che appartiene alla parola «cielo». Ogni frase con «cielo» lo sposta, e il cursore aiuta con ogni frase con «cielo», anche con una nuova. Che cosa porta lo mostra subito il test con «${q}». E nella parte 3, con i cursori, il modello impara da una frase sul cielo perfino qualcosa sul mare, cosa che nessun conteggio può fare.`,
  t4:'Il cursore',
- rp:(a,b)=>`A sinistra il modello si aspetta piuttosto «${b}», a destra piuttosto «${a}», al centro tutte e due allo stesso modo. Spostalo pure avanti e indietro e guarda le barre. Durante l’addestramento lo spostano le frasi.`,
- w:'Cursore',hand:'Spostato a mano. Se ora premi «Leggi la frase successiva», il modello continua a imparare da qui.',
- task:'Premi «Leggi la frase successiva». Il modello legge una frase e la confronta con quello che si aspettava. Poi sposta il cursore verso la parola che c’è davvero, di un quinto di quello che mancava per arrivare a 100 %. Più mancava, più grande è il passo.',
- oneB:'Leggi la frase successiva',runB:'Leggi 40 frasi',stopB:'Ferma',newB:'Torna all’inizio',msgLbl:'Che cosa è appena successo',
- start:(a,b)=>`Ancora niente letto. Il cursore è al centro: il modello si aspetta «${a}» e «${b}» allo stesso modo. Non sa ancora niente.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Frase ${k}: «${s}» Prima il modello si aspettava «${w}» ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}, quindi per arrivare a 100 % mancavano ${m}. Un quinto è ${d}: di tanto si sposta il cursore verso «${w}». Ora: ${pa} «${a}», ${pb} «${b}».`,
- run:k=>`Il modello legge … (${k} frasi lette)`,
- aha:(a,b,pc,ma,mb,da,db,na)=>`Ora il cursore oscilla intorno al valore ${pc} «${a}», a volte un po’ sopra, a volte sotto. Allo stesso risultato arriva anche il conteggio. Perché proprio qui? A ${pc}, con una frase con «${a}» mancano ancora ${ma}: il cursore si sposta di ${da} a destra. Con la frase con «${b}» il modello si aspetta «${b}» solo al ${ma} %, mancano ${mb}, e il cursore si sposta di ${db} a sinistra. ${na} × ${da} = ${na*da} a destra e 1 × ${db} a sinistra: si compensano esattamente. Così l’addestramento arriva allo stesso risultato del conteggio.`,
- lc:w=>`Quanto il modello si aspetta «${w}». Il punto mostra dove si trova ora.`,lcX:'frasi lette',target:pc=>`Conteggio: ${pc}`,
- tt:'Il test: un inizio che il modello non ha mai letto',
- tp:'Che cosa sa fare il cursore lo vedi con un inizio di frase che non compare nelle cinque frasi.',
- tq:'Il cielo era …',testB:q=>`Prova «${q}»`,
- test:(q,a,pc,moved)=>`<p><b>Conteggio:</b> il modello non ha mai letto una frase con «${q}». Il conteggio è vuoto e non può dire niente.</p><p><b>Cursore:</b> `+(moved?`appartiene alla parola «cielo» e quindi vale anche qui. Il modello si aspetta «${a}» ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}, anche se non ha mai letto questo inizio.`:`vale anche qui, ma è ancora al centro, perché il modello non ha ancora letto niente. Leggi prima qualche frase e poi prova di nuovo.`)+'</p>',},deepP:'Con un solo cursore c’è esattamente una posizione migliore, e l’addestramento la trova sempre. I modelli veri hanno tanti cursori. Se si riporta l’errore per ogni impostazione, si ottiene un paesaggio tortuoso con più valli. Ecco un esempio inventato con due cursori: l’addestramento rotola in discesa come una pallina e può fermarsi in una piccola conca.',deepT:'Approfondimento: perché l’addestramento a volte non trova la posizione migliore',s1:{ctx:['D’estate:','Al mare:','Dopo la pioggia:','Sopra le montagne:','Al mattino:'],setLbl:'Testi di addestramento:',most:w=>`soprattutto «${w}»`,setNote:w=>`Altri testi di addestramento, altro paesaggio: ora la valle profonda è su «${w}». I testi danno forma al paesaggio, l’addestramento vi cerca la valle.`},
+ rp:(a,b,s)=>`Tutto il mini-modello è un solo cursore. La sua posizione stabilisce quanto il modello si aspetta la parola «${a}» in una frase con «cielo». Il resto va a «${b}». Nel mini-modello, quindi, le barre non mostrano altro che la posizione del cursore. Nei modelli veri servono molti cursori insieme per dare le barre. Perché tu veda che cosa fa, qui puoi spostarlo tu.`,
+ look:'le due barre. Che cosa succede quando sposti il cursore verso destra?',
+ w:'Cursore da provare',aLbl:(p,a)=>`Cursore da provare: ${p} «${a}»`,
+ hand:'Qui lo sposti a mano, così vedi che cosa fa il cursore. Durante l’addestramento nessuno lo sposta a mano: ci pensano le frasi di addestramento.',
+ bt:'Una frase sposta il cursore',
+ bp:(a,b)=>`Il cursore in addestramento parte dal centro. Non lo sposti tu, ma le frasi di addestramento: ogni frase letta lo cambia di un passo. A ogni frase il modello controlla quanto si aspettava la parola che c’è davvero. Se c’è «${a}», l’obiettivo sarebbe il 100 % «${a}»: tutto a destra. Se c’è «${b}», l’obiettivo sarebbe tutto a sinistra. Ma il cursore non salta all’obiettivo, altrimenti il modello saprebbe solo che cosa diceva l’ultima frase. Avanza solo di un passo: un quinto di quello che manca all’obiettivo. Dopo ogni frase l’immagine mostra: in giallo quello che mancava all’obiettivo (l’anello), come freccia un quinto di questo e tratteggiato dove stava prima il cursore.`,
+ why:'Perché un quinto? L’abbiamo deciso noi. Andrebbe bene anche un decimo o la metà, puoi provarlo tra poco.',
+ blook:(a,b)=>`la parte gialla e la freccia. Con «${b}» il cursore si sposta più che con «${a}»?`,
+ oneB:'Leggi la frase successiva',newB:p=>`Torna ${/^(8|11\D)/.test(p)?'all’':'al '}${p}`,
+ bLbl:(p,a)=>`Cursore in addestramento: ${p} «${a}»`,bAlt:'Il cursore in addestramento e il suo ultimo passo',
+ gap:m=>`mancava: ${m}`,fifth:d=>`un quinto: ${d}`,
+ start:(a,b)=>`Ancora niente letto. Il cursore è al centro: il modello si aspetta «${a}» e «${b}» allo stesso modo.`,
+ step:(k,s,w,pc,low,m,ex,d,right,from,to,a)=>`Frase ${k}: «${s}» Il modello si aspettava «${w}» ${low?'solo ':''}${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}${right?'':`, perché il cursore era ${/^(8|11\D)/.test(String(from))?'all’':'al '}${from} % «${a}»`}. Per arrivare ${right?'al 100':'allo 0'} % «${a}», tutto a ${right?'destra':'sinistra'}, mancavano ${m} (in giallo). Un quinto è ${ex===null?d:ex+', arrotondato '+d} (freccia): il cursore si sposta di ${d} a ${right?'destra':'sinistra'}, da ${from} a ${to} «${a}».`+(right?'':` Per «${w}» mancava più che per le frasi con «${a}», quindi questa volta il cursore fa un passo più grande.`),
+ tqH:'Il cielo <b>era</b> …',
+ test:(q,a,pc,moved)=>`<p><b>Conteggio:</b> il modello non ha mai letto una frase con «${q}». Il conteggio è vuoto e non può dire niente.</p><p><b>Cursore in addestramento:</b> `+(moved?`appartiene alla parola «cielo» e quindi vale anche qui. In questo momento è ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc} «${a}», quindi il modello si aspetta «${a}» ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}, anche se non ha mai letto questo inizio.`:`vale anche qui, ma è ancora al centro, perché il modello non ha ancora letto nessuna frase. Leggi prima qualche frase e poi prova di nuovo.`)+'</p>',
+ ct:'Giri: dove va il cursore?',
+ cp:'In un giro il modello legge le cinque frasi sempre da capo, 40 frasi in tutto (otto volte tutte e cinque), e sposta il cursore dopo ogni frase. Ogni giro parte dal 50 % e ha una sua curva: mostra dove stava il cursore dopo ogni frase: più è in alto, più è «blu». Prova più grandezze del passo.',
+ clook:'le curve dei giri. Intorno a quale valore oscillano, e quanto?',
+ cLbl:'Grandezza del passo:',cSteps:['un decimo','un quinto','la metà'],
+ cRunB:'Avvia un giro',cClearB:'Cancella i giri',cAlt:'Dove stava il cursore dopo ogni frase, in ogni giro',cAxis:n=>`${n} frasi`,
+ cEmpty:'Scegli una grandezza del passo e avvia un giro.',cRun:n=>`Giro in corso … (${n} frasi lette su 40)`,
+ cRes:(k,mn,mx,av,a,b)=>`Giro con passo di ${['un decimo','un quinto','metà'][k]}: nelle ultime dieci frasi il cursore stava tra ${mn} e ${mx} «${a}». La media di queste dieci posizioni è ${/^(8|11\D)/.test(av)?'l’':'il '}${av}. La curva è bassa solo subito dopo la frase con «${b}».`,
+ cMore:'Avvia un altro giro con un’altra grandezza del passo.',
+ cAll:pc=>`Tutti i giri oscillano intorno ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}, come il conteggio. I passi grandi ci arrivano in fretta, ma ballano molto. I passi piccoli ballano poco, ma ci mettono di più.`,
+ cLr:'Gli esperti chiamano la grandezza del passo <b>tasso di apprendimento</b>. I modelli veri fanno passi minuscoli, ma in compenso leggono miliardi di frasi. Per questo alla fine i loro cursori non ballano quasi più.',
+ dt:pc=>`Perché proprio ${/^(8|11\D)/.test(pc)?'l’':'il '}${pc}?`,
+ dp:'Ogni frase tira il cursore verso la sua parola, come nel tiro alla fune. Il cursore finisce per oscillare intorno al punto in cui le trazioni verso destra e verso sinistra sono ugualmente forti. Puoi calcolare dov’è con un esperimento mentale: scegli una posizione di prova. Le barre mostrano con quanta forza tirerebbero le cinque frasi se tirassero tutte proprio da questa posizione, con un quinto come passo. Se una trazione è più forte, il cursore si sposta in quella direzione.',
+ dlook:'le due barre. In quale posizione sono lunghe uguali?',
+ dw:'Posizione di prova',dBar:'Quanto tirerebbero le frasi (in % sulla scala):',
+ dNote:(x5,pc,bl,a,b,g,g0)=>`E perché il cursore in addestramento dopo cinque frasi era solo ${/^(8|11\D)/.test(x5)?'all’':'al '}${x5} e non ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}? Perché si sposta dopo ogni frase, e così cambiano le trazioni. Dal centro ogni frase tirerebbe di ${g0}. Nell’addestramento il cursore stava quasi sempre già più a destra: le frasi con «${a}» hanno tirato solo di ${bl.slice(0,-1).join(', ')} e ${bl[bl.length-1]} a destra, la frase con «${b}» invece di ${g} a sinistra. Per questo non ci arriva in un colpo solo, ma solo dopo molte frasi.`,dLbl:(p,a)=>`Posizione di prova: ${p} «${a}»`,dR:(n,a)=>`→ ${n} × «${a}»`,dL:(n,b)=>`← ${n} × «${b}»`,dMsg:'Il calcolo',
+ dCalc:(p,a,b,mA,fA,nA,sum,mB,fB)=>`${/^(8|11\D)/.test(p)?'All’':'Al '}${p}: con una frase con «${a}» mancano ${mA}, un quinto è ${fA}. Le ${nA} frasi con «${a}» lo tirano in tutto di ${nA} × ${fA} = ${sum} a destra. Con la frase con «${b}» mancano ${mB}, un quinto è ${fB}: lo tira di ${fB} a sinistra.`,
+ dRight:(x,pc)=>`La trazione verso destra è più forte. Da qui il cursore si sposterebbe quindi a destra, verso ${/^(8|11\D)/.test(pc)?'l’':'il '}${pc}.`,
+ dLeft:(x,pc)=>`La trazione verso sinistra è più forte. Da qui il cursore si sposterebbe quindi a sinistra, di nuovo verso ${/^(8|11\D)/.test(pc)?'l’':'il '}${pc}.`,
+ dEq:(k,n,a,pc,z,zb,h,hb,b,mA,mB)=>`Le due trazioni sono ugualmente forti: qui si compensano. Non è un caso: qui a una frase con «${a}» mancano ${mA}, alla frase con «${b}» ${mB}, cioè ${k/(n-k)} volte tanto. In compenso le frasi con «${a}» sono ${k/(n-k)} volte di più. È proprio quello che ha contato anche il conteggio: ${k} frasi su ${n} finiscono con «${a}», cioè ${/^(8|11\D)/.test(pc)?'l’':'il '}${pc}. Con un decimo sarebbe ${k} × ${z} = ${k*z} contro ${zb}, con la metà ${k} × ${h} = ${k*h} contro ${hb}: anche allora le trazioni sono ugualmente forti. Per questo tutti i giri oscillano intorno ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}.`,
+ t2:'Che cosa legge il modello',sentT:(a,b)=>`Cinque frasi, sempre da capo. Per il mini-modello conta solo se alla fine c’è «${a}» o «${b}»:`,count:(k,m,a,b,pc)=>`Contato a tacche come nella parte 1: ${k} volte «${a}», ${m} ${m===1?'volta':'volte'} «${b}». Quindi ${k} su ${k+m} = ${pc} «${a}».`,tt:'Il test: un inizio che il modello non ha mai letto',tp:'Che cosa sa fare il cursore lo vedi con un inizio di frase che non compare nelle cinque frasi.',tq:'Il cielo era …',testB:q=>`Prova «${q}»`,msgLbl:'Che cosa è appena successo',target:pc=>`Conteggio: ${pc}`},deepP:'Con un solo cursore c’è esattamente una posizione migliore, e l’addestramento la trova sempre. I modelli veri hanno tanti cursori. Se si riporta l’errore per ogni impostazione, si ottiene un paesaggio tortuoso con più valli. Ecco un esempio inventato con due cursori: l’addestramento rotola in discesa come una pallina e può fermarsi in una piccola conca.',deepT:'Approfondimento: perché l’addestramento a volte non trova la posizione migliore',s1:{ctx:['D’estate:','Al mare:','Dopo la pioggia:','Sopra le montagne:','Al mattino:'],setLbl:'Testi di addestramento:',most:w=>`soprattutto «${w}»`,setNote:w=>`Altri testi di addestramento, altro paesaggio: ora la valle profonda è su «${w}». I testi danno forma al paesaggio, l’addestramento vi cerca la valle.`},
      
      s3:{t:'Due cursori formano un paesaggio',p:'Ogni punto del paesaggio è una posizione dei due cursori, e l’altezza è l’errore: quanto spesso il modello sbaglia con questa impostazione. I modelli veri hanno miliardi di cursori. Nessuno può disegnare il loro paesaggio, ma il principio resta lo stesso.'},
      
@@ -4293,23 +4401,43 @@ stations:[
  tallyT:'Para comparar: solo contado, con rayas como en la parte 1 (número de rayas)',
  outro:'Un modelo de verdad funciona con el mismo principio, solo que cada palabra tiene muchísimos reguladores en lugar de uno solo. Así puede ver parecidos el cielo y el mar y, aun así, distinguirlos. Cómo se ve eso con dos reguladores por palabra lo muestra la estación «Mapa de palabras»: allí cada palabra está en un mapa en lugar de en una línea. Así que en el modelo no hay una lista de frases, solo la posición de todos esos reguladores.',
  newB:'Volver al principio'},rg:{t:'2. Un regulador en lugar del conteo',
- p:(a,b)=>`El conteo con rayas de la parte 1 tiene un inconveniente: solo ayuda con los comienzos de frase que el modelo ya ha leído. Para un comienzo nuevo está vacío, y comienzos nuevos aparecen todo el rato. Por eso los modelos de verdad no tienen conteos, sino reguladores. Los especialistas los llaman <b>pesos</b> (no kilos: fijan cuánto espera el modelo una palabra). Para empezar transformamos el minimodelo: solo conoce «${a}» y «${b}» y tiene un solo regulador. Hemos decidido que pertenece a la palabra «cielo». Así que vale para todas las frases sobre el cielo. Qué más saben hacer los reguladores lo muestra la parte 3.`,
- t2:'Lo que lee el modelo',sentT:(a,b)=>`Cinco frases, una y otra vez. Al minimodelo solo le importa si al final pone «${a}» o «${b}»:`,
- count:(k,m,a,b,pc)=>`Contado con rayas como en la parte 1: ${k} veces «${a}», ${m} ${m===1?'vez':'veces'} «${b}». O sea, ${k} de ${k+m} = un ${pc} «${a}».`,
+ p:(a,b,q)=>`El conteo con rayas de la parte 1 lleva una lista aparte para cada comienzo de frase, por ejemplo para «El cielo está …». Para un comienzo nuevo como «${q}» la lista está vacía: ni una sola raya, el modelo no sabe nada. Y comienzos nuevos aparecen todo el rato. Por eso los modelos de verdad no tienen conteos, sino reguladores. Los especialistas los llaman <b>pesos</b> (no kilos: fijan cuánto espera el modelo una palabra). Un regulador no pertenece a un comienzo de frase entero, sino a una sola palabra. Para empezar transformamos el minimodelo: solo conoce «${a}» y «${b}» y tiene un solo regulador, que pertenece a la palabra «cielo». Cada frase con «cielo» lo mueve, y el regulador ayuda en cada frase con «cielo», también en una nueva. Lo que aporta lo muestra enseguida la prueba con «${q}». Y en la parte 3, con reguladores, el modelo aprende de una frase sobre el cielo incluso algo sobre el mar, cosa que ningún conteo puede hacer.`,
  t4:'El regulador',
- rp:(a,b)=>`A la izquierda el modelo espera más bien «${b}», a la derecha más bien «${a}», en el centro las dos por igual. Muévelo tranquilamente a un lado y a otro y mira las barras. En el entrenamiento lo mueven las frases.`,
- w:'Regulador',hand:'Movido a mano. Si ahora pulsas «Leer la siguiente frase», el modelo sigue aprendiendo desde aquí.',
- task:'Pulsa «Leer la siguiente frase». El modelo lee una frase y la compara con lo que esperaba. Después mueve el regulador hacia la palabra que de verdad aparece, una quinta parte de lo que faltaba para llegar al 100 %. Cuanto más faltaba, mayor es el paso.',
- oneB:'Leer la siguiente frase',runB:'Leer 40 frases',stopB:'Parar',newB:'Volver al principio',msgLbl:'Lo que acaba de pasar',
- start:(a,b)=>`Todavía no ha leído nada. El regulador está en el centro: el modelo espera «${a}» y «${b}» por igual. Aún no sabe nada.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Frase ${k}: «${s}» Antes, el modelo esperaba «${w}» en un ${pc}, así que faltaban ${m} para el 100 %. Una quinta parte es ${d}: eso avanza el regulador hacia «${w}». Ahora: ${pa} «${a}», ${pb} «${b}».`,
- run:k=>`El modelo está leyendo … (${k} frases leídas)`,
- aha:(a,b,pc,ma,mb,da,db,na)=>`Ahora el regulador oscila alrededor de un ${pc} «${a}», a veces un poco por encima, a veces por debajo. Al mismo resultado llega también el conteo. ¿Por qué justo aquí? Con un ${pc}, a una frase con «${a}» aún le faltan ${ma}: el regulador avanza ${da} a la derecha. Con la frase con «${b}» el modelo solo espera «${b}» en un ${ma} %, faltan ${mb}, y el regulador retrocede ${db} a la izquierda. ${na} × ${da} = ${na*da} a la derecha y 1 × ${db} a la izquierda: se equilibran exactamente. Así el entrenamiento llega al mismo resultado que contar.`,
- lc:w=>`Cuánto espera el modelo «${w}». El punto muestra dónde está ahora.`,lcX:'frases leídas',target:pc=>`Conteo: ${pc}`,
- tt:'La prueba: un comienzo que el modelo nunca ha leído',
- tp:'Lo que sabe hacer el regulador se ve con un comienzo de frase que no aparece en las cinco frases.',
- tq:'El cielo estaba …',testB:q=>`Probar «${q}»`,
- test:(q,a,pc,moved)=>`<p><b>Conteo:</b> el modelo nunca ha leído una frase con «${q}». El conteo está vacío y no puede decir nada.</p><p><b>Regulador:</b> `+(moved?`pertenece a la palabra «cielo» y por eso también vale aquí. El modelo espera «${a}» en un ${pc}, aunque nunca ha leído este comienzo.`:`también vale aquí, pero sigue en el centro porque el modelo aún no ha leído nada. Lee primero unas frases y luego vuelve a probar.`)+'</p>',},deepP:'Con un solo regulador hay exactamente una posición mejor, y el entrenamiento siempre la encuentra. Los modelos de verdad tienen muchos reguladores. Si se representa el error para cada ajuste, sale un paisaje enrevesado con varios valles. Aquí tienes un ejemplo inventado con dos reguladores: el entrenamiento rueda cuesta abajo como una bola y puede quedarse atascado en un hoyo pequeño.',deepT:'Para profundizar: por qué el entrenamiento a veces no encuentra la mejor posición',s1:{ctx:['En verano:','Junto al mar:','Después de la lluvia:','Sobre las montañas:','Por la mañana:'],setLbl:'Textos de entrenamiento:',most:w=>`sobre todo «${w}»`,setNote:w=>`Otros textos de entrenamiento, otro paisaje: ahora el valle profundo está en «${w}». Los textos dan forma al paisaje, y el entrenamiento busca en él el valle.`},
+ rp:(a,b,s)=>`Todo el minimodelo es un solo regulador. Su posición fija cuánto espera el modelo la palabra «${a}» en una frase con «cielo». El resto queda para «${b}». Así que en el minimodelo las barras no muestran otra cosa que la posición del regulador. En los modelos de verdad hacen falta muchos reguladores juntos para dar las barras. Para que veas lo que hace, aquí puedes moverlo tú.`,
+ look:'las dos barras. ¿Qué les pasa cuando mueves el regulador a la derecha?',
+ w:'Regulador para probar',aLbl:(p,a)=>`Regulador para probar: ${p} «${a}»`,
+ hand:'Aquí lo mueves a mano para que veas lo que hace el regulador. En el entrenamiento nadie lo mueve a mano: de eso se encargan las frases de entrenamiento.',
+ bt:'Una frase mueve el regulador',
+ bp:(a,b)=>`El regulador en entrenamiento empieza en el centro. No lo mueves tú, sino las frases de entrenamiento: cada frase leída lo cambia un paso. En cada frase el modelo comprueba cuánto esperaba la palabra que de verdad aparece. Si pone «${a}», la meta sería un 100 % «${a}»: todo a la derecha. Si pone «${b}», la meta sería todo a la izquierda. Pero el regulador no salta hasta la meta, porque entonces el modelo solo sabría lo que decía la última frase. Solo avanza un paso: una quinta parte de lo que falta hasta la meta. Después de cada frase, la imagen muestra: en amarillo lo que faltaba hasta la meta (el anillo), como flecha una quinta parte de eso y en línea discontinua dónde estaba antes el regulador.`,
+ why:'¿Por qué una quinta parte? Lo hemos decidido así. También valdría una décima parte o la mitad; puedes probarlo enseguida.',
+ blook:(a,b)=>`la parte amarilla y la flecha. ¿Se mueve más el regulador con «${b}» que con «${a}»?`,
+ oneB:'Leer la siguiente frase',newB:p=>`Volver al ${p}`,
+ bLbl:(p,a)=>`Regulador en entrenamiento: ${p} «${a}»`,bAlt:'El regulador en entrenamiento y su último paso',
+ gap:m=>`faltaba: ${m}`,fifth:d=>`una quinta parte: ${d}`,
+ start:(a,b)=>`Todavía no ha leído nada. El regulador está en el centro: el modelo espera «${a}» y «${b}» por igual.`,
+ step:(k,s,w,pc,low,m,ex,d,right,from,to,a)=>`Frase ${k}: «${s}» El modelo esperaba «${w}» ${low?'solo ':''}en un ${pc}${right?'':`, porque el regulador estaba en un ${from} % «${a}»`}. Hasta el ${right?100:0} % «${a}», del todo a la ${right?'derecha':'izquierda'}, faltaban ${m} (en amarillo). Una quinta parte es ${ex===null?d:ex+', redondeado '+d} (flecha): el regulador se mueve ${d} a la ${right?'derecha':'izquierda'}, de ${from} a ${to} «${a}».`+(right?'':` Para «${w}» faltaba más que en las frases con «${a}», así que esta vez el regulador da un paso más grande.`),
+ tqH:'El cielo <b>estaba</b> …',
+ test:(q,a,pc,moved)=>`<p><b>Conteo:</b> el modelo nunca ha leído una frase con «${q}». El conteo está vacío y no puede decir nada.</p><p><b>Regulador en entrenamiento:</b> `+(moved?`pertenece a la palabra «cielo» y por eso también vale aquí. Ahora está en un ${pc} «${a}», así que el modelo espera «${a}» en un ${pc}, aunque nunca ha leído este comienzo.`:`también vale aquí, pero sigue en el centro porque el modelo aún no ha leído ninguna frase. Lee primero unas frases y luego vuelve a probar.`)+'</p>',
+ ct:'Rondas: ¿adónde va el regulador?',
+ cp:'En una ronda el modelo lee las cinco frases una y otra vez, 40 frases en total (ocho veces las cinco), y mueve el regulador después de cada una. Cada ronda empieza en el 50 % y tiene su propia curva: muestra dónde estaba el regulador después de cada frase: cuanto más arriba, más «azul». Prueba varios tamaños de paso.',
+ clook:'las curvas de las rondas. ¿Alrededor de qué valor oscilan, y cuánto?',
+ cLbl:'Tamaño del paso:',cSteps:['una décima parte','una quinta parte','la mitad'],
+ cRunB:'Empezar una ronda',cClearB:'Borrar las rondas',cAlt:'Dónde estaba el regulador después de cada frase, en cada ronda',cAxis:n=>`${n} frases`,
+ cEmpty:'Elige un tamaño de paso y empieza una ronda.',cRun:n=>`Ronda en marcha … (${n} de 40 frases leídas)`,
+ cRes:(k,mn,mx,av,a,b)=>`Ronda con ${['una décima parte','una quinta parte','la mitad'][k]}: en las últimas diez frases el regulador estuvo entre ${mn} y ${mx} «${a}». La media de estas diez posiciones es un ${av}. La curva solo está baja justo después de la frase con «${b}».`,
+ cMore:'Empieza otra ronda con otro tamaño de paso.',
+ cAll:pc=>`Todas las rondas oscilan alrededor de un ${pc}, igual que el conteo. Los pasos grandes llegan rápido, pero bailan mucho. Los pasos pequeños bailan poco, pero tardan más.`,
+ cLr:'Los especialistas llaman al tamaño del paso <b>tasa de aprendizaje</b>. Los modelos de verdad dan pasos diminutos, pero a cambio leen miles de millones de frases. Por eso al final sus reguladores apenas bailan.',
+ dt:pc=>`¿Por qué justo un ${pc}?`,
+ dp:'Cada frase tira del regulador hacia su palabra, como en un juego de tirar de la cuerda. El regulador acaba oscilando alrededor del punto donde los tirones hacia la derecha y hacia la izquierda son igual de fuertes. Puedes calcular dónde está con un experimento mental: elige una posición de prueba. Las barras muestran con cuánta fuerza tirarían las cinco frases si todas tiraran justo desde esa posición, con una quinta parte como paso. Si un tirón es más fuerte, el regulador se desplaza en esa dirección.',
+ dlook:'las dos barras. ¿En qué posición miden lo mismo?',
+ dw:'Posición de prueba',dBar:'Cuánto tirarían las frases (en % en la escala):',
+ dNote:(x5,pc,bl,a,b,g,g0)=>`¿Y por qué el regulador en entrenamiento estaba solo en un ${x5} después de cinco frases, y no en un ${pc}? Porque se mueve después de cada frase, y así cambian los tirones. Desde el centro, cada frase tiraría ${g0}. En el entrenamiento el regulador ya estaba casi siempre más a la derecha: las frases con «${a}» solo tiraron ${bl.slice(0,-1).join(', ')} y ${bl[bl.length-1]} a la derecha, y la frase con «${b}», en cambio, ${g} a la izquierda. Por eso no llega de golpe, sino solo después de muchas frases.`,dLbl:(p,a)=>`Posición de prueba: ${p} «${a}»`,dR:(n,a)=>`→ ${n} × «${a}»`,dL:(n,b)=>`← ${n} × «${b}»`,dMsg:'La cuenta',
+ dCalc:(p,a,b,mA,fA,nA,sum,mB,fB)=>`En un ${p}: a una frase con «${a}» le faltan ${mA}, una quinta parte es ${fA}. Las ${nA} frases con «${a}» tiran de él en total ${nA} × ${fA} = ${sum} a la derecha. A la frase con «${b}» le faltan ${mB}, una quinta parte es ${fB}: tira de él ${fB} a la izquierda.`,
+ dRight:(x,pc)=>`El tirón hacia la derecha es más fuerte. Así que desde aquí el regulador avanzaría a la derecha, hacia el ${pc}.`,
+ dLeft:(x,pc)=>`El tirón hacia la izquierda es más fuerte. Así que desde aquí el regulador retrocedería a la izquierda, de vuelta hacia el ${pc}.`,
+ dEq:(k,n,a,pc,z,zb,h,hb,b,mA,mB)=>`Los dos tirones son igual de fuertes: aquí se equilibran. No es casualidad: aquí a una frase con «${a}» le faltan ${mA} y a la frase con «${b}» ${mB}, o sea, ${k/(n-k)} veces más. A cambio, hay ${k/(n-k)} veces más frases con «${a}». Es justo lo que contó también el conteo: ${k} de ${n} frases terminan en «${a}», o sea, un ${pc}. Con una décima parte serían ${k} × ${z} = ${k*z} contra ${zb}, con la mitad ${k} × ${h} = ${k*h} contra ${hb}: también entonces los tirones son igual de fuertes. Por eso todas las rondas oscilan alrededor de un ${pc}.`,
+ t2:'Lo que lee el modelo',sentT:(a,b)=>`Cinco frases, una y otra vez. Al minimodelo solo le importa si al final pone «${a}» o «${b}»:`,count:(k,m,a,b,pc)=>`Contado con rayas como en la parte 1: ${k} veces «${a}», ${m} ${m===1?'vez':'veces'} «${b}». O sea, ${k} de ${k+m} = un ${pc} «${a}».`,tt:'La prueba: un comienzo que el modelo nunca ha leído',tp:'Lo que sabe hacer el regulador se ve con un comienzo de frase que no aparece en las cinco frases.',tq:'El cielo estaba …',testB:q=>`Probar «${q}»`,msgLbl:'Lo que acaba de pasar',target:pc=>`Conteo: ${pc}`},deepP:'Con un solo regulador hay exactamente una posición mejor, y el entrenamiento siempre la encuentra. Los modelos de verdad tienen muchos reguladores. Si se representa el error para cada ajuste, sale un paisaje enrevesado con varios valles. Aquí tienes un ejemplo inventado con dos reguladores: el entrenamiento rueda cuesta abajo como una bola y puede quedarse atascado en un hoyo pequeño.',deepT:'Para profundizar: por qué el entrenamiento a veces no encuentra la mejor posición',s1:{ctx:['En verano:','Junto al mar:','Después de la lluvia:','Sobre las montañas:','Por la mañana:'],setLbl:'Textos de entrenamiento:',most:w=>`sobre todo «${w}»`,setNote:w=>`Otros textos de entrenamiento, otro paisaje: ahora el valle profundo está en «${w}». Los textos dan forma al paisaje, y el entrenamiento busca en él el valle.`},
      
      s3:{t:'Dos reguladores forman un paisaje',p:'Cada punto del paisaje es una posición de los dos reguladores, y la altura es el error: cuántas veces se equivoca el modelo con ese ajuste. Los modelos de verdad tienen miles de millones de reguladores. Nadie puede dibujar su paisaje, pero el principio es el mismo.'},
      
@@ -5159,23 +5287,43 @@ stations:[
  tallyT:'Ter vergelijking: alleen geteld, met een turflijst zoals in deel 1 (aantal streepjes)',
  outro:'Een echt model werkt volgens hetzelfde principe, alleen heeft elk woord heel veel van zulke schuifjes in plaats van één. Zo kan het lucht en zee op elkaar vinden lijken en ze toch uit elkaar houden. Hoe dat eruitziet met twee schuifjes per woord, laat het station „Woordkaart” zien: daar ligt elk woord op een kaart in plaats van op een lijn. In het model staat dus geen lijst met zinnen, alleen hoe al die schuifjes staan.',
  newB:'Terug naar het begin'},rg:{t:'2. Een schuifje in plaats van de turflijst',
- p:(a,b)=>`De turflijst uit deel 1 heeft een nadeel: hij helpt alleen bij zinsbeginnen die het model al heeft gelezen. Bij een nieuw begin is hij leeg, en nieuwe beginnen komen steeds voor. Daarom hebben echte modellen geen turflijsten, maar schuifjes. Vakmensen noemen ze <b>gewichten</b> (geen kilo’s: ze bepalen hoe sterk het model een woord verwacht). Om te beginnen bouwen we het minimodel om: het kent alleen nog „${a}” en „${b}” en heeft één schuifje. Wij hebben bepaald dat het bij het woord „lucht” hoort. Het geldt dus voor elke zin over de lucht. Wat schuifjes nog meer kunnen, laat deel 3 zien.`,
- t2:'Dit leest het model',sentT:(a,b)=>`Vijf zinnen, steeds weer opnieuw. Voor het minimodel telt alleen of er aan het eind „${a}” of „${b}” staat:`,
- count:(k,m,a,b,pc)=>`Met een turflijst geteld, net als in deel 1: ${k} keer „${a}”, ${m} keer „${b}”. Dus ${k} van ${k+m} = ${pc} „${a}”.`,
+ p:(a,b,q)=>`De turflijst uit deel 1 houdt voor elk zinsbegin een eigen lijst bij, bijvoorbeeld voor „De lucht is …”. Bij een nieuw begin zoals „${q}” is de lijst leeg: geen enkel streepje, het model weet niets. En nieuwe beginnen komen steeds voor. Daarom hebben echte modellen geen turflijsten, maar schuifjes. Vakmensen noemen ze <b>gewichten</b> (geen kilo’s: ze bepalen hoe sterk het model een woord verwacht). Een schuifje hoort niet bij een heel zinsbegin, maar bij één woord. Om te beginnen bouwen we het minimodel om: het kent alleen nog „${a}” en „${b}” en heeft één schuifje, en dat hoort bij het woord „lucht”. Elke zin met „lucht” verschuift het, en het helpt bij elke zin met „lucht”, ook bij een nieuwe. Wat dat oplevert, laat de test met „${q}” zo meteen zien. En in deel 3 leert het model met schuifjes van een zin over de lucht zelfs iets over de zee, en dat kan geen turflijst.`,
  t4:'Het schuifje',
- rp:(a,b)=>`Links verwacht het model eerder „${b}”, rechts eerder „${a}”, in het midden allebei even sterk. Schuif het gerust heen en weer en kijk naar de balken. Bij de training verschuiven de zinnen het.`,
- w:'Schuifje',hand:'Met de hand verschoven. Druk je nu op „Volgende zin lezen”, dan leert het model vanaf hier verder.',
- task:'Druk op „Volgende zin lezen”. Het model leest een zin en vergelijkt die met wat het verwachtte. Dan schuift het het schuifje naar het woord dat er echt staat, met een vijfde van wat er tot 100 % ontbrak. Hoe meer er ontbrak, hoe groter het stuk.',
- oneB:'Volgende zin lezen',runB:'40 zinnen lezen',stopB:'Stoppen',newB:'Terug naar het begin',msgLbl:'Wat er net gebeurde',
- start:(a,b)=>`Nog niets gelezen. Het schuifje staat in het midden: het model verwacht „${a}” en „${b}” even sterk. Het weet nog niets.`,
- step:(k,s,w,pc,m,d,a,pa,b,pb)=>`Zin ${k}: „${s}” Eerst verwachtte het model „${w}” voor ${pc}, er ontbrak dus ${m} tot 100 %. Een vijfde daarvan is ${d}: zo ver schuift het schuifje richting „${w}”. Nu: ${pa} „${a}”, ${pb} „${b}”.`,
- run:k=>`Het model leest … (${k} zinnen gelezen)`,
- aha:(a,b,pc,ma,mb,da,db,na)=>`Het schuifje schommelt nu rond ${pc} „${a}”, soms iets erboven, soms eronder. Op hetzelfde komt ook de turflijst uit. Waarom juist hier? Bij ${pc} ontbreekt bij een „${a}”-zin nog ${ma}: het schuifje schuift ${da} naar rechts. Bij de „${b}”-zin verwacht het model „${b}” maar voor ${ma} %, er ontbreekt ${mb}, en het schuifje schuift ${db} naar links. ${na} × ${da} = ${na*da} naar rechts en 1 × ${db} naar links: dat heft elkaar precies op. Zo komt de training op hetzelfde uit als het tellen.`,
- lc:w=>`Hoe sterk het model „${w}” verwacht. De stip laat zien waar het nu staat.`,lcX:'gelezen zinnen',target:pc=>`Turflijst: ${pc}`,
- tt:'De test: een begin dat het model nooit heeft gelezen',
- tp:'Wat het schuifje kan, zie je bij een zinsbegin dat niet in de vijf zinnen voorkomt.',
- tq:'De lucht was …',testB:q=>`„${q}” testen`,
- test:(q,a,pc,moved)=>`<p><b>Turflijst:</b> een zin met „${q}” heeft het model nooit gelezen. De turflijst daarvoor is leeg en kan niets zeggen.</p><p><b>Schuifje:</b> `+(moved?`het hoort bij het woord „lucht” en geldt dus ook hier. Het model verwacht „${a}” voor ${pc}, hoewel het dit begin nooit heeft gelezen.`:`het geldt ook hier, maar staat nog in het midden, omdat het model nog niets heeft gelezen. Lees eerst een paar zinnen en test dan opnieuw.`)+'</p>',},deepP:'Met één schuifje is er precies één beste stand, en de training vindt die altijd. Echte modellen hebben veel schuifjes. Zet je voor elke instelling de fout uit, dan krijg je een grillig landschap met meerdere dalen. Hier een verzonnen voorbeeld met twee schuifjes: de training rolt als een bal naar beneden en kan in een kleine kuil blijven liggen.',deepT:'Verdieping: waarom de training soms niet de beste stand vindt',s1:{ctx:['In de zomer:','Aan zee:','Na de regen:','Boven de bergen:','In de ochtend:'],setLbl:'Trainingsteksten:',most:w=>`meestal „${w}”`,setNote:w=>`Andere trainingsteksten, ander landschap: nu ligt het diepe dal bij „${w}”. De teksten vormen het landschap, de training zoekt daarin het dal.`},
+ rp:(a,b,s)=>`Het hele minimodel is één schuifje. De stand ervan bepaalt hoe sterk het model in een zin met „lucht” het woord „${a}” verwacht. De rest blijft over voor „${b}”. In het minimodel laten de balken dus niets anders zien dan de stand van het schuifje. In echte modellen zijn er veel schuifjes samen nodig voor de balken. Zodat je ziet wat het doet, mag je het hier zelf verschuiven.`,
+ look:'de twee balken. Wat gebeurt ermee als je het schuifje naar rechts schuift?',
+ w:'Schuifje om uit te proberen',aLbl:(p,a)=>`Schuifje om uit te proberen: ${p} „${a}”`,
+ hand:'Hier schuif je met de hand, zodat je ziet wat het schuifje doet. Bij de training schuift niemand het met de hand: dat doen de trainingszinnen.',
+ bt:'Eén zin verschuift het schuifje',
+ bp:(a,b)=>`Het trainingsschuifje begint in het midden. Niet jij verschuift het, maar de trainingszinnen: elke gelezen zin verandert het een stuk. Bij elke zin controleert het model hoe sterk het het woord verwachtte dat er echt staat. Staat er „${a}”, dan zou het doel 100 % „${a}” zijn: helemaal rechts. Staat er „${b}”, dan zou het doel helemaal links zijn. Maar het schuifje springt niet naar het doel, anders wist het model alleen nog wat er in de laatste zin stond. Het schuift maar een stuk: een vijfde van wat er tot het doel ontbreekt. Na elke zin laat het plaatje zien: in geel wat er tot het doel (de ring) ontbrak, als pijl een vijfde daarvan en gestippeld waar het schuifje eerst stond.`,
+ why:'Waarom een vijfde? Dat hebben wij zo bepaald. Een tiende of de helft zou ook kunnen, dat kun je zo meteen uitproberen.',
+ blook:(a,b)=>`het gele stuk en de pijl. Schuift het schuifje bij „${b}” verder dan bij „${a}”?`,
+ oneB:'Volgende zin lezen',newB:p=>`Terug naar ${p}`,
+ bLbl:(p,a)=>`Trainingsschuifje: ${p} „${a}”`,bAlt:'Het trainingsschuifje en zijn laatste stuk',
+ gap:m=>`ontbrak: ${m}`,fifth:d=>`een vijfde: ${d}`,
+ start:(a,b)=>`Nog niets gelezen. Het schuifje staat in het midden: het model verwacht „${a}” en „${b}” even sterk.`,
+ step:(k,s,w,pc,low,m,ex,d,right,from,to,a)=>`Zin ${k}: „${s}” Het model had „${w}” ${low?'maar ':''}voor ${pc} verwacht${right?'':`, want het schuifje stond op ${from} % „${a}”`}. Tot ${right?100:0} % „${a}”, helemaal ${right?'rechts':'links'}, ontbrak ${m} (geel). Een vijfde daarvan is ${ex===null?d:ex+', afgerond '+d} (pijl): het schuifje schuift ${d} naar ${right?'rechts':'links'}, van ${from} naar ${to} „${a}”.`+(right?'':` Bij „${w}” ontbrak meer dan bij de „${a}”-zinnen, dus schuift het schuifje deze keer een groter stuk.`),
+ tqH:'De lucht <b>was</b> …',
+ test:(q,a,pc,moved)=>`<p><b>Turflijst:</b> een zin met „${q}” heeft het model nooit gelezen. De turflijst daarvoor is leeg en kan niets zeggen.</p><p><b>Trainingsschuifje:</b> `+(moved?`het hoort bij het woord „lucht” en geldt dus ook hier. Het staat nu op ${pc} „${a}”, dus verwacht het model „${a}” voor ${pc}, hoewel het dit begin nooit heeft gelezen.`:`het geldt ook hier, maar staat nog in het midden, omdat het model nog geen enkele zin heeft gelezen. Lees eerst een paar zinnen en test dan opnieuw.`)+'</p>',
+ ct:'Rondes: waar gaat het schuifje heen?',
+ cp:'In een ronde leest het model de vijf zinnen steeds weer opnieuw, 40 zinnen lang (acht keer alle vijf), en verschuift het schuifje na elke zin. Elke ronde begint bij 50 % en krijgt een eigen lijn: die laat zien waar het schuifje na elke zin stond: hoe hoger, hoe meer „blauw”. Probeer verschillende stapgroottes.',
+ clook:'de lijnen van de rondes. Rond welke waarde schommelen ze, en hoe sterk?',
+ cLbl:'Stapgrootte:',cSteps:['een tiende','een vijfde','de helft'],
+ cRunB:'Ronde starten',cClearB:'Rondes wissen',cAlt:'Waar het schuifje na elke zin stond, in elke ronde',cAxis:n=>`${n} zinnen`,
+ cEmpty:'Kies een stapgrootte en start een ronde.',cRun:n=>`Ronde loopt … (${n} van 40 zinnen gelezen)`,
+ cRes:(k,mn,mx,av,a,b)=>`Ronde met ${['een tiende','een vijfde','de helft'][k]}: in de laatste tien zinnen stond het schuifje tussen ${mn} en ${mx} „${a}”. Het gemiddelde van deze tien standen is ${av}. Laag ligt de lijn alleen direct na de „${b}”-zin.`,
+ cMore:'Start nog een ronde met een andere stapgrootte.',
+ cAll:pc=>`Alle rondes schommelen rond ${pc}, net als de turflijst. Grote stukken zijn er snel, maar wiebelen sterk. Kleine stukken wiebelen weinig, maar hebben meer tijd nodig.`,
+ cLr:'Vakmensen noemen de stapgrootte de <b>leersnelheid</b>. Echte modellen zetten piepkleine stapjes en lezen daarvoor miljarden zinnen. Daarom wiebelen hun schuifjes aan het eind nauwelijks nog.',
+ dt:pc=>`Waarom juist ${pc}?`,
+ dp:'Elke zin trekt het schuifje naar zijn woord, zoals bij touwtrekken. Het schuifje gaat uiteindelijk schommelen rond de plek waar het trekken naar rechts en naar links even sterk is. Waar dat is, kun je met een gedachte-experiment narekenen: kies een proefstand. De balken laten zien hoe sterk de vijf zinnen zouden trekken als ze allemaal vanaf precies deze stand trokken, met een vijfde als stapgrootte. Is het trekken naar één kant sterker, dan schuift het schuifje die kant op.',
+ dlook:'de twee balken. Bij welke stand zijn ze even lang?',
+ dw:'Proefstand',dBar:'Zo ver zouden de zinnen trekken (in % op de schaal):',
+ dNote:(x5,pc,bl,a,b,g,g0)=>`En waarom stond het trainingsschuifje na vijf zinnen pas op ${x5} en niet op ${pc}? Omdat het na elke zin verschuift, en daardoor verandert het trekken. Vanuit het midden zou elke zin ${g0} trekken. Bij de training stond het schuifje meestal al verder naar rechts: de „${a}”-zinnen trokken maar ${bl.slice(0,-1).join(', ')} en ${bl[bl.length-1]} naar rechts, de „${b}”-zin daarentegen ${g} naar links. Daarom komt het er niet in één keer, maar pas na veel zinnen.`,dLbl:(p,a)=>`Proefstand: ${p} „${a}”`,dR:(n,a)=>`→ ${n} × „${a}”`,dL:(n,b)=>`← ${n} × „${b}”`,dMsg:'Nagerekend',
+ dCalc:(p,a,b,mA,fA,nA,sum,mB,fB)=>`Bij ${p}: bij een „${a}”-zin ontbreekt ${mA}, een vijfde daarvan is ${fA}. De ${nA} „${a}”-zinnen trekken het samen ${nA} × ${fA} = ${sum} naar rechts. Bij de „${b}”-zin ontbreekt ${mB}, een vijfde daarvan is ${fB}: die trekt het ${fB} naar links.`,
+ dRight:(x,pc)=>`Het trekken naar rechts is sterker. Vanaf hier zou het schuifje dus naar rechts schuiven, richting ${pc}.`,
+ dLeft:(x,pc)=>`Het trekken naar links is sterker. Vanaf hier zou het schuifje dus naar links schuiven, terug richting ${pc}.`,
+ dEq:(k,n,a,pc,z,zb,h,hb,b,mA,mB)=>`Het trekken naar beide kanten is even sterk: hier heft het elkaar op. Dat is geen toeval: een „${a}”-zin mist hier ${mA}, de „${b}”-zin ${mB}, dus ${k/(n-k)} keer zoveel. Daar staat tegenover dat er ${k/(n-k)} keer zoveel „${a}”-zinnen zijn. Precies dat heeft ook de turflijst geteld: ${k} van ${n} zinnen eindigen op „${a}”, dat is ${pc}. Met een tiende zou het ${k} × ${z} = ${k*z} tegen ${zb} zijn, met de helft ${k} × ${h} = ${k*h} tegen ${hb}: ook dan is het trekken even sterk. Daarom schommelen alle rondes rond ${pc}.`,
+ t2:'Dit leest het model',sentT:(a,b)=>`Vijf zinnen, steeds weer opnieuw. Voor het minimodel telt alleen of er aan het eind „${a}” of „${b}” staat:`,count:(k,m,a,b,pc)=>`Met een turflijst geteld, net als in deel 1: ${k} keer „${a}”, ${m} keer „${b}”. Dus ${k} van ${k+m} = ${pc} „${a}”.`,tt:'De test: een begin dat het model nooit heeft gelezen',tp:'Wat het schuifje kan, zie je bij een zinsbegin dat niet in de vijf zinnen voorkomt.',tq:'De lucht was …',testB:q=>`„${q}” testen`,msgLbl:'Wat er net gebeurde',target:pc=>`Turflijst: ${pc}`},deepP:'Met één schuifje is er precies één beste stand, en de training vindt die altijd. Echte modellen hebben veel schuifjes. Zet je voor elke instelling de fout uit, dan krijg je een grillig landschap met meerdere dalen. Hier een verzonnen voorbeeld met twee schuifjes: de training rolt als een bal naar beneden en kan in een kleine kuil blijven liggen.',deepT:'Verdieping: waarom de training soms niet de beste stand vindt',s1:{ctx:['In de zomer:','Aan zee:','Na de regen:','Boven de bergen:','In de ochtend:'],setLbl:'Trainingsteksten:',most:w=>`meestal „${w}”`,setNote:w=>`Andere trainingsteksten, ander landschap: nu ligt het diepe dal bij „${w}”. De teksten vormen het landschap, de training zoekt daarin het dal.`},
      
      s3:{t:'Twee schuifjes vormen een landschap',p:'Elk punt van het landschap is een stand van beide schuifjes, en de hoogte is de fout: hoe vaak het model er met deze stand naast zit. Echte modellen hebben miljarden schuifjes. Hun landschap kan niemand tekenen, maar het principe blijft hetzelfde.'},
      
@@ -6165,11 +6313,12 @@ const lossAt=(u,v)=>.25*(u*u+v*v)+1-(DS?.55:.9)*Math.exp(-((u-.45)**2+(v-.35)**2
 /* in Erklärtexten die beiden Wörter tauschen, wenn die anderen Trainingstexte gewählt sind */
 const swapW=(s,w)=>{if(!DS)return s;const q=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   return s.replace(new RegExp(`(?<![\\p{L}])(${q(w[0])}|${q(w[1])})(?![\\p{L}])`,'gu'),x=>x===w[0]?w[1]:w[0])};
-/* Station Training, Schritt 2: Ein Regler statt Strichliste. Der Regler steht für den Anteil p, mit dem das Modell Wort A
-   erwartet (in ganzen Prozent). Ein Trainingsschritt liest einen Satz, vergleicht mit der Erwartung und rückt den Regler
-   um ein Fünftel von dem, was bis 100 % fehlte, zum Wort hin, das im Satz steht. So pendelt der Anteil um die gezählte
-   Häufigkeit (4 von 5 Sätzen = 80 %: 4 × 4 nach rechts gleichen 1 × 16 nach links aus). Training findet dasselbe wie
-   Zählen. Die Sätze stehen in RSENT (0 = Wort A, 1 = Wort B). */
+/* Station Training, Teil 2: Ein Regler statt Strichliste, in vier Kästen. Der Regler steht für den Anteil, mit dem das Modell
+   Wort A erwartet (in ganzen Prozent). 1. Regler zum Ausprobieren (von Hand, die Balken zeigen genau seine Stellung);
+   2. Regler im Training: Ein Satz rückt ihn um ein Fünftel von dem, was bis 100 % fehlte (gelb), zum Wort im Satz (Pfeil);
+   darunter der Test mit einem nie gelesenen Anfang; 3. Durchgänge mit drei Schrittweiten (je 40 Sätze ab 50 %, je eine Kurve);
+   4. Probe-Stellung: Warum der Regler um die gezählte Häufigkeit pendelt (4 von 5 Sätzen = 80 %: 4 × 4 nach rechts gleichen
+   1 × 16 nach links aus). Die Sätze stehen in RSENT (0 = Wort A, 1 = Wort B). */
 /* Mehrere Übungen in einem Labor: Jede weitere Übung (.extra, in der Station Training die Teile 2 und 3 und die Vertiefung)
    kommt in einen eigenen Kasten direkt dahinter, zusammen mit allem, was bis zur nächsten Übung folgt. Beim Scrollen bleibt der
    Kasten in der Bildschirmmitte kräftig, die anderen werden blass (fxTick); Antippen macht einen blassen Kasten wieder kräftig.
@@ -6240,22 +6389,37 @@ function wortBind(d,id){const W=d.land.wk,box=$(`#${id}-wl`),msg=$(`#${id}-wm`),
   $(`#${id}-wn`).onclick=fresh;
   fresh();
   let bw=0;if(window.ResizeObserver)new ResizeObserver(()=>{if(box.clientWidth!==bw){bw=box.clientWidth;draw()}}).observe(box)}
-const landHtml=(d,id)=>{const L=d.land,R=L.rg,A=L.words[0],B=L.words[1];
+const landHtml=(d,id)=>{const L=d.land,R=L.rg,A=L.words[0],B=L.words[1],stem=L.probe.replace(/\s*…\s*$/,''),share=RSENT.filter(x=>x===0).length/RSENT.length;
   return `<div class="land">
-  <div class="stair"><h3>${R.t}</h3><p class="small">${R.p(esc(A),esc(B))}</p>
+  <div class="stair"><h3>${R.t}</h3><p class="small">${R.p(esc(A),esc(B),R.tqH)}</p>
     <h4>${R.t2}</h4><p class="small">${R.sentT(esc(A),esc(B))}</p><ul class="sents" id="${id}-rs"></ul><p class="small"><b id="${id}-rk"></b></p>
-    <h4>${R.t4}</h4><p class="small">${R.rp(esc(A),esc(B))}</p>
-    ${callout('info','',R.task)}
-    <div class="rgl"><div class="rgends" aria-hidden="true"><span>← ${esc(B)}</span><span>${esc(A)} →</span></div>
-      <input type="range" id="${id}-rw" min="2" max="98" step="1" value="50" aria-label="${esc(R.w)}"></div>
-    <div class="bars" id="${id}-rp"></div><p class="small" id="${id}-rh" aria-live="polite"></p>
-    <div class="row"><button class="btn primary go" id="${id}-r1">${R.oneB}</button><button class="btn" id="${id}-rr">${R.runB}</button></div>
+    <h4>${R.t4}</h4><p class="small">${R.rp(esc(A),esc(B),esc(stem))}</p>
+    ${look(R.look,`${id}-ra`)}<div class="rgl"><p class="rglbl" id="${id}-rl"></p><div class="rgends" aria-hidden="true"><span>← ${esc(B)}</span><span>${esc(A)} →</span></div>
+      <input type="range" id="${id}-rw" min="0" max="100" step="1" value="50" aria-label="${esc(R.w)}"></div>
+    <div class="bars" id="${id}-rp"></div><p class="small" id="${id}-rh" aria-live="polite"></p></div>
+  <div class="stair"><h4>${R.bt}</h4><p class="small">${R.bp(esc(A),esc(B))}</p><p class="small">${R.why}</p>
+    <p class="rglbl" id="${id}-rx"></p>
+    <div class="rgends" aria-hidden="true"><span id="${id}-reb">← ${esc(B)}</span><span id="${id}-rea">${esc(A)} →</span></div>
+    <svg class="rgsvg" id="${id}-rv" role="img" aria-label="${esc(R.bAlt)}"></svg>
+    <div class="bars" id="${id}-rq"></div>
+    ${look(R.blook(esc(A),esc(B)),`${id}-rb`)}<div class="row"><button class="btn primary go" id="${id}-r1">${R.oneB}</button><button class="btn ghost undo" id="${id}-rn">${R.newB(pct(.5))}</button></div>
     <div class="outbox"><span class="rlabel">${R.msgLbl}</span><p class="mres" id="${id}-rm" aria-live="polite"></p></div>
-    <p class="small"><b>${R.lc(esc(A))}</b></p><svg class="lcurve" id="${id}-lcv" viewBox="0 0 320 98" role="img" aria-label="${esc(R.lc(A))}"></svg>
-    <div class="row"><button class="btn ghost undo" id="${id}-rn">${R.newB}</button></div>
     <h4>${R.tt}</h4><p class="small">${R.tp}</p>
     <div class="row"><button class="btn" id="${id}-rt">${R.testB(esc(R.tq))}</button></div>
     <div class="outbox" id="${id}-ro" aria-live="polite" hidden></div></div>
+  <div class="stair"><h4>${R.ct}</h4><p class="small">${R.cp}</p>
+    ${look(R.clook,`${id}-rc`)}${seg(R.cLbl,R.cSteps,'data-rs',1)}
+    <div class="row"><button class="btn primary go" id="${id}-cr">${R.cRunB}</button><button class="btn ghost undo" id="${id}-cn">${R.cClearB}</button></div>
+    <svg class="lcurve pcv" id="${id}-cv" viewBox="0 0 320 132" role="img" aria-label="${esc(R.cAlt)}"></svg>
+    <div class="pleg" id="${id}-cl"></div>
+    <div class="outbox"><span class="rlabel">${R.msgLbl}</span><p class="mres" id="${id}-cm" aria-live="polite"></p></div>
+    <p class="small">${R.cLr}</p></div>
+  <div class="stair"><h4>${R.dt(pct(share))}</h4><p class="small">${R.dp}</p>
+    ${look(R.dlook,`${id}-rd`)}<div class="rgl"><p class="rglbl" id="${id}-dl"></p><div class="rgends" aria-hidden="true"><span>← ${esc(B)}</span><span>${esc(A)} →</span></div>
+      <input type="range" id="${id}-dw" min="10" max="95" step="5" value="60" aria-label="${esc(R.dw)}"></div>
+    <p class="small">${esc(R.dBar)}</p><div class="bars" id="${id}-dp"></div>
+    <div class="outbox"><span class="rlabel">${R.dMsg}</span><p class="mres" id="${id}-dm" aria-live="polite"></p></div>
+    <p class="small" id="${id}-dn"></p></div>
   ${wortHtml(d,id)}
   <details class="vert"><summary class="btn ghost">${L.deepT}</summary><p class="small">${L.deepP}</p>
   <div class="stair"><h4>${L.s3.t}</h4><p class="small">${L.s3.p}</p>
@@ -6270,34 +6434,64 @@ const landHtml=(d,id)=>{const L=d.land,R=L.rg,A=L.words[0],B=L.words[1];
   <p class="small"><b>${L.pred(esc(L.probe))}</b></p><div class="bars" id="${id}-lpred"></div></div></details>
   ${callout('info','',`<b>${L.use.t}</b> ${L.use.p}`)}</div>`};
 function reglerBind(d,id){const L=d.land,R=L.rg,A=L.words[0],B=L.words[1],stem=L.probe.replace(/\s*…\s*$/,''),
-    nA=RSENT.filter(x=>x===0).length,nB=RSENT.length-nA,share=nA/RSENT.length,sl=$(`#${id}-rw`),run=$(`#${id}-rr`),msg=$(`#${id}-rm`),out=$(`#${id}-ro`);
-  let w=50,k=0,cur=-1,hist=[w],timer=null,tested=false;   /* w: wie stark das Modell Wort A erwartet, in ganzen Prozent */
-  const P=x=>pct(x/100),sent=i=>`${L.s1.ctx[i]} ${stem} ${L.words[RSENT[i]]}.`,mA=Math.round((1-share)*100),mB=Math.round(share*100);
-  const aha=()=>R.aha(A,B,pct(share),mA,mB,Math.round(mA/5),Math.round(mB/5),nA);
-  /* Lernkurve: wie stark das Modell mit Wort A rechnet, nach jedem gelesenen Satz; gestrichelt das Ergebnis der Strichliste */
-  const lc=()=>{const sv=$(`#${id}-lcv`),n=Math.max(10,hist.length-1),X=i=>46+i/n*260,Y=p=>76-p/100*66;
-    sv.innerHTML=`<path class="ax" d="M46 8V76H310"/><text x="42" y="16" text-anchor="end">100 %</text><text x="42" y="80" text-anchor="end">0 %</text><path class="tg" d="M46 ${Y(share*100).toFixed(1)}H310"/><text x="306" y="${(Y(share*100)-6).toFixed(1)}" text-anchor="end">${esc(R.target(pct(share)))}</text><text x="46" y="94">0</text><text x="${X(n).toFixed(1)}" y="94" text-anchor="end">${n}</text><text x="178" y="94" text-anchor="middle">${esc(R.lcX)}</text>`+
-      (hist.length>1?`<polyline points="${hist.map((p,i)=>X(i).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}"/>`:'')+`<circle cx="${X(hist.length-1).toFixed(1)}" cy="${Y(hist.at(-1)).toFixed(1)}" r="4"/>`};
-  /* Test mit einem nie gelesenen Anfang: Die Strichliste ist leer, der Regler gilt trotzdem */
-  const test=()=>{out.hidden=false;out.innerHTML=R.test(esc(R.tq),esc(A),P(w),w!==50)};
-  const upd=()=>{sl.value=w;$(`#${id}-rp`).innerHTML=bars([{w:A,p:w/100,cls:w>=50?'top':''},{w:B,p:1-w/100,cls:w<50?'top':''}]);
-    $(`#${id}-rs`).innerHTML=RSENT.map((x,i)=>`<li class="${i===cur?'on':''}"><span>${esc(L.s1.ctx[i])} ${esc(stem)} <b>${esc(L.words[x])}</b>.</span></li>`).join('');lc();if(tested)test()};
-  /* Ein Satz: Erwartung für das Wort im Satz, was bis 100 % fehlte, ein Fünftel davon dorthin rücken (alles in ganzen Prozent) */
-  const step=q=>{const i=k%RSENT.length,isA=RSENT[i]===0,before=isA?w:100-w,m=100-before,dd=Math.round(m/5);
-    w=isA?w+dd:w-dd;k++;cur=i;hist.push(w);
-    msg.textContent=q?R.run(k):R.step(k,sent(i),L.words[RSENT[i]],P(before),m,dd,A,P(w),B,P(100-w))+(k>=20&&Math.abs(w/100-share)<.06?' '+aha():'')};
-  const stop=()=>{if(timer){clearInterval(timer);timer=null;run.textContent=R.runB}};
-  const fin=()=>{stop();cur=-1;upd();msg.textContent=aha()};
-  $(`#${id}-r1`).onclick=()=>{stop();step();upd()};
-  /* „40 Sätze lesen“: 40 Sätze nacheinander; derselbe Knopf hält an */
-  run.onclick=()=>{if(timer){stop();return}const end=k+40;
-    if(reduce){while(k<end)step(true);fin();return}
-    run.textContent=R.stopB;timer=setInterval(()=>{if(!sl.isConnected){stop();return}step(true);upd();if(k>=end)fin()},150)};
-  $(`#${id}-rn`).onclick=()=>{stop();w=50;k=0;cur=-1;hist=[w];msg.textContent=R.start(A,B);$(`#${id}-rh`).textContent='';upd()};
+    nA=RSENT.filter(x=>x===0).length,nB=RSENT.length-nA,share=nA/RSENT.length,P=x=>pct(x/100),
+    two=v=>bars([{w:A,p:v/100,cls:(v>=50?'top ':'')+'wa'},{w:B,p:1-v/100,cls:(v<50?'top ':'')+'wb'}]);
+  /* Kasten 1: Regler zum Ausprobieren. Die Balken zeigen genau seine Stellung */
+  const ra=$(`#${id}-rw`),updA=()=>{const v=+ra.value;$(`#${id}-rl`).textContent='🎚 '+R.aLbl(P(v),A);$(`#${id}-rp`).innerHTML=two(v)};
+  ra.addEventListener('input',()=>{updA();$(`#${id}-rh`).textContent=R.hand});updA();
+  /* Kasten 2: Regler im Training. Ein Satz: Erwartung für das Wort im Satz, was bis 100 % fehlte (gelb), ein Fünftel davon
+     (Pfeil) zu diesem Wort hin rücken, alles in ganzen Prozent. Der Test darunter nimmt genau diesen Regler. */
+  const sv=$(`#${id}-rv`),msg=$(`#${id}-rm`),out=$(`#${id}-ro`);let w=50,k=0,cur=-1,last=null,raf=0,tested=false;
+  const draw=pos=>{const W=sv.clientWidth||320,pad=24,X=p=>pad+p/100*(W-2*pad),y=46,
+      lab=(x,t,yy)=>{const h=t.length*4+6;return `<text x="${Math.max(h,Math.min(W-h,x)).toFixed(1)}" y="${yy}" text-anchor="middle">${esc(t)}</text>`};
+    let s=`<rect class="tr" x="${X(0)}" y="${y-5}" width="${X(100)-X(0)}" height="10" rx="5"/>`;
+    if(last){const xt=X(last.isA?100:0),x1=X(last.from),x2=X(last.to),gl=Math.min(x1,xt),gr=Math.max(x1,xt),dir=x2>=x1?1:-1,hd=Math.min(9,Math.abs(x2-x1));
+      s+=`<rect class="gap" x="${gl}" y="${y-11}" width="${gr-gl}" height="22" rx="4"/><circle class="goal" cx="${xt}" cy="${y}" r="14"/>`+
+        `<path class="br" d="M${gl} 64V72M${gl} 68H${gr}M${gr} 64V72"/>`+lab((gl+gr)/2,R.gap(last.m),88)+`<rect class="gh" x="${x1-7}" y="${y-15}" width="14" height="30" rx="4"/>`+
+        `<path class="ar" d="M${x1} 24H${x2-dir*hd}"/><path class="ah" d="M${x2} 24L${x2-dir*hd} 18.5L${x2-dir*hd} 29.5Z"/>`+lab((x1+x2)/2,R.fifth(last.d),12)}
+    sv.innerHTML=s+`<rect class="kn" x="${X(pos)-7}" y="${y-15}" width="14" height="30" rx="4"/>`+[0,50,100].map(p=>`<text class="mu" x="${X(p)}" y="106" text-anchor="middle">${P(p)}</text>`).join('')};
+  const test=()=>{out.hidden=false;out.innerHTML=R.test(R.tqH,esc(A),P(w),w!==50)};
+  const lst=()=>{$(`#${id}-rs`).innerHTML=RSENT.map((x,i)=>`<li class="${i===cur?'on':''}"><span>${esc(L.s1.ctx[i])} ${esc(stem)} <b>${esc(L.words[x])}</b>.</span></li>`).join('')};
+  const upd=pos=>{$(`#${id}-rx`).textContent='🎚 '+R.bLbl(P(w),A);$(`#${id}-rq`).innerHTML=two(w);
+    $(`#${id}-rea`).classList.toggle('on',!!last&&last.isA);$(`#${id}-reb`).classList.toggle('on',!!last&&!last.isA);draw(pos==null?w:pos)};
+  $(`#${id}-r1`).onclick=()=>{cancelAnimationFrame(raf);const i=k%RSENT.length,isA=RSENT[i]===0,word=L.words[RSENT[i]],from=w,before=isA?w:100-w,m=100-before,ex=m/5,dd=Math.round(ex);
+    w=isA?w+dd:w-dd;k++;cur=i;last={isA,from,to:w,m,d:dd};lst();
+    msg.textContent=R.step(k,`${L.s1.ctx[i]} ${stem} ${word}.`,word,P(before),before<50,m,Number.isInteger(ex)?null:ex.toFixed(1).replace('.',u.dec),dd,isA,from,P(w),A);
+    if(tested)test();
+    if(reduce){upd();return}
+    const t0=performance.now(),fr=t=>{if(!sv.isConnected)return;const f=Math.min(1,(t-t0)/550);upd(from+(w-from)*(1-(1-f)**3));if(f<1)raf=requestAnimationFrame(fr)};
+    upd(from);raf=requestAnimationFrame(fr)};
+  $(`#${id}-rn`).onclick=()=>{cancelAnimationFrame(raf);w=50;k=0;cur=-1;last=null;lst();msg.textContent=R.start(A,B);if(tested)test();upd()};
   $(`#${id}-rt`).onclick=()=>{tested=true;test()};
-  sl.addEventListener('input',()=>{stop();w=Math.round(+sl.value);k=0;cur=-1;hist=[w];$(`#${id}-rh`).textContent=R.hand;upd()});
-  $(`#${id}-rk`).textContent=R.count(nA,nB,A,B,pct(share));msg.textContent=R.start(A,B);
-  upd()}
+  if(window.ResizeObserver){let bw=0;new ResizeObserver(()=>{if(sv.clientWidth!==bw){bw=sv.clientWidth;draw(w)}}).observe(sv)}
+  /* Kasten 3: Durchgänge. Jeder beginnt bei 50 % und liest 40 Sätze mit einer Schrittweite (ein Zehntel, ein Fünftel, die Hälfte);
+     jede Schrittweite hat ihre eigene Kurve. Die neueste Kurve ist dick, ältere dünn und blass. Gemeldet werden Spanne und Durchschnitt der letzten zehn Sätze. */
+  const FR=[10,5,2],FC=['var(--ink)','var(--teal)','var(--coral)'],cv=$(`#${id}-cv`),cm=$(`#${id}-cm`),runs={};let fi=1,timer=null,newest=-1;
+  const X3=i=>44+i/40*266,Y3=p=>110-p;
+  const sim=f=>{let v=50;const h=[v];for(let j=0;j<40;j++){const isA=RSENT[j%RSENT.length]===0,dd=Math.round((100-(isA?v:100-v))/f);v=isA?v+dd:v-dd;h.push(v)}return h};
+  const drawC=(run,n)=>{cv.innerHTML=[20,40,60,80,100].map(p=>`<path class="gl" d="M44 ${Y3(p)}H310"/>`).join('')+`<path class="ax" d="M44 10V110H310"/>`+[100,80,60,40,20,0].map(p=>`<text x="40" y="${Y3(p)+4}" text-anchor="end">${P(p)}</text>`).join('')+
+      `<path class="tg" d="M44 ${Y3(share*100)}H310"/><text x="44" y="126">0</text><text x="310" y="126" text-anchor="end">${esc(R.cAxis(40))}</text>`+
+      Object.keys(runs).sort((x,y)=>(+x===newest)-(+y===newest)).map(j=>`<polyline${+j===newest?'':' class="old"'} style="stroke:${FC[j]}" points="${runs[j].slice(0,+j===run?n:41).map((p,i)=>X3(i).toFixed(1)+','+Y3(p).toFixed(1)).join(' ')}"/>`).join('');
+    $(`#${id}-cl`).innerHTML=`<span><i class="dash"></i>${esc(R.target(pct(share)))}</span>`+Object.keys(runs).map(j=>`<span><i style="background:${FC[j]}"></i>${esc(R.cSteps[j])}</span>`).join('')};
+  const res=j=>{const h=runs[j].slice(-10),av=Math.round(h.reduce((a,b)=>a+b,0)/h.length);
+    return R.cRes(j,Math.min(...h),P(Math.max(...h)),P(av),A,B)+' '+(Object.keys(runs).length>1?R.cAll(pct(share)):R.cMore)};
+  const stopC=()=>{if(timer){clearInterval(timer);timer=null}};
+  $$(`#${id} [data-rs]`).forEach(b=>b.onclick=()=>{fi=+b.dataset.rs;press(`#${id} [data-rs]`,x=>x===b)});
+  $(`#${id}-cr`).onclick=()=>{stopC();const j=fi;runs[j]=sim(FR[j]);newest=j;
+    if(reduce){drawC();cm.textContent=res(j);return}
+    let n=1;drawC(j,n);timer=setInterval(()=>{if(!cv.isConnected){stopC();return}n++;drawC(j,n);cm.textContent=R.cRun(n-1);if(n>40){stopC();drawC();cm.textContent=res(j)}},60)};
+  $(`#${id}-cn`).onclick=()=>{stopC();for(const j in runs)delete runs[j];drawC();cm.textContent=R.cEmpty};
+  drawC();cm.textContent=R.cEmpty;
+  /* Kasten 4: Probe-Stellung p (in Fünferschritten). Von dort schiebt jeder „A“-Satz (100 − p)/5 nach rechts und jeder „B“-Satz
+     p/5 nach links. Bei der Strichliste (80 %) sind beide Züge gleich stark; das gilt für jede Schrittweite. */
+  const dw=$(`#${id}-dw`),mxD=nA*(100-(+dw.min))/5;
+  const updD=()=>{const p=+dw.value,fA=(100-p)/5,fB=p/5,rt=nA*fA,lf=nB*fB;
+    $(`#${id}-dl`).textContent='🎚 '+R.dLbl(P(p),A);
+    $(`#${id}-dp`).innerHTML=bars([{w:R.dR(nA,A),p:rt/mxD,lbl:rt,cls:'wa'},{w:R.dL(nB,B),p:lf/mxD,lbl:lf,cls:'wb'}]);
+    $(`#${id}-dm`).textContent=R.dCalc(P(p),A,B,100-p,fA,nA,rt,p,fB)+' '+(rt>lf?R.dRight(rt-lf,pct(share)):rt<lf?R.dLeft(lf-rt,pct(share)):R.dEq(nA,RSENT.length,A,pct(share),(100-p)/10,p/10,(100-p)/2,p/2,B,100-p,p))};
+  dw.addEventListener('input',updD);updD();
+  {const h=sim(5),st=RSENT.map((x,i)=>Math.abs(h[i+1]-h[i]));$(`#${id}-dn`).textContent=R.dNote(P(h[RSENT.length]),pct(share),st.filter((x,i)=>RSENT[i]===0),A,B,st[RSENT.indexOf(1)],Math.round(50/5))}
+  $(`#${id}-rk`).textContent=R.count(nA,nB,A,B,pct(share));msg.textContent=R.start(A,B);lst();upd()}
 /* Ein Durchlauf: rollen, bis die Kugel liegen bleibt. Danach startet derselbe Knopf ein neues Training mit anderen
    zufälligen Startwerten (alles Gelernte wird vergessen). */
 function landBind(d,id){const L=d.land,rates=[.03,.08,.25],starts=[[-.9,-.85],[.9,-.8],[-.85,.85],[.85,.9],[-.2,-.95],[.1,.95]];
