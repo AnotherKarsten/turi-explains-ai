@@ -41,12 +41,12 @@ Turi ist nach Alan Turing benannt, einem der Väter der Informatik und Vordenker
 
 ### Was Turi erklärt
 
-Die Kinder verfolgen eine Anfrage durch elf Stationen, so wie sie auch durch ein echtes Sprachmodell läuft:
+Die Kinder begleiten einen Satz durch elf Stationen, so wie er auch durch ein echtes Sprachmodell läuft:
 
 | Station | Worum es geht |
 |---|---|
 | 1. Training | Ein Mini-Modell liest Sätze, deckt Wörter ab, rät und dreht seine „Knöpfe“, bis es besser wird. Danach geben Menschen den Feinschliff. |
-| 2. Schnipsel | Die Kinder schneiden ihre Anfrage selbst mit der Schere in Tokens, in einer Werkstatt auch eigene Sätze. |
+| 2. Schnipsel | Die Kinder schneiden ihren Satz selbst mit der Schere in Tokens, in einer Werkstatt auch eigene Sätze. |
 | 3. Zahlen | Jeder Schnipsel hat eine Nummer; für den Computer wird die Frage zur Zahlenreihe. |
 | 4. Landkarte | Wörter wohnen auf einer Bedeutungs-Landkarte. „Nur Nummern“ gegen „Mit Landkarte“ zeigt, wozu: Was Turi über den Hund gelernt hat, hilft ihm auch bei der Katze. Koordinaten, Nachbarn und ein „Steckbrief“ zeigen, warum ein Modell Tausende Zahlen pro Wort braucht. |
 | 5. Aufmerksamkeit | Tokens schauen, welche anderen Wörter wichtig sind, und warum die Reihenfolge zählt („Hund beißt Mann“). |
@@ -57,7 +57,7 @@ Die Kinder verfolgen eine Anfrage durch elf Stationen, so wie sie auch durch ein
 | 10. Clever mit KI | Wo überall KI drinsteckt (Sortierspiel: keine KI, KI, die erkennt, KI, die Neues macht), Stärken und Schwächen, Halluzinieren, Missbrauch wie Deepfakes, „Glauben oder nachprüfen?“ (Sätze einer KI-Antwort einschätzen), „Warum sagt die KI manchmal Nein?“ (Leitplanken, kindgerecht), ein Ampel-Spiel mit Alltagssituationen (auch: KI-Bilder kennzeichnen, Hausaufgaben, Fotos von anderen) und Turis Regeln. |
 | 11. Geschafft! | Zusammenfassung, Quiz und eine Abschluss-Urkunde. |
 
-Drei Beispiel-Anfragen („Der Himmel ist …“, „Was ist die Hauptstadt von Frankreich?“, „Hunde sind die besten …“)
+Drei Beispielsätze („Der Himmel ist …“, „Was ist die Hauptstadt von Frankreich?“, „Hunde sind die besten …“)
 zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten sind zur Veranschaulichung vereinfacht.
 
 ### So lernt man mit Turi
@@ -81,7 +81,7 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 
 - Kinder zu zweit arbeiten lassen und an jeder Station kurz erzählen lassen, was sie entdeckt haben.
 - Die Station „Clever mit KI“ eignet sich gut als Gesprächsanlass: Wann würdet ihr einer KI vertrauen, wann nicht?
-- Mit allen drei Beispiel-Anfragen arbeiten; sie zeigen unterschiedliche Effekte.
+- Mit allen drei Beispielsätzen arbeiten; sie zeigen unterschiedliche Effekte.
 - In der Station „Clever mit KI“ steht ein Hilfetelefon für Kinder, passend zur Sprache: Nummer gegen Kummer 116 111 (Deutschland),
   Childline 0800 1111 (Vereinigtes Königreich) und 116 111 in vielen europäischen Ländern, 3018 und 119 (Frankreich),
   Telefono Azzurro 19696 (Italien), Fundación ANAR 900 20 20 10 (Spanien), De Kindertelefoon 0800-0432 (Niederlande).
