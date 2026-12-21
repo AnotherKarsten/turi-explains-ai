@@ -1,30 +1,18 @@
-**Version 1.8.4: Kinder rechnen ohne Prozente, jede Übung sagt, worauf du achten sollst, und die Seiten sind leichter zu finden.**
+**Version 1.8.5: Wie ein Regler aus Sätzen lernt, lässt sich jetzt Schritt für Schritt ausprobieren und nachrechnen.**
 
 | Datei | Für wen |
 |---|---|
 | `turi-explains-ai.html` | **Turi erklärt KI**: für Kinder ab etwa 9 Jahren, spielerisch mit dem Roboter Turi |
 | `ai-under-the-hood.html` | **KI unter der Haube**: für Jugendliche ab etwa 14 Jahren und Erwachsene |
 
-**Turi erklärt KI**
-- **Ohne Prozentrechnung:** Turi zählt („3× gelesen“) oder sagt, wie oft ein Wort kommt, wenn man Turi 100-mal fragt („59-mal“). Aufmerksamkeit zeigt Punkte von 100. Auf dem Handy stehen Wort und Zahl über dem Balken, die Balken sind dadurch viel breiter.
-- **„Satz“ statt „Anfrage“:** Statt der großen Auswahl oben auf jeder Seite gibt es eine kleine Zeile „Dein Satz … · wechseln“, nur in den Stationen, in denen der Satz etwas ändert. Nach dem Wechsel steht direkt dort, dass alle Stationen den neuen Satz zeigen.
-- **Schau mal:** An der Bedeutungs-Landkarte sagt Turi in einer Sprechblase, worauf du achten sollst.
-- **Klarer erklärt:** Der Einstieg sagt, wozu die Knöpfe im Modell da sind. Der Satz unter dem Test passt zum gewählten Satz. Die Profi-Fragen in Station 3 und 5 sind eindeutiger.
-- **Bild aus Rauschen:** Das Bild startet, sobald du auswählst, was gemalt werden soll.
-
 **KI unter der Haube**
-- **„Achte auf:“ in jeder Übung ohne Auftrag:** 14 neue Zeilen direkt über den Knöpfen sagen, worauf du schauen sollst, zum Beispiel beim Training, bei der Temperatur oder in „Nachschlagen“.
-- **Wo bin ich?** Die mitlaufende Zeile oben zeigt die Station, im Lernpfad auch den Schritt.
-- **Klarere Rückmeldungen:** „Antworten prüfen“ trennt Warnzeichen von wirklich Erfundenem. „Erfundene Antworten“ erklärt an den Balken, was die Prozentzahl bedeutet.
-- **Neue Beispiele:** ein Rundbrief aus Stichpunkten in der KI-Werkstatt und eine Gesprächsnotiz mit Gesundheitsangaben im Ampel-Spiel.
-- **Offene Übungen:** Wer eine Station verlässt, ohne alle Übungen ausprobiert zu haben, sieht kurz einen Hinweis mit „Zurück“. Er hält nicht auf und verschwindet von selbst.
-- **Bilder aus Rauschen:** Die Auswahl startet das Bild, es gibt nur noch einen Knopf.
+- **Station 3 „Training“, Teil 2 neu:** Statt Strichliste hat das Mini-Modell hier einen Regler. Vier Kästen erklären ihn:
+  - **Regler zum Ausprobieren:** Du schiebst selbst und siehst, dass die Balken für „blau“ und „grau“ nur die Stellung des Reglers zeigen.
+  - **Ein Satz schiebt den Regler:** Das Modell liest Satz für Satz. Ein Bild zeigt, wie viel bis zum Ziel fehlte und um welches Stück der Regler rückt (ein Fünftel davon). Die Rechnung steht darunter, zum Nachrechnen. Der Test „Der Himmel war …“ läuft mit: Die Strichliste kennt diesen Satz nicht, der Regler schon.
+  - **Durchgänge:** 40 Sätze mit einem Zehntel, einem Fünftel oder der Hälfte als Schrittweite, jede als eigene Kurve. So siehst du, was eine Lernrate ist.
+  - **Warum gerade 80 %?** Ein Gedankenspiel wie beim Tauziehen zeigt, warum sich der Regler dort einpendelt, wo auch die Strichliste landet.
 
-**Beide Seiten**
-- **Gleich breite Knöpfe:** Auf dem Handy sind Knöpfe einer Gruppe gleich breit, damit keiner wichtiger wirkt. Auf Tablet und Computer bleiben sie so breit wie ihr Text.
-- **Leichter zu finden:** Titel und Beschreibungen für Suchmaschinen in allen Sprachen, Vorschaubilder für geteilte Links und eine Sitemap.
-
-Alles aus Version 1.8 bis 1.8.3 ist enthalten.
+Alles aus Version 1.8 bis 1.8.4 ist enthalten.
 
 **Für Lehrkräfte:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
@@ -34,33 +22,21 @@ Alles aus Version 1.8 bis 1.8.3 ist enthalten.
 
 ---
 
-**Version 1.8.4: kids count instead of using percentages, every exercise says what to watch for, and the pages are easier to find.**
+**Version 1.8.5: how a slider learns from sentences can now be tried out and recalculated step by step.**
 
 | File | For whom |
 |---|---|
 | `turi-explains-ai.html` | **Turi explains AI**: for children aged about 9 and up, playful with the robot Turi |
 | `ai-under-the-hood.html` | **AI under the hood**: for teenagers aged about 14 and up and adults |
 
-**Turi explains AI**
-- **No percentages:** Turi counts (“read 3×”) or says how often a word comes up if you ask Turi 100 times (“59 times”). Attention shows points out of 100. On phones the word and number sit above the bar, so the bars are much wider.
-- **“Sentence” instead of “request”:** instead of the big choice at the top of every page there is a small line “Your sentence … · change”, only in the stations where the sentence matters. After changing, a line right there says that all stations now show the new sentence.
-- **Take a look:** at the meaning map Turi says in a speech bubble what to watch for.
-- **Explained more clearly:** the start says what the knobs in the model are for. The sentence under the test fits the chosen sentence. The expert questions in stations 3 and 5 are clearer.
-- **Picture from noise:** the picture starts as soon as you choose what should be painted.
-
 **AI under the hood**
-- **“Watch:” in every exercise that had no task:** 14 new lines right above the buttons say what to look at, for example in Training, Randomness or “Looking things up”.
-- **Where am I?** The row that stays at the top shows the station and, on a learning path, the step.
-- **Clearer feedback:** “Checking answers” separates warning signs from things that are really made up. “Made-up answers” explains at the bars what the percentage means.
-- **New examples:** a newsletter from notes in the AI workshop and a conversation note with health details in the traffic light game.
-- **Open exercises:** leaving a station without trying all its exercises shows a short note with “Back”. It does not hold you up and disappears by itself.
-- **Pictures from noise:** choosing a description starts the picture; only one button is left.
+- **Station 3 “Training”, part 2 rebuilt:** instead of a tally the mini model has a slider here. Four boxes explain it:
+  - **Slider to try out:** you move it yourself and see that the bars for “blue” and “grey” show nothing but the slider’s position.
+  - **One sentence moves the slider:** the model reads sentence by sentence. A picture shows how much was missing to the goal and by which step the slider moves (one fifth of it). The calculation is right below, so you can check it. The test “The sky was …” runs along: the tally does not know this sentence, the slider does.
+  - **Runs:** 40 sentences with one tenth, one fifth or half as the step size, each as its own curve. This shows what a learning rate is.
+  - **Why exactly 80 %?** A thought experiment like a tug of war shows why the slider settles where the tally ends up too.
 
-**Both pages**
-- **Equally wide buttons:** on phones, buttons of one group are equally wide so none looks more important. On tablets and computers they stay as wide as their text.
-- **Easier to find:** titles and descriptions for search engines in all languages, preview images for shared links and a sitemap.
-
-Everything from versions 1.8 to 1.8.3 is included.
+Everything from versions 1.8 to 1.8.4 is included.
 
 **For teachers:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
