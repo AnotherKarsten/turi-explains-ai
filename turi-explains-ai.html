@@ -466,6 +466,22 @@ footer a{color:inherit}
 .bubble .story{margin:0 0 10px;padding:6px 10px;border:2px dashed var(--track);border-radius:10px;font-size:.95rem}
 /* Knopfgruppen auf dem Handy: jeder Knopf in eigener Zeile, gleich breit; kurze Wörter und die Sprachwahl in zwei gleich breiten Spalten */
 @media (max-width:600px){.row>button,.presets>button,.probes>button,.amp>button{flex:1 1 100%}.probes[data-short]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#langbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#langbar .langlbl{justify-self:end;align-self:center}#langbar .lang{justify-content:center}}
+/* Anfrage-Zeile in den Stationen, Zählen statt Prozent, Schau-mal-Blase */
+.anf{margin:0 0 14px}
+.anfl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:2px dashed var(--track);border-radius:14px;padding:8px 12px}
+.anfl .anfsw{margin-left:auto;padding:5px 14px}
+.anfpick{margin-top:10px}.anfpick .small{margin:0 0 8px}
+.anfmsg{margin:8px 0 0;color:var(--teal);font-weight:700}
+.bar{grid-template-columns:minmax(80px,140px) minmax(0,1fr) 4.6rem 46px}
+.bar.cnt{grid-template-columns:minmax(80px,140px) minmax(0,1fr) 7.5rem}
+/* Handy: Wort und Zahl oben, darunter der Balken in voller Breite */
+@media (max-width:600px){.bar,.bar.cnt{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"w p c" "tr tr tr";gap:4px 10px}
+  .bar .w{grid-area:w;text-align:left}.bar .tr{grid-area:tr;height:18px}.bar .p{grid-area:p}.bar .c{grid-area:c}}
+.of100{margin:0 0 8px}
+.trnote{margin:10px 0 0}
+.tlook{display:flex;gap:12px;align-items:flex-start;margin:10px 0 12px}
+.tlook .tlk{width:40px;flex:none;margin-top:2px}
+.tlook .tlb{padding:8px 12px}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -502,11 +518,6 @@ footer a{color:inherit}
     </div>
   </header>
 
-  <section>
-    <div class="ptitle"><h2 class="label" id="pLabel"></h2><span class="pcount" id="pcount"></span></div>
-    <p class="small" id="pIntro" style="margin-bottom:10px"></p>
-    <div class="presets" id="presets"></div>
-  </section>
 
   <div class="stepwrap" id="stepwrap">
     <button class="stepnav l" id="stepL" tabindex="-1">‹</button>
@@ -515,6 +526,7 @@ footer a{color:inherit}
   </div>
 
   <section class="stage" aria-live="polite">
+    <div class="anf" id="anf" hidden></div>
     <div class="say-row">
       <div class="turi" id="smallTuri"></div>
       <div class="bubble" id="say"></div>
@@ -551,7 +563,7 @@ presets:[
   attw:{Der:.1,Himmel:.75,ist:.15},
   attNote:'Um zu raten, was nach „ist“ kommt, schaut das Modell vor allem auf <b>„Himmel“</b>. Logisch: Nach „Der Himmel ist …“ kommt etwas ganz anderes als nach „Der Kuchen ist …“.',
   next:[['blau',.58],['heute',.14],['grau',.10],['voller',.09],['wolkenlos',.06],['Käse',.01]],
-  odd:'„Käse“ hat nur 1 %. Unmöglich ist es aber nicht! Darum schreiben KIs manchmal komische Sachen.',
+  odd:'„Käse“ kommt nur 1-mal von 100 dran. Unmöglich ist es aber nicht! Darum schreiben KIs manchmal komische Sachen.',
   gen:[[['blau',.58],['heute',.14],['grau',.10]],[[',',.41],['.',.35],['und',.12]],[['weil',.52],['wenn',.18],['aber',.13]],
    [['das',.47],['die',.21],['Licht',.12]],[['Sonnenlicht',.44],['Licht',.31],['Wetter',.06]],[['in',.39],['von',.28],['an',.15]],
    [['der',.71],['den',.12],['unserer',.09]],[['Luft',.63],['Atmosphäre',.27],['Höhe',.03]],[['gestreut',.55],['verteilt',.22],['gebrochen',.11]],
@@ -568,7 +580,7 @@ presets:[
   attw:{Hunde:.5,sind:.1,die:.15,besten:.25},
   attNote:'„besten“ schaut am stärksten auf <b>„Hunde“</b>. Die besten was? Das hängt davon ab, über wen der Satz spricht.',
   next:[['Freunde',.46],['Haustiere',.27],['Tiere',.13],['Kuschler',.05],['Wächter',.04],['Pizzabäcker',.01]],
-  odd:'„Pizzabäcker“ hat nur 1 %. Schieb den Kreativitäts-Regler ganz nach rechts, dann taucht so etwas öfter auf!',
+  odd:'„Pizzabäcker“ kommt nur 1-mal von 100 dran. Schieb den Kreativitäts-Regler ganz nach rechts, dann taucht so etwas öfter auf!',
   gen:[[['Freunde',.46],['Haustiere',.27],['Tiere',.13]],[['des',.58],['.',.21],['der',.09]],[['Menschen',.94],['Kindes',.02],['Universums',.01]],
    [[',',.38],['.',.36],['!',.12]],[['weil',.49],['denn',.27],['sagen',.08]],[['sie',.88],['Hunde',.06],['man',.02]],
    [['treu',.41],['loyal',.24],['immer',.13]],[['sind',.86],['bleiben',.07],['und',.04]],[['.',.72],['!',.22],[',',.03]],
@@ -642,10 +654,14 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  stepperAria:'Stationen', prev:'← Zurück', next:'Weiter →', stepL:'Stationen nach links blättern', stepR:'Stationen nach rechts blättern',
  foot:'Vereinfachte Darstellung: Die Zahlen, Landkarten-Plätze und Wahrscheinlichkeiten hier sind ausgedacht, damit man das Prinzip gut sieht. Echte Modelle rechnen mit Tausenden Zahlen pro Token und Milliarden von Einstellungen.',
  credits:"Für Jugendliche und Erwachsene gibt es <a href=\"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html\">„KI unter der Haube“</a>.<br>© 2026 Karsten Leick · Inhalte: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.de\" rel=\"license\">CC BY-SA 4.0</a> · Programmcode: MIT · Schriften: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Erstellt mit Unterstützung von KI (Claude). Diese Seite lädt nichts aus dem Internet und speichert nur deine Spracheinstellung in deinem Browser.",
- pDone:'geschafft', pCount:(n,l)=>`${n} von ${l} bis zum [ENDE] verfolgt`, station:'Station', pos:(n,l)=>`Station ${n} von ${l}`,
+ anfNow:'Deine Anfrage:', anfSwitch:'wechseln', anfDone:n=>`Gewechselt: Ab jetzt zeigen alle Stationen ${n}. Zurückwechseln geht jederzeit.`,
+  of100:'Wenn man Turi 100-mal fragt, sagt er jedes Wort ungefähr so oft:', times:v=>v<1?'selten':`${v}-mal`, trNever:'nie gelesen',
+  attPts:'Ein Wort verteilt 100 Aufmerksamkeits-Punkte. Die Zahl zeigt, wie viele jedes Wort davon bekommt.', one100:'1 von 100',
+  lookKick:'Schau mal:', mapLook:w=>`Wer wohnt nah bei ${w}, wer weit weg?`, picPick:'Wähle oben, was gemalt werden soll. Dann räumt die KI das Rauschen auf.',
+  pDone:'geschafft', pCount:(n,l)=>`${n} von ${l} bis zum Ende ausprobiert`, station:'Station', pos:(n,l)=>`Station ${n} von ${l}`,
 
  trTitle:'Erst mal lernen',
- trSay:'Hi, ich bin <b>Turi</b>! Bevor ein Sprachmodell irgendetwas beantworten kann, muss es lernen. Am Anfang weiß es gar nichts. In ihm stecken unzählige kleine <b>Knöpfe</b> (Profis sagen <i>Parameter</i>), und die stehen zuerst völlig zufällig. Beim Training liest das Modell riesige Mengen Text und spielt dabei immer dasselbe Spiel: <b>Wort zudecken, raten, nachschauen.</b> Lag es falsch, werden die Knöpfe ein kleines Stück gedreht. <b>Lies mit dem Mini-Modell die Sätze und schau zu, wie es schlauer wird!</b>',
+ trSay:'Hi, ich bin <b>Turi</b>! Bevor ein Sprachmodell irgendetwas beantworten kann, muss es lernen. Am Anfang weiß es gar nichts. In ihm stecken unzählige kleine <b>Knöpfe</b> (Profis sagen <i>Parameter</i>), und die stehen zuerst völlig zufällig. Wie die Knöpfe stehen, bestimmt, welches Wort das Modell als Nächstes erwartet. So kann es später ganze Sätze bauen. Beim Training liest das Modell riesige Mengen Text und spielt dabei immer dasselbe Spiel: <b>Wort zudecken, raten, nachschauen.</b> Lag es falsch, werden die Knöpfe ein kleines Stück gedreht. <b>Lies mit dem Mini-Modell die Sätze und schau zu, wie es schlauer wird!</b>',
  trStack:'Lernstapel: Texte zum Üben', trOne:'Nächsten Satz lesen', trAll:'Alle lesen', trReset:'Alles vergessen',
  trExTitle:'Übung: Wort zudecken und raten', trKnobs:'Knöpfe im Modell', trTest:'Teste das Modell: Was kommt als Nächstes?',
  trFact:'<b>So groß ist das in echt:</b> Unser Mini-Modell hat 16 Sätze gelesen. Ein echtes Modell liest so viel Text, dass ein Mensch dafür über 100.000 Jahre bräuchte, auch wenn er jeden Tag 8 Stunden liest. Es hat Milliarden Knöpfe, und Tausende Spezialcomputer rechnen dafür wochen- oder monatelang.',
@@ -662,7 +678,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  trWarn0:'Das Modell hat noch nichts gelernt!', trWarn1:'Dazu hat das Modell noch nichts gelesen.', trWarnGo:'Lass es oben Sätze aus dem Lernstapel lesen oder tippe hier. Dann schau dir die Balken noch einmal an.', trWarnBtn:'Jetzt einen Satz lesen',
  trNote0:'Das Modell hat noch nichts gelesen. Alle Wörter sind gleich wahrscheinlich, sogar „Käse“. Es rät völlig ins Blaue.',
  trNote1:'Zu diesem Satzanfang hat das Modell noch kein Beispiel gelesen. Es rät noch ins Blaue. Lies weiter!',
- trNoteN:n=>`Das Modell hat ${n} passende Beispiele gelesen. Was oft vorkam, ist jetzt viel wahrscheinlicher. „Käse“ und Co. werden immer unwahrscheinlicher.`,
+ trNoteN:(n,w)=>`Das Modell hat ${n} passende Beispiele gelesen. Je öfter ein Wort vorkam, desto länger ist sein Balken.`+(w?` ${w} hat es hier nie gelesen, darum ist sein Balken ganz kurz. Raten könnte Turi es trotzdem, nur ganz selten.`:''),
  trFbB:'<span class="v-ok">Genau!</span> Antwort B wird belohnt, und das Modell dreht seine Knöpfe so, dass es solche Antworten öfter gibt. Antwort A klingt wie ein Quizblatt. Ein Modell, das nur vorgelernt hat, schreibt manchmal einfach weitere Fragen, statt zu antworten.',
  trFbA:'<span class="v-no">Hmm, eher nicht.</span> A beantwortet die Frage gar nicht. Es schreibt einfach weitere Fragen, wie auf einem Quizblatt. Genau das passiert, wenn ein Modell nur vorgelernt hat. Probier B!',
 
@@ -727,7 +743,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
 
  gTitle:'Das nächste Wort raten',
  gSay:'Jetzt rät das Modell das <b>nächste Token</b>. Beim Training (erinnerst du dich an Station 1?) hat es Milliarden Sätze gelesen und dabei immer wieder geübt: <i>Welches Wort kommt als Nächstes?</i> Heraus kommt keine feste Antwort, sondern eine Liste mit Wahrscheinlichkeiten. Dann wird gewürfelt!',
- gRest:'Alle anderen Wörter zusammen haben nur noch ein paar Prozent.', gTemp:'Kreativitäts-Regler (heißt bei Profis „Temperatur“)',
+ gRest:'Viele andere Wörter wären auch möglich. Sie kommen aber so selten dran, dass sie hier nicht stehen.', gTemp:'Kreativitäts-Regler (heißt bei Profis „Temperatur“)',
  gCareful:'vorsichtig', gWild:'wild', gTempAria:'Temperatur', gRoll1:'1× würfeln', gRoll100:'100× würfeln', gReset:'Zähler löschen',
  gSurprise:'Achtung, Überraschung:', gRolled:w=>`Gewürfelt: ${w}`, gMost:(w,n)=>`Am häufigsten bisher: ${w} (${n}×). Schieb den Regler und würfle nochmal!`,
 
@@ -738,7 +754,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  picTitle:'🎨 Und wie malt eine KI Bilder?',
  picP:'Turi schreibt Wort für Wort. Die meisten Bilder-KIs machen es ganz anders: Sie fangen mit lauter bunten Krümeln an, dem <b>Rauschen</b>, und räumen es Schritt für Schritt auf, bis ein Bild herauskommt. Deine Beschreibung sagt ihnen, was sie im Rauschen „sehen“ sollen.',
  picKinds:['🏠 Haus mit roter Tür','⛵ Segelboot auf dem See','🌳 Baum bei Nacht'],
- picGo:'Aufräumen!', picNew:'Nochmal mit neuem Rauschen', picNoise:'Rauschen', picImage:'Bild', picAria:'Wie weit das Bild schon aufgeräumt ist',
+ picNew:'Nochmal mit neuem Rauschen', picNoise:'Rauschen', picImage:'Bild', picAria:'Wie weit das Bild schon aufgeräumt ist',
  picAlt:'Bild, das Schritt für Schritt aus Rauschen entsteht', picPrev:'Vorher: gleiche Beschreibung, anderes Rauschen',
  picStage:(k,n)=>k===0?'Nur Rauschen. Noch ist nichts zu erkennen.':k<n*.4?'Erste Farben und Flecken tauchen auf …':k<n?'Jetzt werden die Formen deutlich …':'Fertig! Aus Rauschen ist ein Bild geworden.',
  picNewNote:n=>`Gleiche Beschreibung, aber anderes Rauschen am Anfang: Darum sieht das Bild jedes Mal ein bisschen anders aus. Das ist wie beim Würfeln in der Station ${n}.`,
@@ -777,7 +793,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  sfBad:'Da hat KI Schwächen',
  sfBadL:['Sie <b>erfindet</b> manchmal Dinge und klingt dabei total sicher','Sie weiß oft nichts über ganz neue Ereignisse','Sie kann Vorurteile aus ihren Trainingstexten nachplappern','Sie hat keine Gefühle und ist kein echter Freund, auch wenn sie nett klingt','Sie weiß nicht, ob das, was sie schreibt, für dich gut ist'],
  halTitle:'Halluzinieren: Erwischt!',
- halP:'Weißt du noch? In der Station <b>Raten</b> hatte „Käse“ nach „Der Himmel ist …“ nur <b>1 %</b>. Sehr unwahrscheinlich, aber nicht unmöglich. Was passiert, wenn der Würfel doch einmal „Käse“ trifft?',
+ halP:'Weißt du noch? In der Station <b>Raten</b> kam „Käse“ nach „Der Himmel ist …“ nur <b>1-mal von 100</b> dran. Sehr unwahrscheinlich, aber nicht unmöglich. Was passiert, wenn der Würfel doch einmal „Käse“ trifft?',
  cheeseBtn:'Pech beim Würfeln: Käse!', cheesePress:'Drück auf den Knopf.',
  cheeseNote:'Die KI kann ein Wort <b>nicht zurücknehmen</b>. Sie schaut nur nach links und rät, was nach „Käse“ am besten passt. Also schreibt sie ganz selbstsicher weiter. So wird aus einem kleinen Würfel-Pech eine ganze erfundene Geschichte. Das nennt man <b>Halluzinieren</b>.',
  cheeseEcho:'Bei Käse merkst du sofort, dass etwas nicht stimmt. Gefährlicher ist es, wenn das Erfundene <b>echt klingt</b>:',
@@ -860,7 +876,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
   feel:a=>`Probier mindestens 3 Gefühle aus (${a} von 3)`, qs:a=>`Stell der KI mindestens 2 verschiedene Fragen (${a} von 2)`,
   forgot:'Mach das Gedächtnis so klein, dass die KI sich eine Antwort ausdenkt', roll:'Würfle mindestens einmal',
   temp:'Schieb den Kreativitäts-Regler und schau, was passiert', end:'Lass die Antwort Wort für Wort bis zum [ENDE] schreiben',
-  all:(n,l)=>`Probier alle ${l} Anfragen bis zum [ENDE] aus (${n} von ${l})`, cheese:w=>`Würfle einmal das unwahrscheinliche ${w}`,
+  all:(n,l)=>`Probier alle ${l} Anfragen bis zum Ende aus (${n} von ${l})`, cheese:w=>`Würfle einmal das unwahrscheinliche ${w}`,
   verify:'Prüfe die Buch-Empfehlung der KI nach', cases:(n,l)=>`Entscheide im Ampel-Spiel alle Situationen (${n} von ${l})`,
   quiz:(n,l)=>`Beantworte alle Quizfragen (${n} von ${l})`},
  goals:['Hier lernst du, wie Turi aus vielen Texten lernt.','Hier lernst du, warum Turi Wörter in Schnipsel schneidet.','Hier lernst du, warum aus jedem Schnipsel eine Zahl wird.','Hier lernst du, warum Turi Wörter auf eine Landkarte legt.','Hier lernst du, wie Turi herausfindet, welche Wörter zusammengehören.','Hier lernst du, warum die Wörter drumherum so wichtig sind und was Turi vergisst.','Hier lernst du, wie Turi das nächste Wort rät.','Hier lernst du, wie Turi eine ganze Antwort Wort für Wort schreibt.','Hier lernst du, wie Turi mit Hilfsmitteln weniger Fehler macht.','Hier lernst du, wie du KI klug und sicher benutzt.'],
@@ -880,15 +896,15 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
   {q:'Wo liegen „Hund“ und „Katze“ auf Turis Landkarte?',opts:['Nah beieinander','Ganz weit auseinander','Gar nicht auf der Karte'],a:0,why:'Wörter, die etwas Ähnliches bedeuten, liegen auf der Landkarte nah beieinander.'},
   {q:'Auf welche Tokens darf ein Token schauen?',opts:['Nur auf die Tokens rechts davon','Nur auf die Tokens links davon','Auf alle, auch auf die, die noch kommen'],a:1,why:'Ein Token schaut nur auf das, was schon da ist. Die Wörter danach gibt es ja noch nicht.'},
   {q:'Was passiert, wenn Turis Notizzettel voll ist?',opts:['Turi bekommt einfach mehr Platz','Turi hört auf zu antworten','Das Älteste wird weggewischt'],a:2,why:'Ist der Notizzettel voll, wird das Älteste weggewischt. Das hat Turi dann vergessen.'},
-  {q:'Kann beim Raten auch mal ein komisches Wort herauskommen?',opts:['Ja, auch seltene Wörter haben eine kleine Chance','Nein, Turi nimmt immer das beste Wort','Nur wenn Turi kaputt ist'],a:0,why:'Turi würfelt. Auch ein Wort mit nur 1 % Chance kommt manchmal dran.'},
+  {q:'Kann beim Raten auch mal ein komisches Wort herauskommen?',opts:['Ja, auch seltene Wörter haben eine kleine Chance','Nein, Turi nimmt immer das beste Wort','Nur wenn Turi kaputt ist'],a:0,why:'Turi würfelt. Auch ein Wort, das nur 1-mal von 100 drankommt, ist manchmal dabei.'},
   {q:'Wie schreibt Turi eine lange Antwort?',opts:['Die ganze Antwort auf einmal','Wort für Wort, immer das nächste','Er schreibt sie aus einem Buch ab'],a:1,why:'Turi rät ein Wort, hängt es an und rät das nächste, bis die Antwort fertig ist.'},
   null],
  proTitle:'Profi-Frage', proShow:'Lösung zeigen', proHide:'Lösung verstecken',
  pro:[['Turi hat nur Sätze über Katzen gelesen. Was passiert, wenn du ihn nach Dinosauriern fragst?','Turi weiß nichts darüber und rät nur. Ein Modell kann nur, was in seinen Texten vorkam.'],
   ['Warum schneidet Turi ein langes, seltenes Wort in Stücke, ein kurzes, häufiges Wort wie „Hund“ aber nicht?','„Hund“ kommt sehr oft vor und bekommt einen eigenen Schnipsel. Seltene, lange Wörter setzt Turi aus Stücken zusammen.'],
-  ['Zwei Wörter bekommen die Nummern 17 und 18. Heißt das, dass sie etwas Ähnliches bedeuten?','Nein. Die Nummern sind nur Etiketten. Was ein Wort bedeutet, zeigt erst die Landkarte.'],
+  ['Zwei Wörter bekommen die Nummern 17 und 18. Heißt das, dass sie etwas Ähnliches bedeuten?','Nein. Die Nummern sind nur Etiketten. Was ein Wort bedeutet, zeigt erst die Landkarte. Wie das geht, zeigt dir die nächste Station.'],
   ['Wo würdest du das Wort „Welpe“ auf die Landkarte legen?','Ganz nah bei „Hund“, denn es kommt in ähnlichen Sätzen vor.'],
-  ['„Lisa gibt Tom den Ball, weil er ihn haben will.“ Auf wen schaut „er“?','Auf Tom. Das findet Turi heraus, weil „er“ auf die Wörter davor schaut.'],
+  ['„Lisa gibt Tom den Ball, weil er ihn haben will.“ Auf welches Wort schaut das Wort „er“?','Auf Tom. Das findet Turi heraus, weil „er“ auf die Wörter davor schaut.'],
   ['Du sagst Turi am Anfang eines langen Chats deinen Namen. Warum weiß Turi ihn am Ende vielleicht nicht mehr?','Der Notizzettel ist voll geworden, und der Anfang wurde weggewischt.'],
   ['Warum nimmt Turi meistens das wahrscheinlichste Wort, aber nicht jedes Mal?','Turi würfelt. Das wahrscheinlichste Wort kommt am häufigsten dran, aber ab und zu auch ein anderes.'],
   ['Warum kann Turi nicht zum Anfang seiner Antwort zurückgehen und ihn verbessern?','Turi schreibt nur nach vorne: Jedes Wort wird angehängt, dann geht es weiter. Verbessern geht nur, wenn man noch einmal fragt.'],
@@ -934,7 +950,7 @@ presets:[
   attw:{The:.1,sky:.75,is:.15},
   attNote:'To guess what comes after “is”, the model looks mostly at <b>“sky”</b>. Makes sense: after “The sky is …” you expect something completely different than after “The cake is …”.',
   next:[['blue',.58],['clear',.14],['grey',.10],['full',.09],['cloudless',.06],['cheese',.01]],
-  odd:'“cheese” only has 1%. But it is not impossible! That is why AIs sometimes write funny things.',
+  odd:'“cheese” only comes up 1 time in 100. But it is not impossible! That is why AIs sometimes write funny things.',
   gen:[[['blue',.58],['clear',.14],['grey',.10]],[[',',.41],['.',.35],['and',.12]],[['because',.52],['when',.18],['but',.13]],
    [['sunlight',.44],['light',.31],['the',.09]],[['is',.71],['gets',.15],['was',.06]],[['scattered',.55],['spread',.22],['bent',.11]],
    [['by',.46],['in',.31],['through',.12]],[['the',.81],['our',.11],['tiny',.04]],[['air',.63],['atmosphere',.27],['clouds',.04]],
@@ -951,7 +967,7 @@ presets:[
   attw:{Dogs:.5,are:.1,the:.15,best:.25},
   attNote:'“best” looks most strongly at <b>“Dogs”</b>. The best what? That depends on who the sentence is about.',
   next:[['friends',.46],['pets',.27],['animals',.13],['cuddlers',.05],['guards',.04],['pizza chefs',.01]],
-  odd:'“pizza chefs” only has 1%. Slide the creativity slider all the way to the right and things like that show up more often!',
+  odd:'“pizza chefs” only comes up 1 time in 100. Slide the creativity slider all the way to the right and things like that show up more often!',
   gen:[[['friends',.46],['pets',.27],['animals',.13]],[['of',.58],['.',.21],['for',.09]],[['people',.94],['kids',.02],['the',.01]],
    [[',',.38],['.',.36],['!',.12]],[['because',.49],['since',.27],['people',.08]],[['they',.88],['dogs',.06],['we',.02]],
    [['are',.86],['stay',.07],['love',.04]],[['loyal',.41],['kind',.24],['always',.13]],[['.',.72],['!',.22],[',',.03]],
@@ -1025,10 +1041,14 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  stepperAria:'Stations', prev:'← Back', next:'Next →', stepL:'Scroll stations left', stepR:'Scroll stations right',
  foot:'Simplified view: the numbers, map positions and probabilities here are made up so you can see the idea clearly. Real models calculate with thousands of numbers per token and billions of settings.',
  credits:"For teenagers and adults there is <a href=\"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html\">“AI under the hood”</a>.<br>© 2026 Karsten Leick · Content: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.en\" rel=\"license\">CC BY-SA 4.0</a> · Code: MIT · Fonts: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Created with the help of AI (Claude). This page loads nothing from the internet and only stores your language setting in your browser.",
- pDone:'done', pCount:(n,l)=>`${n} of ${l} followed to the [END]`, station:'Station', pos:(n,l)=>`Station ${n} of ${l}`,
+ anfNow:'Your request:', anfSwitch:'change', anfDone:n=>`Changed: from now on all stations show ${n}. You can switch back any time.`,
+  of100:'If you ask Turi 100 times, he says each word about this often:', times:v=>v<1?'rarely':v===1?'1 time':`${v} times`, trNever:'never read',
+  attPts:'A word hands out 100 attention points. The number shows how many of them each word gets.', one100:'1 in 100',
+  lookKick:'Take a look:', mapLook:w=>`Who lives close to ${w}, who far away?`, picPick:'Choose above what should be painted. Then the AI tidies up the noise.',
+  pDone:'done', pCount:(n,l)=>`${n} of ${l} tried to the end`, station:'Station', pos:(n,l)=>`Station ${n} of ${l}`,
 
  trTitle:'First, learning',
- trSay:'Hi, I am <b>Turi</b>! Before a language model can answer anything, it has to learn. At the start it knows nothing at all. Inside it are countless little <b>knobs</b> (experts call them <i>parameters</i>), and at first they are set completely at random. During training the model reads huge amounts of text and plays the same game over and over: <b>cover a word, guess, check.</b> If the guess was wrong, the knobs are turned a little bit. <b>Read the sentences with the mini model and watch it get smarter!</b>',
+ trSay:'Hi, I am <b>Turi</b>! Before a language model can answer anything, it has to learn. At the start it knows nothing at all. Inside it are countless little <b>knobs</b> (experts call them <i>parameters</i>), and at first they are set completely at random. How the knobs are set decides which word the model expects next. That is how it can later build whole sentences. During training the model reads huge amounts of text and plays the same game over and over: <b>cover a word, guess, check.</b> If the guess was wrong, the knobs are turned a little bit. <b>Read the sentences with the mini model and watch it get smarter!</b>',
  trStack:'Learning pile: practice texts', trOne:'Read next sentence', trAll:'Read all', trReset:'Forget everything',
  trExTitle:'Practice: cover a word and guess', trKnobs:'Knobs inside the model', trTest:'Test the model: what comes next?',
  trFact:'<b>How big this really is:</b> Our mini model has read 16 sentences. A real model reads so much text that a person would need more than 100,000 years for it, even reading 8 hours every day. It has billions of knobs, and thousands of special computers work on it for weeks or months.',
@@ -1045,7 +1065,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  trWarn0:'The model has not learned anything yet!', trWarn1:'The model has not read anything about this yet.', trWarnGo:'Let it read sentences from the learning pile above, or tap here. Then look at the bars again.', trWarnBtn:'Read a sentence now',
  trNote0:'The model has not read anything yet. All words are equally likely, even “cheese”. It is guessing completely blindly.',
  trNote1:'The model has not read an example for this sentence start yet. It is still guessing blindly. Keep reading!',
- trNoteN:n=>`The model has read ${n} matching examples. What came up often is now much more likely. “cheese” and friends become less and less likely.`,
+ trNoteN:(n,w)=>`The model has read ${n} matching examples. The more often a word came up, the longer its bar.`+(w?` It never read ${w} here, so its bar is very short. Turi could still guess it, just very rarely.`:''),
  trFbB:'<span class="v-ok">Exactly!</span> Answer B is rewarded, and the model turns its knobs so that it gives answers like that more often. Answer A sounds like a quiz sheet. A model that has only been pre-trained sometimes just writes more questions instead of answering.',
  trFbA:'<span class="v-no">Hmm, not really.</span> A does not answer the question at all. It just writes more questions, like a quiz sheet. That is exactly what happens when a model has only been pre-trained. Try B!',
 
@@ -1110,7 +1130,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
 
  gTitle:'Guessing the next word',
  gSay:'Now the model guesses the <b>next token</b>. In training (remember station 1?) it read billions of sentences and practised again and again: <i>Which word comes next?</i> The result is not one fixed answer but a list of probabilities. Then the dice are rolled!',
- gRest:'All other words together only have a few percent left.', gTemp:'Creativity slider (experts call it “temperature”)',
+ gRest:'Many other words would be possible too. But they come up so rarely that they are not listed here.', gTemp:'Creativity slider (experts call it “temperature”)',
  gCareful:'careful', gWild:'wild', gTempAria:'Temperature', gRoll1:'Roll once', gRoll100:'Roll 100×', gReset:'Clear counter',
  gSurprise:'Watch out, surprise:', gRolled:w=>`Rolled: ${w}`, gMost:(w,n)=>`Most frequent so far: ${w} (${n}×). Move the slider and roll again!`,
 
@@ -1121,7 +1141,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  picTitle:'🎨 And how does an AI paint pictures?',
  picP:'Turi writes word by word. Most picture AIs do it completely differently: they start with lots of colourful crumbs, the <b>noise</b>, and tidy it up step by step until a picture appears. Your description tells them what to “see” in the noise.',
  picKinds:['🏠 House with a red door','⛵ Sailing boat on a lake','🌳 Tree at night'],
- picGo:'Tidy up!', picNew:'Again with new noise', picNoise:'Noise', picImage:'Picture', picAria:'How far the picture has been tidied up',
+ picNew:'Again with new noise', picNoise:'Noise', picImage:'Picture', picAria:'How far the picture has been tidied up',
  picAlt:'Picture that appears step by step from noise', picPrev:'Before: same description, different noise',
  picStage:(k,n)=>k===0?'Only noise. You cannot see anything yet.':k<n*.4?'First colours and blobs appear …':k<n?'Now the shapes become clear …':'Done! The noise has become a picture.',
  picNewNote:n=>`Same description, but different noise at the start: that is why the picture looks a little different every time. It is like rolling the dice in the station ${n}.`,
@@ -1160,7 +1180,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  sfBad:'Where AI is weak',
  sfBadL:['It sometimes <b>makes things up</b> and sounds totally sure','It often knows nothing about very recent events','It can repeat prejudices from its training texts','It has no feelings and is not a real friend, even if it sounds nice','It does not know whether what it writes is good for you'],
  halTitle:'Hallucinating: caught!',
- halP:'Remember? In the station <b>Guessing</b>, “cheese” after “The sky is …” only had <b>1%</b>. Very unlikely, but not impossible. What happens if the dice land on “cheese” after all?',
+ halP:'Remember? In the station <b>Guessing</b>, “cheese” after “The sky is …” only came up <b>1 time in 100</b>. Very unlikely, but not impossible. What happens if the dice land on “cheese” after all?',
  cheeseBtn:'Bad luck rolling: cheese!', cheesePress:'Press the button.',
  cheeseNote:'The AI <b>cannot take a word back</b>. It only looks to the left and guesses what fits best after “cheese”. So it keeps writing, totally confident. A little bad luck with the dice turns into a whole made-up story. That is called <b>hallucinating</b>.',
  cheeseEcho:'With cheese you notice right away that something is wrong. It is more dangerous when the made-up part <b>sounds real</b>:',
@@ -1243,7 +1263,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
   feel:a=>`Try at least 3 feelings (${a} of 3)`, qs:a=>`Ask the AI at least 2 different questions (${a} of 2)`,
   forgot:'Make the memory so small that the AI makes up an answer', roll:'Roll at least once',
   temp:'Move the creativity slider and see what happens', end:'Let the answer be written word by word to the [END]',
-  all:(n,l)=>`Try all ${l} requests to the [END] (${n} of ${l})`, cheese:w=>`Roll the unlikely ${w} once`,
+  all:(n,l)=>`Try all ${l} requests to the end (${n} of ${l})`, cheese:w=>`Roll the unlikely ${w} once`,
   verify:'Check the AI’s book recommendation', cases:(n,l)=>`Decide all situations in the traffic-light game (${n} of ${l})`,
   quiz:(n,l)=>`Answer all quiz questions (${n} of ${l})`},
  goals:['Here you learn how Turi learns from lots of texts.','Here you learn why Turi cuts words into snippets.','Here you learn why every snippet becomes a number.','Here you learn why Turi puts words on a map.','Here you learn how Turi finds out which words belong together.','Here you learn why the words around a word matter so much and what Turi forgets.','Here you learn how Turi guesses the next word.','Here you learn how Turi writes a whole answer word by word.','Here you learn how Turi makes fewer mistakes with helpers.','Here you learn how to use AI smartly and safely.'],
@@ -1263,15 +1283,15 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
   {q:'Where are “dog” and “cat” on Turi’s map?',opts:['Close together','Very far apart','Not on the map at all'],a:0,why:'Words with similar meanings are close together on the map.'},
   {q:'Which tokens may a token look at?',opts:['Only the tokens to its right','Only the tokens to its left','All of them, even the ones still to come'],a:1,why:'A token only looks at what is already there. The words after it do not exist yet.'},
   {q:'What happens when Turi’s sticky note is full?',opts:['Turi simply gets more space','Turi stops answering','The oldest part is wiped away'],a:2,why:'When the sticky note is full, the oldest part is wiped away. Turi has then forgotten it.'},
-  {q:'Can a strange word come out when Turi guesses?',opts:['Yes, even rare words have a small chance','No, Turi always takes the best word','Only when Turi is broken'],a:0,why:'Turi rolls the dice. Even a word with only a 1 % chance comes up sometimes.'},
+  {q:'Can a strange word come out when Turi guesses?',opts:['Yes, even rare words have a small chance','No, Turi always takes the best word','Only when Turi is broken'],a:0,why:'Turi rolls the dice. Even a word that only comes up 1 time in 100 is picked sometimes.'},
   {q:'How does Turi write a long answer?',opts:['The whole answer at once','Word by word, always the next one','By copying it from a book'],a:1,why:'Turi guesses a word, adds it and guesses the next one, until the answer is finished.'},
   null],
  proTitle:'Pro question', proShow:'Show the answer', proHide:'Hide the answer',
  pro:[['Turi has only read sentences about cats. What happens if you ask Turi about dinosaurs?','Turi knows nothing about them and just guesses. A model can only do what appeared in its texts.'],
   ['Why does Turi cut a long, rare word into pieces but not a short, common word like “dog”?','“dog” appears very often and gets its own snippet. Turi builds rare, long words out of pieces.'],
-  ['Two words get the numbers 17 and 18. Does that mean they mean something similar?','No. The numbers are only labels. What a word means is shown by the map.'],
+  ['Two words get the numbers 17 and 18. Does that mean they mean something similar?','No. The numbers are only labels. What a word means is shown by the map. The next station shows you how that works.'],
   ['Where would you put the word “puppy” on the map?','Very close to “dog”, because it appears in similar sentences.'],
-  ['“Lisa gives Tom the ball because he wants it.” Who does “he” look at?','At Tom. Turi works that out because “he” looks at the words before it.'],
+  ['“Lisa gives Tom the ball because he wants it.” Which word does the word “he” look at?','At Tom. Turi works that out because “he” looks at the words before it.'],
   ['You tell Turi your name at the start of a long chat. Why might Turi not know it any more at the end?','The sticky note got full, and the beginning was wiped away.'],
   ['Why does Turi usually take the most likely word, but not every time?','Turi rolls the dice. The most likely word comes up most often, but now and then another one does.'],
   ['Why can Turi not go back to the start of its answer and improve it?','Turi only writes forwards: each word is added, then it goes on. Improving only works if you ask again.'],
@@ -1316,7 +1336,7 @@ presets:[
   attw:{Le:.1,ciel:.75,est:.15},
   attNote:'Pour deviner ce qui vient après « est », le modèle regarde surtout <b>« ciel »</b>. Logique : après « Le ciel est … », on attend tout autre chose qu’après « Le gâteau est … ».',
   next:[['bleu',.58],['clair',.14],['gris',.10],['plein',.09],['nuageux',.06],['fromage',.01]],
-  odd:'« fromage » n’a que 1 %. Mais ce n’est pas impossible ! C’est pour ça que les IA écrivent parfois des choses bizarres.',
+  odd:'« fromage » ne sort que 1 fois sur 100. Mais ce n’est pas impossible ! C’est pour ça que les IA écrivent parfois des choses bizarres.',
   gen:[[['bleu',.58],['clair',.14],['gris',.10]],[[',',.41],['.',.35],['et',.12]],[['car',.52],['quand',.18],['mais',.13]],
    [['la',.47],['le',.21],['cette',.12]],[['lumière',.44],['soleil',.31],['couleur',.06]],[['du',.71],['qui',.12],['de',.09]],
    [['soleil',.63],['jour',.27],['ciel',.03]],[['se',.55],['est',.22],['vient',.11]],[['disperse',.68],['répand',.18],['brise',.06]],
@@ -1333,7 +1353,7 @@ presets:[
   attw:{Les:.1,chiens:.5,sont:.1,les:.05,meilleurs:.25},
   attNote:'« meilleurs » regarde le plus fort vers <b>« chiens »</b>. Les meilleurs quoi ? Ça dépend de qui parle la phrase.',
   next:[['amis',.46],['compagnons',.27],['animaux',.13],['câlineurs',.05],['gardiens',.04],['pizzaïolos',.01]],
-  odd:'« pizzaïolos » n’a que 1 %. Pousse le curseur de créativité tout à droite et ce genre de mot apparaît plus souvent !',
+  odd:'« pizzaïolos » ne sort que 1 fois sur 100. Pousse le curseur de créativité tout à droite et ce genre de mot apparaît plus souvent !',
   gen:[[['amis',.46],['compagnons',.27],['animaux',.13]],[['des',.58],['.',.21],['pour',.09]],[['humains',.94],['enfants',.02],['familles',.01]],
    [[',',.38],['.',.36],['!',.12]],[['car',.49],['parce',.27],['disent',.08]],[['ils',.88],['les',.06],['nous',.02]],
    [['sont',.86],['restent',.07],['aiment',.04]],[['fidèles',.41],['gentils',.24],['toujours',.13]],[['.',.72],['!',.22],[',',.03]],
@@ -1407,10 +1427,14 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  stepperAria:'Étapes', prev:'← Retour', next:'Suivant →', stepL:'Faire défiler les étapes vers la gauche', stepR:'Faire défiler les étapes vers la droite',
  foot:'Version simplifiée : les nombres, les places sur la carte et les probabilités sont inventés pour bien montrer le principe. Les vrais modèles calculent avec des milliers de nombres par jeton et des milliards de réglages.',
  credits:"Pour les adolescents et les adultes, il existe <a href=\"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html\">« L’IA sous le capot »</a>.<br>© 2026 Karsten Leick · Contenus : <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\" rel=\"license\">CC BY-SA 4.0</a> · Code : MIT · Polices : Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Créé avec l’aide de l’IA (Claude). Cette page ne charge rien depuis internet et enregistre seulement ton choix de langue dans ton navigateur.",
- pDone:'fait', pCount:(n,l)=>`${n} sur ${l} suivies jusqu’à [FIN]`, station:'Étape', pos:(n,l)=>`Étape ${n} sur ${l}`,
+ anfNow:'Ta demande :', anfSwitch:'changer', anfDone:n=>`C’est changé : désormais, toutes les étapes montrent ${n}. Tu peux revenir en arrière à tout moment.`,
+  of100:'Si on pose la question 100 fois à Turi, il dit chaque mot à peu près autant de fois :', times:v=>v<1?'rarement':`${v} fois`, trNever:'jamais lu',
+  attPts:'Un mot distribue 100 points d’attention. Le nombre indique combien chaque mot en reçoit.', one100:'1 sur 100',
+  lookKick:'Regarde :', mapLook:w=>`Qui habite près de ${w}, qui loin ?`, picPick:'Choisis ci-dessus ce qu’il faut dessiner. L’IA range alors le bruit.',
+  pDone:'fait', pCount:(n,l)=>`${n} sur ${l} essayées jusqu’au bout`, station:'Étape', pos:(n,l)=>`Étape ${n} sur ${l}`,
 
  trTitle:'D’abord, apprendre',
- trSay:'Salut, je suis <b>Turi</b> ! Avant qu’un modèle de langage puisse répondre à quoi que ce soit, il doit apprendre. Au début, il ne sait rien du tout. À l’intérieur, il y a d’innombrables petits <b>boutons</b> (les spécialistes disent <i>paramètres</i>), et au départ ils sont réglés complètement au hasard. Pendant l’entraînement, le modèle lit d’énormes quantités de texte et joue toujours au même jeu : <b>cacher un mot, deviner, vérifier.</b> S’il s’est trompé, les boutons sont tournés un tout petit peu. <b>Lis les phrases avec le mini-modèle et regarde-le devenir plus malin !</b>',
+ trSay:'Salut, je suis <b>Turi</b> ! Avant qu’un modèle de langage puisse répondre à quoi que ce soit, il doit apprendre. Au début, il ne sait rien du tout. À l’intérieur, il y a d’innombrables petits <b>boutons</b> (les spécialistes disent <i>paramètres</i>), et au départ ils sont réglés complètement au hasard. La position des boutons décide quel mot le modèle attend ensuite. C’est ainsi qu’il pourra plus tard construire des phrases entières. Pendant l’entraînement, le modèle lit d’énormes quantités de texte et joue toujours au même jeu : <b>cacher un mot, deviner, vérifier.</b> S’il s’est trompé, les boutons sont tournés un tout petit peu. <b>Lis les phrases avec le mini-modèle et regarde-le devenir plus malin !</b>',
  trStack:'Pile d’entraînement : textes pour s’exercer', trOne:'Lire la phrase suivante', trAll:'Tout lire', trReset:'Tout oublier',
  trExTitle:'Exercice : cacher un mot et deviner', trKnobs:'Boutons dans le modèle', trTest:'Teste le modèle : qu’est-ce qui vient après ?',
  trFact:'<b>Voilà la taille en vrai :</b> notre mini-modèle a lu 16 phrases. Un vrai modèle lit tellement de texte qu’une personne aurait besoin de plus de 100 000 ans, même en lisant 8 heures par jour. Il a des milliards de boutons, et des milliers d’ordinateurs spéciaux calculent pendant des semaines ou des mois.',
@@ -1427,7 +1451,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  trWarn0:'Le modèle n’a encore rien appris !', trWarn1:'Le modèle n’a encore rien lu à ce sujet.', trWarnGo:'Fais-lui lire des phrases de la pile d’entraînement plus haut, ou touche ici. Puis regarde à nouveau les barres.', trWarnBtn:'Lire une phrase maintenant',
  trNote0:'Le modèle n’a encore rien lu. Tous les mots sont aussi probables, même « fromage ». Il devine complètement au hasard.',
  trNote1:'Pour ce début de phrase, le modèle n’a encore lu aucun exemple. Il devine encore au hasard. Continue à lire !',
- trNoteN:n=>`Le modèle a lu ${n} exemples qui correspondent. Ce qui revenait souvent est maintenant beaucoup plus probable. « fromage » et compagnie deviennent de moins en moins probables.`,
+ trNoteN:(n,w)=>`Le modèle a lu ${n} exemples qui correspondent. Plus un mot revenait souvent, plus sa barre est longue.`+(w?` Il n’a jamais lu ${w} ici, alors sa barre est toute petite. Turi pourrait quand même le deviner, mais très rarement.`:''),
  trFbB:'<span class="v-ok">Exactement !</span> La réponse B est récompensée, et le modèle tourne ses boutons pour donner plus souvent ce genre de réponse. La réponse A ressemble à une feuille de quiz. Un modèle seulement pré-entraîné écrit parfois juste d’autres questions au lieu de répondre.',
  trFbA:'<span class="v-no">Hum, plutôt non.</span> A ne répond pas du tout à la question. Elle écrit juste d’autres questions, comme sur une feuille de quiz. C’est exactement ce qui arrive quand un modèle est seulement pré-entraîné. Essaie B !',
 
@@ -1492,7 +1516,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
 
  gTitle:'Deviner le mot suivant',
  gSay:'Maintenant, le modèle devine le <b>jeton suivant</b>. Pendant l’entraînement (tu te souviens de l’étape 1 ?), il a lu des milliards de phrases et s’est entraîné encore et encore : <i>Quel mot vient après ?</i> Le résultat n’est pas une réponse fixe, mais une liste de probabilités. Et ensuite, on lance le dé !',
- gRest:'Tous les autres mots ensemble n’ont plus que quelques pour cent.', gTemp:'Curseur de créativité (les spécialistes disent « température »)',
+ gRest:'Beaucoup d’autres mots seraient possibles aussi. Mais ils sortent si rarement qu’ils ne figurent pas ici.', gTemp:'Curseur de créativité (les spécialistes disent « température »)',
  gCareful:'prudent', gWild:'fou', gTempAria:'Température', gRoll1:'Lancer 1 fois', gRoll100:'Lancer 100 fois', gReset:'Remettre à zéro',
  gSurprise:'Attention, surprise :', gRolled:w=>`Résultat : ${w}`, gMost:(w,n)=>`Le plus fréquent jusqu’ici : ${w} (${n}×). Bouge le curseur et relance !`,
 
@@ -1503,7 +1527,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  picTitle:'🎨 Et comment une IA dessine-t-elle des images ?',
  picP:'Turi écrit mot à mot. La plupart des IA d’images font tout autrement : elles commencent avec plein de miettes colorées, le <b>bruit</b>, et le rangent pas à pas jusqu’à ce qu’une image apparaisse. Ta description leur dit ce qu’elles doivent « voir » dans le bruit.',
  picKinds:['🏠 Maison à la porte rouge','⛵ Voilier sur le lac','🌳 Arbre la nuit'],
- picGo:'On range !', picNew:'Encore avec un nouveau bruit', picNoise:'Bruit', picImage:'Image', picAria:'Où en est le rangement de l’image',
+ picNew:'Encore avec un nouveau bruit', picNoise:'Bruit', picImage:'Image', picAria:'Où en est le rangement de l’image',
  picAlt:'Image qui apparaît pas à pas à partir du bruit', picPrev:'Avant : même description, autre bruit',
  picStage:(k,n)=>k===0?'Seulement du bruit. On ne voit encore rien.':k<n*.4?'Les premières couleurs et taches apparaissent …':k<n?'Maintenant, les formes deviennent nettes …':'Terminé ! Le bruit est devenu une image.',
  picNewNote:n=>`Même description, mais un autre bruit au départ : c’est pour ça que l’image est un peu différente à chaque fois. C’est comme le dé dans l’étape ${n}.`,
@@ -1542,7 +1566,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  sfBad:'Là où l’IA est faible',
  sfBadL:['Elle <b>invente</b> parfois des choses et a l’air très sûre d’elle','Elle ne sait souvent rien des événements tout récents','Elle peut répéter des préjugés venant de ses textes d’entraînement','Elle n’a pas de sentiments et n’est pas une vraie amie, même si elle a l’air gentille','Elle ne sait pas si ce qu’elle écrit est bon pour toi'],
  halTitle:'Halluciner : prise sur le fait !',
- halP:'Tu te souviens ? À l’étape <b>Deviner</b>, « fromage » après « Le ciel est … » n’avait que <b>1 %</b>. Très peu probable, mais pas impossible. Que se passe-t-il si le dé tombe quand même sur « fromage » ?',
+ halP:'Tu te souviens ? À l’étape <b>Deviner</b>, « fromage » après « Le ciel est … » ne sortait que <b>1 fois sur 100</b>. Très peu probable, mais pas impossible. Que se passe-t-il si le dé tombe quand même sur « fromage » ?',
  cheeseBtn:'Pas de chance au dé : fromage !', cheesePress:'Appuie sur le bouton.',
  cheeseNote:'L’IA <b>ne peut pas reprendre un mot</b>. Elle regarde seulement vers la gauche et devine ce qui va le mieux après « fromage ». Alors elle continue d’écrire, très sûre d’elle. Un petit coup de malchance au dé devient toute une histoire inventée. On appelle ça <b>halluciner</b>.',
  cheeseEcho:'Avec le fromage, tu remarques tout de suite que quelque chose cloche. C’est plus dangereux quand l’invention <b>a l’air vraie</b> :',
@@ -1625,7 +1649,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
   feel:a=>`Essaie au moins 3 sensations (${a} sur 3)`, qs:a=>`Pose au moins 2 questions différentes à l’IA (${a} sur 2)`,
   forgot:'Rends la mémoire si petite que l’IA invente une réponse', roll:'Lance le dé au moins une fois',
   temp:'Bouge le curseur de créativité et regarde ce qui se passe', end:'Laisse la réponse s’écrire mot à mot jusqu’à [FIN]',
-  all:(n,l)=>`Essaie les ${l} demandes jusqu’à [FIN] (${n} sur ${l})`, cheese:w=>`Tire une fois le très improbable ${w}`,
+  all:(n,l)=>`Essaie les ${l} demandes jusqu’au bout (${n} sur ${l})`, cheese:w=>`Tire une fois le très improbable ${w}`,
   verify:'Vérifie le livre conseillé par l’IA', cases:(n,l)=>`Décide toutes les situations du jeu du feu tricolore (${n} sur ${l})`,
   quiz:(n,l)=>`Réponds à toutes les questions du quiz (${n} sur ${l})`},
  goals:['Ici, tu apprends comment Turi apprend avec plein de textes.','Ici, tu apprends pourquoi Turi coupe les mots en morceaux.','Ici, tu apprends pourquoi chaque morceau devient un nombre.','Ici, tu apprends pourquoi Turi place les mots sur une carte.','Ici, tu apprends comment Turi trouve quels mots vont ensemble.','Ici, tu apprends pourquoi les mots autour sont si importants et ce que Turi oublie.','Ici, tu apprends comment Turi devine le mot suivant.','Ici, tu apprends comment Turi écrit une réponse entière mot à mot.','Ici, tu apprends comment Turi fait moins d’erreurs avec des outils.','Ici, tu apprends à utiliser l’IA de façon maligne et sûre.'],
@@ -1645,15 +1669,15 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
   {q:'Où sont « chien » et « chat » sur la carte de Turi ?',opts:['Près l’un de l’autre','Très loin l’un de l’autre','Pas du tout sur la carte'],a:0,why:'Les mots de sens proche sont près les uns des autres sur la carte.'},
   {q:'Vers quels jetons un jeton a-t-il le droit de regarder ?',opts:['Seulement vers les jetons à sa droite','Seulement vers les jetons à sa gauche','Vers tous, même ceux qui viennent après'],a:1,why:'Un jeton regarde seulement ce qui est déjà là. Les mots d’après n’existent pas encore.'},
   {q:'Que se passe-t-il quand le pense-bête de Turi est plein ?',opts:['Turi reçoit simplement plus de place','Turi arrête de répondre','Le plus ancien est effacé'],a:2,why:'Quand le pense-bête est plein, le plus ancien est effacé. Turi l’a alors oublié.'},
-  {q:'Un mot bizarre peut-il sortir quand Turi devine ?',opts:['Oui, même les mots rares ont une petite chance','Non, Turi prend toujours le meilleur mot','Seulement si Turi est en panne'],a:0,why:'Turi tire au sort. Même un mot avec seulement 1 % de chance sort parfois.'},
+  {q:'Un mot bizarre peut-il sortir quand Turi devine ?',opts:['Oui, même les mots rares ont une petite chance','Non, Turi prend toujours le meilleur mot','Seulement si Turi est en panne'],a:0,why:'Turi tire au sort. Même un mot qui ne sort que 1 fois sur 100 finit parfois par sortir.'},
   {q:'Comment Turi écrit-il une longue réponse ?',opts:['Toute la réponse d’un coup','Mot à mot, toujours le suivant','Il la recopie dans un livre'],a:1,why:'Turi devine un mot, l’ajoute et devine le suivant, jusqu’à ce que la réponse soit finie.'},
   null],
  proTitle:'Question d’expert', proShow:'Voir la réponse', proHide:'Cacher la réponse',
  pro:[['Turi n’a lu que des phrases sur les chats. Que se passe-t-il si tu lui poses une question sur les dinosaures ?','Turi n’en sait rien et devine seulement. Un modèle ne sait faire que ce qui était dans ses textes.'],
   ['Pourquoi Turi coupe-t-il un mot long et rare en morceaux, mais pas un mot court et fréquent comme « chien » ?','« chien » revient très souvent et reçoit son propre morceau. Les mots longs et rares, Turi les assemble avec des morceaux.'],
-  ['Deux mots reçoivent les numéros 17 et 18. Est-ce qu’ils veulent dire quelque chose de proche ?','Non. Les numéros ne sont que des étiquettes. Ce qu’un mot veut dire, c’est la carte qui le montre.'],
+  ['Deux mots reçoivent les numéros 17 et 18. Est-ce qu’ils veulent dire quelque chose de proche ?','Non. Les numéros ne sont que des étiquettes. Ce qu’un mot veut dire, c’est la carte qui le montre. L’étape suivante te montre comment ça marche.'],
   ['Où placerais-tu le mot « chiot » sur la carte ?','Tout près de « chien », parce qu’il apparaît dans des phrases semblables.'],
-  ['« Lisa donne le ballon à Tom parce qu’il le veut. » Vers qui regarde « il » ?','Vers Tom. Turi le trouve parce que « il » regarde les mots d’avant.'],
+  ['« Lisa donne le ballon à Tom parce qu’il le veut. » Vers quel mot regarde le mot « il » ?','Vers Tom. Turi le trouve parce que « il » regarde les mots d’avant.'],
   ['Tu dis ton prénom à Turi au début d’une longue conversation. Pourquoi ne le sait-il peut-être plus à la fin ?','Le pense-bête est devenu plein, et le début a été effacé.'],
   ['Pourquoi Turi prend-il le plus souvent le mot le plus probable, mais pas à chaque fois ?','Turi tire au sort. Le mot le plus probable sort le plus souvent, mais de temps en temps, c’est un autre.'],
   ['Pourquoi Turi ne peut-il pas revenir au début de sa réponse pour l’améliorer ?','Turi écrit seulement vers l’avant : chaque mot est ajouté, puis ça continue. Pour améliorer, il faut redemander.'],
@@ -1699,7 +1723,7 @@ presets:[
   attw:{Il:.1,cielo:.75,'è':.15},
   attNote:'Per indovinare cosa viene dopo «è», il modello guarda soprattutto <b>«cielo»</b>. Logico: dopo «Il cielo è …» viene qualcosa di molto diverso che dopo «La torta è …».',
   next:[['blu',.58],['sereno',.14],['grigio',.10],['pieno',.09],['nuvoloso',.06],['formaggio',.01]],
-  odd:'«formaggio» ha solo l’1%. Ma non è impossibile! Per questo le IA a volte scrivono cose strane.',
+  odd:'«formaggio» esce solo 1 volta su 100. Ma non è impossibile! Per questo le IA a volte scrivono cose strane.',
   gen:[[['blu',.58],['sereno',.14],['grigio',.10]],[[',',.41],['.',.35],['e',.12]],[['perché',.52],['quando',.18],['ma',.13]],
    [['la',.47],['il',.21],['questa',.12]],[['luce',.44],['sole',.31],['aria',.06]],[['del',.71],['che',.12],['di',.09]],
    [['sole',.63],['giorno',.27],['cielo',.03]],[['si',.55],['viene',.22],['è',.11]],[['diffonde',.68],['sparge',.18],['ferma',.06]],
@@ -1716,7 +1740,7 @@ presets:[
   attw:{I:.12,cani:.5,sono:.1,i:.03,migliori:.25},
   attNote:'«migliori» guarda più di tutto <b>«cani»</b>. I migliori cosa? Dipende da chi parla la frase.',
   next:[['amici',.46],['animali',.27],['compagni',.13],['coccoloni',.05],['guardiani',.04],['pizzaioli',.01]],
-  odd:'«pizzaioli» ha solo l’1%. Sposta il regolatore della creatività tutto a destra e cose così compaiono più spesso!',
+  odd:'«pizzaioli» esce solo 1 volta su 100. Sposta il regolatore della creatività tutto a destra e cose così compaiono più spesso!',
   gen:[[['amici',.46],['animali',.27],['compagni',.13]],[['delle',.58],['.',.21],['dei',.09]],[['persone',.94],['bambini',.02],['famiglie',.01]],
    [[',',.38],['.',.36],['!',.12]],[['perché',.49],['poiché',.27],['dicono',.08]],[['sono',.88],['restano',.06],['amano',.02]],
    [['fedeli',.41],['buoni',.24],['sempre',.13]],[['.',.72],['!',.22],[',',.03]],[['[FINE]',.79],['I',.09],['Inoltre',.07]]]}],
@@ -1789,10 +1813,14 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  stepperAria:'Tappe', prev:'← Indietro', next:'Avanti →', stepL:'Scorri le tappe a sinistra', stepR:'Scorri le tappe a destra',
  foot:'Rappresentazione semplificata: i numeri, i posti sulla mappa e le probabilità sono inventati per far vedere bene il principio. I modelli veri calcolano con migliaia di numeri per token e miliardi di impostazioni.',
  credits:"Per ragazzi e adulti c’è <a href=\"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html\">«L’IA sotto il cofano»</a>.<br>© 2026 Karsten Leick · Contenuti: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.it\" rel=\"license\">CC BY-SA 4.0</a> · Codice: MIT · Caratteri: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Creato con l’aiuto dell’IA (Claude). Questa pagina non carica nulla da internet e salva solo la lingua scelta nel tuo browser.",
- pDone:'fatto', pCount:(n,l)=>`${n} di ${l} seguite fino a [FINE]`, station:'Tappa', pos:(n,l)=>`Tappa ${n} di ${l}`,
+ anfNow:'La tua richiesta:', anfSwitch:'cambia', anfDone:n=>`Cambiata: d’ora in poi tutte le tappe mostrano ${n}. Puoi tornare indietro quando vuoi.`,
+  of100:'Se fai la domanda a Turi 100 volte, dice ogni parola più o meno così spesso:', times:v=>v<1?'di rado':v===1?'1 volta':`${v} volte`, trNever:'mai letto',
+  attPts:'Una parola distribuisce 100 punti di attenzione. Il numero indica quanti ne riceve ogni parola.', one100:'1 su 100',
+  lookKick:'Guarda:', mapLook:w=>`Chi abita vicino a ${w}, chi lontano?`, picPick:'Scegli qui sopra che cosa disegnare. Poi l’IA mette in ordine il rumore.',
+  pDone:'fatto', pCount:(n,l)=>`${n} di ${l} provate fino alla fine`, station:'Tappa', pos:(n,l)=>`Tappa ${n} di ${l}`,
 
  trTitle:'Prima di tutto si impara',
- trSay:'Ciao, sono <b>Turi</b>! Prima che un modello linguistico possa rispondere a qualcosa, deve imparare. All’inizio non sa proprio niente. Dentro ha tantissime piccole <b>manopole</b> (gli esperti le chiamano <i>parametri</i>), e all’inizio sono girate a caso. Durante l’allenamento il modello legge enormi quantità di testo e fa sempre lo stesso gioco: <b>coprire una parola, indovinare, controllare.</b> Se ha sbagliato, le manopole vengono girate un pochino. <b>Leggi le frasi con il mini-modello e guarda come diventa più bravo!</b>',
+ trSay:'Ciao, sono <b>Turi</b>! Prima che un modello linguistico possa rispondere a qualcosa, deve imparare. All’inizio non sa proprio niente. Dentro ha tantissime piccole <b>manopole</b> (gli esperti le chiamano <i>parametri</i>), e all’inizio sono girate a caso. Come sono girate le manopole decide quale parola il modello si aspetta dopo. Così più avanti può costruire frasi intere. Durante l’allenamento il modello legge enormi quantità di testo e fa sempre lo stesso gioco: <b>coprire una parola, indovinare, controllare.</b> Se ha sbagliato, le manopole vengono girate un pochino. <b>Leggi le frasi con il mini-modello e guarda come diventa più bravo!</b>',
  trStack:'Pila di studio: testi per esercitarsi', trOne:'Leggi la frase dopo', trAll:'Leggi tutte', trReset:'Dimentica tutto',
  trExTitle:'Esercizio: copri una parola e indovina', trKnobs:'Manopole nel modello', trTest:'Metti alla prova il modello: cosa viene dopo?',
  trFact:'<b>Quanto è grande nella realtà:</b> il nostro mini-modello ha letto 16 frasi. Un modello vero legge così tanto testo che a una persona servirebbero più di 100.000 anni, anche leggendo 8 ore al giorno. Ha miliardi di manopole, e migliaia di computer speciali ci lavorano per settimane o mesi.',
@@ -1809,7 +1837,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  trWarn0:'Il modello non ha ancora imparato niente!', trWarn1:'Su questo il modello non ha ancora letto niente.', trWarnGo:'Fagli leggere le frasi della pila di studio qui sopra, oppure tocca qui. Poi guarda di nuovo le barre.', trWarnBtn:'Leggi una frase adesso',
  trNote0:'Il modello non ha ancora letto niente. Tutte le parole sono ugualmente probabili, perfino «formaggio». Tira a indovinare alla cieca.',
  trNote1:'Per questo inizio di frase il modello non ha ancora letto nessun esempio. Indovina ancora alla cieca. Continua a leggere!',
- trNoteN:n=>`Il modello ha letto ${n} esempi adatti. Quello che compariva spesso ora è molto più probabile. «formaggio» e simili diventano sempre meno probabili.`,
+ trNoteN:(n,w)=>`Il modello ha letto ${n} esempi adatti. Più spesso compariva una parola, più lunga è la sua barra.`+(w?` ${w} qui non l’ha mai letto, perciò la sua barra è cortissima. Turi potrebbe comunque indovinarlo, ma molto di rado.`:''),
  trFbB:'<span class="v-ok">Esatto!</span> La risposta B viene premiata, e il modello gira le sue manopole per dare più spesso risposte così. La risposta A sembra un foglio di quiz. Un modello solo pre-allenato a volte scrive altre domande invece di rispondere.',
  trFbA:'<span class="v-no">Mmm, non proprio.</span> A non risponde affatto alla domanda. Scrive solo altre domande, come in un foglio di quiz. È proprio quello che succede quando un modello è solo pre-allenato. Prova B!',
 
@@ -1874,7 +1902,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
 
  gTitle:'Indovinare la parola successiva',
  gSay:'Ora il modello indovina il <b>token successivo</b>. Nell’allenamento (ti ricordi la tappa 1?) ha letto miliardi di frasi esercitandosi sempre: <i>Quale parola viene dopo?</i> Il risultato non è una risposta fissa, ma una lista di probabilità. Poi si tirano i dadi!',
- gRest:'Tutte le altre parole insieme hanno solo pochi punti percentuali.', gTemp:'Regolatore della creatività (gli esperti lo chiamano «temperatura»)',
+ gRest:'Anche tante altre parole sarebbero possibili. Ma escono così di rado che qui non compaiono.', gTemp:'Regolatore della creatività (gli esperti lo chiamano «temperatura»)',
  gCareful:'prudente', gWild:'pazzo', gTempAria:'Temperatura', gRoll1:'Tira 1 volta', gRoll100:'Tira 100 volte', gReset:'Azzera il contatore',
  gSurprise:'Attenzione, sorpresa:', gRolled:w=>`Uscito: ${w}`, gMost:(w,n)=>`Il più frequente finora: ${w} (${n}×). Sposta il cursore e tira di nuovo!`,
 
@@ -1885,7 +1913,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  picTitle:'🎨 E come disegna immagini un’IA?',
  picP:'Turi scrive parola per parola. La maggior parte delle IA per immagini fa tutto in un altro modo: comincia con tante briciole colorate, il <b>rumore</b>, e lo mette in ordine passo dopo passo finché appare un’immagine. La tua descrizione le dice che cosa deve «vedere» nel rumore.',
  picKinds:['🏠 Casa con la porta rossa','⛵ Barca a vela sul lago','🌳 Albero di notte'],
- picGo:'Metti in ordine!', picNew:'Ancora con un nuovo rumore', picNoise:'Rumore', picImage:'Immagine', picAria:'Quanto è già in ordine l’immagine',
+ picNew:'Ancora con un nuovo rumore', picNoise:'Rumore', picImage:'Immagine', picAria:'Quanto è già in ordine l’immagine',
  picAlt:'Immagine che nasce passo dopo passo dal rumore', picPrev:'Prima: stessa descrizione, altro rumore',
  picStage:(k,n)=>k===0?'Solo rumore. Non si vede ancora niente.':k<n*.4?'Appaiono i primi colori e le prime macchie …':k<n?'Ora le forme diventano chiare …':'Fatto! Il rumore è diventato un’immagine.',
  picNewNote:n=>`Stessa descrizione, ma all’inizio un altro rumore: per questo l’immagine è ogni volta un po’ diversa. È come tirare il dado nella tappa ${n}.`,
@@ -1924,7 +1952,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  sfBad:'Dove l’IA è debole',
  sfBadL:['A volte <b>inventa</b> le cose e sembra sicurissima','Spesso non sa niente dei fatti più recenti','Può ripetere pregiudizi dai suoi testi di allenamento','Non ha sentimenti e non è un vero amico, anche se sembra gentile','Non sa se quello che scrive è buono per te'],
  halTitle:'Allucinazioni: beccata!',
- halP:'Ti ricordi? Nella tappa <b>Indovinare</b> «formaggio» dopo «Il cielo è …» aveva solo l’<b>1%</b>. Molto improbabile, ma non impossibile. Cosa succede se il dado esce proprio su «formaggio»?',
+ halP:'Ti ricordi? Nella tappa <b>Indovinare</b> «formaggio» dopo «Il cielo è …» usciva solo <b>1 volta su 100</b>. Molto improbabile, ma non impossibile. Cosa succede se il dado esce proprio su «formaggio»?',
  cheeseBtn:'Che sfortuna ai dadi: formaggio!', cheesePress:'Premi il pulsante.',
  cheeseNote:'L’IA <b>non può riprendersi una parola</b>. Guarda solo a sinistra e indovina cosa sta meglio dopo «formaggio». Quindi continua a scrivere sicurissima. Così da un piccolo colpo di sfortuna nasce una storia tutta inventata. Questo si chiama <b>allucinazione</b>.',
  cheeseEcho:'Con il formaggio te ne accorgi subito che qualcosa non va. È più pericoloso quando l’invenzione <b>sembra vera</b>:',
@@ -2007,7 +2035,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
   feel:a=>`Prova almeno 3 sensazioni (${a} di 3)`, qs:a=>`Fai all’IA almeno 2 domande diverse (${a} di 2)`,
   forgot:'Rimpicciolisci la memoria finché l’IA si inventa una risposta', roll:'Tira almeno una volta',
   temp:'Sposta il regolatore della creatività e guarda cosa succede', end:'Fai scrivere la risposta parola per parola fino a [FINE]',
-  all:(n,l)=>`Prova tutte e ${l} le richieste fino a [FINE] (${n} di ${l})`, cheese:w=>`Tira una volta l’improbabile ${w}`,
+  all:(n,l)=>`Prova tutte e ${l} le richieste fino alla fine (${n} di ${l})`, cheese:w=>`Tira una volta l’improbabile ${w}`,
   verify:'Controlla il libro consigliato dall’IA', cases:(n,l)=>`Decidi tutte le situazioni del gioco del semaforo (${n} di ${l})`,
   quiz:(n,l)=>`Rispondi a tutte le domande del quiz (${n} di ${l})`},
  goals:['Qui impari come Turi impara da tantissimi testi.','Qui impari perché Turi taglia le parole in pezzetti.','Qui impari perché ogni pezzetto diventa un numero.','Qui impari perché Turi mette le parole su una mappa.','Qui impari come Turi scopre quali parole vanno insieme.','Qui impari perché le parole intorno sono così importanti e che cosa dimentica Turi.','Qui impari come Turi indovina la parola successiva.','Qui impari come Turi scrive una risposta intera parola per parola.','Qui impari come Turi fa meno errori con degli strumenti.','Qui impari a usare l’IA in modo furbo e sicuro.'],
@@ -2027,15 +2055,15 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
   {q:'Dove sono «cane» e «gatto» sulla mappa di Turi?',opts:['Vicini','Lontanissimi','Non sono sulla mappa'],a:0,why:'Le parole con significato simile stanno vicine sulla mappa.'},
   {q:'Verso quali token può guardare un token?',opts:['Solo verso i token alla sua destra','Solo verso i token alla sua sinistra','Verso tutti, anche quelli che devono ancora arrivare'],a:1,why:'Un token guarda solo ciò che c’è già. Le parole dopo non esistono ancora.'},
   {q:'Che cosa succede quando il foglietto di Turi è pieno?',opts:['Turi riceve semplicemente più spazio','Turi smette di rispondere','La parte più vecchia viene cancellata'],a:2,why:'Quando il foglietto è pieno, la parte più vecchia viene cancellata. Allora Turi l’ha dimenticata.'},
-  {q:'Quando Turi indovina, può uscire anche una parola strana?',opts:['Sì, anche le parole rare hanno una piccola possibilità','No, Turi prende sempre la parola migliore','Solo se Turi è rotto'],a:0,why:'Turi tira a sorte. Anche una parola con solo l’1 % di possibilità esce ogni tanto.'},
+  {q:'Quando Turi indovina, può uscire anche una parola strana?',opts:['Sì, anche le parole rare hanno una piccola possibilità','No, Turi prende sempre la parola migliore','Solo se Turi è rotto'],a:0,why:'Turi tira a sorte. Anche una parola che esce solo 1 volta su 100 ogni tanto viene scelta.'},
   {q:'Come scrive Turi una risposta lunga?',opts:['Tutta la risposta in una volta','Parola per parola, sempre la successiva','La copia da un libro'],a:1,why:'Turi indovina una parola, la aggiunge e indovina la successiva, finché la risposta è finita.'},
   null],
  proTitle:'Domanda da esperti', proShow:'Mostra la risposta', proHide:'Nascondi la risposta',
  pro:[['Turi ha letto solo frasi sui gatti. Che cosa succede se gli chiedi dei dinosauri?','Turi non ne sa niente e tira solo a indovinare. Un modello sa fare solo ciò che c’era nei suoi testi.'],
   ['Perché Turi taglia in pezzi una parola lunga e rara, ma non una parola corta e frequente come «cane»?','«cane» compare molto spesso e riceve un pezzetto tutto suo. Le parole lunghe e rare Turi le compone con dei pezzi.'],
-  ['Due parole ricevono i numeri 17 e 18. Vuol dire che hanno un significato simile?','No. I numeri sono solo etichette. Che cosa significa una parola lo mostra la mappa.'],
+  ['Due parole ricevono i numeri 17 e 18. Vuol dire che hanno un significato simile?','No. I numeri sono solo etichette. Che cosa significa una parola lo mostra la mappa. La prossima tappa ti mostra come funziona.'],
   ['Dove metteresti la parola «cucciolo» sulla mappa?','Vicinissima a «cane», perché compare in frasi simili.'],
-  ['«Lisa dà la palla a Tom perché lui la vuole.» Verso chi guarda «lui»?','Verso Tom. Turi lo capisce perché «lui» guarda le parole prima.'],
+  ['«Lisa dà la palla a Tom perché lui la vuole.» Verso quale parola guarda la parola «lui»?','Verso Tom. Turi lo capisce perché «lui» guarda le parole prima.'],
   ['All’inizio di una lunga chat dici a Turi il tuo nome. Perché alla fine forse non lo sa più?','Il foglietto si è riempito e l’inizio è stato cancellato.'],
   ['Perché Turi di solito prende la parola più probabile, ma non ogni volta?','Turi tira a sorte. La parola più probabile esce più spesso, ma ogni tanto ne esce un’altra.'],
   ['Perché Turi non può tornare all’inizio della risposta e migliorarla?','Turi scrive solo in avanti: ogni parola viene aggiunta e si va avanti. Per migliorare bisogna chiedere di nuovo.'],
@@ -2080,7 +2108,7 @@ presets:[
   attw:{El:.1,cielo:.75,es:.15},
   attNote:'Para adivinar qué viene después de «es», el modelo mira sobre todo a <b>«cielo»</b>. Lógico: después de «El cielo es …» viene algo muy distinto que después de «El pastel es …».',
   next:[['azul',.58],['claro',.14],['gris',.10],['enorme',.09],['precioso',.06],['queso',.01]],
-  odd:'«queso» solo tiene un 1 %. ¡Pero no es imposible! Por eso las IA a veces escriben cosas raras.',
+  odd:'«queso» solo sale 1 vez de cada 100. ¡Pero no es imposible! Por eso las IA a veces escriben cosas raras.',
   gen:[[['azul',.58],['claro',.14],['gris',.10]],[[',',.41],['.',.35],['y',.12]],[['porque',.52],['cuando',.18],['pero',.13]],
    [['la',.47],['el',.21],['esta',.12]],[['luz',.44],['sol',.31],['aire',.06]],[['del',.71],['que',.12],['de',.09]],
    [['sol',.63],['día',.27],['cielo',.03]],[['se',.55],['viene',.22],['es',.11]],[['dispersa',.68],['reparte',.18],['para',.06]],
@@ -2098,7 +2126,7 @@ presets:[
   attw:{Los:.1,perros:.5,son:.1,los:.05,mejores:.25},
   attNote:'«mejores» mira con más fuerza a <b>«perros»</b>. ¿Los mejores qué? Depende de quién habla la frase.',
   next:[['amigos',.46],['compañeros',.27],['animales',.13],['abrazadores',.05],['guardianes',.04],['pizzeros',.01]],
-  odd:'«pizzeros» solo tiene un 1 %. ¡Mueve el regulador de creatividad del todo a la derecha y cosas así aparecen más a menudo!',
+  odd:'«pizzeros» solo sale 1 vez de cada 100. ¡Mueve el regulador de creatividad del todo a la derecha y cosas así aparecen más a menudo!',
   gen:[[['amigos',.46],['compañeros',.27],['animales',.13]],[['de',.58],['.',.21],['para',.09]],[['las',.88],['los',.08],['toda',.02]],
    [['personas',.94],['familias',.03],['niñas',.01]],[[',',.38],['.',.36],['!',.12]],[['porque',.49],['ya',.27],['dicen',.08]],
    [['son',.88],['siempre',.06],['nos',.02]],[['fieles',.41],['buenos',.24],['cariñosos',.13]],[['.',.72],['!',.22],[',',.03]],
@@ -2172,10 +2200,14 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  stepperAria:'Etapas', prev:'← Atrás', next:'Siguiente →', stepL:'Desplazar las etapas a la izquierda', stepR:'Desplazar las etapas a la derecha',
  foot:'Explicación simplificada: los números, los lugares del mapa y las probabilidades son inventados para que se vea bien la idea. Los modelos de verdad calculan con miles de números por token y miles de millones de ajustes.',
  credits:"Para jóvenes y adultos existe <a href=\"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html\">«La IA por dentro»</a>.<br>© 2026 Karsten Leick · Contenidos: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.es\" rel=\"license\">CC BY-SA 4.0</a> · Código: MIT · Tipografías: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Creado con ayuda de IA (Claude). Esta página no carga nada de internet y solo guarda tu idioma en tu navegador.",
- pDone:'hecho', pCount:(n,l)=>`${n} de ${l} seguidas hasta [FIN]`, station:'Etapa', pos:(n,l)=>`Etapa ${n} de ${l}`,
+ anfNow:'Tu petición:', anfSwitch:'cambiar', anfDone:n=>`Cambiada: a partir de ahora todas las etapas muestran ${n}. Puedes volver a cambiar cuando quieras.`,
+  of100:'Si le preguntas a Turi 100 veces, dice cada palabra más o menos estas veces:', times:v=>v<1?'rara vez':v===1?'1 vez':`${v} veces`, trNever:'nunca leído',
+  attPts:'Una palabra reparte 100 puntos de atención. El número indica cuántos recibe cada palabra.', one100:'1 de 100',
+  lookKick:'Mira:', mapLook:w=>`¿Quién vive cerca de ${w} y quién lejos?`, picPick:'Elige arriba qué hay que pintar. Luego la IA ordena el ruido.',
+  pDone:'hecho', pCount:(n,l)=>`${n} de ${l} probadas hasta el final`, station:'Etapa', pos:(n,l)=>`Etapa ${n} de ${l}`,
 
  trTitle:'Primero, aprender',
- trSay:'¡Hola, soy <b>Turi</b>! Antes de que un modelo de lenguaje pueda responder algo, tiene que aprender. Al principio no sabe nada de nada. Dentro tiene muchísimos <b>botones</b> pequeños (los expertos los llaman <i>parámetros</i>), y al principio están girados al azar. En el entrenamiento, el modelo lee cantidades enormes de texto y juega siempre al mismo juego: <b>tapar una palabra, adivinar, comprobar.</b> Si se equivocó, los botones se giran un poquito. <b>¡Lee las frases con el minimodelo y mira cómo se vuelve más listo!</b>',
+ trSay:'¡Hola, soy <b>Turi</b>! Antes de que un modelo de lenguaje pueda responder algo, tiene que aprender. Al principio no sabe nada de nada. Dentro tiene muchísimos <b>botones</b> pequeños (los expertos los llaman <i>parámetros</i>), y al principio están girados al azar. Cómo están girados los botones decide qué palabra espera el modelo a continuación. Así más adelante puede construir frases enteras. En el entrenamiento, el modelo lee cantidades enormes de texto y juega siempre al mismo juego: <b>tapar una palabra, adivinar, comprobar.</b> Si se equivocó, los botones se giran un poquito. <b>¡Lee las frases con el minimodelo y mira cómo se vuelve más listo!</b>',
  trStack:'Montón de estudio: textos para practicar', trOne:'Leer la siguiente frase', trAll:'Leer todas', trReset:'Olvidarlo todo',
  trExTitle:'Ejercicio: tapar una palabra y adivinar', trKnobs:'Botones del modelo', trTest:'Pon a prueba el modelo: ¿qué viene después?',
  trFact:'<b>Así de grande es de verdad:</b> nuestro minimodelo ha leído 16 frases. Un modelo de verdad lee tanto texto que una persona necesitaría más de 100.000 años, aunque leyera 8 horas cada día. Tiene miles de millones de botones, y miles de ordenadores especiales calculan durante semanas o meses.',
@@ -2192,7 +2224,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  trWarn0:'¡El modelo todavía no ha aprendido nada!', trWarn1:'Sobre esto el modelo todavía no ha leído nada.', trWarnGo:'Haz que lea frases del montón de estudio de arriba, o toca aquí. Luego mira otra vez las barras.', trWarnBtn:'Leer una frase ahora',
  trNote0:'El modelo todavía no ha leído nada. Todas las palabras son igual de probables, incluso «queso». Adivina totalmente a ciegas.',
  trNote1:'Para este comienzo de frase el modelo aún no ha leído ningún ejemplo. Sigue adivinando a ciegas. ¡Sigue leyendo!',
- trNoteN:n=>`El modelo ha leído ${n} ejemplos que encajan. Lo que salía a menudo ahora es mucho más probable. «queso» y compañía son cada vez menos probables.`,
+ trNoteN:(n,w)=>`El modelo ha leído ${n} ejemplos que encajan. Cuanto más a menudo salía una palabra, más larga es su barra.`+(w?` ${w} no lo ha leído nunca aquí, por eso su barra es muy corta. Turi aún podría adivinarlo, pero muy pocas veces.`:''),
  trFbB:'<span class="v-ok">¡Exacto!</span> La respuesta B recibe un premio, y el modelo gira sus botones para dar respuestas así más a menudo. La respuesta A parece una hoja de examen. Un modelo que solo está preentrenado a veces escribe más preguntas en lugar de responder.',
  trFbA:'<span class="v-no">Mmm, mejor no.</span> A no responde a la pregunta. Solo escribe más preguntas, como en una hoja de examen. Justo eso pasa cuando un modelo solo está preentrenado. ¡Prueba con B!',
 
@@ -2257,7 +2289,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
 
  gTitle:'Adivinar la siguiente palabra',
  gSay:'Ahora el modelo adivina el <b>siguiente token</b>. En el entrenamiento (¿te acuerdas de la etapa 1?) leyó miles de millones de frases y practicó una y otra vez: <i>¿Qué palabra viene después?</i> El resultado no es una respuesta fija, sino una lista de probabilidades. ¡Y luego se tiran los dados!',
- gRest:'Todas las demás palabras juntas solo tienen unos pocos por ciento.', gTemp:'Regulador de creatividad (los expertos lo llaman «temperatura»)',
+ gRest:'También serían posibles muchas otras palabras. Pero salen tan pocas veces que aquí no aparecen.', gTemp:'Regulador de creatividad (los expertos lo llaman «temperatura»)',
  gCareful:'prudente', gWild:'loco', gTempAria:'Temperatura', gRoll1:'Tirar 1 vez', gRoll100:'Tirar 100 veces', gReset:'Borrar contador',
  gSurprise:'Atención, sorpresa:', gRolled:w=>`Ha salido: ${w}`, gMost:(w,n)=>`Lo más frecuente hasta ahora: ${w} (${n}×). ¡Mueve el regulador y vuelve a tirar!`,
 
@@ -2268,7 +2300,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  picTitle:'🎨 ¿Y cómo pinta imágenes una IA?',
  picP:'Turi escribe palabra a palabra. La mayoría de las IA de imágenes lo hacen de otra forma: empiezan con muchas migas de colores, el <b>ruido</b>, y lo ordenan paso a paso hasta que aparece una imagen. Tu descripción les dice qué tienen que «ver» en el ruido.',
  picKinds:['🏠 Casa con puerta roja','⛵ Velero en el lago','🌳 Árbol de noche'],
- picGo:'¡A ordenar!', picNew:'Otra vez con ruido nuevo', picNoise:'Ruido', picImage:'Imagen', picAria:'Cuánto se ha ordenado ya la imagen',
+ picNew:'Otra vez con ruido nuevo', picNoise:'Ruido', picImage:'Imagen', picAria:'Cuánto se ha ordenado ya la imagen',
  picAlt:'Imagen que aparece paso a paso a partir del ruido', picPrev:'Antes: misma descripción, otro ruido',
  picStage:(k,n)=>k===0?'Solo ruido. Todavía no se ve nada.':k<n*.4?'Aparecen los primeros colores y manchas …':k<n?'Ahora las formas se ven claras …':'¡Listo! El ruido se ha convertido en una imagen.',
  picNewNote:n=>`Misma descripción, pero otro ruido al principio: por eso la imagen sale un poco distinta cada vez. Es como tirar el dado en la estación ${n}.`,
@@ -2307,7 +2339,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  sfBad:'Donde la IA falla',
  sfBadL:['A veces <b>se inventa</b> cosas y suena segurísima','A menudo no sabe nada de lo que acaba de pasar','Puede repetir prejuicios de sus textos de entrenamiento','No tiene sentimientos y no es un amigo de verdad, aunque suene amable','No sabe si lo que escribe es bueno para ti'],
  halTitle:'Alucinar: ¡pillada!',
- halP:'¿Te acuerdas? En la etapa <b>Adivinar</b>, «queso» después de «El cielo es …» solo tenía un <b>1 %</b>. Muy improbable, pero no imposible. ¿Qué pasa si el dado cae justo en «queso»?',
+ halP:'¿Te acuerdas? En la etapa <b>Adivinar</b>, «queso» después de «El cielo es …» solo salía <b>1 vez de cada 100</b>. Muy improbable, pero no imposible. ¿Qué pasa si el dado cae justo en «queso»?',
  cheeseBtn:'Mala suerte con el dado: ¡queso!', cheesePress:'Pulsa el botón.',
  cheeseNote:'La IA <b>no puede retirar una palabra</b>. Solo mira hacia la izquierda y adivina lo que mejor encaja después de «queso». Así que sigue escribiendo, segurísima. De un poco de mala suerte con el dado sale una historia totalmente inventada. Eso se llama <b>alucinar</b>.',
  cheeseEcho:'Con el queso te das cuenta enseguida de que algo falla. Es más peligroso cuando lo inventado <b>suena real</b>:',
@@ -2390,7 +2422,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
   feel:a=>`Prueba al menos 3 sensaciones (${a} de 3)`, qs:a=>`Hazle a la IA al menos 2 preguntas distintas (${a} de 2)`,
   forgot:'Haz la memoria tan pequeña que la IA se invente una respuesta', roll:'Tira al menos una vez',
   temp:'Mueve el regulador de creatividad y mira qué pasa', end:'Deja que la respuesta se escriba palabra a palabra hasta [FIN]',
-  all:(n,l)=>`Prueba las ${l} peticiones hasta [FIN] (${n} de ${l})`, cheese:w=>`Saca una vez el improbable ${w}`,
+  all:(n,l)=>`Prueba las ${l} peticiones hasta el final (${n} de ${l})`, cheese:w=>`Saca una vez el improbable ${w}`,
   verify:'Comprueba el libro que recomienda la IA', cases:(n,l)=>`Decide todas las situaciones del juego del semáforo (${n} de ${l})`,
   quiz:(n,l)=>`Responde a todas las preguntas del quiz (${n} de ${l})`},
  goals:['Aquí aprendes cómo Turi aprende con muchísimos textos.','Aquí aprendes por qué Turi corta las palabras en trocitos.','Aquí aprendes por qué cada trocito se convierte en un número.','Aquí aprendes por qué Turi pone las palabras en un mapa.','Aquí aprendes cómo Turi descubre qué palabras van juntas.','Aquí aprendes por qué las palabras de alrededor importan tanto y qué olvida Turi.','Aquí aprendes cómo Turi adivina la siguiente palabra.','Aquí aprendes cómo Turi escribe una respuesta entera palabra a palabra.','Aquí aprendes cómo Turi se equivoca menos con herramientas.','Aquí aprendes a usar la IA con cabeza y con seguridad.'],
@@ -2410,15 +2442,15 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
   {q:'¿Dónde están «perro» y «gato» en el mapa de Turi?',opts:['Cerca el uno del otro','Muy lejos el uno del otro','No están en el mapa'],a:0,why:'Las palabras de significado parecido están cerca en el mapa.'},
   {q:'¿A qué tokens puede mirar un token?',opts:['Solo a los tokens de su derecha','Solo a los tokens de su izquierda','A todos, también a los que aún no han llegado'],a:1,why:'Un token solo mira lo que ya está. Las palabras de después todavía no existen.'},
   {q:'¿Qué pasa cuando la nota adhesiva de Turi está llena?',opts:['Turi recibe más espacio sin más','Turi deja de responder','Se borra lo más antiguo'],a:2,why:'Cuando la nota está llena, se borra lo más antiguo. Entonces Turi lo ha olvidado.'},
-  {q:'¿Puede salir una palabra rara cuando Turi adivina?',opts:['Sí, también las palabras raras tienen una pequeña oportunidad','No, Turi siempre elige la mejor palabra','Solo si Turi está roto'],a:0,why:'Turi sortea. Incluso una palabra con solo un 1 % de probabilidad sale a veces.'},
+  {q:'¿Puede salir una palabra rara cuando Turi adivina?',opts:['Sí, también las palabras raras tienen una pequeña oportunidad','No, Turi siempre elige la mejor palabra','Solo si Turi está roto'],a:0,why:'Turi sortea. Incluso una palabra que solo sale 1 vez de cada 100 aparece a veces.'},
   {q:'¿Cómo escribe Turi una respuesta larga?',opts:['Toda la respuesta de golpe','Palabra a palabra, siempre la siguiente','La copia de un libro'],a:1,why:'Turi adivina una palabra, la añade y adivina la siguiente, hasta que la respuesta está terminada.'},
   null],
  proTitle:'Pregunta experta', proShow:'Ver la respuesta', proHide:'Ocultar la respuesta',
  pro:[['Turi solo ha leído frases sobre gatos. ¿Qué pasa si le preguntas por los dinosaurios?','Turi no sabe nada de ellos y solo adivina. Un modelo solo sabe lo que había en sus textos.'],
   ['¿Por qué Turi corta en trozos una palabra larga y rara, pero no una palabra corta y frecuente como «perro»?','«perro» aparece muchísimo y tiene su propio trocito. Las palabras largas y raras, Turi las forma con trozos.'],
-  ['Dos palabras reciben los números 17 y 18. ¿Significa que quieren decir algo parecido?','No. Los números son solo etiquetas. Lo que significa una palabra lo muestra el mapa.'],
+  ['Dos palabras reciben los números 17 y 18. ¿Significa que quieren decir algo parecido?','No. Los números son solo etiquetas. Lo que significa una palabra lo muestra el mapa. La próxima etapa te muestra cómo funciona.'],
   ['¿Dónde pondrías la palabra «cachorro» en el mapa?','Muy cerca de «perro», porque aparece en frases parecidas.'],
-  ['«Lisa le da la pelota a Tom porque él la quiere.» ¿Hacia quién mira «él»?','Hacia Tom. Turi lo averigua porque «él» mira las palabras de antes.'],
+  ['«Lisa le da la pelota a Tom porque él la quiere.» ¿Hacia qué palabra mira la palabra «él»?','Hacia Tom. Turi lo averigua porque «él» mira las palabras de antes.'],
   ['Al principio de un chat largo le dices a Turi tu nombre. ¿Por qué quizá no lo sepa al final?','La nota adhesiva se llenó y se borró el principio.'],
   ['¿Por qué Turi suele elegir la palabra más probable, pero no siempre?','Turi sortea. La palabra más probable sale más a menudo, pero de vez en cuando sale otra.'],
   ['¿Por qué Turi no puede volver al principio de su respuesta para mejorarla?','Turi solo escribe hacia delante: cada palabra se añade y sigue. Para mejorar hay que volver a preguntar.'],
@@ -2464,7 +2496,7 @@ presets:[
   attw:{De:.1,lucht:.75,is:.15},
   attNote:'Om te raden wat er na ‘is’ komt, kijkt het model vooral naar <b>‘lucht’</b>. Logisch: na ‘De lucht is …’ komt iets heel anders dan na ‘De taart is …’.',
   next:[['blauw',.58],['helder',.14],['grijs',.10],['vol',.09],['onbewolkt',.06],['kaas',.01]],
-  odd:'‘kaas’ heeft maar 1%. Maar onmogelijk is het niet! Daarom schrijven AI’s soms rare dingen.',
+  odd:'‘kaas’ komt maar 1 keer op 100 voor. Maar onmogelijk is het niet! Daarom schrijven AI’s soms rare dingen.',
   gen:[[['blauw',.58],['helder',.14],['grijs',.10]],[[',',.41],['.',.35],['en',.12]],[['omdat',.52],['als',.18],['maar',.13]],
    [['zonlicht',.44],['licht',.31],['het',.09]],[['in',.39],['door',.28],['op',.15]],[['de',.81],['onze',.11],['alle',.04]],
    [['lucht',.63],['atmosfeer',.27],['wolken',.04]],[['wordt',.88],['werd',.05],['is',.03]],[['verstrooid',.55],['verspreid',.22],['gebroken',.11]],
@@ -2481,7 +2513,7 @@ presets:[
   attw:{Honden:.5,zijn:.1,de:.15,beste:.25},
   attNote:'‘beste’ kijkt het sterkst naar <b>‘Honden’</b>. De beste wat? Dat hangt ervan af over wie de zin gaat.',
   next:[['vrienden',.46],['huisdieren',.27],['dieren',.13],['knuffelaars',.05],['waakhonden',.04],['pizzabakkers',.01]],
-  odd:'‘pizzabakkers’ heeft maar 1%. Schuif de creativiteitsknop helemaal naar rechts, dan komt zoiets vaker voor!',
+  odd:'‘pizzabakkers’ komt maar 1 keer op 100 voor. Schuif de creativiteitsknop helemaal naar rechts, dan komt zoiets vaker voor!',
   gen:[[['vrienden',.46],['huisdieren',.27],['dieren',.13]],[['van',.58],['.',.21],['voor',.09]],[['de',.88],['alle',.08],['kinderen',.02]],
    [['mens',.94],['familie',.03],['wereld',.01]],[[',',.38],['.',.36],['!',.12]],[['omdat',.49],['want',.27],['zeggen',.08]],
    [['ze',.88],['honden',.06],['we',.02]],[['trouw',.41],['lief',.24],['altijd',.13]],[['zijn',.86],['blijven',.07],['en',.04]],
@@ -2555,10 +2587,14 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  stepperAria:'Stations', prev:'← Terug', next:'Verder →', stepL:'Stations naar links schuiven', stepR:'Stations naar rechts schuiven',
  foot:'Vereenvoudigde weergave: de getallen, plaatsen op de kaart en kansen zijn verzonnen, zodat je het idee goed kunt zien. Echte modellen rekenen met duizenden getallen per token en miljarden instellingen.',
  credits:"Voor jongeren en volwassenen is er <a href=\"https://anotherkarsten.github.io/turi-explains-ai/ai-under-the-hood.html\">„AI onder de motorkap”</a>.<br>© 2026 Karsten Leick · Inhoud: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.nl\" rel=\"license\">CC BY-SA 4.0</a> · Code: MIT · Lettertypen: Fredoka, Atkinson Hyperlegible, JetBrains Mono (SIL Open Font License 1.1) · Gemaakt met hulp van AI (Claude). Deze pagina laadt niets van internet en bewaart alleen je taalkeuze in je browser.",
- pDone:'klaar', pCount:(n,l)=>`${n} van ${l} gevolgd tot [EINDE]`, station:'Station', pos:(n,l)=>`Station ${n} van ${l}`,
+ anfNow:'Jouw vraag:', anfSwitch:'wisselen', anfDone:n=>`Gewisseld: vanaf nu laten alle stations ${n} zien. Terugwisselen kan altijd.`,
+  of100:'Als je Turi 100 keer iets vraagt, zegt hij elk woord ongeveer zo vaak:', times:v=>v<1?'zelden':`${v} keer`, trNever:'nooit gelezen',
+  attPts:'Een woord deelt 100 aandachtspunten uit. Het getal laat zien hoeveel elk woord er krijgt.', one100:'1 op 100',
+  lookKick:'Kijk eens:', mapLook:w=>`Wie woont dicht bij ${w}, wie ver weg?`, picPick:'Kies hierboven wat er getekend moet worden. Dan ruimt de AI de ruis op.',
+  pDone:'klaar', pCount:(n,l)=>`${n} van ${l} tot het einde geprobeerd`, station:'Station', pos:(n,l)=>`Station ${n} van ${l}`,
 
  trTitle:'Eerst leren',
- trSay:'Hoi, ik ben <b>Turi</b>! Voordat een taalmodel iets kan beantwoorden, moet het leren. In het begin weet het helemaal niets. Er zitten ontelbaar veel kleine <b>knoppen</b> in (experts zeggen <i>parameters</i>), en die staan eerst helemaal willekeurig. Tijdens de training leest het model enorm veel tekst en speelt het steeds hetzelfde spel: <b>woord afdekken, raden, nakijken.</b> Was het fout, dan worden de knoppen een klein stukje gedraaid. <b>Lees de zinnen met het mini-model en kijk hoe het slimmer wordt!</b>',
+ trSay:'Hoi, ik ben <b>Turi</b>! Voordat een taalmodel iets kan beantwoorden, moet het leren. In het begin weet het helemaal niets. Er zitten ontelbaar veel kleine <b>knoppen</b> in (experts zeggen <i>parameters</i>), en die staan eerst helemaal willekeurig. Hoe de knoppen staan, bepaalt welk woord het model als volgende verwacht. Zo kan het later hele zinnen bouwen. Tijdens de training leest het model enorm veel tekst en speelt het steeds hetzelfde spel: <b>woord afdekken, raden, nakijken.</b> Was het fout, dan worden de knoppen een klein stukje gedraaid. <b>Lees de zinnen met het mini-model en kijk hoe het slimmer wordt!</b>',
  trStack:'Leerstapel: oefenteksten', trOne:'Volgende zin lezen', trAll:'Alles lezen', trReset:'Alles vergeten',
  trExTitle:'Oefening: woord afdekken en raden', trKnobs:'Knoppen in het model', trTest:'Test het model: wat komt er hierna?',
  trFact:'<b>Zo groot is het echt:</b> ons mini-model heeft 16 zinnen gelezen. Een echt model leest zoveel tekst dat een mens er meer dan 100.000 jaar over zou doen, ook als hij elke dag 8 uur leest. Het heeft miljarden knoppen, en duizenden speciale computers rekenen er weken of maanden aan.',
@@ -2575,7 +2611,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  trWarn0:'Het model heeft nog niets geleerd!', trWarn1:'Hierover heeft het model nog niets gelezen.', trWarnGo:'Laat het hierboven zinnen uit de leerstapel lezen, of tik hier. Kijk daarna nog eens naar de balken.', trWarnBtn:'Nu een zin lezen',
  trNote0:'Het model heeft nog niets gelezen. Alle woorden zijn even waarschijnlijk, zelfs ‘kaas’. Het raadt helemaal in het wilde weg.',
  trNote1:'Bij dit zinsbegin heeft het model nog geen voorbeeld gelezen. Het raadt nog in het wilde weg. Lees verder!',
- trNoteN:n=>`Het model heeft ${n} passende voorbeelden gelezen. Wat vaak voorkwam, is nu veel waarschijnlijker. ‘kaas’ en co. worden steeds onwaarschijnlijker.`,
+ trNoteN:(n,w)=>`Het model heeft ${n} passende voorbeelden gelezen. Hoe vaker een woord voorkwam, hoe langer zijn balk.`+(w?` ${w} heeft het hier nooit gelezen, daarom is zijn balk heel kort. Turi zou het toch kunnen raden, maar heel zelden.`:''),
  trFbB:'<span class="v-ok">Precies!</span> Antwoord B wordt beloond, en het model draait zijn knoppen zo dat het vaker zulke antwoorden geeft. Antwoord A klinkt als een quizblad. Een model dat alleen vooraf heeft geleerd, schrijft soms gewoon meer vragen in plaats van te antwoorden.',
  trFbA:'<span class="v-no">Hmm, eerder niet.</span> A beantwoordt de vraag helemaal niet. Het schrijft gewoon meer vragen, zoals op een quizblad. Dat gebeurt precies als een model alleen vooraf heeft geleerd. Probeer B!',
 
@@ -2640,7 +2676,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
 
  gTitle:'Het volgende woord raden',
  gSay:'Nu raadt het model het <b>volgende token</b>. In de training (weet je nog, station 1?) heeft het miljarden zinnen gelezen en steeds geoefend: <i>Welk woord komt er hierna?</i> Er komt geen vast antwoord uit, maar een lijst met kansen. Daarna wordt er gegooid!',
- gRest:'Alle andere woorden samen hebben nog maar een paar procent.', gTemp:'Creativiteitsknop (experts noemen het ‘temperatuur’)',
+ gRest:'Veel andere woorden zouden ook kunnen. Maar ze komen zo zelden voor dat ze hier niet staan.', gTemp:'Creativiteitsknop (experts noemen het ‘temperatuur’)',
  gCareful:'voorzichtig', gWild:'wild', gTempAria:'Temperatuur', gRoll1:'1× gooien', gRoll100:'100× gooien', gReset:'Teller wissen',
  gSurprise:'Let op, verrassing:', gRolled:w=>`Gegooid: ${w}`, gMost:(w,n)=>`Tot nu toe het vaakst: ${w} (${n}×). Verschuif de knop en gooi nog eens!`,
 
@@ -2651,7 +2687,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  picTitle:'🎨 En hoe tekent een AI plaatjes?',
  picP:'Turi schrijft woord voor woord. De meeste plaatjes-AI’s doen het heel anders: die beginnen met allemaal gekleurde kruimels, de <b>ruis</b>, en ruimen die stap voor stap op tot er een plaatje verschijnt. Jouw beschrijving vertelt wat de AI in de ruis moet „zien”.',
  picKinds:['🏠 Huis met rode deur','⛵ Zeilboot op het meer','🌳 Boom bij nacht'],
- picGo:'Opruimen!', picNew:'Nog eens met nieuwe ruis', picNoise:'Ruis', picImage:'Plaatje', picAria:'Hoe ver het plaatje al is opgeruimd',
+ picNew:'Nog eens met nieuwe ruis', picNoise:'Ruis', picImage:'Plaatje', picAria:'Hoe ver het plaatje al is opgeruimd',
  picAlt:'Plaatje dat stap voor stap uit ruis ontstaat', picPrev:'Eerder: zelfde beschrijving, andere ruis',
  picStage:(k,n)=>k===0?'Alleen ruis. Je ziet nog niets.':k<n*.4?'De eerste kleuren en vlekken verschijnen …':k<n?'Nu worden de vormen duidelijk …':'Klaar! Van ruis is een plaatje geworden.',
  picNewNote:n=>`Zelfde beschrijving, maar andere ruis aan het begin: daarom ziet het plaatje er elke keer een beetje anders uit. Net als het dobbelen in het station ${n}.`,
@@ -2690,7 +2726,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  sfBad:'Hier is AI zwak',
  sfBadL:['Hij <b>verzint</b> soms dingen en klinkt daarbij heel zeker','Hij weet vaak niets van gloednieuwe gebeurtenissen','Hij kan vooroordelen uit zijn trainingsteksten herhalen','Hij heeft geen gevoelens en is geen echte vriend, ook al klinkt hij aardig','Hij weet niet of wat hij schrijft goed voor jou is'],
  halTitle:'Hallucineren: betrapt!',
- halP:'Weet je nog? Bij het station <b>Raden</b> had ‘kaas’ na ‘De lucht is …’ maar <b>1%</b>. Heel onwaarschijnlijk, maar niet onmogelijk. Wat gebeurt er als de dobbelsteen toch op ‘kaas’ valt?',
+ halP:'Weet je nog? Bij het station <b>Raden</b> kwam ‘kaas’ na ‘De lucht is …’ maar <b>1 keer op 100</b> voor. Heel onwaarschijnlijk, maar niet onmogelijk. Wat gebeurt er als de dobbelsteen toch op ‘kaas’ valt?',
  cheeseBtn:'Pech bij het gooien: kaas!', cheesePress:'Druk op de knop.',
  cheeseNote:'De AI kan een woord <b>niet terugnemen</b>. Hij kijkt alleen naar links en raadt wat er na ‘kaas’ het beste past. Dus schrijft hij heel zelfverzekerd verder. Zo wordt een beetje pech met de dobbelsteen een heel verzonnen verhaal. Dat heet <b>hallucineren</b>.',
  cheeseEcho:'Bij kaas merk je meteen dat er iets niet klopt. Gevaarlijker is het als het verzonnene <b>echt klinkt</b>:',
@@ -2773,7 +2809,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
   feel:a=>`Probeer minstens 3 gevoelens (${a} van 3)`, qs:a=>`Stel de AI minstens 2 verschillende vragen (${a} van 2)`,
   forgot:'Maak het geheugen zo klein dat de AI een antwoord verzint', roll:'Gooi minstens één keer',
   temp:'Verschuif de creativiteitsknop en kijk wat er gebeurt', end:'Laat het antwoord woord voor woord tot [EINDE] schrijven',
-  all:(n,l)=>`Probeer alle ${l} vragen tot [EINDE] (${n} van ${l})`, cheese:w=>`Gooi één keer het onwaarschijnlijke ${w}`,
+  all:(n,l)=>`Probeer alle ${l} vragen tot het einde (${n} van ${l})`, cheese:w=>`Gooi één keer het onwaarschijnlijke ${w}`,
   verify:'Controleer de boektip van de AI', cases:(n,l)=>`Beslis alle situaties in het stoplichtspel (${n} van ${l})`,
   quiz:(n,l)=>`Beantwoord alle quizvragen (${n} van ${l})`},
  goals:['Hier leer je hoe Turi van heel veel teksten leert.','Hier leer je waarom Turi woorden in stukjes knipt.','Hier leer je waarom elk stukje een getal wordt.','Hier leer je waarom Turi woorden op een kaart legt.','Hier leer je hoe Turi ontdekt welke woorden bij elkaar horen.','Hier leer je waarom de woorden eromheen zo belangrijk zijn en wat Turi vergeet.','Hier leer je hoe Turi het volgende woord raadt.','Hier leer je hoe Turi een heel antwoord woord voor woord schrijft.','Hier leer je hoe Turi met hulpmiddelen minder fouten maakt.','Hier leer je hoe je AI slim en veilig gebruikt.'],
@@ -2793,15 +2829,15 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
   {q:'Waar liggen „hond” en „kat” op de kaart van Turi?',opts:['Dicht bij elkaar','Heel ver uit elkaar','Helemaal niet op de kaart'],a:0,why:'Woorden met een vergelijkbare betekenis liggen dicht bij elkaar op de kaart.'},
   {q:'Naar welke tokens mag een token kijken?',opts:['Alleen naar de tokens rechts ervan','Alleen naar de tokens links ervan','Naar alle, ook naar die nog moeten komen'],a:1,why:'Een token kijkt alleen naar wat er al is. De woorden erna bestaan nog niet.'},
   {q:'Wat gebeurt er als het briefje van Turi vol is?',opts:['Turi krijgt gewoon meer ruimte','Turi stopt met antwoorden','Het oudste stuk wordt uitgeveegd'],a:2,why:'Is het briefje vol, dan wordt het oudste stuk uitgeveegd. Dat is Turi dan vergeten.'},
-  {q:'Kan er bij het raden ook een raar woord uitkomen?',opts:['Ja, ook zeldzame woorden hebben een kleine kans','Nee, Turi neemt altijd het beste woord','Alleen als Turi kapot is'],a:0,why:'Turi loot. Zelfs een woord met maar 1 % kans komt soms aan de beurt.'},
+  {q:'Kan er bij het raden ook een raar woord uitkomen?',opts:['Ja, ook zeldzame woorden hebben een kleine kans','Nee, Turi neemt altijd het beste woord','Alleen als Turi kapot is'],a:0,why:'Turi loot. Zelfs een woord dat maar 1 keer op 100 voorkomt, komt soms aan de beurt.'},
   {q:'Hoe schrijft Turi een lang antwoord?',opts:['Het hele antwoord in één keer','Woord voor woord, steeds het volgende','Turi schrijft het over uit een boek'],a:1,why:'Turi raadt een woord, plakt het erachter en raadt het volgende, tot het antwoord af is.'},
   null],
  proTitle:'Expertvraag', proShow:'Toon het antwoord', proHide:'Verberg het antwoord',
  pro:[['Turi heeft alleen zinnen over katten gelezen. Wat gebeurt er als je Turi iets over dinosaurussen vraagt?','Turi weet er niets van en raadt alleen. Een model kan alleen wat in zijn teksten voorkwam.'],
   ['Waarom knipt Turi een lang, zeldzaam woord in stukjes, maar een kort, veelgebruikt woord als „hond” niet?','„hond” komt heel vaak voor en krijgt een eigen stukje. Lange, zeldzame woorden zet Turi in elkaar uit stukjes.'],
-  ['Twee woorden krijgen de nummers 17 en 18. Betekent dat dat ze iets vergelijkbaars betekenen?','Nee. De nummers zijn alleen etiketten. Wat een woord betekent, laat de kaart zien.'],
+  ['Twee woorden krijgen de nummers 17 en 18. Betekent dat dat ze iets vergelijkbaars betekenen?','Nee. De nummers zijn alleen etiketten. Wat een woord betekent, laat de kaart zien. Hoe dat werkt, zie je bij het volgende station.'],
   ['Waar zou jij het woord „puppy” op de kaart leggen?','Heel dicht bij „hond”, want het komt in vergelijkbare zinnen voor.'],
-  ['„Lisa geeft Tom de bal, omdat hij hem wil hebben.” Naar wie kijkt „hij”?','Naar Tom. Dat ontdekt Turi doordat „hij” naar de woorden ervoor kijkt.'],
+  ['„Lisa geeft Tom de bal, omdat hij hem wil hebben.” Naar welk woord kijkt het woord „hij”?','Naar Tom. Dat ontdekt Turi doordat „hij” naar de woorden ervoor kijkt.'],
   ['Je vertelt Turi aan het begin van een lange chat je naam. Waarom weet Turi die aan het eind misschien niet meer?','Het briefje is vol geraakt, en het begin is uitgeveegd.'],
   ['Waarom neemt Turi meestal het waarschijnlijkste woord, maar niet elke keer?','Turi loot. Het waarschijnlijkste woord komt het vaakst aan de beurt, maar af en toe een ander.'],
   ['Waarom kan Turi niet terug naar het begin van zijn antwoord om het te verbeteren?','Turi schrijft alleen vooruit: elk woord wordt erachter geplakt en dan gaat het verder. Verbeteren lukt alleen door opnieuw te vragen.'],
@@ -2920,16 +2956,23 @@ const S={explored:new Set(),p:0,st:0,visited:new Set([0]),flips:new Set(),sandbo
 const P=()=>PRESETS[S.p];
 const TOKS=()=>tokenize(P().text);
 
+/* Beobachtungsauftrag bei Turi: kleiner Turi mit Sprechblase direkt über dem Bedienelement */
+const turiLook=t=>`<div class="tlook"><div class="turi tlk">${turi()}</div><div class="bubble tlb">👀 <b>${u.lookKick}</b> ${t}</div></div>`;
 const STATIONS=[stTrain,stTokens,stIds,stMap,stAtt,stCtx,stGuess,stGen,stLook,stSafe,stEnd].map((render,i)=>({render,get name(){return L.st[i]}}));
 
 /* nächste noch nicht verfolgte Anfrage, sonst einfach die nächste */
 const nextPreset=()=>{for(let k=1;k<=PRESETS.length;k++){const i=(S.p+k)%PRESETS.length;if(!S.explored.has(i))return i}return (S.p+1)%PRESETS.length};
-function setPreset(i){stopAuto(); S.p=i; S.flips.clear(); S.mapSel=null; S.attSel=null; S.tally={}; S.last=null; S.gen=0; S.sandbox=null; S.cut++; S.cutShown=false; render();}
+function setPreset(i,at){stopAuto(); S.anfMsg=at?{at,t:u.anfDone(qt(esc(PRESETS[i].label)))}:null; S.p=i; S.flips.clear(); S.mapSel=null; S.attSel=null; S.tally={}; S.last=null; S.gen=0; S.sandbox=null; S.cut++; S.cutShown=false; render();}
 const presetBtn=(p,i)=>`<button class="preset" data-p="${i}" aria-pressed="${i===S.p}"><span class="pl">${esc(p.label)}<small>${esc(p.sub)}</small></span>${S.explored.has(i)?`<span class="done">✓ ${u.pDone}</span>`:''}</button>`;
-function renderPresets(){
-  $('#presets').innerHTML=PRESETS.map(presetBtn).join('');
-  $('#pcount').textContent=u.pCount(S.explored.size,PRESETS.length)+(S.explored.size===PRESETS.length?' ✓':'');
-  document.querySelectorAll('#presets .preset').forEach(b=>b.onclick=()=>setPreset(+b.dataset.p));
+/* Die Anfrage gibt es nur in den Stationen, deren Inhalt von ihr abhängt: dort eine kleine Zeile mit „wechseln“ */
+const ANF_ST=[1,2,3,4,6,7];
+function renderPresets(){const a=$('#anf');if(!a)return;const on=ANF_ST.includes(S.st);a.hidden=!on;if(!on){a.innerHTML='';return}
+  const all=S.explored.size===PRESETS.length,msg=S.anfMsg&&S.anfMsg.at==='top'?`<p class="anfmsg" role="status">${S.anfMsg.t}</p>`:'';
+  a.innerHTML=`<div class="anfl"><span>🧭 ${u.anfNow} <b>${qt(esc(P().label))}</b></span><span class="small">${u.pCount(S.explored.size,PRESETS.length)}${all?' ✓':''}</span>
+    <button class="btn anfsw" id="anfSw" aria-expanded="${!!S.anfOpen}">${u.anfSwitch}</button></div>
+    <div class="anfpick" ${S.anfOpen?'':'hidden'}><p class="small">${u.pIntro}</p><div class="presets">${PRESETS.map(presetBtn).join('')}</div></div>${msg}`;
+  $('#anfSw').onclick=()=>{S.anfOpen=!S.anfOpen;renderPresets()};
+  a.querySelectorAll('.presets .preset').forEach(b=>b.onclick=()=>{S.anfOpen=false;setPreset(+b.dataset.p,'top')});
 }
 function renderStepper(){
   $('#stepper').innerHTML=STATIONS.map((s,i)=>`<button class="step ${stepCls(i)}" data-s="${i}" ${i===S.st?'aria-current="step"':''}><span class="n">${i+1}</span>${esc(s.name)}</button>`).join('');
@@ -2950,7 +2993,7 @@ function scrollInside(box,el,ax){if(!box||!el)return;const a=box.getBoundingClie
 /* Hält ein Element beim Neuaufbau an derselben Stelle auf dem Bildschirm, damit nichts springt */
 function keepPlace(sel,fn){const a=document.querySelector(sel),t=a&&a.getBoundingClientRect().top;fn();
   const b=document.querySelector(sel);if(a&&b)window.scrollBy(0,b.getBoundingClientRect().top-t)}
-function go(i){stopAuto(); const old=S.st; S.st=Math.max(0,Math.min(STATIONS.length-1,i)); S.visited.add(S.st); render();
+function go(i){stopAuto(); const old=S.st; S.st=Math.max(0,Math.min(STATIONS.length-1,i)); if(S.st!==old){S.anfMsg=null;S.anfOpen=false} S.visited.add(S.st); render();
   if(S.st===old)return;
   /* Wer unten auf der Seite ist, soll den neuen Text oben sehen: ohne lange Scroll-Fahrt direkt an den Anfang der Station;
      wer oben in der Stationsleiste tippt, wird das kurze Stück sanft mitgenommen.
@@ -2992,7 +3035,6 @@ function renderStatic(){
   $('#langbar').innerHTML=`<a class="preset home" href="https://anotherkarsten.github.io/turi-explains-ai/?lang=${LC}">⌂ ${esc(u.navStart)}</a><span class="langlbl" aria-hidden="true">🌐 ${esc(u.lang)}</span>`+LANGS.map(c=>`<button class="preset lang" data-lang="${c}" lang="${c}" aria-pressed="${c===LC}">${LNAME[c]}</button>`).join('');
   document.querySelectorAll('#langbar [data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LC)setLang(b.dataset.lang)});
   $('#eyebrow').textContent=u.eyebrow; $('#h1').innerHTML=u.h1; $('#lead').innerHTML=u.lead;
-  $('#pLabel').textContent=u.pLabel; $('#pIntro').innerHTML=u.pIntro;
   $('#stepper').setAttribute('aria-label',u.stepperAria);
   $('#stepL').setAttribute('aria-label',u.stepL); $('#stepR').setAttribute('aria-label',u.stepR);
   $('#prev').textContent=u.prev; $('#next').textContent=u.next; $('#foot').textContent=u.foot; $('#credits').innerHTML=u.credits; $('#ver').textContent=u.ver(VERSION,standText());
@@ -3053,7 +3095,7 @@ function stTrain(){
       <div class="question" id="probeQ"></div>
       <div id="trWarn"></div>
       <div class="bars" id="trBars"></div>
-      <span class="small" id="trNote"></span>
+      <p class="trnote" id="trNote"></p>
     </div>
     <div class="fact">${u.trFact}</div>
     <div class="panel">
@@ -3084,14 +3126,14 @@ function stTrain(){
        document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{T.probe=+b.dataset.pr;draw()});
        const p=PROBES[T.probe],ps=trProbs(T.probe),cnt=T.counts[T.probe];
        $('#probeQ').innerHTML=`${esc(p.q)} <span class="slot">?</span>`;
-       $('#trBars').innerHTML=ps.slice(0,6).map(([w,v],i)=>`<div class="bar ${cnt&&i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${v*100}%"></span></span><span class="p">${pc(Math.round(v*100))}</span><span class="c">${cnt&&cnt[w]?u.trReadTimes(cnt[w]):''}</span></div>`).join('');
+       $('#trBars').innerHTML=ps.slice(0,6).map(([w,v],i)=>`<div class="bar cnt ${cnt&&i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${v*100}%"></span></span><span class="c">${cnt&&cnt[w]?u.trReadTimes(cnt[w]):u.trNever}</span></div>`).join('');
        const sum=cnt?Object.values(cnt).reduce((a,b)=>a+b,0):0;
        /* Noch nichts gelernt: groß direkt über den Balken, mit Taste zum Lesen, damit der Grund nicht weggescrollt ist */
        const blind=!T.read||!sum,more=T.read<CORPUS.length;
        $('#trWarn').innerHTML=blind?`<div class="trwarn" role="status"><b>${!T.read?u.trWarn0:u.trWarn1}</b><p>${!T.read?u.trNote0:u.trNote1}${more&&!T.read?' '+u.trWarnGo:''}</p>${more?`<button class="btn primary" id="trWarnBtn">${u.trWarnBtn}</button>`:''}</div>`:'';
        $('#trBars').classList.toggle('blind',blind);
        const wb=$('#trWarnBtn');if(wb)wb.onclick=()=>{trainOne();draw()};
-       $('#trNote').innerHTML=blind?'':u.trNoteN(sum);
+       const rare=ps.slice(0,6).filter(([w])=>!(cnt&&cnt[w])).pop();$('#trNote').innerHTML=blind?'':u.trNoteN(sum,rare?qt(esc(rare[0])):'');
        document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===T.fb)));
        $('#fbOut').innerHTML=!T.fb?'':T.fb==='b'?u.trFbB:u.trFbA;
      };
@@ -3173,7 +3215,7 @@ function stMap(){
   const words=new Set(P().text.toLowerCase().match(/[\p{L}]+/gu));
   if(S.mapSel===null){const f=MAP.findIndex(m=>words.has(m[0].toLowerCase()));S.mapSel=f<0?0:f}
   return {title:u.mapTitle,say:u.mapSay,
-   html:`<span class="taphint">👆 ${u.mapTap}</span>
+   html:`${turiLook(u.mapLook(qt(esc(MAP[0][0]))))}<span class="taphint">👆 ${u.mapTap}</span>
     <div class="mapwrap">
       <div class="map" id="map">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="mapLines"></svg>
@@ -3191,7 +3233,7 @@ function stMap(){
       <div class="row">${u.whyBtn.map((t,k)=>`<button class="preset" data-why="${k}" aria-pressed="${k===0}">${esc(t)}</button>`).join('')}</div>
       <div class="result"><span class="rlabel">${u.whyStore}</span><div class="whyw" id="whyW"></div></div>
       <div class="sentence"><span class="pr">${esc(u.whyQ)}</span></div>
-      <div class="bars" id="whyBars"></div>
+      <p class="small of100">${u.of100}</p><div class="bars" id="whyBars"></div>
       <p id="whyNote"></p>
       <p><b>${u.whyChainT}</b></p><ol class="whychain">${u.whyChain.map(x=>`<li>${x}</li>`).join('')}</ol>
     </div>
@@ -3247,7 +3289,7 @@ function stMap(){
      const drawWhy=k=>{document.querySelectorAll('[data-why]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.why===k)));
        $('#whyW').innerHTML=[0,2,31].map((i,j)=>{const m=MAP[i],o=tokenize(m[0])[0];return `<span class="tok c${j}">${esc(m[0])} · ${k?u.whyPlace(Math.round(m[1]/5),Math.round(m[2]/5)):u.whyNr(o.id)}</span>`}).join(' ');
        const P=k?[.78,.12,.1]:[.34,.33,.33];
-       $('#whyBars').innerHTML=u.whyW.map((w,i)=>`<div class="bar ${k&&!i?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${P[i]*100}%"></span></span><span class="p">${pc(Math.round(P[i]*100))}</span><span class="c"></span></div>`).join('');
+       $('#whyBars').innerHTML=u.whyW.map((w,i)=>`<div class="bar ${k&&!i?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${P[i]*100}%"></span></span><span class="p">${u.times(Math.round(P[i]*100))}</span><span class="c"></span></div>`).join('');
        $('#whyNote').innerHTML=k?u.whyMap:u.whyNum};
      document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>drawWhy(+b.dataset.why));drawWhy(0);
      draw();drawPair();
@@ -3269,7 +3311,7 @@ function stAtt(){
       <div class="panel-title">${u.attPanel}</div>
       <span class="taphint">👆 ${u.attTap}</span>
       <div class="att" id="att"></div>
-      <span class="small">${u.attSmall}</span>
+      <span class="small">${u.attSmall} ${u.attPts}</span>
     </div>
     <div class="fact" id="attNote"></div>
     <div class="panel">
@@ -3287,7 +3329,7 @@ function stAtt(){
          return `<div class="attcol"><span class="eye-tag">${j===S.attSel?u.looks:''}</span>
            ${chip(o,(j===S.attSel?'focus ':'')+(j>S.attSel?'future':''),`role="button" tabindex="0" data-j="${j}"`)}
            <span class="beam"><span style="width:${Math.round(v*100)}%"></span></span>
-           <span class="pct">${j<=S.attSel?pc(Math.round(v*100)):'–'}</span></div>`}).join('');
+           <span class="pct">${j<=S.attSel?Math.round(v*100):'–'}</span></div>`}).join('');
        document.querySelectorAll('#att .tok').forEach(el=>{const f=()=>{S.attSel=+el.dataset.j;S.done.att.add(S.attSel);draw()};el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
        $('#attNote').innerHTML=S.attSel===t.length-1?P().attNote:u.attOther(`<b>${qt(esc(t[S.attSel].t))}</b>`);
      };
@@ -3318,7 +3360,7 @@ function stCtx(){
         ${CMAP.map(m=>`<span class="mw" style="left:${m[1]}%;top:${m[2]}%">${esc(m[0])}</span>`).join('')}
         <span class="bankdot" id="bankDot">${esc(L.amb)}</span>
       </div>
-      <div class="bars" id="bankBars"></div>
+      <div class="bars" id="bankBars"></div><p class="small">${u.attPts}</p>
       <p id="bankNote"></p>
     </div>
     <div class="panel">
@@ -3326,7 +3368,7 @@ function stCtx(){
       <p>${u.feelP}</p>
       <div class="probes" id="feelBtns"${FEEL.every(f=>f.w.length<=14)?' data-short':''}>${FEEL.map((f,i)=>`<button class="preset" data-f="${i}">${esc(f.w)}</button>`).join('')}</div>
       <div class="feelq" id="feelQ"></div>
-      <div class="bars" id="feelBars"></div>
+      <p class="small of100">${u.of100}</p><div class="bars" id="feelBars"></div>
     </div>
     <div class="panel">
       <div class="panel-title">${u.winTitle}</div>
@@ -3346,13 +3388,13 @@ function stCtx(){
        const d=$('#bankDot');d.style.left=b.pos[0]+'%';d.style.top=b.pos[1]+'%';
        let bars='';
        if(b.w){const raw=tk.slice(0,-1).map(o=>b.w[o.t]??.04),s=raw.reduce((x,y)=>x+y,0),w=raw.map(x=>x/s),mx=Math.max(...w);
-         bars=tk.slice(0,-1).map((o,i)=>`<div class="bar ${w[i]===mx?'win':''}"><span class="w">${esc(o.t)}</span><span class="tr"><span style="width:${w[i]*100}%"></span></span><span class="p">${pc(Math.round(w[i]*100))}</span><span class="c"></span></div>`).join('')}
+         bars=tk.slice(0,-1).map((o,i)=>`<div class="bar ${w[i]===mx?'win':''}"><span class="w">${esc(o.t)}</span><span class="tr"><span style="width:${w[i]*100}%"></span></span><span class="p">${Math.round(w[i]*100)}</span><span class="c"></span></div>`).join('')}
        $('#bankBars').innerHTML=bars;
        $('#bankNote').innerHTML=b.note;};
      const drawFeel=()=>{const f=FEEL[S.ctx.f];
        document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.f===S.ctx.f)));
        $('#feelQ').innerHTML=L.feelQ(`<span class="hl">${esc(f.w)}</span>`,'<span class="slot">?</span>');
-       $('#feelBars').innerHTML=f.n.map(([w,p],i)=>`<div class="bar ${i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${p*100}%"></span></span><span class="p">${pc(Math.round(p*100))}</span><span class="c"></span></div>`).join('');};
+       $('#feelBars').innerHTML=f.n.map(([w,p],i)=>`<div class="bar ${i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${p*100}%"></span></span><span class="p">${u.times(Math.round(p*100))}</span><span class="c"></span></div>`).join('');};
      const drawChat=()=>{const msgs=chatMsgs(S.ctx.q),n=chatN(S.ctx.q),tot=n.reduce((a,b)=>a+b,0),Q=QS[S.ctx.q];
        document.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.q===S.ctx.q)));
        let used=0;const vis=msgs.map(()=>false);
@@ -3383,7 +3425,7 @@ function stGuess(){
   return {title:u.gTitle,say:u.gSay,
    html:`<div class="panel">
       <div class="question">${esc(P().text)} <span class="slot" id="slot">${S.last?esc(S.last):'?'}</span></div>
-      <div class="bars" id="bars"></div>
+      <p class="small of100">${u.of100}</p><div class="bars" id="bars"></div>
       <span class="small">${u.gRest}</span>
     </div>
     <div class="panel">
@@ -3395,7 +3437,7 @@ function stGuess(){
     <div class="fact"><b>${u.gSurprise}</b> ${P().odd}</div>`,
    bind(){
      const draw=()=>{const ps=probs();
-       $('#bars').innerHTML=ps.map(([w,p])=>`<div class="bar ${S.last===w?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${Math.max(1,p*100)}%"></span></span><span class="p">${pc(num(p*100,p<.1?1:0))}</span><span class="c">${S.tally[w]?S.tally[w]+'×':''}</span></div>`).join('');
+       $('#bars').innerHTML=ps.map(([w,p])=>`<div class="bar ${S.last===w?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${Math.max(1,p*100)}%"></span></span><span class="p">${u.times(Math.round(p*100))}</span><span class="c">${S.tally[w]?S.tally[w]+'×':''}</span></div>`).join('');
        $('#slot').textContent=S.last||'?';
      };
      $('#temp').oninput=e=>{S.temp=+e.target.value;S.done.temp=true;draw()};
@@ -3415,11 +3457,11 @@ function stGen(){
    html:`<div class="sentence" id="sent"></div>
     <div class="loop" id="loop"><span>${u.loop[0]}</span><em>→</em><span>${u.loop[1]}</span><em>→</em><span>${u.loop[2]}</span><em>→</em><span>${u.loop[3]}</span><em>↺</em></div>
     <div class="row"><button class="btn primary" id="step1">${u.genStep}</button><button class="btn teal" id="autoB">▶ ${u.genAuto}</button><button class="btn" id="restart">${u.genRestart}</button><span class="small" id="round"></span></div>
-    <div class="panel"><div class="panel-title" id="candT">${u.genCand}</div><div class="bars" id="cand"></div></div>
+    <div class="panel"><div class="panel-title" id="candT">${u.genCand}</div><p class="small of100">${u.of100}</p><div class="bars" id="cand"></div></div>
     <div class="panel">
       <div class="panel-title">${u.genOther}</div>
       <p>${u.genOtherP}</p>
-      <div class="presets" id="genPresets">${PRESETS.map(presetBtn).join('')}</div>
+      <div class="presets" id="genPresets">${PRESETS.map(presetBtn).join('')}</div>${S.anfMsg&&S.anfMsg.at==='gen'?`<p class="anfmsg" role="status">${S.anfMsg.t}</p>`:''}
     </div>
     ${picHtml()}`,
    bind(){
@@ -3433,7 +3475,7 @@ function stGen(){
        $('#step1').disabled=done;$('#autoB').disabled=done;
        if(S.gen===0){$('#candT').textContent=u.genCand;$('#cand').innerHTML=`<span class="small">${u.genPress}</span>`}
        else{const c=G[S.gen-1];$('#candT').textContent=u.genTop3(S.gen);
-         $('#cand').innerHTML=c.map(([w,p],i)=>`<div class="bar ${i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${p*100}%"></span></span><span class="p">${pc(Math.round(p*100))}</span><span class="c">${i===0?'✓':''}</span></div>`).join('')}
+         $('#cand').innerHTML=c.map(([w,p],i)=>`<div class="bar ${i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${p*100}%"></span></span><span class="p">${u.times(Math.round(p*100))}</span><span class="c">${i===0?'✓':''}</span></div>`).join('')}
        if(done){$('#candT').textContent=u.genDone;$('#cand').insertAdjacentHTML('beforeend',`<p>${u.genDoneP(G.length)}</p>`);stopAuto();$('#autoB').textContent='▶ '+u.genAuto}
      };
      const pulse=()=>{const sp=[...document.querySelectorAll('#loop span')];sp.forEach((s,k)=>setTimeout(()=>{sp.forEach(x=>x.classList.remove('on'));s.classList.add('on')},reduce?0:k*130));setTimeout(()=>sp.forEach(x=>x.classList.remove('on')),reduce?400:700)};
@@ -3445,10 +3487,10 @@ function stGen(){
      draw();picBind();
    }};
 }
-function bindGenPresets(){document.querySelectorAll('#genPresets .preset').forEach(b=>b.onclick=()=>keepPlace('#genPresets',()=>setPreset(+b.dataset.p)))}
+function bindGenPresets(){document.querySelectorAll('#genPresets .preset').forEach(b=>b.onclick=()=>keepPlace('#genPresets',()=>setPreset(+b.dataset.p,'gen')))}
 
 /* ---------- Bilder aus Rauschen: ein Bild entsteht schrittweise aus bunten Krümeln (vereinfacht) ---------- */
-S.pic={kind:0,seed:1,k:0,done:false,prev:false,pseed:1};
+S.pic={kind:0,seed:1,k:0,done:false,prev:false,pseed:1,picked:false};
 function rng(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
 function scene(ctx,W,H,kind,seed){const r=rng(seed*7919+kind*13),j=(a,b)=>a+(b-a)*r();
   const sky=(c1,c2)=>{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)};
@@ -3470,19 +3512,19 @@ const PIC_N=30,PIC_W=240,PIC_H=160;
 const picHtml=()=>`<div class="panel">
       <div class="panel-title">${u.picTitle}</div>
       <p>${u.picP}</p>
-      <div class="row" id="picKinds">${u.picKinds.map((t,i)=>`<button class="preset" data-pk="${i}" aria-pressed="${i===S.pic.kind}">${esc(t)}</button>`).join('')}</div>
+      <div class="row" id="picKinds">${u.picKinds.map((t,i)=>`<button class="preset" data-pk="${i}" aria-pressed="${S.pic.picked&&i===S.pic.kind}">${esc(t)}</button>`).join('')}</div>
       <div class="picrow"><canvas class="piccv" id="picCv" width="${PIC_W}" height="${PIC_H}" role="img" aria-label="${esc(u.picAlt)}"></canvas>
         <figure class="picprev" id="picPrev" ${S.pic.prev?'':'hidden'}><canvas id="picPv" width="${PIC_W}" height="${PIC_H}" role="img" aria-label="${esc(u.picPrev)}"></canvas><figcaption class="small">${u.picPrev}</figcaption></figure></div>
       <div class="slider"><span class="small">${u.picNoise}</span><input type="range" id="picK" min="0" max="${PIC_N}" step="1" value="${S.pic.k}" aria-label="${esc(u.picAria)}"><span class="small">${u.picImage}</span></div>
       <p id="picSt" aria-live="polite" style="min-height:3em"></p>
-      <div class="row"><button class="btn primary" id="picGo">▶ ${u.picGo}</button><button class="btn teal" id="picNew">🎲 ${u.picNew}</button></div>
+      <div class="row"><button class="btn teal" id="picNew" ${S.pic.picked?'':'disabled'}>🎲 ${u.picNew}</button></div>
       <p id="picNote" ${S.pic.prev?'':'hidden'}>${u.picNewNote(qt(L.st[6]))}</p>
       <div class="fact">${u.picFact}</div>
     </div>`;
 function picBind(){const cv=$('#picCv');if(!cv)return;const ctx=cv.getContext('2d'),full=document.createElement('canvas'),sm=document.createElement('canvas');
   full.width=PIC_W;full.height=PIC_H;let noise=null,timer=null;
   const mkNoise=()=>{const r=rng(S.pic.seed+4242);noise=new Uint8ClampedArray(PIC_W*PIC_H*4);for(let i=0;i<noise.length;i++)noise[i]=Math.floor(((r()+r()+r())/3)*255)};
-  const paint=()=>{if(!cv.isConnected){clearInterval(timer);return}const k=S.pic.k,t=k/PIC_N;$('#picSt').textContent=u.picStage(k,PIC_N);
+  const paint=()=>{if(!cv.isConnected){clearInterval(timer);return}const k=S.pic.k,t=k/PIC_N;$('#picSt').textContent=!S.pic.picked&&!k?u.picPick:u.picStage(k,PIC_N);
     const f=full.getContext('2d');scene(f,PIC_W,PIC_H,S.pic.kind,S.pic.seed);
     /* grob zuerst: das Motiv in kleiner Auflösung, mit jedem Schritt feiner */
     const w=Math.max(3,Math.round(PIC_W*(.025+.975*t*t))),h=Math.max(2,Math.round(w*PIC_H/PIC_W));sm.width=w;sm.height=h;
@@ -3496,10 +3538,9 @@ function picBind(){const cv=$('#picCv');if(!cv)return;const ctx=cv.getContext('2
     timer=setInterval(()=>{if(!cv.isConnected){stop();return}S.pic.k++;$('#picK').value=S.pic.k;paint();if(S.pic.k>=PIC_N)stop()},110)};
   $('#picK').addEventListener('input',e=>{stop();S.pic.k=+e.target.value;paint()});
   /* andere Beschreibung: wieder beim Rauschen anfangen */
-  document.querySelectorAll('#picKinds [data-pk]').forEach(b=>b.onclick=()=>{stop();S.pic.kind=+b.dataset.pk;S.pic.prev=false;
+  document.querySelectorAll('#picKinds [data-pk]').forEach(b=>b.onclick=()=>{stop();S.pic.kind=+b.dataset.pk;S.pic.prev=false;S.pic.picked=true;$('#picNew').disabled=false;
     document.querySelectorAll('#picKinds [data-pk]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     $('#picPrev').hidden=true;$('#picNote').hidden=true;play()});
-  $('#picGo').onclick=play;
   /* neues Rauschen: gleiche Beschreibung, das bisherige Bild bleibt zum Vergleich stehen */
   $('#picNew').onclick=()=>{S.pic.pseed=S.pic.seed;scene($('#picPv').getContext('2d'),PIC_W,PIC_H,S.pic.kind,S.pic.seed);S.pic.prev=true;$('#picPrev').hidden=false;$('#picNote').hidden=false;
     S.pic.seed=Math.floor(Math.random()*1e6)+2;mkNoise();play()};
@@ -3627,7 +3668,7 @@ function stSafe(){
        $('#ampScore').textContent=n===CASES.length?u.ampScore(ok,CASES.length):'';
      };
      const drawCheese=anim=>{let h='';CHEESE.forEach((w,i)=>{const cls=i<3?'':i===3?'gw odd':'gw';
-         h+=(/^[.,]$/.test(w)||!i?'':' ')+(cls?`<span class="${cls}" ${anim?`style="animation:pop .45s cubic-bezier(.3,1.6,.5,1) ${(i-3)*220}ms both"`:''}>${esc(w)}${i===3?`<span class="pc1">${pc(1)}</span>`:''}</span>`:esc(w))});
+         h+=(/^[.,]$/.test(w)||!i?'':' ')+(cls?`<span class="${cls}" ${anim?`style="animation:pop .45s cubic-bezier(.3,1.6,.5,1) ${(i-3)*220}ms both"`:''}>${esc(w)}${i===3?`<span class="pc1">${u.one100}</span>`:''}</span>`:esc(w))});
        $('#cheese').innerHTML=h;};
      /* Wo steckt KI drin? Beispiele einsortieren */
      const KK=['none','lern','neu'],drawKi=()=>{$('#kiCases').innerHTML=u.kiItems.map((c,i)=>{const a=S.safe.ki[i];
