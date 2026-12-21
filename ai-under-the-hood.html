@@ -600,6 +600,11 @@ a.btn.tryl{text-decoration:none}
 /* Gruppen ausrichten: Beschriftung eigene Zeile; auf dem Handy volle Breite, kurze Gruppen gleich breit in einer Zeile */
 .seglbl{flex-basis:100%}
 @media (max-width:600px){.seg .opt,.row>button{flex:1 1 100%}.seg[data-short] .opt{flex:1 1 0;min-width:0;padding:6px 8px;justify-content:center}.parts>button{flex:1 1 100%}.langbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.langbar .lbl{grid-column:1/-1}}
+/* Hinweis auf offene Übungen: unten, klein, verschwindet von selbst */
+.toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:4px 4px 4px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:.95rem}
+.toast[hidden]{display:none}
+.toast span{flex:1 1 12em}.toast a{font-weight:700;white-space:nowrap}
+.toast .tclose{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink-soft);font-size:1.1rem;cursor:pointer}
 </style>
 <!-- Hinweis für Vorschaufenster ohne JavaScript (z. B. Mailprogramm, Dateien-App). Wird beim Programmstart entfernt. -->
 <div id="nojs">
@@ -617,7 +622,7 @@ const HAUBE_LANG={};
 </script>
 <script>
 HAUBE_LANG.de={
-ui:{pathStep:(i,k)=>`Schritt ${i} von ${k}`,lookKick:'Achte auf:',pathGo:n=>`Lernpfad „${n}“ starten`,preKick:'Vorab',navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,tryGoogle:'Bei Google suchen',tryGpt:'In ChatGPT öffnen',
+ui:{skipClose:'Hinweis schließen',skipBack:'Zurück',skipNote:(s,t,n)=>n===1?`Die Übung in „${s}“ hast du noch nicht ausprobiert.`:`In „${s}“ hast du ${t} von ${n} Übungen ausprobiert.`,pathStep:(i,k)=>`Schritt ${i} von ${k}`,lookKick:'Achte auf:',pathGo:n=>`Lernpfad „${n}“ starten`,preKick:'Vorab',navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,tryGoogle:'Bei Google suchen',tryGpt:'In ChatGPT öffnen',
   title:'KI unter der Haube',
   lang:'Sprache',
   eyebrow:'Für Erwachsene und Jugendliche · zum Ausprobieren',
@@ -752,10 +757,10 @@ stations:[
  text:['Bildgeneratoren sind generative KI, arbeiten aber anders als Sprachmodelle. Sie fangen mit einem Bild aus reinem <b>Rauschen</b> an, also zufälligen Farbpunkten, und entfernen dieses Rauschen in vielen kleinen Schritten.',
        'Beim Training hat das Modell Millionen Bilder gesehen, die schrittweise verrauscht wurden, und gelernt, das wieder rückgängig zu machen. Deine Beschreibung lenkt jeden Schritt: Sie entscheidet, was im Rauschen „gesehen“ und herausgearbeitet wird. Zuerst entstehen grobe Formen, am Ende die Details.',
        'Weil jedes Mal anderes Rauschen am Anfang steht, kommt bei derselben Beschreibung jedes Mal ein anderes Bild heraus. Und weil das Modell nur gelernt hat, wie Bilder typischerweise aussehen, entstehen manchmal Fehler, etwa sechs Finger oder unlesbare Schrift.'],
- lab:{look:'die Schrittzahl am Regler. Ab welchem Schritt erkennst du, was das Bild zeigt?',type:'diffusion',title:'Ausprobieren: Ein Bild aus Rauschen holen',
-   intro:'Wähle eine Beschreibung und schieb den Regler nach rechts, oder lass es ablaufen. Jede neue Beschreibung beginnt wieder beim reinen Rauschen.',
+ lab:{pick:'Wähle oben eine Beschreibung, dann entsteht das Bild.',look:'die Schrittzahl am Regler. Ab welchem Schritt erkennst du, was das Bild zeigt?',type:'diffusion',title:'Ausprobieren: Ein Bild aus Rauschen holen',
+   intro:'Wähle eine Beschreibung. Dann entsteht das Bild Schritt für Schritt aus Rauschen. Mit dem Regler kannst du jeden Schritt noch einmal ansehen.',
    promptLbl:'Beschreibung:', prompts:['Ein Haus mit roter Tür in der Sonne','Ein Segelboot auf dem See','Ein Baum auf einer Wiese bei Nacht'],
-   slider:'Schritt', play:'Ablaufen lassen', reseed:'Neu mit anderem Rauschen', reseedNote:'Gleiche Beschreibung, aber anderes Startrauschen: Am Ende entsteht ein anderes Bild. Daneben siehst du zum Vergleich das vorige Ergebnis.', prev:'Vorher: gleiche Beschreibung, anderes Rauschen',
+   slider:'Schritt',  reseed:'Neu mit anderem Rauschen', reseedNote:'Gleiche Beschreibung, aber anderes Startrauschen: Am Ende entsteht ein anderes Bild. Daneben siehst du zum Vergleich das vorige Ergebnis.', prev:'Vorher: gleiche Beschreibung, anderes Rauschen',
    stage:(k,n)=>k===0?'Schritt 0: nur zufälliges Rauschen. Noch ist nichts zu erkennen.':k<n*.35?`Schritt ${k} von ${n}: Grobe Flächen und Farben tauchen auf.`:k<n*.8?`Schritt ${k} von ${n}: Die Formen werden klarer, das Rauschen nimmt ab.`:k<n?`Schritt ${k} von ${n}: Jetzt kommen die Details.`:`Schritt ${n} von ${n}: fertig. Mit neuem Rauschen sähe das Bild etwas anders aus.`,
    alt:'Bild, das schrittweise aus Rauschen entsteht'},
  hood:[['Diffusionsmodell','Die häufigste Bauart von Bildgeneratoren. Es lernt, Rauschen Schritt für Schritt aus einem Bild zu entfernen, und kann so aus purem Rauschen neue Bilder erzeugen. Daneben gibt es Bildgeneratoren, die ein Bild ähnlich wie Text Stück für Stück erzeugen oder beide Verfahren verbinden.'],
@@ -1487,7 +1492,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.en={
-ui:{pathStep:(i,k)=>`Step ${i} of ${k}`,lookKick:'Watch:',pathGo:n=>`Start the “${n}” path`,preKick:'Before you start',navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,tryGoogle:'Search on Google',tryGpt:'Open in ChatGPT',
+ui:{skipClose:'Close note',skipBack:'Back',skipNote:(s,t,n)=>n===1?`You have not tried the exercise in “${s}” yet.`:`In “${s}” you have tried ${t} of ${n} exercises.`,pathStep:(i,k)=>`Step ${i} of ${k}`,lookKick:'Watch:',pathGo:n=>`Start the “${n}” path`,preKick:'Before you start',navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,tryGoogle:'Search on Google',tryGpt:'Open in ChatGPT',
   title:'AI under the hood',
   lang:'Language',
   eyebrow:'For adults and teenagers · hands-on',
@@ -1622,10 +1627,10 @@ stations:[
  text:['Image generators are generative AI, but they work differently from language models. They start with a picture of pure <b>noise</b>, i.e. random coloured dots, and remove this noise in many small steps.',
        'In training, the model saw millions of images that were made noisier step by step, and learned to undo this. Your description guides every step: it decides what is “seen” in the noise and worked out. Rough shapes appear first, details come last.',
        'Because different noise is used at the start each time, the same description gives a different picture each time. And because the model has only learned what pictures typically look like, mistakes sometimes appear, such as six fingers or unreadable writing.'],
- lab:{look:'the step number on the slider. From which step can you tell what the picture shows?',type:'diffusion',title:'Try it: pull a picture out of noise',
-   intro:'Pick a description and move the slider to the right, or let it run. Every new description starts again from pure noise.',
+ lab:{pick:'Pick a description above, then the picture appears.',look:'the step number on the slider. From which step can you tell what the picture shows?',type:'diffusion',title:'Try it: pull a picture out of noise',
+   intro:'Pick a description. Then the picture appears step by step from noise. With the slider you can look at every step again.',
    promptLbl:'Description:', prompts:['A house with a red door in the sun','A sailing boat on the lake','A tree in a meadow at night'],
-   slider:'Step', play:'Let it run', reseed:'Again with different noise', reseedNote:'Same description, but different starting noise: you end up with a different picture. Next to it you can see the previous result for comparison.', prev:'Before: same description, different noise',
+   slider:'Step',  reseed:'Again with different noise', reseedNote:'Same description, but different starting noise: you end up with a different picture. Next to it you can see the previous result for comparison.', prev:'Before: same description, different noise',
    stage:(k,n)=>k===0?'Step 0: just random noise. Nothing can be seen yet.':k<n*.35?`Step ${k} of ${n}: rough areas and colours appear.`:k<n*.8?`Step ${k} of ${n}: the shapes get clearer, the noise fades.`:k<n?`Step ${k} of ${n}: now the details come.`:`Step ${n} of ${n}: done. With new noise the picture would look a little different.`,
    alt:'Picture that gradually emerges from noise'},
  hood:[['Diffusion model','The most common type of image generator. It learns to remove noise from an image step by step, and can therefore create new images from pure noise. There are also image generators that build a picture piece by piece, much like text, or combine both methods.'],
@@ -2355,7 +2360,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.fr={
-ui:{pathStep:(i,k)=>`Étape ${i} sur ${k}`,lookKick:'Observe :',pathGo:n=>`Commencer le parcours « ${n} »`,preKick:'Avant de commencer',navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,tryGoogle:'Chercher sur Google',tryGpt:'Ouvrir dans ChatGPT',
+ui:{skipClose:'Fermer la remarque',skipBack:'Retour',skipNote:(s,t,n)=>n===1?`Tu n’as pas encore essayé l’exercice de « ${s} ».`:`Dans « ${s} », tu as essayé ${t} exercice${t>1?'s':''} sur ${n}.`,pathStep:(i,k)=>`Étape ${i} sur ${k}`,lookKick:'Observe :',pathGo:n=>`Commencer le parcours « ${n} »`,preKick:'Avant de commencer',navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,tryGoogle:'Chercher sur Google',tryGpt:'Ouvrir dans ChatGPT',
   title:'L’IA sous le capot',
   lang:'Langue',
   eyebrow:'Pour adultes et adolescents · à expérimenter',
@@ -2490,10 +2495,10 @@ stations:[
  text:['Les générateurs d’images sont de l’IA générative, mais ils fonctionnent autrement que les modèles de langage. Ils partent d’une image de pur <b>bruit</b>, c’est-à-dire de points de couleur aléatoires, et retirent ce bruit en de nombreuses petites étapes.',
        'Pendant l’entraînement, le modèle a vu des millions d’images rendues de plus en plus bruitées, et a appris à annuler ce processus. Ta description guide chaque étape : elle décide de ce qui est « vu » dans le bruit et mis en forme. Les formes grossières apparaissent d’abord, les détails à la fin.',
        'Comme le bruit de départ est différent à chaque fois, la même description donne une image différente à chaque fois. Et comme le modèle a seulement appris à quoi ressemblent habituellement les images, des erreurs apparaissent parfois, comme six doigts ou un texte illisible.'],
- lab:{look:'le numéro d’étape du curseur. À partir de quelle étape reconnais-tu ce que montre l’image ?',type:'diffusion',title:'À essayer : faire sortir une image du bruit',
-   intro:'Choisis une description et déplace le curseur vers la droite, ou laisse l’animation tourner. Chaque nouvelle description repart du bruit pur.',
+ lab:{pick:'Choisis une description ci-dessus, et l’image apparaît.',look:'le numéro d’étape du curseur. À partir de quelle étape reconnais-tu ce que montre l’image ?',type:'diffusion',title:'À essayer : faire sortir une image du bruit',
+   intro:'Choisis une description. L’image apparaît alors pas à pas à partir du bruit. Avec le curseur, tu peux revoir chaque étape.',
    promptLbl:'Description :', prompts:['Une maison à porte rouge au soleil','Un voilier sur le lac','Un arbre dans un pré, la nuit'],
-   slider:'Étape', play:'Lancer', reseed:'Recommencer avec un autre bruit', reseedNote:'Même description, mais autre bruit de départ : à la fin, on obtient une autre image. À côté, tu vois le résultat précédent pour comparer.', prev:'Avant : même description, autre bruit',
+   slider:'Étape',  reseed:'Recommencer avec un autre bruit', reseedNote:'Même description, mais autre bruit de départ : à la fin, on obtient une autre image. À côté, tu vois le résultat précédent pour comparer.', prev:'Avant : même description, autre bruit',
    stage:(k,n)=>k===0?'Étape 0 : seulement du bruit aléatoire. On ne distingue encore rien.':k<n*.35?`Étape ${k} sur ${n} : des zones et des couleurs grossières apparaissent.`:k<n*.8?`Étape ${k} sur ${n} : les formes se précisent, le bruit diminue.`:k<n?`Étape ${k} sur ${n} : maintenant viennent les détails.`:`Étape ${n} sur ${n} : terminé. Avec un nouveau bruit, l’image serait un peu différente.`,
    alt:'Image qui apparaît peu à peu à partir du bruit'},
  hood:[['Modèle de diffusion','Le type de générateur d’images le plus courant. Il apprend à retirer le bruit d’une image étape par étape, et peut ainsi créer de nouvelles images à partir de bruit pur. Il existe aussi des générateurs qui construisent l’image morceau par morceau, un peu comme du texte, ou qui combinent les deux méthodes.'],
@@ -3221,7 +3226,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.it={
-ui:{pathStep:(i,k)=>`Passo ${i} di ${k}`,lookKick:'Osserva:',pathGo:n=>`Inizia il percorso «${n}»`,preKick:'Prima di iniziare',navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,tryGoogle:'Cerca su Google',tryGpt:'Apri in ChatGPT',
+ui:{skipClose:'Chiudi l’avviso',skipBack:'Indietro',skipNote:(s,t,n)=>n===1?`Non hai ancora provato l’esercizio di «${s}».`:`In «${s}» hai provato ${t} ${t===1?'esercizio':'esercizi'} su ${n}.`,pathStep:(i,k)=>`Passo ${i} di ${k}`,lookKick:'Osserva:',pathGo:n=>`Inizia il percorso «${n}»`,preKick:'Prima di iniziare',navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,tryGoogle:'Cerca su Google',tryGpt:'Apri in ChatGPT',
   title:'L’IA sotto il cofano',
   lang:'Lingua',
   eyebrow:'Per adulti e ragazzi · da provare',
@@ -3356,10 +3361,10 @@ stations:[
  text:['I generatori di immagini sono IA generativa, ma funzionano diversamente dai modelli linguistici. Partono da un’immagine di puro <b>rumore</b>, cioè punti colorati casuali, e tolgono questo rumore in tanti piccoli passi.',
        'Durante l’addestramento il modello ha visto milioni di immagini rese sempre più rumorose, e ha imparato ad annullare il processo. La tua descrizione guida ogni passo: decide che cosa viene «visto» nel rumore e messo in risalto. Prima compaiono le forme grossolane, alla fine i dettagli.',
        'Poiché all’inizio c’è ogni volta un rumore diverso, la stessa descrizione dà ogni volta un’immagine diversa. E poiché il modello ha solo imparato come appaiono di solito le immagini, a volte compaiono errori, come sei dita o scritte illeggibili.'],
- lab:{look:'il numero del passo sul cursore. Da quale passo riconosci che cosa mostra l’immagine?',type:'diffusion',title:'Prova: far emergere un’immagine dal rumore',
-   intro:'Scegli una descrizione e sposta il cursore a destra, oppure lascialo scorrere. Ogni nuova descrizione ricomincia dal rumore puro.',
+ lab:{pick:'Scegli una descrizione qui sopra e l’immagine appare.',look:'il numero del passo sul cursore. Da quale passo riconosci che cosa mostra l’immagine?',type:'diffusion',title:'Prova: far emergere un’immagine dal rumore',
+   intro:'Scegli una descrizione. Poi l’immagine nasce passo dopo passo dal rumore. Con il cursore puoi rivedere ogni passo.',
    promptLbl:'Descrizione:', prompts:['Una casa con la porta rossa al sole','Una barca a vela sul lago','Un albero in un prato di notte'],
-   slider:'Passo', play:'Fai scorrere', reseed:'Di nuovo con altro rumore', reseedNote:'Stessa descrizione, ma rumore iniziale diverso: alla fine esce un’altra immagine. Accanto vedi il risultato precedente per confrontarlo.', prev:'Prima: stessa descrizione, altro rumore',
+   slider:'Passo',  reseed:'Di nuovo con altro rumore', reseedNote:'Stessa descrizione, ma rumore iniziale diverso: alla fine esce un’altra immagine. Accanto vedi il risultato precedente per confrontarlo.', prev:'Prima: stessa descrizione, altro rumore',
    stage:(k,n)=>k===0?'Passo 0: solo rumore casuale. Non si vede ancora niente.':k<n*.35?`Passo ${k} di ${n}: compaiono macchie e colori grossolani.`:k<n*.8?`Passo ${k} di ${n}: le forme diventano più chiare, il rumore diminuisce.`:k<n?`Passo ${k} di ${n}: ora arrivano i dettagli.`:`Passo ${n} di ${n}: fatto. Con un nuovo rumore l’immagine sarebbe un po’ diversa.`,
    alt:'Immagine che emerge poco a poco dal rumore'},
  hood:[['Modello di diffusione','Il tipo più diffuso di generatore di immagini. Impara a togliere il rumore da un’immagine passo dopo passo, e può quindi creare nuove immagini dal puro rumore. Esistono anche generatori che costruiscono l’immagine pezzo per pezzo, un po’ come il testo, o che combinano i due metodi.'],
@@ -4088,7 +4093,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.es={
-ui:{pathStep:(i,k)=>`Paso ${i} de ${k}`,lookKick:'Fíjate en:',pathGo:n=>`Empezar la ruta «${n}»`,preKick:'Antes de empezar',navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,tryGoogle:'Buscar en Google',tryGpt:'Abrir en ChatGPT',
+ui:{skipClose:'Cerrar el aviso',skipBack:'Volver',skipNote:(s,t,n)=>n===1?`Todavía no has probado el ejercicio de «${s}».`:`En «${s}» has probado ${t} de ${n} ejercicios.`,pathStep:(i,k)=>`Paso ${i} de ${k}`,lookKick:'Fíjate en:',pathGo:n=>`Empezar la ruta «${n}»`,preKick:'Antes de empezar',navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,tryGoogle:'Buscar en Google',tryGpt:'Abrir en ChatGPT',
   title:'La IA por dentro',
   lang:'Idioma',
   eyebrow:'Para adultos y jóvenes · para probar',
@@ -4223,10 +4228,10 @@ stations:[
  text:['Los generadores de imágenes son IA generativa, pero funcionan de otra manera que los modelos de lenguaje. Empiezan con una imagen de puro <b>ruido</b>, es decir, puntos de color al azar, y eliminan ese ruido en muchos pasos pequeños.',
        'En el entrenamiento, el modelo vio millones de imágenes a las que se añadía ruido paso a paso, y aprendió a deshacerlo. Tu descripción guía cada paso: decide qué se «ve» en el ruido y se va perfilando. Primero aparecen las formas generales, al final los detalles.',
        'Como cada vez se parte de un ruido distinto, la misma descripción da cada vez una imagen distinta. Y como el modelo solo ha aprendido cómo suelen ser las imágenes, a veces aparecen errores, como seis dedos o letras ilegibles.'],
- lab:{look:'el número de paso del control. ¿A partir de qué paso reconoces lo que muestra la imagen?',type:'diffusion',title:'Pruébalo: sacar una imagen del ruido',
-   intro:'Elige una descripción y mueve el control hacia la derecha, o deja que avance solo. Cada descripción nueva empieza otra vez desde el ruido puro.',
+ lab:{pick:'Elige una descripción arriba y aparece la imagen.',look:'el número de paso del control. ¿A partir de qué paso reconoces lo que muestra la imagen?',type:'diffusion',title:'Pruébalo: sacar una imagen del ruido',
+   intro:'Elige una descripción. Luego la imagen aparece paso a paso a partir del ruido. Con el control puedes volver a ver cada paso.',
    promptLbl:'Descripción:', prompts:['Una casa con puerta roja al sol','Un velero en el lago','Un árbol en un prado de noche'],
-   slider:'Paso', play:'Dejar avanzar', reseed:'Otra vez con otro ruido', reseedNote:'Misma descripción, pero otro ruido inicial: al final sale otra imagen. Al lado ves el resultado anterior para comparar.', prev:'Antes: misma descripción, otro ruido',
+   slider:'Paso',  reseed:'Otra vez con otro ruido', reseedNote:'Misma descripción, pero otro ruido inicial: al final sale otra imagen. Al lado ves el resultado anterior para comparar.', prev:'Antes: misma descripción, otro ruido',
    stage:(k,n)=>k===0?'Paso 0: solo ruido al azar. Todavía no se ve nada.':k<n*.35?`Paso ${k} de ${n}: aparecen zonas y colores generales.`:k<n*.8?`Paso ${k} de ${n}: las formas se aclaran, el ruido disminuye.`:k<n?`Paso ${k} de ${n}: ahora llegan los detalles.`:`Paso ${n} de ${n}: listo. Con ruido nuevo la imagen sería algo distinta.`,
    alt:'Imagen que surge poco a poco del ruido'},
  hood:[['Modelo de difusión','El tipo más común de generador de imágenes. Aprende a quitar el ruido de una imagen paso a paso, y así puede crear imágenes nuevas a partir de puro ruido. También hay generadores que construyen la imagen trozo a trozo, parecido a un texto, o que combinan ambos métodos.'],
@@ -4954,7 +4959,7 @@ cheat:{
 </script>
 <script>
 HAUBE_LANG.nl={
-ui:{pathStep:(i,k)=>`Stap ${i} van ${k}`,lookKick:'Let op:',pathGo:n=>`Leerroute „${n}” starten`,preKick:'Vooraf',navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,tryGoogle:'Zoeken met Google',tryGpt:'Openen in ChatGPT',
+ui:{skipClose:'Melding sluiten',skipBack:'Terug',skipNote:(s,t,n)=>n===1?`Je hebt de oefening in „${s}” nog niet geprobeerd.`:`In „${s}” heb je ${t} van de ${n} oefeningen geprobeerd.`,pathStep:(i,k)=>`Stap ${i} van ${k}`,lookKick:'Let op:',pathGo:n=>`Leerroute „${n}” starten`,preKick:'Vooraf',navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,tryGoogle:'Zoeken met Google',tryGpt:'Openen in ChatGPT',
   title:'AI onder de motorkap',
   lang:'Taal',
   eyebrow:'Voor volwassenen en jongeren · om uit te proberen',
@@ -5089,10 +5094,10 @@ stations:[
  text:['Beeldgeneratoren zijn generatieve AI, maar werken anders dan taalmodellen. Ze beginnen met een beeld van pure <b>ruis</b>, dus willekeurige gekleurde puntjes, en halen die ruis in veel kleine stappen weg.',
        'Tijdens de training zag het model miljoenen beelden die stap voor stap steeds meer ruis kregen, en leerde dat terug te draaien. Je beschrijving stuurt elke stap: ze bepaalt wat er in de ruis wordt „gezien” en uitgewerkt. Eerst verschijnen ruwe vormen, op het eind de details.',
        'Omdat er elke keer andere ruis aan het begin staat, levert dezelfde beschrijving elke keer een ander beeld op. En omdat het model alleen heeft geleerd hoe beelden er meestal uitzien, ontstaan er soms fouten, zoals zes vingers of onleesbare tekst.'],
- lab:{look:'het stapnummer bij de regelaar. Vanaf welke stap herken je wat de afbeelding toont?',type:'diffusion',title:'Probeer het: een beeld uit ruis halen',
-   intro:'Kies een beschrijving en schuif de regelaar naar rechts, of laat het afspelen. Elke nieuwe beschrijving begint weer bij pure ruis.',
+ lab:{pick:'Kies hierboven een beschrijving, dan verschijnt het beeld.',look:'het stapnummer bij de regelaar. Vanaf welke stap herken je wat de afbeelding toont?',type:'diffusion',title:'Probeer het: een beeld uit ruis halen',
+   intro:'Kies een beschrijving. Dan ontstaat het beeld stap voor stap uit ruis. Met de regelaar kun je elke stap nog eens bekijken.',
    promptLbl:'Beschrijving:', prompts:['Een huis met een rode deur in de zon','Een zeilboot op het meer','Een boom in een weiland bij nacht'],
-   slider:'Stap', play:'Laten afspelen', reseed:'Opnieuw met andere ruis', reseedNote:'Dezelfde beschrijving, maar andere startruis: aan het eind ontstaat een ander beeld. Ernaast zie je het vorige resultaat om te vergelijken.', prev:'Eerder: zelfde beschrijving, andere ruis',
+   slider:'Stap',  reseed:'Opnieuw met andere ruis', reseedNote:'Dezelfde beschrijving, maar andere startruis: aan het eind ontstaat een ander beeld. Ernaast zie je het vorige resultaat om te vergelijken.', prev:'Eerder: zelfde beschrijving, andere ruis',
    stage:(k,n)=>k===0?'Stap 0: alleen willekeurige ruis. Er is nog niets te zien.':k<n*.35?`Stap ${k} van ${n}: ruwe vlakken en kleuren verschijnen.`:k<n*.8?`Stap ${k} van ${n}: de vormen worden duidelijker, de ruis neemt af.`:k<n?`Stap ${k} van ${n}: nu komen de details.`:`Stap ${n} van ${n}: klaar. Met nieuwe ruis zou het beeld er iets anders uitzien.`,
    alt:'Beeld dat stap voor stap uit ruis ontstaat'},
  hood:[['Diffusiemodel','Het meest gebruikte type beeldgenerator. Het leert stap voor stap ruis uit een beeld te halen, en kan zo uit pure ruis nieuwe beelden maken. Er zijn ook beeldgeneratoren die een beeld stukje voor stukje opbouwen, ongeveer zoals tekst, of die beide methoden combineren.'],
@@ -5865,14 +5870,28 @@ const saveMyth=()=>{try{localStorage.setItem('haube-myth',JSON.stringify(MYTH))}
 const recallAns={};
 function view(){const h=decodeURIComponent(location.hash.slice(1));if(['quiz','spickzettel','fall','bescheinigung'].includes(h))return FIN;
   return h===FIN||h===PRE||L.stations.some(s=>s.id===h)?h:HOME}
+/* Hinweis beim Weitergehen: Übungen der verlassenen Station noch nicht ausprobiert. Blockiert nichts, verschwindet von
+   selbst und kommt je Station nur einmal. Als Übung zählt ein Bereich .lab mit Bedienelementen außerhalb einer Vertiefung. */
+const TRIED={},NOTED=new Set();let lastV=null,toastT=null,quiet=false;
+const labUnits=sid=>[...document.querySelectorAll(`#${sid} .lab`)].filter(l=>[...l.querySelectorAll('button,input,select,textarea')].some(x=>!x.closest('details')));
+const markTried=e=>{const l=e.target.closest&&e.target.closest('.lab'),v=view();if(!l||!L.stations.some(s=>s.id===v))return;
+  const k=labUnits(v).indexOf(l);if(k>=0)(TRIED[v]=TRIED[v]||new Set()).add(k)};
+document.addEventListener('click',markTried,true);document.addEventListener('input',markTried,true);
+function toast(html){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.innerHTML=html;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},7000);
+  t.querySelector('.tclose').onclick=()=>{t.hidden=true};t.querySelector('a').onclick=()=>{t.hidden=true;quiet=true}}
 function render(){
-  const v=view(),st=L.stations,i=st.findIndex(s=>s.id===v);if(!seen.has(v)){seen.add(v);saveSeen()}
+  const v=view(),st=L.stations,i=st.findIndex(s=>s.id===v);
+  let open=null;const pv=lastV,ps=st.find(s=>s.id===pv);
+  if(ps&&pv!==v&&!NOTED.has(pv)&&!quiet){const n=labUnits(pv).length,t=n?labUnits(pv).filter((l,k)=>TRIED[pv]&&TRIED[pv].has(k)).length:0;if(n&&t<n)open={s:ps,t,n}}
+  if(pv!==v){quiet=false;if($('#toast'))$('#toast').hidden=true}lastV=v;if(!seen.has(v)){seen.add(v);saveSeen()}
   const body=i>=0?stationPage(i):v===FIN?finPage():v===PRE?prePage():homePage();
   $('#app').innerHTML=`<div class="wrap">
     <nav class="langbar" aria-label="${esc(u.lang)}"><span class="lbl" aria-hidden="true">🌐 ${u.lang}</span>${LANGS.map(c=>`<button data-lang="${c}" lang="${c}" aria-pressed="${c===LC}">${LNAME[c]}</button>`).join('')}</nav>
     ${body}
     <footer class="small"><p class="ver">${u.ver(VERSION,standText())}</p><p>${u.kids}</p><p>${u.credits}</p></footer>
   </div>`;
+  if(open){NOTED.add(open.s.id);toast(`<span>${u.skipNote(esc(open.s.short),open.t,open.n)}</span><a href="#${open.s.id}">↩ ${u.skipBack}</a><button class="tclose" aria-label="${esc(u.skipClose)}">✕</button>`)}
   $$('[data-path]').forEach(a=>a.addEventListener('click',()=>setPath(+a.dataset.path)));
   const po=$('#path-off');if(po)po.onclick=()=>{setPath(-1);render()};
   $$('.langbar [data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LC)setLang(b.dataset.lang)});
@@ -6083,17 +6102,17 @@ function scene(ctx,W,H,kind,seed){const r=rng(seed*7919+kind*13),j=(a,b)=>a+(b-a
     [[0,-.2,.16],[-.1,-.1,.13],[.1,-.1,.13],[0,-.04,.12]].forEach(([dx,dy,rr])=>circ(x+dx*W,H*.46+dy*H,rr*H,'#2e6b3a'))}}
 LAB.diffusion={
   html:(d,id)=>`<p class="small">${d.intro}</p>
-    ${seg(d.promptLbl,d.prompts,'data-p',0)}
+    ${seg(d.promptLbl,d.prompts,'data-p',-1)}
     <div class="diffrow"><canvas class="diff" id="${id}-cv" width="240" height="160" role="img" aria-label="${esc(d.alt)}"></canvas>
       <figure class="prev" id="${id}-pf" hidden><canvas id="${id}-pv" width="240" height="160" role="img" aria-label="${esc(d.prev)}"></canvas><figcaption>${d.prev}</figcaption></figure></div>
     ${d.look?look(d.look,`${id}-lk`):''}<div class="slider"><label for="${id}-k">${d.slider}</label><input type="range" id="${id}-k" min="0" max="40" step="1" value="0"><span class="tval" id="${id}-kv"></span></div>
     <p class="small" id="${id}-st" aria-live="polite" style="min-height:3em"></p>
-    <div class="row"><button class="btn primary go" id="${id}-play">${d.play}</button><button class="btn" id="${id}-seed">🎲 ${d.reseed}</button></div>
+    <div class="row"><button class="btn" id="${id}-seed" disabled>🎲 ${d.reseed}</button></div>
     <p class="small" id="${id}-sn" aria-live="polite"></p>`,
   bind(d,id){const N=40,W=240,H=160,cv=$(`#${id}-cv`),ctx=cv.getContext('2d'),full=document.createElement('canvas'),sm=document.createElement('canvas');
-    full.width=W;full.height=H;let kind=0,seed=1,noise=null,timer=null;
+    full.width=W;full.height=H;let kind=0,seed=1,noise=null,timer=null,picked=false;
     const mkNoise=()=>{const r=rng(seed+4242);noise=new Uint8ClampedArray(W*H*4);for(let i=0;i<noise.length;i++)noise[i]=Math.floor(((r()+r()+r())/3)*255)};
-    const paint=()=>{const k=+$(`#${id}-k`).value,t=k/N;$(`#${id}-kv`).textContent=k;$(`#${id}-st`).textContent=d.stage(k,N);
+    const paint=()=>{const k=+$(`#${id}-k`).value,t=k/N;$(`#${id}-kv`).textContent=k;$(`#${id}-st`).textContent=picked||k?d.stage(k,N):d.pick;
       const f=full.getContext('2d');scene(f,W,H,kind,seed);
       /* grob zuerst: das Motiv in kleiner Auflösung, mit jedem Schritt feiner */
       const w=Math.max(3,Math.round(W*(.025+.975*t*t))),h=Math.max(2,Math.round(w*H/W));sm.width=w;sm.height=h;
@@ -6105,12 +6124,12 @@ LAB.diffusion={
     const stop=()=>{clearInterval(timer);timer=null};
     $(`#${id}-k`).addEventListener('input',()=>{stop();paint()});
     const restart=()=>{stop();$(`#${id}-k`).value=0;paint()};
-    $$(`#${id} [data-p]`).forEach(b=>b.onclick=()=>{kind=+b.dataset.p;press(`#${id} [data-p]`,x=>x===b);$(`#${id}-pf`).hidden=true;$(`#${id}-sn`).textContent='';restart()});
+    const play=()=>{stop();const sl=$(`#${id}-k`);if(reduce){sl.value=N;paint();return}sl.value=0;paint();
+      timer=setInterval(()=>{if(!cv.isConnected){stop();return}sl.value=+sl.value+1;paint();if(+sl.value>=N)stop()},90)};
+    $$(`#${id} [data-p]`).forEach(b=>b.onclick=()=>{kind=+b.dataset.p;picked=true;press(`#${id} [data-p]`,x=>x===b);$(`#${id}-pf`).hidden=true;$(`#${id}-sn`).textContent='';$(`#${id}-seed`).disabled=false;restart();play()});
     /* Neues Rauschen: dieselbe Beschreibung mit anderem Zufall von vorn; das bisherige Endergebnis bleibt zum Vergleich stehen */
     $(`#${id}-seed`).onclick=()=>{const pv=$(`#${id}-pv`);scene(pv.getContext('2d'),W,H,kind,seed);$(`#${id}-pf`).hidden=false;$(`#${id}-sn`).textContent=d.reseedNote;
-      seed=Math.floor(Math.random()*1e6)+2;mkNoise();restart();$(`#${id}-play`).click()};
-    $(`#${id}-play`).onclick=()=>{stop();const sl=$(`#${id}-k`);if(reduce){sl.value=N;paint();return}sl.value=0;paint();
-      timer=setInterval(()=>{if(!cv.isConnected){stop();return}sl.value=+sl.value+1;paint();if(+sl.value>=N)stop()},90)};
+      seed=Math.floor(Math.random()*1e6)+2;mkNoise();restart();play()};
     mkNoise();paint()}};
 
 /* Fehler-Landschaft: Gradientenabstieg als Kugel, die bergab rollt (zwei Täler: ein tiefes, eine kleine Mulde) */

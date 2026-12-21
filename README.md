@@ -62,6 +62,7 @@ zeigen jeweils andere Seiten des Modells. Alle Zahlen und Wahrscheinlichkeiten s
 
 ### So lernt man mit Turi
 
+- **Ohne Prozentrechnung:** Turi zeigt, wie oft etwas vorkommt, als Zählen („3× gelesen“) oder als „59-mal“, wenn man Turi 100-mal fragt.
 - **Mitmachen statt lesen:** An jeder Station gibt es Aufgaben, die mit Schildern („🎯 Aufgabe 1“) direkt an der
   passenden Stelle markiert sind. Ein Knopf in der unteren Leiste zeigt den Fortschritt und springt zur nächsten
   offenen Aufgabe; sie bleibt farbig markiert, bis sie erledigt ist.
