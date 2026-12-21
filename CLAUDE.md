@@ -13,8 +13,9 @@ Sprache der Seite, der Commits und der Pull Requests: Deutsch.
 ## Aufbau
 
 - Im Repository liegen nur die aktuell nötigen Dateien: `turi-explains-ai.html` (Turi), `ai-under-the-hood.html` (KI unter der Haube),
-  `index.html` (Startseite für GitHub Pages), `teachers.html` (für Lehrkräfte), `.nojekyll`, `README.md`, `CLAUDE.md`, `LICENSE`, `LICENSES/` und `.github/` (Prüf- und Release-Ablauf). Keine Kopien alter
+  `index.html` (Startseite für GitHub Pages), `teachers.html` (für Lehrkräfte), `sitemap.xml` und die Vorschaubilder `share-turi.png`, `share-haube.png`, `share-start.png` (Auffindbarkeit), `.nojekyll`, `README.md`, `CLAUDE.md`, `LICENSE`, `LICENSES/` und `.github/` (Prüf- und Release-Ablauf). Keine Kopien alter
   Versionen ablegen; die Historie steht in Git.
+- Auffindbarkeit: Jede Seite hat im Kopf eine Beschreibung, Sprachfassungen (`hreflang` für die sechs `?lang=`-Adressen und `x-default`), Vorschau-Angaben für geteilte Links (Open Graph mit einem Bild 1200 × 630) und Angaben als Lernmaterial (JSON-LD, `LearningResource` bzw. `WebSite`). Titel und Beschreibung wechseln mit der Sprache: Das Programm setzt `document.title` und die Beschreibung aus dem Sprachpaket (Turi `L.seo`/`L.desc`, Haube `ui.seo`/`ui.desc`, Startseite `seo`/`desc`, Lehrkräfte `TEACH_META[..].desc`). `sitemap.xml` führt alle Seiten mit ihren Sprachfassungen; bei Änderungen `lastmod` anpassen. Eine `robots.txt` hilft hier nicht, weil sie im Wurzelverzeichnis der Domain liegen müsste; die Sitemap wird in der Google Search Console eingereicht. `pruefen.js` prüft das alles. Neue Seiten bekommen dieselben Angaben und einen Eintrag in der Sitemap.
 - „KI unter der Haube“: 24 Stationen in vier Teilen (`parts`: z „Das große Bild“, a „So funktioniert ein Sprachmodell“
   mit `flow` „Der Weg deiner Frage“, der als Rückblick auf der Abschlussseite steht, b „Klug damit arbeiten“, o „Ausblick“, Stand 2026, bei Bedarf aktualisieren), je Station Text, ein Labor (`lab.type`: check, compare, layers, team, sort,
   diffusion, train, tokens, map, attention, window, temperature, confidence, lookup, prompt, bias, cost, ampel, recht, agent, detect;

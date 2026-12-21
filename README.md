@@ -194,6 +194,19 @@ Die Webseite wird mit GitHub Pages direkt aus dem Branch `main` veröffentlicht 
 Hinweis: In Vorschaufenstern, etwa aus einem Mailprogramm oder der Dateien-App auf dem iPad, läuft kein JavaScript.
 Die Seiten zeigen dann eine Erklärung, wie man die Datei im richtigen Browser öffnet.
 
+## Auffindbarkeit
+
+Damit Suchmaschinen und Link-Vorschauen die Seiten gut darstellen, hat jede Seite:
+
+- einen Titel und eine Beschreibung mit üblichen Suchbegriffen, je Sprache passend;
+- Verweise auf alle sechs Sprachfassungen (`?lang=de` bis `?lang=nl`);
+- ein Vorschaubild für geteilte Links (`share-turi.png`, `share-haube.png`, `share-start.png`);
+- Angaben als Lernmaterial (Zielgruppe, Sprachen, kostenlos, Lizenz) im Format JSON-LD.
+
+`sitemap.xml` führt alle Seiten mit ihren Sprachfassungen. Sie wird in der Google Search Console unter
+https://anotherkarsten.github.io/turi-explains-ai/sitemap.xml eingereicht. Die Vorschau-Angaben laden nichts aus dem
+Internet; sie werden nur gelesen, wenn jemand einen Link teilt.
+
 ## Datenschutz
 
 Beide Seiten laden nichts aus dem Internet (auch keine Schriften), setzen keine Cookies und haben kein Tracking. Im
