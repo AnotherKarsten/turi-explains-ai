@@ -309,7 +309,8 @@ function pruefeHaubePakete() {
 }
 
 // Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe CLAUDE.md)
-const LOOK = {training: 6, ki: 1, bilder: 1, tokens: 1, aufmerksamkeit: 1, zufall: 1, nachschlagen: 3, zustimmung: 1, lernen: 1, energie: 2, team: 1};
+const LOOK = {training: 8, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 2, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
+  zustimmung: 2, freund: 1, lernen: 1, erkennen: 1, vorurteile: 1, energie: 2, leitplanken: 1, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
   training: [['#training-g1', '#training-gt'], ['#training-g1', '#training-gm'], ['#training-rw', '#training-rp'], ['#training-r1', '#training-rv'], ['#training-r1', '#training-rm'], ['#training-rt', '#training-ro'],
