@@ -165,6 +165,13 @@ async function ruhe(p) {
 // Eine Sprache auf einem Gerät prüfen
 // Turi: Anzahl der Sprechblasen „👀 Schau mal“ je Station (Beobachtungsaufträge, siehe CLAUDE.md)
 const TURI_LOOK = [2, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
+// Turi: Paare aus Bedienelement und Ergebnis je Station (ab 0 gezählt), die auf dem Handy gemeinsam zwischen oberem Rand
+// und Weiter-Leiste passen müssen. Knöpfe werden vorher gedrückt; ein Regler haftet oben, dort zählt der Platz darunter.
+const TURI_NAH = {
+  3: [['[data-why="0"]', '#whyBars'], ['[data-why="1"]', '#whyBars'], ...[0, 1, 2].map(k => [`[data-pair="${k}"]`, '#pairDuo .diff:nth-last-child(2)'])],
+  5: [['#win', '#chat .ans']],
+  8: [['#calcGuess', '#calcOut .msg'], ['#calcTool', '#calcOut .lkstep:nth-of-type(4)']],
+};
 async function pruefeSeite(browser, lang, geraet, opt, melde) {
   const wo = `${lang} ${geraet}`;
   const ctx = await browser.newContext({...opt});
@@ -222,6 +229,20 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > breite + 1) melde(`${wo} ${st}`, `läuft horizontal über (${sw} px statt ${breite} px)`);
     if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(`${wo} ${st}`, e));
+    if (geraet === 'Handy') for (const [k, e] of TURI_NAH[i] || []) {
+      const r = await p.evaluate(([k, e]) => {
+        const b = document.querySelector(k); if (!b) return 'Bedienelement fehlt';
+        const platz = innerHeight - document.querySelector('.navrow').offsetHeight;
+        if (b.type !== 'range') b.click();
+        const x = document.querySelector(e); if (!x || !x.getClientRects().length) return 'Ergebnis fehlt';
+        if (b.type === 'range') { x.scrollIntoView({block: 'end', behavior: 'instant'}); scrollBy({top: innerHeight - platz, behavior: 'instant'}); }
+        const B = b.getBoundingClientRect(), X = x.getBoundingClientRect();
+        if (b.type === 'range') return B.top >= 0 && B.bottom <= X.top && X.bottom <= platz + 1 ? '' : `Regler ${Math.round(B.top)} bis ${Math.round(B.bottom)}, Ergebnis ${Math.round(X.top)} bis ${Math.round(X.bottom)}`;
+        const h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top);
+        return h <= platz ? '' : `${Math.round(h)} px, Platz ${platz} px`;
+      }, [k, e]);
+      if (r) melde(`${wo} ${st}`, `Bedienelement ${k} und Ergebnis ${e} sind nicht gemeinsam zu sehen (${r})`);
+    }
 
     if (geraet.startsWith('iPad')) {
       const klein = await p.$$eval('button, input, select, [role=button]', (els, erlaubt) => els
