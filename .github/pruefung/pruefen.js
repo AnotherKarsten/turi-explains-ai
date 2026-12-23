@@ -223,6 +223,25 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
     if (sw > breite + 1) melde(`${wo} ${st}`, `läuft horizontal über (${sw} px statt ${breite} px)`);
     if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(`${wo} ${st}`, e));
 
+    // Bedeutungs-Landkarte: Wörter dürfen weder einander noch den Namen einer Gegend überdecken noch über den Rand ragen (auf dem Handy auch bei 320 px Breite)
+    if (await p.$('#map')) {
+      const groesse = p.viewportSize();
+      for (const b of geraet === 'Handy' ? [groesse.width, 320] : [groesse.width]) {
+        await p.setViewportSize({...groesse, width: b});
+        await p.waitForTimeout(250);
+        (await p.evaluate(() => {
+          const M = document.querySelector('#map').getBoundingClientRect(), o = [], box = s => [...document.querySelectorAll(s)].map(e => [e.textContent, e.getBoundingClientRect()]);
+          const W = box('#map .mw'), G = box('#map .region');
+          W.forEach(([w, a], i) => {
+            if (a.left < M.left || a.right > M.right || a.top < M.top || a.bottom > M.bottom) o.push(`„${w}“ ragt über den Rand`);
+            [...W.slice(i + 1), ...G].forEach(([v, c]) => { if (a.left < c.right - 2 && c.left < a.right - 2 && a.top < c.bottom - 2 && c.top < a.bottom - 2) o.push(`„${w}“ und „${v}“ überdecken sich`); });
+          });
+          return o;
+        })).forEach(e => melde(`${wo} ${st}`, `Landkarte (${b} px breit): ${e}`));
+      }
+      await p.setViewportSize(groesse);
+    }
+
     if (geraet.startsWith('iPad')) {
       const klein = await p.$$eval('button, input, select, [role=button]', (els, erlaubt) => els
         .filter(e => e.offsetParent && !e.matches(erlaubt) && e.type !== 'hidden')

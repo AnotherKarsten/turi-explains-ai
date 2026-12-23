@@ -169,10 +169,9 @@ input[type=text]{font:inherit;width:100%;border:2px solid var(--edge);border-rad
 
 /* Landkarte */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}
-@media (max-width:760px){.mapwrap{grid-template-columns:1fr}}
-.map{position:relative;aspect-ratio:16/11;max-width:100%;border:2px solid var(--edge);border-radius:14px;overflow:hidden;
+@media (max-width:900px){.mapwrap{grid-template-columns:1fr}}
+.map{position:relative;aspect-ratio:5/4;max-width:100%;border:2px solid var(--edge);border-radius:14px;overflow:hidden;
   background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:5% 5%}
-@media (max-width:560px){.map{aspect-ratio:4/5}}
 .map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map svg line{stroke:var(--coral);stroke-width:3;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
 .region{position:absolute;font-family:var(--f-display);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);opacity:.85}
@@ -398,6 +397,10 @@ button,.tok,.mw,.step,.bankdot{-webkit-tap-highlight-color:transparent;-webkit-u
   input[type=range]{min-height:44px}
   .corpus{max-height:320px}
 }
+/* Kleine Bildschirme: Landkarte hochkant und Wörter etwas kleiner, damit sich nichts überdeckt */
+@media (max-width:760px){#map{aspect-ratio:1/1}}
+@media (max-width:560px){#map{aspect-ratio:3/5}#map .mw{font-size:.8rem;padding:4px 7px}}
+@media (max-width:380px){#map .mw{font-size:.72rem;padding:3px 5px}#map .region{font-size:.6rem}}
 @media (pointer:coarse) and (min-width:600px){.stepper{flex-wrap:wrap;overflow-x:visible}}
 @media (pointer:coarse) and (max-width:1100px){.mapwrap{grid-template-columns:1fr}}
 @media (min-width:600px) and (max-width:1100px){.wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}}
@@ -766,14 +769,14 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  neighbors:'Nächste Nachbarn:', more:'… und noch über 4.000 weitere Zahlen', pairMarked:'(Gelb markiert: die Fragen, bei denen sie sich unterscheiden.)',
 
  attTitle:'Aufmerksamkeit',
- attSay:'Jetzt kommt der Trick, der Sprachmodelle so schlau macht: <b>Aufmerksamkeit</b> (englisch <i>Attention</i>). Jedes Token schaut sich die anderen an und fragt: <i>Wer ist für mich wichtig?</i> Dabei darf es nur nach links schauen, also auf Tokens, die schon da sind. <b>Tippe auf ein Token!</b>',
- attPanel:'Wohin schaut das Token?', attTap:'Tippe auf ein Token', attSmall:'Roter Balken = so viel Aufmerksamkeit bekommt dieses Token.',
+ attSay:'Jetzt kommt der Trick, der Sprachmodelle so schlau macht: <b>Aufmerksamkeit</b> (englisch <i>Attention</i>). Jeder Schnipsel (Profis sagen <i>Token</i>) schaut sich die anderen an und fragt: <i>Wer ist für mich wichtig?</i> Dabei darf er nur nach links schauen, also auf Schnipsel, die schon da sind. <b>Tippe auf einen Schnipsel!</b>',
+ attPanel:'Wohin schaut der Schnipsel?', attTap:'Tippe auf einen Schnipsel', attSmall:'Roter Balken = so viel Aufmerksamkeit bekommt dieser Schnipsel.',
  attLayers:'In echten Modellen passiert dieses Hinschauen in vielen Schichten nacheinander, bei großen Modellen oft über 50-mal. Mit jeder Schicht versteht ein Wort ein bisschen besser, was es in diesem Satz bedeutet. So verstehen sie auch lange und schwierige Sätze.',
  looks:'schaut',
- attOther:t=>`${t} schaut nur auf sich selbst und die Tokens links davon. Die ausgegrauten Tokens rechts kommen ja erst später. Tippe auf das <b>letzte</b> Token, um zu sehen, was beim Raten des nächsten Wortes zählt.`,
+ attOther:t=>`${t} schaut nur auf sich selbst und die Schnipsel links davon. Die ausgegrauten Schnipsel rechts kommen ja erst später. Tippe auf den <b>letzten</b> Schnipsel, um zu sehen, was beim Raten des nächsten Wortes zählt.`,
 
  ctxTitle:'Kontext: Auf die Umgebung kommt es an',
- ctxSay:'Ein Wort allein verrät oft nicht, was gemeint ist. Erst die Wörter drumherum machen es klar. Das nennt man <b>Kontext</b>. In der Station davor hast du gesehen, wie Tokens aufeinander schauen. Hier siehst du, was das bewirkt: Wörter bekommen ihre richtige Bedeutung, die Vorhersage ändert sich, und sogar das ganze Gespräch zählt mit.',
+ ctxSay:'Ein Wort allein verrät oft nicht, was gemeint ist. Erst die Wörter drumherum machen es klar. Das nennt man <b>Kontext</b>. In der Station davor hast du gesehen, wie Schnipsel aufeinander schauen. Hier siehst du, was das bewirkt: Wörter bekommen ihre richtige Bedeutung, die Vorhersage ändert sich, und sogar das ganze Gespräch zählt mit.',
  bankTitle:'Ein Wort, zwei Bedeutungen', bankOnly:w=>`Nur ${w}`,
  feelTitle:'Ein Wort ändern, alles ändert sich',
  feelP:'Tausch das Gefühl aus und schau, wie sich das Raten verändert. Das Wort ganz am Ende schaut zurück auf das gelbe Wort.',
@@ -884,8 +887,8 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
 
 
  posTitle:"Die Reihenfolge zählt",
- posP:"Schau dir die beiden Sätze an. Sie bestehen aus <b>denselben Schnipseln</b>, bedeuten aber etwas völlig anderes! Aufmerksamkeit allein merkt nicht, was vorne und was hinten steht. Darum bekommt jedes Token zusätzlich seine <b>Platznummer</b> mitgeliefert. <b>Tippe auf die Sätze und vergleiche die Nummern.</b>",
- posNote:"Erst mit den Platznummern weiß das Modell, wer hier wen beißt. Echte Modelle mischen die Platznummer als zusätzliche Zahlen in den Steckbrief jedes Tokens.",
+ posP:"Schau dir die beiden Sätze an. Sie bestehen aus <b>denselben Schnipseln</b>, bedeuten aber etwas völlig anderes! Aufmerksamkeit allein merkt nicht, was vorne und was hinten steht. Darum bekommt jeder Schnipsel zusätzlich seine <b>Platznummer</b> mitgeliefert. <b>Tippe auf die Sätze und vergleiche die Nummern.</b>",
+ posNote:"Erst mit den Platznummern weiß das Modell, wer hier wen beißt. Echte Modelle mischen die Platznummer als zusätzliche Zahlen in den Steckbrief jedes Schnipsels.",
  lkTitle:"Nachschlagen, rechnen, nachdenken",
  lkSay:"Du weißt jetzt: Ein Sprachmodell rät Wort für Wort und kennt nur, was in seinen Trainingstexten stand. Moderne KI-Systeme bekommen deshalb <b>Werkzeuge</b> dazu: Sie können im Internet oder in Dokumenten <b>nachschlagen</b>, einen <b>Taschenrechner</b> benutzen und vor der Antwort <b>Zwischenschritte aufschreiben</b>. <b>Probier bei jeder Aufgabe beide Knöpfe aus und vergleiche!</b>",
  lkSearchTitle:"Nachschlagen statt raten",
@@ -921,7 +924,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
   cut:'Schneide deinen Satz mit der Schere in Schnipsel',sandbox:'Tippe in der Schnipsel-Werkstatt einen eigenen Satz ein', flip:(a,n)=>`Dreh alle Schnipsel um (${a} von ${n})`,
   map:a=>`Tippe auf mindestens 3 Wörter der Landkarte (${a} von 3)`, regions:a=>`Schau dir Steckbriefe aus 2 verschiedenen Gegenden der Karte an (${a} von 2)`,
   pairs:a=>`Vergleiche mindestens 2 Wortpaare (${a} von 2)`,
-  att:a=>`Tippe auf mindestens 2 verschiedene Tokens (${a} von 2)`, bank:w=>`Probier alle drei ${w}-Knöpfe aus`,
+  att:a=>`Tippe auf mindestens 2 verschiedene Schnipsel (${a} von 2)`, bank:w=>`Probier alle drei ${w}-Knöpfe aus`,
   feel:a=>`Probier mindestens 3 Gefühle aus (${a} von 3)`, qs:a=>`Stell der KI mindestens 2 verschiedene Fragen (${a} von 2)`,
   forgot:'Mach das Gedächtnis so klein, dass die KI sich eine Antwort ausdenkt', roll:'Würfle mindestens einmal',
   temp:'Schieb den Kreativitäts-Regler und schau, was passiert', end:'Lass die Antwort Wort für Wort bis zum [ENDE] schreiben',
@@ -943,7 +946,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
   {q:'Was macht Turi mit einem langen Wort wie „Hausaufgaben“?',opts:['Er lässt es einfach weg','Er schneidet es in Schnipsel','Er schreibt es kürzer'],a:1,why:'Lange Wörter schneidet Turi in Stücke, zum Beispiel „Haus“, „auf“ und „gaben“. Mit diesen Schnipseln rechnet er.'},
   {q:'Was bekommt jeder Schnipsel, bevor Turi damit rechnet?',opts:['Eine Farbe','Einen Namen','Eine Nummer'],a:2,why:'Ein Computer kann nur mit Zahlen rechnen. Darum bekommt jeder Schnipsel eine Nummer.'},
   {q:'Wo liegen „Hund“ und „Katze“ auf Turis Landkarte?',opts:['Nah beieinander','Ganz weit auseinander','Gar nicht auf der Karte'],a:0,why:'Wörter, die etwas Ähnliches bedeuten, liegen auf der Landkarte nah beieinander.'},
-  {q:'Auf welche Tokens darf ein Token schauen?',opts:['Nur auf die Tokens rechts davon','Nur auf die Tokens links davon','Auf alle, auch auf die, die noch kommen'],a:1,why:'Ein Token schaut nur auf das, was schon da ist. Die Wörter danach gibt es ja noch nicht.'},
+  {q:'Auf welche Schnipsel darf ein Schnipsel schauen?',opts:['Nur auf die Schnipsel rechts davon','Nur auf die Schnipsel links davon','Auf alle, auch auf die, die noch kommen'],a:1,why:'Ein Schnipsel schaut nur auf das, was schon da ist. Die Wörter danach gibt es ja noch nicht.'},
   {q:'Was passiert, wenn Turis Notizzettel voll ist?',opts:['Turi bekommt einfach mehr Platz','Turi hört auf zu antworten','Das Älteste wird weggewischt'],a:2,why:'Ist der Notizzettel voll, wird das Älteste weggewischt. Das hat Turi dann vergessen.'},
   {q:'Kann beim Raten auch mal ein komisches Wort herauskommen?',opts:['Ja, auch seltene Wörter haben eine kleine Chance','Nein, Turi nimmt immer das beste Wort','Nur wenn Turi kaputt ist'],a:0,why:'Turi würfelt. Auch ein Wort, das nur 1-mal von 100 drankommt, ist manchmal dabei.'},
   {q:'Wie schreibt Turi eine lange Antwort?',opts:['Die ganze Antwort auf einmal','Wort für Wort, immer das nächste','Er schreibt sie aus einem Buch ab'],a:1,why:'Turi rät ein Wort, hängt es an und rät das nächste, bis die Antwort fertig ist.'},
@@ -1175,14 +1178,14 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  neighbors:'Closest neighbours:', more:'… and more than 4,000 other numbers', pairMarked:'(Marked in yellow: the questions where they differ.)',
 
  attTitle:'Attention',
- attSay:'Now comes the trick that makes language models so clever: <b>attention</b>. Every token looks at the others and asks: <i>Who is important for me?</i> It may only look to the left, at tokens that are already there. <b>Tap a token!</b>',
- attPanel:'Where does the token look?', attTap:'Tap a token', attSmall:'Red bar = this much attention goes to this token.',
+ attSay:'Now comes the trick that makes language models so clever: <b>attention</b>. Every snippet (experts say <i>token</i>) looks at the others and asks: <i>Who is important for me?</i> It may only look to the left, at snippets that are already there. <b>Tap a snippet!</b>',
+ attPanel:'Where does the snippet look?', attTap:'Tap a snippet', attSmall:'Red bar = this much attention goes to this snippet.',
  attLayers:'In real models this looking happens in many layers one after another, in large models often more than 50 times. With every layer, a word understands a little better what it means in this sentence. That is how they understand long and difficult sentences too.',
  looks:'looks',
- attOther:t=>`${t} only looks at itself and the tokens to its left. The greyed-out tokens on the right only come later. Tap the <b>last</b> token to see what counts when guessing the next word.`,
+ attOther:t=>`${t} only looks at itself and the snippets to its left. The greyed-out snippets on the right only come later. Tap the <b>last</b> snippet to see what counts when guessing the next word.`,
 
  ctxTitle:'Context: the surroundings matter',
- ctxSay:'A word on its own often does not tell you what is meant. Only the words around it make it clear. That is called <b>context</b>. In the station before, you saw how tokens look at each other. Here you see what that does: words get their right meaning, the prediction changes, and even the whole conversation counts.',
+ ctxSay:'A word on its own often does not tell you what is meant. Only the words around it make it clear. That is called <b>context</b>. In the station before, you saw how snippets look at each other. Here you see what that does: words get their right meaning, the prediction changes, and even the whole conversation counts.',
  bankTitle:'One word, two meanings', bankOnly:w=>`Just ${w}`,
  feelTitle:'Change one word, everything changes',
  feelP:'Swap the feeling and watch how the guessing changes. The word at the very end looks back at the yellow word.',
@@ -1293,8 +1296,8 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
 
 
  posTitle:"Order matters",
- posP:"Look at the two sentences. They are made of <b>the same snippets</b>, but they mean something completely different! Attention on its own does not notice what comes first and what comes last. That is why every token also gets its <b>position number</b>. <b>Tap the sentences and compare the numbers.</b>",
- posNote:"Only with the position numbers does the model know who bites whom. Real models mix the position number into each token’s profile as extra numbers.",
+ posP:"Look at the two sentences. They are made of <b>the same snippets</b>, but they mean something completely different! Attention on its own does not notice what comes first and what comes last. That is why every snippet also gets its <b>position number</b>. <b>Tap the sentences and compare the numbers.</b>",
+ posNote:"Only with the position numbers does the model know who bites whom. Real models mix the position number into each snippet’s profile as extra numbers.",
  lkTitle:"Looking up, calculating, thinking",
  lkSay:"Now you know: a language model guesses word by word and only knows what was in its training texts. That is why modern AI systems get <b>tools</b>: they can <b>look things up</b> on the internet or in documents, use a <b>calculator</b>, and <b>write down steps</b> before they answer. <b>Try both buttons for each task and compare!</b>",
  lkSearchTitle:"Look it up instead of guessing",
@@ -1330,7 +1333,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
   cut:'Cut your sentence into snippets with the scissors',sandbox:'Type your own sentence in the snippet workshop', flip:(a,n)=>`Flip all snippets (${a} of ${n})`,
   map:a=>`Tap at least 3 words on the map (${a} of 3)`, regions:a=>`Look at profiles from 2 different areas of the map (${a} of 2)`,
   pairs:a=>`Compare at least 2 word pairs (${a} of 2)`,
-  att:a=>`Tap at least 2 different tokens (${a} of 2)`, bank:w=>`Try all three ${w} buttons`,
+  att:a=>`Tap at least 2 different snippets (${a} of 2)`, bank:w=>`Try all three ${w} buttons`,
   feel:a=>`Try at least 3 feelings (${a} of 3)`, qs:a=>`Ask the AI at least 2 different questions (${a} of 2)`,
   forgot:'Make the memory so small that the AI makes up an answer', roll:'Roll at least once',
   temp:'Move the creativity slider and see what happens', end:'Let the answer be written word by word to the [END]',
@@ -1352,7 +1355,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
   {q:'What does Turi do with a long word like “homework”?',opts:['Leaves it out','Cuts it into snippets','Writes it shorter'],a:1,why:'Turi cuts long words into pieces, for example “home” and “work”. Turi calculates with these snippets.'},
   {q:'What does every snippet get before Turi calculates with it?',opts:['A colour','A name','A number'],a:2,why:'A computer can only calculate with numbers. That is why every snippet gets a number.'},
   {q:'Where are “dog” and “cat” on Turi’s map?',opts:['Close together','Very far apart','Not on the map at all'],a:0,why:'Words with similar meanings are close together on the map.'},
-  {q:'Which tokens may a token look at?',opts:['Only the tokens to its right','Only the tokens to its left','All of them, even the ones still to come'],a:1,why:'A token only looks at what is already there. The words after it do not exist yet.'},
+  {q:'Which snippets may a snippet look at?',opts:['Only the snippets to its right','Only the snippets to its left','All of them, even the ones still to come'],a:1,why:'A snippet only looks at what is already there. The words after it do not exist yet.'},
   {q:'What happens when Turi’s sticky note is full?',opts:['Turi simply gets more space','Turi stops answering','The oldest part is wiped away'],a:2,why:'When the sticky note is full, the oldest part is wiped away. Turi has then forgotten it.'},
   {q:'Can a strange word come out when Turi guesses?',opts:['Yes, even rare words have a small chance','No, Turi always takes the best word','Only when Turi is broken'],a:0,why:'Turi rolls the dice. Even a word that only comes up 1 time in 100 is picked sometimes.'},
   {q:'How does Turi write a long answer?',opts:['The whole answer at once','Word by word, always the next one','By copying it from a book'],a:1,why:'Turi guesses a word, adds it and guesses the next one, until the answer is finished.'},
@@ -1583,14 +1586,14 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  neighbors:'Voisins les plus proches :', more:'… et plus de 4 000 autres nombres', pairMarked:'(En jaune : les questions où ils sont différents.)',
 
  attTitle:'Attention',
- attSay:'Voici le truc qui rend les modèles de langage si malins : l’<b>attention</b>. Chaque jeton regarde les autres et se demande : <i>Qui est important pour moi ?</i> Il a seulement le droit de regarder vers la gauche, vers les jetons qui sont déjà là. <b>Touche un jeton !</b>',
- attPanel:'Où regarde le jeton ?', attTap:'Touche un jeton', attSmall:'Barre rouge = l’attention que reçoit ce jeton.',
+ attSay:'Voici le truc qui rend les modèles de langage si malins : l’<b>attention</b>. Chaque morceau (les pros disent <i>jeton</i>) regarde les autres et se demande : <i>Qui est important pour moi ?</i> Il a seulement le droit de regarder vers la gauche, vers les morceaux qui sont déjà là. <b>Touche un morceau !</b>',
+ attPanel:'Où regarde le morceau ?', attTap:'Touche un morceau', attSmall:'Barre rouge = l’attention que reçoit ce morceau.',
  attLayers:'Dans les vrais modèles, ce regard se fait dans beaucoup de couches l’une après l’autre, dans les grands modèles souvent plus de 50 fois. À chaque couche, un mot comprend un peu mieux ce qu’il veut dire dans cette phrase. C’est comme ça qu’ils comprennent aussi des phrases longues et difficiles.',
  looks:'regarde',
- attOther:t=>`${t} ne regarde que lui-même et les jetons à sa gauche. Les jetons gris à droite n’arrivent que plus tard. Touche le <b>dernier</b> jeton pour voir ce qui compte pour deviner le mot suivant.`,
+ attOther:t=>`${t} ne regarde que lui-même et les morceaux à sa gauche. Les morceaux gris à droite n’arrivent que plus tard. Touche le <b>dernier</b> morceau pour voir ce qui compte pour deviner le mot suivant.`,
 
  ctxTitle:'Contexte : ce qui entoure compte',
- ctxSay:'Un mot tout seul ne dit souvent pas ce qu’on veut dire. Ce sont les mots autour qui le rendent clair. On appelle ça le <b>contexte</b>. À l’étape d’avant, tu as vu comment les jetons se regardent. Ici, tu vois ce que ça change : les mots prennent leur bon sens, la prédiction change, et même toute la conversation compte.',
+ ctxSay:'Un mot tout seul ne dit souvent pas ce qu’on veut dire. Ce sont les mots autour qui le rendent clair. On appelle ça le <b>contexte</b>. À l’étape d’avant, tu as vu comment les morceaux se regardent. Ici, tu vois ce que ça change : les mots prennent leur bon sens, la prédiction change, et même toute la conversation compte.',
  bankTitle:'Un mot, deux sens', bankOnly:w=>`Seulement ${w}`,
  feelTitle:'Change un mot, tout change',
  feelP:'Change la sensation et regarde comment la devinette change. Le mot tout à la fin regarde en arrière, vers le mot jaune.',
@@ -1701,8 +1704,8 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
 
 
  posTitle:"L’ordre compte",
- posP:"Regarde les deux phrases. Elles sont faites des <b>mêmes morceaux</b>, mais elles veulent dire tout autre chose ! L’attention toute seule ne remarque pas ce qui est devant et ce qui est derrière. C’est pour ça que chaque jeton reçoit en plus son <b>numéro de place</b>. <b>Touche les phrases et compare les numéros.</b>",
- posNote:"C’est seulement grâce aux numéros de place que le modèle sait qui mord qui. Les vrais modèles ajoutent le numéro de place à la carte d’identité de chaque jeton, sous forme de nombres en plus.",
+ posP:"Regarde les deux phrases. Elles sont faites des <b>mêmes morceaux</b>, mais elles veulent dire tout autre chose ! L’attention toute seule ne remarque pas ce qui est devant et ce qui est derrière. C’est pour ça que chaque morceau reçoit en plus son <b>numéro de place</b>. <b>Touche les phrases et compare les numéros.</b>",
+ posNote:"C’est seulement grâce aux numéros de place que le modèle sait qui mord qui. Les vrais modèles ajoutent le numéro de place à la carte d’identité de chaque morceau, sous forme de nombres en plus.",
  lkTitle:"Chercher, calculer, réfléchir",
  lkSay:"Tu sais maintenant : un modèle de langage devine mot à mot et ne connaît que ce qui était dans ses textes d’entraînement. C’est pour ça que les systèmes d’IA modernes reçoivent des <b>outils</b> : ils peuvent <b>chercher</b> sur internet ou dans des documents, utiliser une <b>calculatrice</b> et <b>écrire des étapes</b> avant de répondre. <b>Essaie les deux boutons pour chaque mission et compare !</b>",
  lkSearchTitle:"Chercher au lieu de deviner",
@@ -1738,7 +1741,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
   cut:'Découpe ta phrase en morceaux avec les ciseaux',sandbox:'Tape ta propre phrase dans l’atelier des morceaux', flip:(a,n)=>`Retourne tous les morceaux (${a} sur ${n})`,
   map:a=>`Touche au moins 3 mots sur la carte (${a} sur 3)`, regions:a=>`Regarde les cartes d’identité de 2 zones différentes de la carte (${a} sur 2)`,
   pairs:a=>`Compare au moins 2 paires de mots (${a} sur 2)`,
-  att:a=>`Touche au moins 2 jetons différents (${a} sur 2)`, bank:w=>`Essaie les trois boutons ${w}`,
+  att:a=>`Touche au moins 2 morceaux différents (${a} sur 2)`, bank:w=>`Essaie les trois boutons ${w}`,
   feel:a=>`Essaie au moins 3 sensations (${a} sur 3)`, qs:a=>`Pose au moins 2 questions différentes à l’IA (${a} sur 2)`,
   forgot:'Rends la mémoire si petite que l’IA invente une réponse', roll:'Lance le dé au moins une fois',
   temp:'Bouge le curseur de créativité et regarde ce qui se passe', end:'Laisse la réponse s’écrire mot à mot jusqu’à [FIN]',
@@ -1760,7 +1763,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
   {q:'Que fait Turi avec un long mot comme « anniversaire » ?',opts:['Il le laisse de côté','Il le coupe en morceaux','Il l’écrit plus court'],a:1,why:'Turi coupe les longs mots en morceaux, par exemple « anni » et « versaire ». Il calcule avec ces morceaux.'},
   {q:'Que reçoit chaque morceau avant que Turi calcule avec ?',opts:['Une couleur','Un nom','Un numéro'],a:2,why:'Un ordinateur ne sait calculer qu’avec des nombres. C’est pour ça que chaque morceau reçoit un numéro.'},
   {q:'Où sont « chien » et « chat » sur la carte de Turi ?',opts:['Près l’un de l’autre','Très loin l’un de l’autre','Pas du tout sur la carte'],a:0,why:'Les mots de sens proche sont près les uns des autres sur la carte.'},
-  {q:'Vers quels jetons un jeton a-t-il le droit de regarder ?',opts:['Seulement vers les jetons à sa droite','Seulement vers les jetons à sa gauche','Vers tous, même ceux qui viennent après'],a:1,why:'Un jeton regarde seulement ce qui est déjà là. Les mots d’après n’existent pas encore.'},
+  {q:'Vers quels morceaux un morceau a-t-il le droit de regarder ?',opts:['Seulement vers les morceaux à sa droite','Seulement vers les morceaux à sa gauche','Vers tous, même ceux qui viennent après'],a:1,why:'Un morceau regarde seulement ce qui est déjà là. Les mots d’après n’existent pas encore.'},
   {q:'Que se passe-t-il quand le pense-bête de Turi est plein ?',opts:['Turi reçoit simplement plus de place','Turi arrête de répondre','Le plus ancien est effacé'],a:2,why:'Quand le pense-bête est plein, le plus ancien est effacé. Turi l’a alors oublié.'},
   {q:'Un mot bizarre peut-il sortir quand Turi devine ?',opts:['Oui, même les mots rares ont une petite chance','Non, Turi prend toujours le meilleur mot','Seulement si Turi est en panne'],a:0,why:'Turi tire au sort. Même un mot qui ne sort que 1 fois sur 100 finit parfois par sortir.'},
   {q:'Comment Turi écrit-il une longue réponse ?',opts:['Toute la réponse d’un coup','Mot à mot, toujours le suivant','Il la recopie dans un livre'],a:1,why:'Turi devine un mot, l’ajoute et devine le suivant, jusqu’à ce que la réponse soit finie.'},
@@ -1991,14 +1994,14 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  neighbors:'Vicini più vicini:', more:'… e più di 4.000 altri numeri', pairMarked:'(In giallo: le domande in cui sono diversi.)',
 
  attTitle:'Attenzione',
- attSay:'Ora arriva il trucco che rende i modelli linguistici così bravi: l’<b>attenzione</b> (in inglese <i>attention</i>). Ogni token guarda gli altri e si chiede: <i>Chi è importante per me?</i> Può guardare solo a sinistra, cioè i token che ci sono già. <b>Tocca un token!</b>',
- attPanel:'Dove guarda il token?', attTap:'Tocca un token', attSmall:'Barra rossa = tanta attenzione riceve questo token.',
+ attSay:'Ora arriva il trucco che rende i modelli linguistici così bravi: l’<b>attenzione</b> (in inglese <i>attention</i>). Ogni pezzetto (gli esperti dicono <i>token</i>) guarda gli altri e si chiede: <i>Chi è importante per me?</i> Può guardare solo a sinistra, cioè i pezzetti che ci sono già. <b>Tocca un pezzetto!</b>',
+ attPanel:'Dove guarda il pezzetto?', attTap:'Tocca un pezzetto', attSmall:'Barra rossa = tanta attenzione riceve questo pezzetto.',
  attLayers:'Nei modelli veri questo guardare avviene in molti strati uno dopo l’altro, nei grandi modelli spesso più di 50 volte. A ogni strato una parola capisce un po’ meglio che cosa significa in questa frase. Così capiscono anche frasi lunghe e difficili.',
  looks:'guarda',
- attOther:t=>`${t} guarda solo se stesso e i token alla sua sinistra. I token grigi a destra arrivano solo dopo. Tocca l’<b>ultimo</b> token per vedere cosa conta per indovinare la parola successiva.`,
+ attOther:t=>`${t} guarda solo se stesso e i pezzetti alla sua sinistra. I pezzetti grigi a destra arrivano solo dopo. Tocca l’<b>ultimo</b> pezzetto per vedere cosa conta per indovinare la parola successiva.`,
 
  ctxTitle:'Contesto: conta quello che c’è intorno',
- ctxSay:'Una parola da sola spesso non dice cosa si intende. Lo chiariscono le parole intorno. Questo si chiama <b>contesto</b>. Nella tappa prima hai visto come i token si guardano a vicenda. Qui vedi l’effetto: le parole prendono il significato giusto, la previsione cambia, e conta perfino tutta la conversazione.',
+ ctxSay:'Una parola da sola spesso non dice cosa si intende. Lo chiariscono le parole intorno. Questo si chiama <b>contesto</b>. Nella tappa prima hai visto come i pezzetti si guardano a vicenda. Qui vedi l’effetto: le parole prendono il significato giusto, la previsione cambia, e conta perfino tutta la conversazione.',
  bankTitle:'Una parola, due significati', bankOnly:w=>`Solo ${w}`,
  feelTitle:'Cambi una parola, cambia tutto',
  feelP:'Cambia la sensazione e guarda come cambia l’indovinare. La parola alla fine guarda indietro verso la parola gialla.',
@@ -2109,8 +2112,8 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
 
 
  posTitle:"L’ordine conta",
- posP:"Guarda le due frasi. Sono fatte degli <b>stessi pezzetti</b>, ma significano una cosa del tutto diversa! L’attenzione da sola non nota cosa sta davanti e cosa dietro. Per questo ogni token riceve anche il suo <b>numero di posto</b>. <b>Tocca le frasi e confronta i numeri.</b>",
- posNote:"Solo con i numeri di posto il modello sa chi morde chi. I modelli veri aggiungono il numero di posto alla carta d’identità di ogni token, come numeri in più.",
+ posP:"Guarda le due frasi. Sono fatte degli <b>stessi pezzetti</b>, ma significano una cosa del tutto diversa! L’attenzione da sola non nota cosa sta davanti e cosa dietro. Per questo ogni pezzetto riceve anche il suo <b>numero di posto</b>. <b>Tocca le frasi e confronta i numeri.</b>",
+ posNote:"Solo con i numeri di posto il modello sa chi morde chi. I modelli veri aggiungono il numero di posto alla carta d’identità di ogni pezzetto, come numeri in più.",
  lkTitle:"Cercare, calcolare, ragionare",
  lkSay:"Ora sai: un modello linguistico indovina parola per parola e conosce solo quello che c’era nei suoi testi di allenamento. Per questo i sistemi di IA moderni ricevono degli <b>strumenti</b>: possono <b>cercare</b> su internet o nei documenti, usare una <b>calcolatrice</b> e <b>scrivere i passaggi</b> prima di rispondere. <b>Prova entrambi i pulsanti per ogni compito e confronta!</b>",
  lkSearchTitle:"Cercare invece di indovinare",
@@ -2146,7 +2149,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
   cut:'Taglia la tua frase a pezzetti con le forbici',sandbox:'Scrivi una tua frase nel laboratorio dei pezzetti', flip:(a,n)=>`Gira tutti i pezzetti (${a} di ${n})`,
   map:a=>`Tocca almeno 3 parole sulla mappa (${a} di 3)`, regions:a=>`Guarda le carte d’identità di 2 zone diverse della mappa (${a} di 2)`,
   pairs:a=>`Confronta almeno 2 coppie di parole (${a} di 2)`,
-  att:a=>`Tocca almeno 2 token diversi (${a} di 2)`, bank:w=>`Prova tutti e tre i pulsanti ${w}`,
+  att:a=>`Tocca almeno 2 pezzetti diversi (${a} di 2)`, bank:w=>`Prova tutti e tre i pulsanti ${w}`,
   feel:a=>`Prova almeno 3 sensazioni (${a} di 3)`, qs:a=>`Fai all’IA almeno 2 domande diverse (${a} di 2)`,
   forgot:'Rimpicciolisci la memoria finché l’IA si inventa una risposta', roll:'Tira almeno una volta',
   temp:'Sposta il regolatore della creatività e guarda cosa succede', end:'Fai scrivere la risposta parola per parola fino a [FINE]',
@@ -2168,7 +2171,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
   {q:'Che cosa fa Turi con una parola lunga come «compleanno»?',opts:['La lascia fuori','La taglia in pezzetti','La scrive più corta'],a:1,why:'Turi taglia le parole lunghe in pezzi, per esempio «comple» e «anno». Calcola con questi pezzetti.'},
   {q:'Che cosa riceve ogni pezzetto prima che Turi ci calcoli?',opts:['Un colore','Un nome','Un numero'],a:2,why:'Un computer sa calcolare solo con i numeri. Per questo ogni pezzetto riceve un numero.'},
   {q:'Dove sono «cane» e «gatto» sulla mappa di Turi?',opts:['Vicini','Lontanissimi','Non sono sulla mappa'],a:0,why:'Le parole con significato simile stanno vicine sulla mappa.'},
-  {q:'Verso quali token può guardare un token?',opts:['Solo verso i token alla sua destra','Solo verso i token alla sua sinistra','Verso tutti, anche quelli che devono ancora arrivare'],a:1,why:'Un token guarda solo ciò che c’è già. Le parole dopo non esistono ancora.'},
+  {q:'Verso quali pezzetti può guardare un pezzetto?',opts:['Solo verso i pezzetti alla sua destra','Solo verso i pezzetti alla sua sinistra','Verso tutti, anche quelli che devono ancora arrivare'],a:1,why:'Un pezzetto guarda solo ciò che c’è già. Le parole dopo non esistono ancora.'},
   {q:'Che cosa succede quando il foglietto di Turi è pieno?',opts:['Turi riceve semplicemente più spazio','Turi smette di rispondere','La parte più vecchia viene cancellata'],a:2,why:'Quando il foglietto è pieno, la parte più vecchia viene cancellata. Allora Turi l’ha dimenticata.'},
   {q:'Quando Turi indovina, può uscire anche una parola strana?',opts:['Sì, anche le parole rare hanno una piccola possibilità','No, Turi prende sempre la parola migliore','Solo se Turi è rotto'],a:0,why:'Turi tira a sorte. Anche una parola che esce solo 1 volta su 100 ogni tanto viene scelta.'},
   {q:'Come scrive Turi una risposta lunga?',opts:['Tutta la risposta in una volta','Parola per parola, sempre la successiva','La copia da un libro'],a:1,why:'Turi indovina una parola, la aggiunge e indovina la successiva, finché la risposta è finita.'},
@@ -2400,14 +2403,14 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  neighbors:'Vecinos más cercanos:', more:'… y más de 4.000 números más', pairMarked:'(En amarillo: las preguntas en las que se diferencian.)',
 
  attTitle:'Atención',
- attSay:'Ahora llega el truco que hace tan listos a los modelos de lenguaje: la <b>atención</b> (en inglés <i>attention</i>). Cada token mira a los demás y se pregunta: <i>¿Quién es importante para mí?</i> Solo puede mirar hacia la izquierda, a los tokens que ya están ahí. <b>¡Toca un token!</b>',
- attPanel:'¿Adónde mira el token?', attTap:'Toca un token', attSmall:'Barra roja = tanta atención recibe este token.',
+ attSay:'Ahora llega el truco que hace tan listos a los modelos de lenguaje: la <b>atención</b> (en inglés <i>attention</i>). Cada trocito (los expertos dicen <i>token</i>) mira a los demás y se pregunta: <i>¿Quién es importante para mí?</i> Solo puede mirar hacia la izquierda, a los trocitos que ya están ahí. <b>¡Toca un trocito!</b>',
+ attPanel:'¿Adónde mira el trocito?', attTap:'Toca un trocito', attSmall:'Barra roja = tanta atención recibe este trocito.',
  attLayers:'En los modelos de verdad, este mirar pasa en muchas capas una tras otra, en los modelos grandes a menudo más de 50 veces. Con cada capa, una palabra entiende un poco mejor qué significa en esta frase. Así entienden también frases largas y difíciles.',
  looks:'mira',
- attOther:t=>`${t} solo se mira a sí mismo y a los tokens de su izquierda. Los tokens grises de la derecha vienen después. Toca el <b>último</b> token para ver qué cuenta al adivinar la siguiente palabra.`,
+ attOther:t=>`${t} solo se mira a sí mismo y a los trocitos de su izquierda. Los trocitos grises de la derecha vienen después. Toca el <b>último</b> trocito para ver qué cuenta al adivinar la siguiente palabra.`,
 
  ctxTitle:'Contexto: lo que hay alrededor importa',
- ctxSay:'Una palabra sola a menudo no dice qué se quiere decir. Lo aclaran las palabras de alrededor. Eso se llama <b>contexto</b>. En la etapa anterior viste cómo los tokens se miran entre sí. Aquí ves lo que eso provoca: las palabras reciben su significado correcto, la predicción cambia, y hasta cuenta toda la conversación.',
+ ctxSay:'Una palabra sola a menudo no dice qué se quiere decir. Lo aclaran las palabras de alrededor. Eso se llama <b>contexto</b>. En la etapa anterior viste cómo los trocitos se miran entre sí. Aquí ves lo que eso provoca: las palabras reciben su significado correcto, la predicción cambia, y hasta cuenta toda la conversación.',
  bankTitle:'Una palabra, dos significados', bankOnly:w=>`Solo ${w}`,
  feelTitle:'Cambias una palabra y cambia todo',
  feelP:'Cambia la sensación y mira cómo cambia lo que se adivina. La palabra del final mira hacia atrás, a la palabra amarilla.',
@@ -2518,8 +2521,8 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
 
 
  posTitle:"El orden importa",
- posP:"Mira las dos frases. Están hechas de <b>los mismos trocitos</b>, ¡pero significan algo totalmente distinto! La atención sola no se da cuenta de qué va delante y qué va detrás. Por eso cada token recibe además su <b>número de posición</b>. <b>Toca las frases y compara los números.</b>",
- posNote:"Solo con los números de posición sabe el modelo quién muerde a quién. Los modelos de verdad añaden el número de posición a la ficha de cada token como números extra.",
+ posP:"Mira las dos frases. Están hechas de <b>los mismos trocitos</b>, ¡pero significan algo totalmente distinto! La atención sola no se da cuenta de qué va delante y qué va detrás. Por eso cada trocito recibe además su <b>número de posición</b>. <b>Toca las frases y compara los números.</b>",
+ posNote:"Solo con los números de posición sabe el modelo quién muerde a quién. Los modelos de verdad añaden el número de posición a la ficha de cada trocito como números extra.",
  lkTitle:"Buscar, calcular, pensar",
  lkSay:"Ya lo sabes: un modelo de lenguaje adivina palabra a palabra y solo conoce lo que había en sus textos de entrenamiento. Por eso los sistemas de IA modernos reciben <b>herramientas</b>: pueden <b>buscar</b> en internet o en documentos, usar una <b>calculadora</b> y <b>escribir pasos intermedios</b> antes de responder. <b>¡Prueba los dos botones en cada tarea y compara!</b>",
  lkSearchTitle:"Buscar en vez de adivinar",
@@ -2555,7 +2558,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
   cut:'Corta tu frase en trocitos con las tijeras',sandbox:'Escribe una frase tuya en el taller de trocitos', flip:(a,n)=>`Da la vuelta a todos los trocitos (${a} de ${n})`,
   map:a=>`Toca al menos 3 palabras del mapa (${a} de 3)`, regions:a=>`Mira fichas de 2 zonas distintas del mapa (${a} de 2)`,
   pairs:a=>`Compara al menos 2 parejas de palabras (${a} de 2)`,
-  att:a=>`Toca al menos 2 tokens distintos (${a} de 2)`, bank:w=>`Prueba los tres botones de ${w}`,
+  att:a=>`Toca al menos 2 trocitos distintos (${a} de 2)`, bank:w=>`Prueba los tres botones de ${w}`,
   feel:a=>`Prueba al menos 3 sensaciones (${a} de 3)`, qs:a=>`Hazle a la IA al menos 2 preguntas distintas (${a} de 2)`,
   forgot:'Haz la memoria tan pequeña que la IA se invente una respuesta', roll:'Tira al menos una vez',
   temp:'Mueve el regulador de creatividad y mira qué pasa', end:'Deja que la respuesta se escriba palabra a palabra hasta [FIN]',
@@ -2577,7 +2580,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
   {q:'¿Qué hace Turi con una palabra larga como «cumpleaños»?',opts:['La deja fuera','La corta en trocitos','La escribe más corta'],a:1,why:'Turi corta las palabras largas en trozos, por ejemplo «cumple» y «años». Calcula con esos trocitos.'},
   {q:'¿Qué recibe cada trocito antes de que Turi calcule con él?',opts:['Un color','Un nombre','Un número'],a:2,why:'Un ordenador solo sabe calcular con números. Por eso cada trocito recibe un número.'},
   {q:'¿Dónde están «perro» y «gato» en el mapa de Turi?',opts:['Cerca el uno del otro','Muy lejos el uno del otro','No están en el mapa'],a:0,why:'Las palabras de significado parecido están cerca en el mapa.'},
-  {q:'¿A qué tokens puede mirar un token?',opts:['Solo a los tokens de su derecha','Solo a los tokens de su izquierda','A todos, también a los que aún no han llegado'],a:1,why:'Un token solo mira lo que ya está. Las palabras de después todavía no existen.'},
+  {q:'¿A qué trocitos puede mirar un trocito?',opts:['Solo a los trocitos de su derecha','Solo a los trocitos de su izquierda','A todos, también a los que aún no han llegado'],a:1,why:'Un trocito solo mira lo que ya está. Las palabras de después todavía no existen.'},
   {q:'¿Qué pasa cuando la nota adhesiva de Turi está llena?',opts:['Turi recibe más espacio sin más','Turi deja de responder','Se borra lo más antiguo'],a:2,why:'Cuando la nota está llena, se borra lo más antiguo. Entonces Turi lo ha olvidado.'},
   {q:'¿Puede salir una palabra rara cuando Turi adivina?',opts:['Sí, también las palabras raras tienen una pequeña oportunidad','No, Turi siempre elige la mejor palabra','Solo si Turi está roto'],a:0,why:'Turi sortea. Incluso una palabra que solo sale 1 vez de cada 100 aparece a veces.'},
   {q:'¿Cómo escribe Turi una respuesta larga?',opts:['Toda la respuesta de golpe','Palabra a palabra, siempre la siguiente','La copia de un libro'],a:1,why:'Turi adivina una palabra, la añade y adivina la siguiente, hasta que la respuesta está terminada.'},
@@ -2809,14 +2812,14 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  neighbors:'Dichtste buren:', more:'… en nog meer dan 4.000 andere getallen', pairMarked:'(Geel gemarkeerd: de vragen waarin ze verschillen.)',
 
  attTitle:'Aandacht',
- attSay:'Nu komt de truc die taalmodellen zo slim maakt: <b>aandacht</b> (in het Engels <i>attention</i>). Elk token kijkt naar de andere en vraagt: <i>Wie is belangrijk voor mij?</i> Het mag alleen naar links kijken, dus naar tokens die er al zijn. <b>Tik op een token!</b>',
- attPanel:'Waar kijkt het token naar?', attTap:'Tik op een token', attSmall:'Rode balk = zoveel aandacht krijgt dit token.',
+ attSay:'Nu komt de truc die taalmodellen zo slim maakt: <b>aandacht</b> (in het Engels <i>attention</i>). Elk stukje (kenners zeggen <i>token</i>) kijkt naar de andere en vraagt: <i>Wie is belangrijk voor mij?</i> Het mag alleen naar links kijken, dus naar stukjes die er al zijn. <b>Tik op een stukje!</b>',
+ attPanel:'Waar kijkt het stukje naar?', attTap:'Tik op een stukje', attSmall:'Rode balk = zoveel aandacht krijgt dit stukje.',
  attLayers:'In echte modellen gebeurt dit kijken in veel lagen na elkaar, bij grote modellen vaak meer dan 50 keer. Met elke laag begrijpt een woord een beetje beter wat het in deze zin betekent. Zo begrijpen ze ook lange en moeilijke zinnen.',
  looks:'kijkt',
- attOther:t=>`${t} kijkt alleen naar zichzelf en de tokens links ervan. De grijze tokens rechts komen pas later. Tik op het <b>laatste</b> token om te zien wat telt bij het raden van het volgende woord.`,
+ attOther:t=>`${t} kijkt alleen naar zichzelf en de stukjes links ervan. De grijze stukjes rechts komen pas later. Tik op het <b>laatste</b> stukje om te zien wat telt bij het raden van het volgende woord.`,
 
  ctxTitle:'Context: de omgeving telt',
- ctxSay:'Een woord alleen verraadt vaak niet wat er bedoeld wordt. Pas de woorden eromheen maken het duidelijk. Dat heet <b>context</b>. Bij het vorige station zag je hoe tokens naar elkaar kijken. Hier zie je wat dat doet: woorden krijgen hun juiste betekenis, de voorspelling verandert, en zelfs het hele gesprek telt mee.',
+ ctxSay:'Een woord alleen verraadt vaak niet wat er bedoeld wordt. Pas de woorden eromheen maken het duidelijk. Dat heet <b>context</b>. Bij het vorige station zag je hoe stukjes naar elkaar kijken. Hier zie je wat dat doet: woorden krijgen hun juiste betekenis, de voorspelling verandert, en zelfs het hele gesprek telt mee.',
  bankTitle:'Eén woord, twee betekenissen', bankOnly:w=>`Alleen ${w}`,
  feelTitle:'Verander één woord, alles verandert',
  feelP:'Wissel het gevoel en kijk hoe het raden verandert. Het woord helemaal aan het eind kijkt terug naar het gele woord.',
@@ -2927,8 +2930,8 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
 
 
  posTitle:"De volgorde telt",
- posP:"Kijk naar de twee zinnen. Ze bestaan uit <b>dezelfde stukjes</b>, maar ze betekenen iets heel anders! Aandacht alleen merkt niet wat voorop en wat achteraan staat. Daarom krijgt elk token ook zijn <b>plaatsnummer</b> mee. <b>Tik op de zinnen en vergelijk de nummers.</b>",
- posNote:"Pas met de plaatsnummers weet het model wie hier wie bijt. Echte modellen voegen het plaatsnummer als extra getallen toe aan het paspoort van elk token.",
+ posP:"Kijk naar de twee zinnen. Ze bestaan uit <b>dezelfde stukjes</b>, maar ze betekenen iets heel anders! Aandacht alleen merkt niet wat voorop en wat achteraan staat. Daarom krijgt elk stukje ook zijn <b>plaatsnummer</b> mee. <b>Tik op de zinnen en vergelijk de nummers.</b>",
+ posNote:"Pas met de plaatsnummers weet het model wie hier wie bijt. Echte modellen voegen het plaatsnummer als extra getallen toe aan het paspoort van elk stukje.",
  lkTitle:"Opzoeken, rekenen, nadenken",
  lkSay:"Je weet nu: een taalmodel raadt woord voor woord en kent alleen wat er in zijn trainingsteksten stond. Daarom krijgen moderne AI-systemen <b>gereedschap</b>: ze kunnen op internet of in documenten <b>opzoeken</b>, een <b>rekenmachine</b> gebruiken en <b>tussenstappen opschrijven</b> voordat ze antwoorden. <b>Probeer bij elke opdracht beide knoppen en vergelijk!</b>",
  lkSearchTitle:"Opzoeken in plaats van raden",
@@ -2964,7 +2967,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
   cut:'Knip je zin met de schaar in stukjes',sandbox:'Typ een eigen zin in de stukjeswerkplaats', flip:(a,n)=>`Draai alle stukjes om (${a} van ${n})`,
   map:a=>`Tik op minstens 3 woorden op de kaart (${a} van 3)`, regions:a=>`Bekijk paspoorten uit 2 verschillende gebieden van de kaart (${a} van 2)`,
   pairs:a=>`Vergelijk minstens 2 woordparen (${a} van 2)`,
-  att:a=>`Tik op minstens 2 verschillende tokens (${a} van 2)`, bank:w=>`Probeer alle drie de ${w}-knoppen`,
+  att:a=>`Tik op minstens 2 verschillende stukjes (${a} van 2)`, bank:w=>`Probeer alle drie de ${w}-knoppen`,
   feel:a=>`Probeer minstens 3 gevoelens (${a} van 3)`, qs:a=>`Stel de AI minstens 2 verschillende vragen (${a} van 2)`,
   forgot:'Maak het geheugen zo klein dat de AI een antwoord verzint', roll:'Gooi minstens één keer',
   temp:'Verschuif de creativiteitsknop en kijk wat er gebeurt', end:'Laat het antwoord woord voor woord tot [EINDE] schrijven',
@@ -2986,7 +2989,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
   {q:'Wat doet Turi met een lang woord als „lievelingseten”?',opts:['Turi laat het weg','Turi knipt het in stukjes','Turi schrijft het korter'],a:1,why:'Turi knipt lange woorden in stukken, bijvoorbeeld „lievelings” en „eten”. Met die stukjes rekent Turi.'},
   {q:'Wat krijgt elk stukje voordat Turi ermee rekent?',opts:['Een kleur','Een naam','Een nummer'],a:2,why:'Een computer kan alleen met getallen rekenen. Daarom krijgt elk stukje een nummer.'},
   {q:'Waar liggen „hond” en „kat” op de kaart van Turi?',opts:['Dicht bij elkaar','Heel ver uit elkaar','Helemaal niet op de kaart'],a:0,why:'Woorden met een vergelijkbare betekenis liggen dicht bij elkaar op de kaart.'},
-  {q:'Naar welke tokens mag een token kijken?',opts:['Alleen naar de tokens rechts ervan','Alleen naar de tokens links ervan','Naar alle, ook naar die nog moeten komen'],a:1,why:'Een token kijkt alleen naar wat er al is. De woorden erna bestaan nog niet.'},
+  {q:'Naar welke stukjes mag een stukje kijken?',opts:['Alleen naar de stukjes rechts ervan','Alleen naar de stukjes links ervan','Naar alle, ook naar die nog moeten komen'],a:1,why:'Een stukje kijkt alleen naar wat er al is. De woorden erna bestaan nog niet.'},
   {q:'Wat gebeurt er als het briefje van Turi vol is?',opts:['Turi krijgt gewoon meer ruimte','Turi stopt met antwoorden','Het oudste stuk wordt uitgeveegd'],a:2,why:'Is het briefje vol, dan wordt het oudste stuk uitgeveegd. Dat is Turi dan vergeten.'},
   {q:'Kan er bij het raden ook een raar woord uitkomen?',opts:['Ja, ook zeldzame woorden hebben een kleine kans','Nee, Turi neemt altijd het beste woord','Alleen als Turi kapot is'],a:0,why:'Turi loot. Zelfs een woord dat maar 1 keer op 100 voorkomt, komt soms aan de beurt.'},
   {q:'Hoe schrijft Turi een lang antwoord?',opts:['Het hele antwoord in één keer','Woord voor woord, steeds het volgende','Turi schrijft het over uit een boek'],a:1,why:'Turi raadt een woord, plakt het erachter en raadt het volgende, tot het antwoord af is.'},
@@ -3095,10 +3098,12 @@ function tokenize(text){
 const chip=(o,cls='',attrs='')=>`<span class="tok c${o.id%6} ${o.sp?'sp':''} ${cls}" ${attrs}>${esc(o.t)}</span>`;
 
 /* ---------- Plätze auf den Karten (für alle Sprachen gleich, die Wörter kommen aus dem Sprachpaket) ---------- */
-const MAP_POS=[[12,16],[20,24],[9,30],[26,13],[17,38],[29,30],[45,22],[53,14],[41,34],[56,30],[50,42],
- [76,18],[87,13],[90,26],[80,31],[69,30],[88,40],[14,68],[9,80],[22,86],[26,74],[16,92],
- [45,68],[54,72],[47,82],[59,64],[57,86],[42,92],[76,68],[87,74],[74,82],[88,88]];
-const REG_POS=[[3,3],[36,3],[64,3],[3,54],[38,54],[66,54]];
+/* Bedeutungs-Landkarte: sechs Gegenden in zwei Spalten und drei Reihen, je Gegend drei Zeilen Wörter und danach eine Lücke.
+   So überdeckt sich auch auf dem Handy in keiner Sprache etwas (prüft pruefen.js). */
+const MAP_POS=[[12,20],[20,28],[13,12],[35,12],[37,19.5],[44,27],[59,12],[73,27],[87,19.5],[64,19.5],[84,12],
+ [33,45],[16,53],[11,45.5],[18,61],[40,61],[37,53],[86,53],[81,45],[59,45],[61,53],[71,61],
+ [33,78],[40,93],[27,93],[12,92],[16,83],[37,85.5],[88,92],[63,92],[84,84],[62,84]];
+const REG_POS=[[1,2],[53,2],[1,35],[53,35],[1,68],[53,68]];
 const CMAP_POS=[[12,28],[30,20],[18,78],[36,74],[8,54],[70,22],[90,34],[82,80],[64,76],[93,60]];
 const BANK_POS=[[50,52],[26,50],[74,50]];
 /* Wortpaare als Plätze auf der Karte: Hund/Katze, Paris/Berlin, blau/grau */
@@ -3364,7 +3369,7 @@ function stIds(){
 const REG_TRAIT=[[0],[4],[3],[2],[5],[1]];
 /* feste Werte für einzelne Plätze der Karte (Hund, Hunde, Katze, Freunde, Menschen, Familie, Sonne, Paris, Berlin) */
 const TR_FIX={0:{4:.62},1:{4:.6},2:{4:.5},6:{0:.8},7:{0:.95},9:{0:.85},15:{2:.15},17:{2:.96},18:{2:.95}};
-const regionOf=m=>m[2]<50?(m[1]<35?0:m[1]<62?1:2):(m[1]<35?3:m[1]<62?4:5);
+const regionOf=m=>(m[2]<33?0:m[2]<67?2:4)+(m[1]<50?0:1);
 function traitsOf(i){const r=regionOf(MAP[i]),h=hash('w'+i),fx=TR_FIX[i]||{};
   return TRAITS.map((t,k)=>{if(fx[k]!==undefined)return fx[k];const n=((h>>>(k*4))%16)/100;return REG_TRAIT[r].includes(k)?.95-n:.03+n})}
 const trow=(t,v,d)=>`<div class="trow ${d?'diff':''}"><span class="tl">${esc(t)}</span><span class="tr"><span style="width:${Math.round(v*100)}%"></span></span></div>`;
