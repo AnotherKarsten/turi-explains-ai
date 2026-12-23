@@ -163,6 +163,8 @@ async function ruhe(p) {
 }
 
 // Eine Sprache auf einem Gerät prüfen
+// Turi: Anzahl der Sprechblasen „👀 Schau mal“ je Station (Beobachtungsaufträge, siehe CLAUDE.md)
+const TURI_LOOK = [2, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
 async function pruefeSeite(browser, lang, geraet, opt, melde) {
   const wo = `${lang} ${geraet}`;
   const ctx = await browser.newContext({...opt});
@@ -193,6 +195,20 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
     if (geraet === 'Desktop') await bediene(p);
     await zuStation(p, i, tippen);
 
+    // Sprechblasen „👀 Schau mal“: richtige Anzahl, direkt über einem Bedienelement (ein Tipp-Hinweis darf dazwischen stehen), kurz
+    (await p.evaluate(([soll, max]) => {
+      const out = [], B = [...document.querySelectorAll('#content .tlook')];
+      if (B.length !== soll) out.push(`${B.length} Sprechblasen „Schau mal“ statt ${soll}`);
+      for (const b of B) {
+        const t = b.querySelector('.tlb').textContent.trim(); let n = b.nextElementSibling;
+        if (n && n.matches('.taphint')) n = n.nextElementSibling;
+        if (!n || !n.matches('button, input') && !n.querySelector('button, input, [role=button]')) out.push(`Sprechblase „${t}“ steht nicht direkt über einem Bedienelement`);
+        if (!b.getClientRects().length) out.push(`Sprechblase „${t}“ ist nicht sichtbar`);
+        const w = t.replace(b.querySelector('b').textContent, '').split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length;
+        if (w > max) out.push(`Sprechblase „${t}“ hat ${w} Wörter`);
+      }
+      return out;
+    }, [TURI_LOOK[i], lang === 'de' ? 15 : 20])).forEach(e => melde(`${wo} ${st}`, e));
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > breite + 1) melde(`${wo} ${st}`, `läuft horizontal über (${sw} px statt ${breite} px)`);
     if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(`${wo} ${st}`, e));

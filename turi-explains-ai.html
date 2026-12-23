@@ -507,6 +507,8 @@ footer a{color:inherit}
 .tlook{display:flex;gap:12px;align-items:flex-start;margin:10px 0 12px}
 .tlook .tlk{width:40px;flex:none;margin-top:2px}
 .tlook .tlb{padding:8px 12px}
+/* Handy: Regler in eigener Zeile und voller Breite, die Beschriftungen darüber */
+@media (max-width:600px){.slider{grid-template-columns:auto auto;justify-content:space-between}.slider span:last-child{text-align:right}.slider input{order:2;grid-column:1/-1}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -588,7 +590,7 @@ presets:[
   attw:{Der:.1,Himmel:.75,ist:.15},
   attNote:'Um zu raten, was nach „ist“ kommt, schaut das Modell vor allem auf <b>„Himmel“</b>. Logisch: Nach „Der Himmel ist …“ kommt etwas ganz anderes als nach „Der Kuchen ist …“.',
   next:[['blau',.58],['heute',.14],['grau',.10],['voller',.09],['wolkenlos',.06],['Käse',.01]],
-  odd:'„Käse“ kommt nur 1-mal von 100 dran. Unmöglich ist es aber nicht! Darum schreiben KIs manchmal komische Sachen.',
+  odd:'„Käse“ kommt normalerweise nur 1-mal von 100 dran. Unmöglich ist es aber nicht! Darum schreiben KIs manchmal komische Sachen.',
   gen:[[['blau',.58],['heute',.14],['grau',.10]],[[',',.41],['.',.35],['und',.12]],[['weil',.52],['wenn',.18],['aber',.13]],
    [['das',.47],['die',.21],['Licht',.12]],[['Sonnenlicht',.44],['Licht',.31],['Wetter',.06]],[['in',.39],['von',.28],['an',.15]],
    [['der',.71],['den',.12],['unserer',.09]],[['Luft',.63],['Atmosphäre',.27],['Höhe',.03]],[['gestreut',.55],['verteilt',.22],['gebrochen',.11]],
@@ -605,7 +607,7 @@ presets:[
   attw:{Hunde:.5,sind:.1,die:.15,besten:.25},
   attNote:'„besten“ schaut am stärksten auf <b>„Hunde“</b>. Die besten was? Das hängt davon ab, über wen der Satz spricht.',
   next:[['Freunde',.46],['Haustiere',.27],['Tiere',.13],['Kuschler',.05],['Wächter',.04],['Pizzabäcker',.01]],
-  odd:'„Pizzabäcker“ kommt nur 1-mal von 100 dran. Schieb den Kreativitäts-Regler ganz nach rechts, dann taucht so etwas öfter auf!',
+  odd:'„Pizzabäcker“ kommt normalerweise nur 1-mal von 100 dran. Schieb den Kreativitäts-Regler ganz nach rechts, dann taucht so etwas öfter auf!',
   gen:[[['Freunde',.46],['Haustiere',.27],['Tiere',.13]],[['des',.58],['.',.21],['der',.09]],[['Menschen',.94],['Kindes',.02],['Universums',.01]],
    [[',',.38],['.',.36],['!',.12]],[['weil',.49],['denn',.27],['sagen',.08]],[['sie',.88],['Hunde',.06],['man',.02]],
    [['treu',.41],['loyal',.24],['immer',.13]],[['sind',.86],['bleiben',.07],['und',.04]],[['.',.72],['!',.22],[',',.03]],
@@ -682,6 +684,28 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  anfNow:'Dein Satz:', anfSwitch:'wechseln', anfDone:n=>`Gewechselt: Ab jetzt zeigen alle Stationen ${n}. Zurückwechseln geht jederzeit.`,
   of100:'Wenn man Turi 100-mal fragt, sagt er jedes Wort ungefähr so oft:', times:v=>v<1?'selten':`${v}-mal`, trNever:'nie gelesen',
   attPts:'Ein Wort verteilt 100 Aufmerksamkeits-Punkte. Die Zahl zeigt, wie viele jedes Wort davon bekommt.', one100:'1 von 100',
+  look:{train:'Rät das Modell richtig? Wie viele Knöpfe im Modell drehen sich danach?',
+    test:'Welcher Balken ist am längsten? Welche bleiben ganz kurz?',
+    cut:'In wie viele Schnipsel zerfällt dein Satz?',
+    sand:'Welche Wörter werden in mehrere Schnipsel geschnitten?',
+    flip:'Was steht auf der Rückseite von jedem Schnipsel?',
+    why:w=>`Was passiert mit dem Balken bei ${w}?`,
+    card:'Welche Balken sind bei einem Tier lang? Welche bei etwas zum Essen?',
+    pair:'Such unten die gelben Fragen: Wo sind die Balken verschieden lang?',
+    att:'Unter welchem Schnipsel ist der rote Balken am längsten?',
+    pos:'Welche Schnipsel bekommen im anderen Satz eine andere Platznummer?',
+    bank:w=>`Auf welche Seite der Karte rutscht das Wort ${w}?`,
+    feel:'Welches Wort hat jetzt den längsten Balken?',
+    win:'Welche Nachrichten werden blass? Stimmt die Antwort ganz unten noch?',
+    temp:'Was machen die kleinen Balken oben, wenn du zu „wild“ schiebst?',
+    roll:'Würfle ein paar Mal: Kommt immer das Wort mit dem längsten Balken dran?',
+    gen:'Welches Wort kommt oben dazu? Hat es unten den längsten Balken?',
+    pic:'Ab wann erkennst du, was auf dem Bild ist?',
+    search:'Bei welchem Knopf siehst du, woher die Antwort kommt?',
+    calc:'Kommt bei beiden Knöpfen dieselbe Zahl heraus?',
+    think:'Welche Antwort stimmt? Was macht die KI da anders?',
+    cheese:w=>`Merkt die KI, dass ${w} nicht passt? Wie schreibt sie weiter?`,
+    verify:'Gibt es das Buch wirklich?'},
   lookKick:'Schau mal:', mapLook:w=>`Wer wohnt nah bei ${w}, wer weit weg?`, picPick:'Wähle oben, was gemalt werden soll. Dann räumt die KI das Rauschen auf.',
   pDone:'geschafft', pCount:(n,l)=>`${n} von ${l} bis zum Ende ausprobiert`, station:'Station', pos:(n,l)=>`Station ${n} von ${l}`,
 
@@ -703,7 +727,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  trWarn0:'Das Modell hat noch nichts gelernt!', trWarn1:'Dazu hat das Modell noch nichts gelesen.', trWarnGo:'Lass es oben Sätze aus dem Lernstapel lesen oder tippe hier. Dann schau dir die Balken noch einmal an.', trWarnBtn:'Jetzt einen Satz lesen',
  trNote0:'Das Modell hat noch nichts gelesen. Alle Wörter sind gleich wahrscheinlich, sogar „Käse“. Es rät völlig ins Blaue.',
  trNote1:'Zu diesem Satzanfang hat das Modell noch kein Beispiel gelesen. Es rät noch ins Blaue. Lies weiter!',
- trNoteN:(n,w)=>`Das Modell hat ${n} passende Beispiele gelesen. Je öfter ein Wort vorkam, desto länger ist sein Balken.`+(w?` ${w} hat es hier nie gelesen, darum ist sein Balken ganz kurz. Raten könnte Turi es trotzdem, nur ganz selten.`:''),
+ trNoteN:(n,w)=>`Das Modell hat ${n===1?'1 passendes Beispiel':n+' passende Beispiele'} gelesen. Je öfter ein Wort vorkam, desto länger ist sein Balken.`+(w?` ${w} hat es hier nie gelesen, darum ist sein Balken ganz kurz. Raten könnte Turi es trotzdem, nur ganz selten.`:''),
  trFbB:'<span class="v-ok">Genau!</span> Antwort B wird belohnt, und das Modell dreht seine Knöpfe so, dass es solche Antworten öfter gibt. Antwort A klingt wie ein Quizblatt. Ein Modell, das nur vorgelernt hat, schreibt manchmal einfach weitere Fragen, statt zu antworten.',
  trFbA:'<span class="v-no">Hmm, eher nicht.</span> A beantwortet die Frage gar nicht. Es schreibt einfach weitere Fragen, wie auf einem Quizblatt. Genau das passiert, wenn ein Modell nur vorgelernt hat. Probier B!',
 
@@ -975,7 +999,7 @@ presets:[
   attw:{The:.1,sky:.75,is:.15},
   attNote:'To guess what comes after “is”, the model looks mostly at <b>“sky”</b>. Makes sense: after “The sky is …” you expect something completely different than after “The cake is …”.',
   next:[['blue',.58],['clear',.14],['grey',.10],['full',.09],['cloudless',.06],['cheese',.01]],
-  odd:'“cheese” only comes up 1 time in 100. But it is not impossible! That is why AIs sometimes write funny things.',
+  odd:'“cheese” normally only comes up 1 time in 100. But it is not impossible! That is why AIs sometimes write funny things.',
   gen:[[['blue',.58],['clear',.14],['grey',.10]],[[',',.41],['.',.35],['and',.12]],[['because',.52],['when',.18],['but',.13]],
    [['sunlight',.44],['light',.31],['the',.09]],[['is',.71],['gets',.15],['was',.06]],[['scattered',.55],['spread',.22],['bent',.11]],
    [['by',.46],['in',.31],['through',.12]],[['the',.81],['our',.11],['tiny',.04]],[['air',.63],['atmosphere',.27],['clouds',.04]],
@@ -992,7 +1016,7 @@ presets:[
   attw:{Dogs:.5,are:.1,the:.15,best:.25},
   attNote:'“best” looks most strongly at <b>“Dogs”</b>. The best what? That depends on who the sentence is about.',
   next:[['friends',.46],['pets',.27],['animals',.13],['cuddlers',.05],['guards',.04],['pizza chefs',.01]],
-  odd:'“pizza chefs” only comes up 1 time in 100. Slide the creativity slider all the way to the right and things like that show up more often!',
+  odd:'“pizza chefs” normally only comes up 1 time in 100. Slide the creativity slider all the way to the right and things like that show up more often!',
   gen:[[['friends',.46],['pets',.27],['animals',.13]],[['of',.58],['.',.21],['for',.09]],[['people',.94],['kids',.02],['the',.01]],
    [[',',.38],['.',.36],['!',.12]],[['because',.49],['since',.27],['people',.08]],[['they',.88],['dogs',.06],['we',.02]],
    [['are',.86],['stay',.07],['love',.04]],[['loyal',.41],['kind',.24],['always',.13]],[['.',.72],['!',.22],[',',.03]],
@@ -1069,6 +1093,28 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  anfNow:'Your sentence:', anfSwitch:'change', anfDone:n=>`Changed: from now on all stations show ${n}. You can switch back any time.`,
   of100:'If you ask Turi 100 times, he says each word about this often:', times:v=>v<1?'rarely':v===1?'1 time':`${v} times`, trNever:'never read',
   attPts:'A word hands out 100 attention points. The number shows how many of them each word gets.', one100:'1 in 100',
+  look:{train:'Does the model guess right? How many knobs inside the model turn afterwards?',
+    test:'Which bar is the longest? Which ones stay very short?',
+    cut:'How many snippets does your sentence fall into?',
+    sand:'Which words are cut into several snippets?',
+    flip:'What is on the back of each snippet?',
+    why:w=>`What happens to the bar for ${w}?`,
+    card:'Which bars are long for an animal? Which for something to eat?',
+    pair:'Find the yellow questions below: where are the bars different lengths?',
+    att:'Under which snippet is the red bar longest?',
+    pos:'Which snippets get a different position number in the other sentence?',
+    bank:w=>`To which side of the map does the word ${w} slide?`,
+    feel:'Which word has the longest bar now?',
+    win:'Which messages turn pale? Is the answer at the very bottom still right?',
+    temp:'What do the small bars above do when you slide towards “wild”?',
+    roll:'Roll a few times: does the word with the longest bar always come up?',
+    gen:'Which word is added at the top? Does it have the longest bar below?',
+    pic:'From when can you tell what is in the picture?',
+    search:'Which button shows you where the answer comes from?',
+    calc:'Do both buttons give the same number?',
+    think:'Which answer is right? What does the AI do differently there?',
+    cheese:w=>`Does the AI notice that ${w} does not fit? How does it go on writing?`,
+    verify:'Does the book really exist?'},
   lookKick:'Take a look:', mapLook:w=>`Who lives close to ${w}, who far away?`, picPick:'Choose above what should be painted. Then the AI tidies up the noise.',
   pDone:'done', pCount:(n,l)=>`${n} of ${l} tried to the end`, station:'Station', pos:(n,l)=>`Station ${n} of ${l}`,
 
@@ -1090,7 +1136,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  trWarn0:'The model has not learned anything yet!', trWarn1:'The model has not read anything about this yet.', trWarnGo:'Let it read sentences from the learning pile above, or tap here. Then look at the bars again.', trWarnBtn:'Read a sentence now',
  trNote0:'The model has not read anything yet. All words are equally likely, even “cheese”. It is guessing completely blindly.',
  trNote1:'The model has not read an example for this sentence start yet. It is still guessing blindly. Keep reading!',
- trNoteN:(n,w)=>`The model has read ${n} matching examples. The more often a word came up, the longer its bar.`+(w?` It never read ${w} here, so its bar is very short. Turi could still guess it, just very rarely.`:''),
+ trNoteN:(n,w)=>`The model has read ${n===1?'1 matching example':n+' matching examples'}. The more often a word came up, the longer its bar.`+(w?` It never read ${w} here, so its bar is very short. Turi could still guess it, just very rarely.`:''),
  trFbB:'<span class="v-ok">Exactly!</span> Answer B is rewarded, and the model turns its knobs so that it gives answers like that more often. Answer A sounds like a quiz sheet. A model that has only been pre-trained sometimes just writes more questions instead of answering.',
  trFbA:'<span class="v-no">Hmm, not really.</span> A does not answer the question at all. It just writes more questions, like a quiz sheet. That is exactly what happens when a model has only been pre-trained. Try B!',
 
@@ -1361,7 +1407,7 @@ presets:[
   attw:{Le:.1,ciel:.75,est:.15},
   attNote:'Pour deviner ce qui vient après « est », le modèle regarde surtout <b>« ciel »</b>. Logique : après « Le ciel est … », on attend tout autre chose qu’après « Le gâteau est … ».',
   next:[['bleu',.58],['clair',.14],['gris',.10],['plein',.09],['nuageux',.06],['fromage',.01]],
-  odd:'« fromage » ne sort que 1 fois sur 100. Mais ce n’est pas impossible ! C’est pour ça que les IA écrivent parfois des choses bizarres.',
+  odd:'« fromage » ne sort normalement que 1 fois sur 100. Mais ce n’est pas impossible ! C’est pour ça que les IA écrivent parfois des choses bizarres.',
   gen:[[['bleu',.58],['clair',.14],['gris',.10]],[[',',.41],['.',.35],['et',.12]],[['car',.52],['quand',.18],['mais',.13]],
    [['la',.47],['le',.21],['cette',.12]],[['lumière',.44],['soleil',.31],['couleur',.06]],[['du',.71],['qui',.12],['de',.09]],
    [['soleil',.63],['jour',.27],['ciel',.03]],[['se',.55],['est',.22],['vient',.11]],[['disperse',.68],['répand',.18],['brise',.06]],
@@ -1378,7 +1424,7 @@ presets:[
   attw:{Les:.1,chiens:.5,sont:.1,les:.05,meilleurs:.25},
   attNote:'« meilleurs » regarde le plus fort vers <b>« chiens »</b>. Les meilleurs quoi ? Ça dépend de qui parle la phrase.',
   next:[['amis',.46],['compagnons',.27],['animaux',.13],['câlineurs',.05],['gardiens',.04],['pizzaïolos',.01]],
-  odd:'« pizzaïolos » ne sort que 1 fois sur 100. Pousse le curseur de créativité tout à droite et ce genre de mot apparaît plus souvent !',
+  odd:'« pizzaïolos » ne sort normalement que 1 fois sur 100. Pousse le curseur de créativité tout à droite et ce genre de mot apparaît plus souvent !',
   gen:[[['amis',.46],['compagnons',.27],['animaux',.13]],[['des',.58],['.',.21],['pour',.09]],[['humains',.94],['enfants',.02],['familles',.01]],
    [[',',.38],['.',.36],['!',.12]],[['car',.49],['parce',.27],['disent',.08]],[['ils',.88],['les',.06],['nous',.02]],
    [['sont',.86],['restent',.07],['aiment',.04]],[['fidèles',.41],['gentils',.24],['toujours',.13]],[['.',.72],['!',.22],[',',.03]],
@@ -1455,6 +1501,28 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  anfNow:'Ta phrase :', anfSwitch:'changer', anfDone:n=>`C’est changé : désormais, toutes les étapes montrent ${n}. Tu peux revenir en arrière à tout moment.`,
   of100:'Si on pose la question 100 fois à Turi, il dit chaque mot à peu près autant de fois :', times:v=>v<1?'rarement':`${v} fois`, trNever:'jamais lu',
   attPts:'Un mot distribue 100 points d’attention. Le nombre indique combien chaque mot en reçoit.', one100:'1 sur 100',
+  look:{train:'Le modèle devine-t-il juste ? Combien de boutons tournent ensuite dans le modèle ?',
+    test:'Quelle barre est la plus longue ? Lesquelles restent toutes petites ?',
+    cut:'En combien de morceaux ta phrase est-elle coupée ?',
+    sand:'Quels mots sont coupés en plusieurs morceaux ?',
+    flip:'Qu’y a-t-il au dos de chaque morceau ?',
+    why:w=>`Que devient la barre de ${w} ?`,
+    card:'Quelles barres sont longues pour un animal ? Et pour quelque chose à manger ?',
+    pair:'Cherche les questions en jaune plus bas : où les barres n’ont-elles pas la même longueur ?',
+    att:'Sous quel morceau la barre rouge est-elle la plus longue ?',
+    pos:'Quels morceaux ont un autre numéro de place dans l’autre phrase ?',
+    bank:w=>`De quel côté de la carte glisse le mot ${w} ?`,
+    feel:'Quel mot a maintenant la barre la plus longue ?',
+    win:'Quels messages pâlissent ? La réponse tout en bas est-elle encore juste ?',
+    temp:'Que font les petites barres en haut quand tu vas vers « fou » ?',
+    roll:'Lance le dé plusieurs fois : est-ce toujours le mot avec la plus longue barre ?',
+    gen:'Quel mot s’ajoute en haut ? A-t-il la plus longue barre en bas ?',
+    pic:'À partir de quand vois-tu ce qu’il y a sur l’image ?',
+    search:'Avec quel bouton vois-tu d’où vient la réponse ?',
+    calc:'Les deux boutons donnent-ils le même nombre ?',
+    think:'Quelle réponse est juste ? Que fait l’IA autrement ?',
+    cheese:w=>`L’IA remarque-t-elle que ${w} ne va pas ? Comment continue-t-elle ?`,
+    verify:'Ce livre existe-t-il vraiment ?'},
   lookKick:'Regarde :', mapLook:w=>`Qui habite près de ${w}, qui loin ?`, picPick:'Choisis ci-dessus ce qu’il faut dessiner. L’IA range alors le bruit.',
   pDone:'fait', pCount:(n,l)=>`${n} sur ${l} essayées jusqu’au bout`, station:'Étape', pos:(n,l)=>`Étape ${n} sur ${l}`,
 
@@ -1476,7 +1544,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  trWarn0:'Le modèle n’a encore rien appris !', trWarn1:'Le modèle n’a encore rien lu à ce sujet.', trWarnGo:'Fais-lui lire des phrases de la pile d’entraînement plus haut, ou touche ici. Puis regarde à nouveau les barres.', trWarnBtn:'Lire une phrase maintenant',
  trNote0:'Le modèle n’a encore rien lu. Tous les mots sont aussi probables, même « fromage ». Il devine complètement au hasard.',
  trNote1:'Pour ce début de phrase, le modèle n’a encore lu aucun exemple. Il devine encore au hasard. Continue à lire !',
- trNoteN:(n,w)=>`Le modèle a lu ${n} exemples qui correspondent. Plus un mot revenait souvent, plus sa barre est longue.`+(w?` Il n’a jamais lu ${w} ici, alors sa barre est toute petite. Turi pourrait quand même le deviner, mais très rarement.`:''),
+ trNoteN:(n,w)=>`Le modèle a lu ${n===1?'1 exemple qui correspond':n+' exemples qui correspondent'}. Plus un mot revenait souvent, plus sa barre est longue.`+(w?` Il n’a jamais lu ${w} ici, alors sa barre est toute petite. Turi pourrait quand même le deviner, mais très rarement.`:''),
  trFbB:'<span class="v-ok">Exactement !</span> La réponse B est récompensée, et le modèle tourne ses boutons pour donner plus souvent ce genre de réponse. La réponse A ressemble à une feuille de quiz. Un modèle seulement pré-entraîné écrit parfois juste d’autres questions au lieu de répondre.',
  trFbA:'<span class="v-no">Hum, plutôt non.</span> A ne répond pas du tout à la question. Elle écrit juste d’autres questions, comme sur une feuille de quiz. C’est exactement ce qui arrive quand un modèle est seulement pré-entraîné. Essaie B !',
 
@@ -1748,7 +1816,7 @@ presets:[
   attw:{Il:.1,cielo:.75,'è':.15},
   attNote:'Per indovinare cosa viene dopo «è», il modello guarda soprattutto <b>«cielo»</b>. Logico: dopo «Il cielo è …» viene qualcosa di molto diverso che dopo «La torta è …».',
   next:[['blu',.58],['sereno',.14],['grigio',.10],['pieno',.09],['nuvoloso',.06],['formaggio',.01]],
-  odd:'«formaggio» esce solo 1 volta su 100. Ma non è impossibile! Per questo le IA a volte scrivono cose strane.',
+  odd:'«formaggio» di solito esce solo 1 volta su 100. Ma non è impossibile! Per questo le IA a volte scrivono cose strane.',
   gen:[[['blu',.58],['sereno',.14],['grigio',.10]],[[',',.41],['.',.35],['e',.12]],[['perché',.52],['quando',.18],['ma',.13]],
    [['la',.47],['il',.21],['questa',.12]],[['luce',.44],['sole',.31],['aria',.06]],[['del',.71],['che',.12],['di',.09]],
    [['sole',.63],['giorno',.27],['cielo',.03]],[['si',.55],['viene',.22],['è',.11]],[['diffonde',.68],['sparge',.18],['ferma',.06]],
@@ -1765,7 +1833,7 @@ presets:[
   attw:{I:.12,cani:.5,sono:.1,i:.03,migliori:.25},
   attNote:'«migliori» guarda più di tutto <b>«cani»</b>. I migliori cosa? Dipende da chi parla la frase.',
   next:[['amici',.46],['animali',.27],['compagni',.13],['coccoloni',.05],['guardiani',.04],['pizzaioli',.01]],
-  odd:'«pizzaioli» esce solo 1 volta su 100. Sposta il regolatore della creatività tutto a destra e cose così compaiono più spesso!',
+  odd:'«pizzaioli» di solito esce solo 1 volta su 100. Sposta il regolatore della creatività tutto a destra e cose così compaiono più spesso!',
   gen:[[['amici',.46],['animali',.27],['compagni',.13]],[['delle',.58],['.',.21],['dei',.09]],[['persone',.94],['bambini',.02],['famiglie',.01]],
    [[',',.38],['.',.36],['!',.12]],[['perché',.49],['poiché',.27],['dicono',.08]],[['sono',.88],['restano',.06],['amano',.02]],
    [['fedeli',.41],['buoni',.24],['sempre',.13]],[['.',.72],['!',.22],[',',.03]],[['[FINE]',.79],['I',.09],['Inoltre',.07]]]}],
@@ -1841,6 +1909,28 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  anfNow:'La tua frase:', anfSwitch:'cambia', anfDone:n=>`Cambiata: d’ora in poi tutte le tappe mostrano ${n}. Puoi tornare indietro quando vuoi.`,
   of100:'Se fai la domanda a Turi 100 volte, dice ogni parola più o meno così spesso:', times:v=>v<1?'di rado':v===1?'1 volta':`${v} volte`, trNever:'mai letto',
   attPts:'Una parola distribuisce 100 punti di attenzione. Il numero indica quanti ne riceve ogni parola.', one100:'1 su 100',
+  look:{train:'Il modello indovina? Quante manopole nel modello girano dopo?',
+    test:'Quale barra è la più lunga? Quali restano cortissime?',
+    cut:'In quanti pezzetti si divide la tua frase?',
+    sand:'Quali parole vengono tagliate in più pezzetti?',
+    flip:'Che cosa c’è sul retro di ogni pezzetto?',
+    why:w=>`Che cosa succede alla barra di ${w}?`,
+    card:'Quali barre sono lunghe per un animale? E per qualcosa da mangiare?',
+    pair:'Cerca più in basso le domande in giallo: dove le barre hanno lunghezze diverse?',
+    att:'Sotto quale pezzetto la barra rossa è più lunga?',
+    pos:'Quali pezzetti hanno un altro numero di posto nell’altra frase?',
+    bank:w=>`Verso quale lato della mappa scivola la parola ${w}?`,
+    feel:'Quale parola ha adesso la barra più lunga?',
+    win:'Quali messaggi diventano pallidi? La risposta in fondo è ancora giusta?',
+    temp:'Che cosa fanno le barre piccole in alto se vai verso «pazzo»?',
+    roll:'Tira qualche volta: esce sempre la parola con la barra più lunga?',
+    gen:'Quale parola si aggiunge in alto? Ha la barra più lunga in basso?',
+    pic:'Da quando riconosci che cosa c’è nell’immagine?',
+    search:'Con quale pulsante vedi da dove viene la risposta?',
+    calc:'I due pulsanti danno lo stesso numero?',
+    think:'Quale risposta è giusta? Che cosa fa l’IA di diverso?',
+    cheese:w=>`L’IA si accorge che ${w} non c’entra? Come continua a scrivere?`,
+    verify:'Il libro esiste davvero?'},
   lookKick:'Guarda:', mapLook:w=>`Chi abita vicino a ${w}, chi lontano?`, picPick:'Scegli qui sopra che cosa disegnare. Poi l’IA mette in ordine il rumore.',
   pDone:'fatto', pCount:(n,l)=>`${n} di ${l} provate fino alla fine`, station:'Tappa', pos:(n,l)=>`Tappa ${n} di ${l}`,
 
@@ -1862,7 +1952,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  trWarn0:'Il modello non ha ancora imparato niente!', trWarn1:'Su questo il modello non ha ancora letto niente.', trWarnGo:'Fagli leggere le frasi della pila di studio qui sopra, oppure tocca qui. Poi guarda di nuovo le barre.', trWarnBtn:'Leggi una frase adesso',
  trNote0:'Il modello non ha ancora letto niente. Tutte le parole sono ugualmente probabili, perfino «formaggio». Tira a indovinare alla cieca.',
  trNote1:'Per questo inizio di frase il modello non ha ancora letto nessun esempio. Indovina ancora alla cieca. Continua a leggere!',
- trNoteN:(n,w)=>`Il modello ha letto ${n} esempi adatti. Più spesso compariva una parola, più lunga è la sua barra.`+(w?` ${w} qui non l’ha mai letto, perciò la sua barra è cortissima. Turi potrebbe comunque indovinarlo, ma molto di rado.`:''),
+ trNoteN:(n,w)=>`Il modello ha letto ${n===1?'1 esempio adatto':n+' esempi adatti'}. Più spesso compariva una parola, più lunga è la sua barra.`+(w?` ${w} qui non l’ha mai letto, perciò la sua barra è cortissima. Turi potrebbe comunque indovinarlo, ma molto di rado.`:''),
  trFbB:'<span class="v-ok">Esatto!</span> La risposta B viene premiata, e il modello gira le sue manopole per dare più spesso risposte così. La risposta A sembra un foglio di quiz. Un modello solo pre-allenato a volte scrive altre domande invece di rispondere.',
  trFbA:'<span class="v-no">Mmm, non proprio.</span> A non risponde affatto alla domanda. Scrive solo altre domande, come in un foglio di quiz. È proprio quello che succede quando un modello è solo pre-allenato. Prova B!',
 
@@ -2133,7 +2223,7 @@ presets:[
   attw:{El:.1,cielo:.75,es:.15},
   attNote:'Para adivinar qué viene después de «es», el modelo mira sobre todo a <b>«cielo»</b>. Lógico: después de «El cielo es …» viene algo muy distinto que después de «El pastel es …».',
   next:[['azul',.58],['claro',.14],['gris',.10],['enorme',.09],['precioso',.06],['queso',.01]],
-  odd:'«queso» solo sale 1 vez de cada 100. ¡Pero no es imposible! Por eso las IA a veces escriben cosas raras.',
+  odd:'«queso» normalmente solo sale 1 vez de cada 100. ¡Pero no es imposible! Por eso las IA a veces escriben cosas raras.',
   gen:[[['azul',.58],['claro',.14],['gris',.10]],[[',',.41],['.',.35],['y',.12]],[['porque',.52],['cuando',.18],['pero',.13]],
    [['la',.47],['el',.21],['esta',.12]],[['luz',.44],['sol',.31],['aire',.06]],[['del',.71],['que',.12],['de',.09]],
    [['sol',.63],['día',.27],['cielo',.03]],[['se',.55],['viene',.22],['es',.11]],[['dispersa',.68],['reparte',.18],['para',.06]],
@@ -2151,7 +2241,7 @@ presets:[
   attw:{Los:.1,perros:.5,son:.1,los:.05,mejores:.25},
   attNote:'«mejores» mira con más fuerza a <b>«perros»</b>. ¿Los mejores qué? Depende de quién habla la frase.',
   next:[['amigos',.46],['compañeros',.27],['animales',.13],['abrazadores',.05],['guardianes',.04],['pizzeros',.01]],
-  odd:'«pizzeros» solo sale 1 vez de cada 100. ¡Mueve el regulador de creatividad del todo a la derecha y cosas así aparecen más a menudo!',
+  odd:'«pizzeros» normalmente solo sale 1 vez de cada 100. ¡Mueve el regulador de creatividad del todo a la derecha y cosas así aparecen más a menudo!',
   gen:[[['amigos',.46],['compañeros',.27],['animales',.13]],[['de',.58],['.',.21],['para',.09]],[['las',.88],['los',.08],['toda',.02]],
    [['personas',.94],['familias',.03],['niñas',.01]],[[',',.38],['.',.36],['!',.12]],[['porque',.49],['ya',.27],['dicen',.08]],
    [['son',.88],['siempre',.06],['nos',.02]],[['fieles',.41],['buenos',.24],['cariñosos',.13]],[['.',.72],['!',.22],[',',.03]],
@@ -2228,6 +2318,28 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  anfNow:'Tu frase:', anfSwitch:'cambiar', anfDone:n=>`Cambiada: a partir de ahora todas las etapas muestran ${n}. Puedes volver a cambiar cuando quieras.`,
   of100:'Si le preguntas a Turi 100 veces, dice cada palabra más o menos estas veces:', times:v=>v<1?'rara vez':v===1?'1 vez':`${v} veces`, trNever:'nunca leído',
   attPts:'Una palabra reparte 100 puntos de atención. El número indica cuántos recibe cada palabra.', one100:'1 de 100',
+  look:{train:'¿Acierta el modelo? ¿Cuántos botones giran después dentro del modelo?',
+    test:'¿Qué barra es la más larga? ¿Cuáles se quedan muy cortas?',
+    cut:'¿En cuántos trocitos se divide tu frase?',
+    sand:'¿Qué palabras se cortan en varios trocitos?',
+    flip:'¿Qué hay detrás de cada trocito?',
+    why:w=>`¿Qué pasa con la barra de ${w}?`,
+    card:'¿Qué barras son largas en un animal? ¿Y en algo de comer?',
+    pair:'Busca abajo las preguntas en amarillo: ¿dónde tienen las barras distinta longitud?',
+    att:'¿Debajo de qué trocito es más larga la barra roja?',
+    pos:'¿Qué trocitos tienen otro número de posición en la otra frase?',
+    bank:w=>`¿Hacia qué lado del mapa se desliza la palabra ${w}?`,
+    feel:'¿Qué palabra tiene ahora la barra más larga?',
+    win:'¿Qué mensajes se ponen pálidos? ¿Sigue siendo correcta la respuesta de abajo del todo?',
+    temp:'¿Qué hacen las barras pequeñas de arriba si vas hacia «loco»?',
+    roll:'Tira varias veces: ¿sale siempre la palabra con la barra más larga?',
+    gen:'¿Qué palabra se añade arriba? ¿Tiene abajo la barra más larga?',
+    pic:'¿Desde cuándo reconoces lo que hay en la imagen?',
+    search:'¿Con qué botón ves de dónde viene la respuesta?',
+    calc:'¿Dan los dos botones el mismo número?',
+    think:'¿Qué respuesta es correcta? ¿Qué hace la IA de otra manera?',
+    cheese:w=>`¿Nota la IA que ${w} no encaja? ¿Cómo sigue escribiendo?`,
+    verify:'¿Existe de verdad el libro?'},
   lookKick:'Mira:', mapLook:w=>`¿Quién vive cerca de ${w} y quién lejos?`, picPick:'Elige arriba qué hay que pintar. Luego la IA ordena el ruido.',
   pDone:'hecho', pCount:(n,l)=>`${n} de ${l} probadas hasta el final`, station:'Etapa', pos:(n,l)=>`Etapa ${n} de ${l}`,
 
@@ -2249,7 +2361,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  trWarn0:'¡El modelo todavía no ha aprendido nada!', trWarn1:'Sobre esto el modelo todavía no ha leído nada.', trWarnGo:'Haz que lea frases del montón de estudio de arriba, o toca aquí. Luego mira otra vez las barras.', trWarnBtn:'Leer una frase ahora',
  trNote0:'El modelo todavía no ha leído nada. Todas las palabras son igual de probables, incluso «queso». Adivina totalmente a ciegas.',
  trNote1:'Para este comienzo de frase el modelo aún no ha leído ningún ejemplo. Sigue adivinando a ciegas. ¡Sigue leyendo!',
- trNoteN:(n,w)=>`El modelo ha leído ${n} ejemplos que encajan. Cuanto más a menudo salía una palabra, más larga es su barra.`+(w?` ${w} no lo ha leído nunca aquí, por eso su barra es muy corta. Turi aún podría adivinarlo, pero muy pocas veces.`:''),
+ trNoteN:(n,w)=>`El modelo ha leído ${n===1?'1 ejemplo que encaja':n+' ejemplos que encajan'}. Cuanto más a menudo salía una palabra, más larga es su barra.`+(w?` ${w} no lo ha leído nunca aquí, por eso su barra es muy corta. Turi aún podría adivinarlo, pero muy pocas veces.`:''),
  trFbB:'<span class="v-ok">¡Exacto!</span> La respuesta B recibe un premio, y el modelo gira sus botones para dar respuestas así más a menudo. La respuesta A parece una hoja de examen. Un modelo que solo está preentrenado a veces escribe más preguntas en lugar de responder.',
  trFbA:'<span class="v-no">Mmm, mejor no.</span> A no responde a la pregunta. Solo escribe más preguntas, como en una hoja de examen. Justo eso pasa cuando un modelo solo está preentrenado. ¡Prueba con B!',
 
@@ -2521,7 +2633,7 @@ presets:[
   attw:{De:.1,lucht:.75,is:.15},
   attNote:'Om te raden wat er na ‘is’ komt, kijkt het model vooral naar <b>‘lucht’</b>. Logisch: na ‘De lucht is …’ komt iets heel anders dan na ‘De taart is …’.',
   next:[['blauw',.58],['helder',.14],['grijs',.10],['vol',.09],['onbewolkt',.06],['kaas',.01]],
-  odd:'‘kaas’ komt maar 1 keer op 100 voor. Maar onmogelijk is het niet! Daarom schrijven AI’s soms rare dingen.',
+  odd:'‘kaas’ komt normaal maar 1 keer op 100 voor. Maar onmogelijk is het niet! Daarom schrijven AI’s soms rare dingen.',
   gen:[[['blauw',.58],['helder',.14],['grijs',.10]],[[',',.41],['.',.35],['en',.12]],[['omdat',.52],['als',.18],['maar',.13]],
    [['zonlicht',.44],['licht',.31],['het',.09]],[['in',.39],['door',.28],['op',.15]],[['de',.81],['onze',.11],['alle',.04]],
    [['lucht',.63],['atmosfeer',.27],['wolken',.04]],[['wordt',.88],['werd',.05],['is',.03]],[['verstrooid',.55],['verspreid',.22],['gebroken',.11]],
@@ -2538,7 +2650,7 @@ presets:[
   attw:{Honden:.5,zijn:.1,de:.15,beste:.25},
   attNote:'‘beste’ kijkt het sterkst naar <b>‘Honden’</b>. De beste wat? Dat hangt ervan af over wie de zin gaat.',
   next:[['vrienden',.46],['huisdieren',.27],['dieren',.13],['knuffelaars',.05],['waakhonden',.04],['pizzabakkers',.01]],
-  odd:'‘pizzabakkers’ komt maar 1 keer op 100 voor. Schuif de creativiteitsknop helemaal naar rechts, dan komt zoiets vaker voor!',
+  odd:'‘pizzabakkers’ komt normaal maar 1 keer op 100 voor. Schuif de creativiteitsknop helemaal naar rechts, dan komt zoiets vaker voor!',
   gen:[[['vrienden',.46],['huisdieren',.27],['dieren',.13]],[['van',.58],['.',.21],['voor',.09]],[['de',.88],['alle',.08],['kinderen',.02]],
    [['mens',.94],['familie',.03],['wereld',.01]],[[',',.38],['.',.36],['!',.12]],[['omdat',.49],['want',.27],['zeggen',.08]],
    [['ze',.88],['honden',.06],['we',.02]],[['trouw',.41],['lief',.24],['altijd',.13]],[['zijn',.86],['blijven',.07],['en',.04]],
@@ -2615,6 +2727,28 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  anfNow:'Jouw zin:', anfSwitch:'wisselen', anfDone:n=>`Gewisseld: vanaf nu laten alle stations ${n} zien. Terugwisselen kan altijd.`,
   of100:'Als je Turi 100 keer iets vraagt, zegt hij elk woord ongeveer zo vaak:', times:v=>v<1?'zelden':`${v} keer`, trNever:'nooit gelezen',
   attPts:'Een woord deelt 100 aandachtspunten uit. Het getal laat zien hoeveel elk woord er krijgt.', one100:'1 op 100',
+  look:{train:'Raadt het model goed? Hoeveel knoppen in het model draaien daarna?',
+    test:'Welke balk is het langst? Welke blijven heel kort?',
+    cut:'In hoeveel stukjes valt je zin uiteen?',
+    sand:'Welke woorden worden in meer stukjes geknipt?',
+    flip:'Wat staat er op de achterkant van elk stukje?',
+    why:w=>`Wat gebeurt er met de balk bij ${w}?`,
+    card:'Welke balken zijn lang bij een dier? En bij iets om te eten?',
+    pair:'Zoek hieronder de gele vragen: waar zijn de balken verschillend lang?',
+    att:'Onder welk stukje is de rode balk het langst?',
+    pos:'Welke stukjes krijgen in de andere zin een ander plaatsnummer?',
+    bank:w=>`Naar welke kant van de kaart schuift het woord ${w}?`,
+    feel:'Welk woord heeft nu de langste balk?',
+    win:'Welke berichten worden bleek? Klopt het antwoord helemaal onderaan nog?',
+    temp:'Wat doen de kleine balken hierboven als je naar ‘wild’ schuift?',
+    roll:'Gooi een paar keer: komt altijd het woord met de langste balk eruit?',
+    gen:'Welk woord komt er bovenaan bij? Heeft het onderaan de langste balk?',
+    pic:'Vanaf wanneer herken je wat er op het plaatje staat?',
+    search:'Bij welke knop zie je waar het antwoord vandaan komt?',
+    calc:'Komt er bij beide knoppen hetzelfde getal uit?',
+    think:'Welk antwoord klopt? Wat doet de AI daar anders?',
+    cheese:w=>`Merkt de AI dat ${w} niet past? Hoe schrijft ze verder?`,
+    verify:'Bestaat het boek echt?'},
   lookKick:'Kijk eens:', mapLook:w=>`Wie woont dicht bij ${w}, wie ver weg?`, picPick:'Kies hierboven wat er getekend moet worden. Dan ruimt de AI de ruis op.',
   pDone:'klaar', pCount:(n,l)=>`${n} van ${l} tot het einde geprobeerd`, station:'Station', pos:(n,l)=>`Station ${n} van ${l}`,
 
@@ -2636,7 +2770,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  trWarn0:'Het model heeft nog niets geleerd!', trWarn1:'Hierover heeft het model nog niets gelezen.', trWarnGo:'Laat het hierboven zinnen uit de leerstapel lezen, of tik hier. Kijk daarna nog eens naar de balken.', trWarnBtn:'Nu een zin lezen',
  trNote0:'Het model heeft nog niets gelezen. Alle woorden zijn even waarschijnlijk, zelfs ‘kaas’. Het raadt helemaal in het wilde weg.',
  trNote1:'Bij dit zinsbegin heeft het model nog geen voorbeeld gelezen. Het raadt nog in het wilde weg. Lees verder!',
- trNoteN:(n,w)=>`Het model heeft ${n} passende voorbeelden gelezen. Hoe vaker een woord voorkwam, hoe langer zijn balk.`+(w?` ${w} heeft het hier nooit gelezen, daarom is zijn balk heel kort. Turi zou het toch kunnen raden, maar heel zelden.`:''),
+ trNoteN:(n,w)=>`Het model heeft ${n===1?'1 passend voorbeeld':n+' passende voorbeelden'} gelezen. Hoe vaker een woord voorkwam, hoe langer zijn balk.`+(w?` ${w} heeft het hier nooit gelezen, daarom is zijn balk heel kort. Turi zou het toch kunnen raden, maar heel zelden.`:''),
  trFbB:'<span class="v-ok">Precies!</span> Antwoord B wordt beloond, en het model draait zijn knoppen zo dat het vaker zulke antwoorden geeft. Antwoord A klinkt als een quizblad. Een model dat alleen vooraf heeft geleerd, schrijft soms gewoon meer vragen in plaats van te antwoorden.',
  trFbA:'<span class="v-no">Hmm, eerder niet.</span> A beantwoordt de vraag helemaal niet. Het schrijft gewoon meer vragen, zoals op een quizblad. Dat gebeurt precies als een model alleen vooraf heeft geleerd. Probeer B!',
 
@@ -3104,7 +3238,7 @@ function stTrain(){
       <div class="panel">
         <div class="panel-title">${u.trStack}</div>
         <ul class="corpus" id="corpus"></ul>
-        <div class="row"><button class="btn primary" id="trOne">${u.trOne}</button><button class="btn" id="trAll">${u.trAll}</button><button class="btn" id="trReset">${u.trReset}</button></div>
+        ${turiLook(u.look.train)}<div class="row"><button class="btn primary" id="trOne">${u.trOne}</button><button class="btn" id="trAll">${u.trAll}</button><button class="btn" id="trReset">${u.trReset}</button></div>
       </div>
       <div class="panel">
         <div class="panel-title">${u.trExTitle}</div>
@@ -3116,7 +3250,7 @@ function stTrain(){
     </div>
     <div class="panel">
       <div class="panel-title">${u.trTest}</div>
-      <div class="probes" id="probes"></div>
+      ${turiLook(u.look.test)}<div class="probes" id="probes"></div>
       <div class="question" id="probeQ"></div>
       <div id="trWarn"></div>
       <div class="bars" id="trBars"></div>
@@ -3182,11 +3316,11 @@ function stTokens(){
    html:`<div class="panel">
       <div class="panel-title">${u.tkYour}</div>
       <div class="whole">${qt(esc(P().text))}</div>
-      <div id="cutArea">${cutArea()}</div>
+      ${turiLook(u.look.cut)}<div id="cutArea">${cutArea()}</div>
     </div>
     <div class="panel">
       <div class="panel-title">${u.tkWork}</div>
-      <input type="text" id="sandbox" value="${esc(S.sandbox??u.tkDefault)}" aria-label="${esc(u.tkAria)}" maxlength="120">
+      ${turiLook(u.look.sand)}<input type="text" id="sandbox" value="${esc(S.sandbox??u.tkDefault)}" aria-label="${esc(u.tkAria)}" maxlength="120">
       <div class="toks" id="sandToks"></div>
       <span class="small" id="sandCount"></span>
     </div>
@@ -3208,7 +3342,7 @@ function stIds(){
   return {title:u.idTitle,say:u.idSay,
    html:`<div class="panel">
       <div class="panel-title">${u.idFlip}</div>
-      <span class="taphint">👆 ${u.idTap}</span>
+      ${turiLook(u.look.flip)}<span class="taphint">👆 ${u.idTap}</span>
       <div class="toks">${t.map((o,i)=>`<button class="flip ${S.flips.has(i)?'on':''}" data-i="${i}" aria-label="${esc(u.idAria(o.t))}"><span class="inner">${chip(o)}<span class="tok back">${o.id}</span></span></button>`).join('')}</div>
       <div class="row"><button class="btn" id="flipAll">${u.idAll}</button></div>
     </div>
@@ -3255,7 +3389,7 @@ function stMap(){
     <div class="panel" id="whyPanel">
       <div class="panel-title">${u.whyTitle}</div>
       <p>${u.whyP}</p>
-      <div class="row">${u.whyBtn.map((t,k)=>`<button class="preset" data-why="${k}" aria-pressed="${k===0}">${esc(t)}</button>`).join('')}</div>
+      ${turiLook(u.look.why(qt(esc(u.whyW[0]))))}<div class="row">${u.whyBtn.map((t,k)=>`<button class="preset" data-why="${k}" aria-pressed="${k===0}">${esc(t)}</button>`).join('')}</div>
       <div class="result"><span class="rlabel">${u.whyStore}</span><div class="whyw" id="whyW"></div></div>
       <div class="sentence"><span class="pr">${esc(u.whyQ)}</span></div>
       <p class="small of100">${u.of100}</p><div class="bars" id="whyBars"></div>
@@ -3266,14 +3400,14 @@ function stMap(){
       <div class="panel-title">${u.cardTitle}</div>
       <p>${u.cardP('<b id="cardWord"></b>')}</p>
       <div class="cardhint">👆 ${u.cardHint}</div>
-      <div class="probes" id="cardPick"${CARD_PICK.every(i=>MAP[i][0].length<=14)?' data-short':''}>${CARD_PICK.map(i=>`<button class="preset" data-cp="${i}">${esc(MAP[i][0])}</button>`).join('')}</div>
+      ${turiLook(u.look.card)}<div class="probes" id="cardPick"${CARD_PICK.every(i=>MAP[i][0].length<=14)?' data-short':''}>${CARD_PICK.map(i=>`<button class="preset" data-cp="${i}">${esc(MAP[i][0])}</button>`).join('')}</div>
       <div class="row"><button class="btn" id="toMap">↑ ${u.cardBack}</button></div>
       <div class="qcard" id="card"></div>
       <p class="small">${u.cardSmall}</p>
     </div>
     <div class="panel">
       <div class="panel-title">${u.pairTitle}</div>
-      <div class="probes" id="pairBtns">${PAIR_IDX.map((p,i)=>`<button class="preset" data-pair="${i}">${esc(MAP[p[0]][0])} ${u.and} ${esc(MAP[p[1]][0])}</button>`).join('')}</div>
+      ${turiLook(u.look.pair)}<div class="probes" id="pairBtns">${PAIR_IDX.map((p,i)=>`<button class="preset" data-pair="${i}">${esc(MAP[p[0]][0])} ${u.and} ${esc(MAP[p[1]][0])}</button>`).join('')}</div>
       <div class="qcards" id="pairCards"></div>
       <p id="pairNote"></p>
     </div>
@@ -3334,7 +3468,7 @@ function stAtt(){
   return {title:u.attTitle,say:u.attSay,
    html:`<div class="panel">
       <div class="panel-title">${u.attPanel}</div>
-      <span class="taphint">👆 ${u.attTap}</span>
+      ${turiLook(u.look.att)}<span class="taphint">👆 ${u.attTap}</span>
       <div class="att" id="att"></div>
       <span class="small">${u.attSmall} ${u.attPts}</span>
     </div>
@@ -3342,7 +3476,7 @@ function stAtt(){
     <div class="panel">
       <div class="panel-title">${u.posTitle}</div>
       <p>${u.posP}</p>
-      <div class="probes" id="posBtns">${L.posS.map((x,i)=>`<button class="preset" data-ps="${i}">${esc(x)}</button>`).join('')}</div>
+      ${turiLook(u.look.pos)}<div class="probes" id="posBtns">${L.posS.map((x,i)=>`<button class="preset" data-ps="${i}">${esc(x)}</button>`).join('')}</div>
       <div class="toks posrow" id="posToks"></div>
       <p class="small">${u.posNote}</p>
     </div>
@@ -3378,7 +3512,7 @@ function stCtx(){
   return {title:u.ctxTitle,say:u.ctxSay,
    html:`<div class="panel">
       <div class="panel-title">${u.bankTitle}</div>
-      <div class="probes" id="bankBtns">${BANK.map((b,i)=>`<button class="preset" data-b="${i}">${i?esc(b.t):u.bankOnly(qt(esc(L.amb)))}</button>`).join('')}</div>
+      ${turiLook(u.look.bank(qt(esc(L.amb))))}<div class="probes" id="bankBtns">${BANK.map((b,i)=>`<button class="preset" data-b="${i}">${i?esc(b.t):u.bankOnly(qt(esc(L.amb)))}</button>`).join('')}</div>
       <div class="toks" id="bankToks"></div>
       <div class="cmap">
         <span class="region" style="left:3%;top:4%">${esc(L.cregions[0])}</span><span class="region" style="left:66%;top:4%">${esc(L.cregions[1])}</span>
@@ -3391,7 +3525,7 @@ function stCtx(){
     <div class="panel">
       <div class="panel-title">${u.feelTitle}</div>
       <p>${u.feelP}</p>
-      <div class="probes" id="feelBtns"${FEEL.every(f=>f.w.length<=14)?' data-short':''}>${FEEL.map((f,i)=>`<button class="preset" data-f="${i}">${esc(f.w)}</button>`).join('')}</div>
+      ${turiLook(u.look.feel)}<div class="probes" id="feelBtns"${FEEL.every(f=>f.w.length<=14)?' data-short':''}>${FEEL.map((f,i)=>`<button class="preset" data-f="${i}">${esc(f.w)}</button>`).join('')}</div>
       <div class="feelq" id="feelQ"></div>
       <p class="small of100">${u.of100}</p><div class="bars" id="feelBars"></div>
     </div>
@@ -3400,7 +3534,7 @@ function stCtx(){
       <p>${u.winP1}</p>
       <p>${u.winP2}</p>
       <div class="probes" id="qBtns">${QS.map((q,i)=>`<button class="preset" data-q="${i}">${esc(q.q)}</button>`).join('')}</div>
-      <div class="slider"><span class="small">${u.winSmall}</span><input type="range" id="win" min="${winMin()}" max="${winMax()}" step="1" value="${S.ctx.win}" aria-label="${esc(u.winAria)}"><span class="small">${u.winBig}</span></div>
+      ${turiLook(u.look.win)}<div class="slider"><span class="small">${u.winSmall}</span><input type="range" id="win" min="${winMin()}" max="${winMax()}" step="1" value="${S.ctx.win}" aria-label="${esc(u.winAria)}"><span class="small">${u.winBig}</span></div>
       <span class="small" id="winInfo"></span>
       <div class="chat" id="chat"></div>
       <div class="effects" id="effects"></div>
@@ -3455,8 +3589,8 @@ function stGuess(){
     </div>
     <div class="panel">
       <div class="panel-title">${u.gTemp}</div>
-      <div class="slider"><span class="small">${u.gCareful}</span><input type="range" id="temp" min="0.2" max="2.5" step="0.1" value="${S.temp}" aria-label="${esc(u.gTempAria)}"><span class="small">${u.gWild}</span></div>
-      <div class="row"><button class="btn primary" id="roll1">🎲 ${u.gRoll1}</button><button class="btn" id="roll100">${u.gRoll100}</button><button class="btn" id="reset">${u.gReset}</button></div>
+      ${turiLook(u.look.temp)}<div class="slider"><span class="small">${u.gCareful}</span><input type="range" id="temp" min="0.2" max="2.5" step="0.1" value="${S.temp}" aria-label="${esc(u.gTempAria)}"><span class="small">${u.gWild}</span></div>
+      ${turiLook(u.look.roll)}<div class="row"><button class="btn primary" id="roll1">🎲 ${u.gRoll1}</button><button class="btn" id="roll100">${u.gRoll100}</button><button class="btn" id="reset">${u.gReset}</button></div>
       <div class="result" id="result"></div>
     </div>
     <div class="fact"><b>${u.gSurprise}</b> ${P().odd}</div>`,
@@ -3481,7 +3615,7 @@ function stGen(){
   return {title:u.genTitle,say:u.genSay,
    html:`<div class="sentence" id="sent"></div>
     <div class="loop" id="loop"><span>${u.loop[0]}</span><em>→</em><span>${u.loop[1]}</span><em>→</em><span>${u.loop[2]}</span><em>→</em><span>${u.loop[3]}</span><em>↺</em></div>
-    <div class="row"><button class="btn primary" id="step1">${u.genStep}</button><button class="btn teal" id="autoB">▶ ${u.genAuto}</button><button class="btn" id="restart">${u.genRestart}</button><span class="small" id="round"></span></div>
+    ${turiLook(u.look.gen)}<div class="row"><button class="btn primary" id="step1">${u.genStep}</button><button class="btn teal" id="autoB">▶ ${u.genAuto}</button><button class="btn" id="restart">${u.genRestart}</button><span class="small" id="round"></span></div>
     <div class="panel"><div class="panel-title" id="candT">${u.genCand}</div><p class="small of100">${u.of100}</p><div class="bars" id="cand"></div></div>
     <div class="panel">
       <div class="panel-title">${u.genOther}</div>
@@ -3540,7 +3674,7 @@ const picHtml=()=>`<div class="panel">
       <div class="row" id="picKinds">${u.picKinds.map((t,i)=>`<button class="preset" data-pk="${i}" aria-pressed="${S.pic.picked&&i===S.pic.kind}">${esc(t)}</button>`).join('')}</div>
       <div class="picrow"><canvas class="piccv" id="picCv" width="${PIC_W}" height="${PIC_H}" role="img" aria-label="${esc(u.picAlt)}"></canvas>
         <figure class="picprev" id="picPrev" ${S.pic.prev?'':'hidden'}><canvas id="picPv" width="${PIC_W}" height="${PIC_H}" role="img" aria-label="${esc(u.picPrev)}"></canvas><figcaption class="small">${u.picPrev}</figcaption></figure></div>
-      <div class="slider"><span class="small">${u.picNoise}</span><input type="range" id="picK" min="0" max="${PIC_N}" step="1" value="${S.pic.k}" aria-label="${esc(u.picAria)}"><span class="small">${u.picImage}</span></div>
+      ${turiLook(u.look.pic)}<div class="slider"><span class="small">${u.picNoise}</span><input type="range" id="picK" min="0" max="${PIC_N}" step="1" value="${S.pic.k}" aria-label="${esc(u.picAria)}"><span class="small">${u.picImage}</span></div>
       <p id="picSt" aria-live="polite" style="min-height:3em"></p>
       <div class="row"><button class="btn teal" id="picNew" ${S.pic.picked?'':'disabled'}>🎲 ${u.picNew}</button></div>
       <p id="picNote" ${S.pic.prev?'':'hidden'}>${u.picNewNote(qt(L.st[6]))}</p>
@@ -3581,21 +3715,21 @@ function stLook(){
       <div class="panel-title">${u.lkSearchTitle}</div>
       <p>${u.lkSearchP}</p>
       <div class="chat"><div class="msg du"><span class="who">${u.you}</span>${esc(u.lkQ)}</div></div>
-      <div class="row lkrow"><button class="preset" id="lkNo" aria-pressed="false">${u.lkNoBtn}</button><button class="preset" id="lkYes" aria-pressed="false">🔍 ${u.lkYesBtn}</button></div>
+      ${turiLook(u.look.search)}<div class="row lkrow"><button class="preset" id="lkNo" aria-pressed="false">${u.lkNoBtn}</button><button class="preset" id="lkYes" aria-pressed="false">🔍 ${u.lkYesBtn}</button></div>
       <div class="lkout" id="lkOut"></div>
     </div>
     <div class="panel">
       <div class="panel-title">${u.lkCalcTitle}</div>
       <p>${u.lkCalcP}</p>
       <div class="question">${esc(u.lkCalcQ)}</div>
-      <div class="row lkrow"><button class="preset" id="calcGuess" aria-pressed="false">${u.lkCalcGuessBtn}</button><button class="preset" id="calcTool" aria-pressed="false">🧮 ${u.lkCalcToolBtn}</button></div>
+      ${turiLook(u.look.calc)}<div class="row lkrow"><button class="preset" id="calcGuess" aria-pressed="false">${u.lkCalcGuessBtn}</button><button class="preset" id="calcTool" aria-pressed="false">🧮 ${u.lkCalcToolBtn}</button></div>
       <div class="lkout" id="calcOut"></div>
     </div>
     <div class="panel">
       <div class="panel-title">${u.lkThinkTitle}</div>
       <p>${u.lkThinkP}</p>
       <div class="question">${esc(u.lkThinkQ)}</div>
-      <div class="row lkrow"><button class="preset" id="thinkFast" aria-pressed="false">${u.lkThinkFastBtn}</button><button class="preset" id="thinkSlow" aria-pressed="false">📝 ${u.lkThinkSlowBtn}</button></div>
+      ${turiLook(u.look.think)}<div class="row lkrow"><button class="preset" id="thinkFast" aria-pressed="false">${u.lkThinkFastBtn}</button><button class="preset" id="thinkSlow" aria-pressed="false">📝 ${u.lkThinkSlowBtn}</button></div>
       <div class="lkout" id="thinkOut"></div>
     </div>
     <div class="fact">${u.lkFact}</div>`,
@@ -3644,7 +3778,7 @@ function stSafe(){
     <div class="panel">
       <div class="panel-title">${u.halTitle}</div>
       <p>${u.halP}</p>
-      <div class="row"><button class="btn primary" id="cheeseBtn">🎲 ${u.cheeseBtn}</button></div>
+      ${turiLook(u.look.cheese(qt(esc(CHEESE[3]))))}<div class="row"><button class="btn primary" id="cheeseBtn">🎲 ${u.cheeseBtn}</button></div>
       <div class="cheese" id="cheese"><span class="small">${u.cheesePress}</span></div>
       <p id="cheeseNote" ${S.safe.cheese?'':'hidden'}>${u.cheeseNote}</p>
       <p>${u.cheeseEcho}</p>
@@ -3652,7 +3786,7 @@ function stSafe(){
         <div class="msg du"><span class="who">${u.you}</span>${esc(u.bookQ)}</div>
         <div class="msg ki"><span class="who">${u.ai}</span>${esc(u.bookA)}</div>
       </div>
-      <div class="row"><button class="btn teal" id="verify">🔍 ${u.verify}</button></div>
+      ${turiLook(u.look.verify)}<div class="row"><button class="btn teal" id="verify">🔍 ${u.verify}</button></div>
       <div class="check" id="verifyOut" ${S.safe.checked?'':'hidden'}>${u.verifyOut}</div>
     </div>
     <div class="panel">
@@ -3800,7 +3934,9 @@ function stepCls(i){if(i===S.st||!S.visited.has(i))return '';return missing(i).l
 /* Jede Aufgabe bekommt ein Schild „Aufgabe N“ an der Stelle, wo sie zu erledigen ist */
 function taskHost(sel){const t=$('#content').querySelector(sel);if(!t)return null;
   const p=t.closest('.panel');if(p)return [p,'afterbegin'];
-  return [t.closest('.mapwrap')||t.parentElement,'beforebegin']}
+  /* Das Schild steht über Tipp-Hinweis und Turi-Sprechblase, damit diese direkt am Bedienelement bleiben */
+  let h=t.closest('.mapwrap')||t.parentElement;while(h.previousElementSibling&&h.previousElementSibling.matches('.tlook,.taphint'))h=h.previousElementSibling;
+  return [h,'beforebegin']}
 function jumpTask(k){if(k>=0){S.focus={st:S.st,k};updTasks()}
   const el=k<0?$('#tasks'):document.querySelector('.tfocus')||document.querySelector(`.tbadges[data-k~="${k}"]`)||$('#tasks');
   el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}
