@@ -509,6 +509,32 @@ footer a{color:inherit}
 .tlook .tlb{padding:8px 12px}
 /* Handy: Regler in eigener Zeile und voller Breite, die Beschriftungen darüber */
 @media (max-width:600px){.slider{grid-template-columns:auto auto;justify-content:space-between}.slider span:last-child{text-align:right}.slider input{order:2;grid-column:1/-1}}
+/* Handy: Bedienelement und Ergebnis zusammen auf dem Bildschirm (Paare in TURI_NAH, siehe pruefen.js) */
+.sentence.whyq{min-height:0}
+.qcard.duo{display:none}
+@media (max-width:640px){
+  #pairCards{display:none}
+  .qcard.duo{display:flex;gap:2px;padding:6px 10px}
+  .duohead{display:flex;flex-wrap:wrap;gap:2px 18px;font-family:var(--f-display);font-weight:600;font-size:1.1rem;line-height:1.3}
+  .duohead span{display:inline-flex;align-items:center;gap:7px}
+  .duohead span::before{content:"";width:22px;height:9px;border-radius:4px;background:var(--blue)}
+  .duohead .d1::before{background:var(--teal)}
+  .duo .trow{grid-template-columns:minmax(0,1fr) 96px;font-size:.88rem;line-height:1.2}
+  .duo .two{display:flex;flex-direction:column;gap:3px}
+  .duo .trow .tr{display:block;height:9px}
+  .duo .trow .d0>span{background:var(--blue)}
+  .duo .trow .d1>span{background:var(--teal)}
+}
+@media (max-width:600px){
+  .whyw{gap:6px}
+  .whyw .tok{font-size:1rem;padding:1px 9px}
+  .lkout{gap:6px}
+  .lkout.good,.lkout.bad{padding-left:8px}
+  .lkstep{padding:5px 8px;line-height:1.35}
+  .lkout .fx{line-height:1.35;padding:2px 0 2px 10px}
+}
+/* Der Gedächtnis-Regler bleibt beim Scrollen oben stehen, solange das Gespräch darunter zu sehen ist */
+@media (max-width:600px) and (min-height:480px){.winslider{position:sticky;top:0;z-index:4;background:var(--card);margin:0 -14px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 0;border-bottom:2px dashed var(--track)}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -3390,10 +3416,10 @@ function stMap(){
     <div class="panel" id="whyPanel">
       <div class="panel-title">${u.whyTitle}</div>
       <p>${u.whyP}</p>
+      <div class="sentence whyq"><span class="pr">${esc(u.whyQ)}</span></div>
       ${turiLook(u.look.why(qt(esc(u.whyW[0]))))}<div class="row">${u.whyBtn.map((t,k)=>`<button class="preset" data-why="${k}" aria-pressed="${k===0}">${esc(t)}</button>`).join('')}</div>
-      <div class="result"><span class="rlabel">${u.whyStore}</span><div class="whyw" id="whyW"></div></div>
-      <div class="sentence"><span class="pr">${esc(u.whyQ)}</span></div>
       <p class="small of100">${u.of100}</p><div class="bars" id="whyBars"></div>
+      <div class="result"><span class="rlabel">${u.whyStore}</span><div class="whyw" id="whyW"></div></div>
       <p id="whyNote"></p>
       <p><b>${u.whyChainT}</b></p><ol class="whychain">${u.whyChain.map(x=>`<li>${x}</li>`).join('')}</ol>
     </div>
@@ -3410,6 +3436,7 @@ function stMap(){
       <div class="panel-title">${u.pairTitle}</div>
       ${turiLook(u.look.pair)}<div class="probes" id="pairBtns">${PAIR_IDX.map((p,i)=>`<button class="preset" data-pair="${i}">${esc(MAP[p[0]][0])} ${u.and} ${esc(MAP[p[1]][0])}</button>`).join('')}</div>
       <div class="qcards" id="pairCards"></div>
+      <div class="qcard duo" id="pairDuo"></div>
       <p id="pairNote"></p>
     </div>
     <div class="fact">${u.mapFact}</div>`,
@@ -3440,6 +3467,10 @@ function stMap(){
      const drawPair=()=>{const p=PAIR_IDX[S.pair],lp=L.pairs[S.pair];
        document.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pair===S.pair)));
        $('#pairCards').innerHTML=[p[0],p[1]].map((wi,j)=>`<div class="qcard"><div class="qhead">${esc(MAP[wi][0])}</div>${traitsOf(wi).map((v,k)=>trow(TRAITS[k],v)).join('')}${lp.q.map((q,e)=>trow(q,p[2][e][j],true)).join('')}<div class="more">${u.more}</div></div>`).join('');
+       /* Handy: beide Steckbriefe in einem, je Frage zwei Balken untereinander */
+       const duo=(t,a,b,d)=>`<div class="trow ${d?'diff':''}"><span class="tl">${esc(t)}</span><span class="two">${[a,b].map((v,j)=>`<span class="tr d${j}"><span style="width:${Math.round(v*100)}%"></span></span>`).join('')}</span></div>`;
+       const ta=traitsOf(p[0]),tb=traitsOf(p[1]);
+       $('#pairDuo').innerHTML=`<div class="duohead">${[p[0],p[1]].map((wi,j)=>`<span class="d${j}">${esc(MAP[wi][0])}</span>`).join('')}</div>`+TRAITS.map((t,k)=>duo(t,ta[k],tb[k])).join('')+lp.q.map((q,e)=>duo(q,p[2][e][0],p[2][e][1],true)).join('')+`<div class="more">${u.more}</div>`;
        $('#pairNote').innerHTML=lp.note+` <span class="small">${u.pairMarked}</span>`;};
      document.querySelectorAll('.mw').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
      document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>pick(+b.dataset.cp));
@@ -3535,7 +3566,7 @@ function stCtx(){
       <p>${u.winP1}</p>
       <p>${u.winP2}</p>
       <div class="probes" id="qBtns">${QS.map((q,i)=>`<button class="preset" data-q="${i}">${esc(q.q)}</button>`).join('')}</div>
-      ${turiLook(u.look.win)}<div class="slider"><span class="small">${u.winSmall}</span><input type="range" id="win" min="${winMin()}" max="${winMax()}" step="1" value="${S.ctx.win}" aria-label="${esc(u.winAria)}"><span class="small">${u.winBig}</span></div>
+      ${turiLook(u.look.win)}<div class="slider winslider"><span class="small">${u.winSmall}</span><input type="range" id="win" min="${winMin()}" max="${winMax()}" step="1" value="${S.ctx.win}" aria-label="${esc(u.winAria)}"><span class="small">${u.winBig}</span></div>
       <span class="small" id="winInfo"></span>
       <div class="chat" id="chat"></div>
       <div class="effects" id="effects"></div>
