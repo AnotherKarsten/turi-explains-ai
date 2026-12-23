@@ -195,6 +195,16 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
     if (geraet === 'Desktop') await bediene(p);
     await zuStation(p, i, tippen);
 
+    // Station 1: Die Meldung nennt genau so viele gedrehte Knöpfe, wie gelb zu sehen sind
+    if (i === 0 && geraet === 'Desktop') (await p.evaluate(() => {
+      const out = [], k = s => document.querySelector(s); k('#trReset').click();
+      while (!k('#trOne').disabled) {
+        k('#trOne').click();
+        const gelb = document.querySelectorAll('.knob.moved').length, zahl = k('#trEx').innerText.match(/\d+/g) || [];
+        if (!zahl.includes(String(gelb))) out.push(`${gelb} Knöpfe sind gelb, die Meldung nennt ${zahl.join(', ')}`);
+      }
+      return out;
+    })).forEach(e => melde(`${wo} ${st}`, e));
     // Sprechblasen „👀 Schau mal“: richtige Anzahl, direkt über einem Bedienelement (ein Tipp-Hinweis darf dazwischen stehen), kurz
     (await p.evaluate(([soll, max]) => {
       const out = [], B = [...document.querySelectorAll('#content .tlook')];
@@ -333,7 +343,7 @@ const NAH = {
     ['#training-cr', '#training-cv'], ['#training-cr', '#training-cm'], ['#training-dw', '#training-dp'], ['#training-dw', '#training-dm'],
     ['#training-w1', '#training-wl'], ['#training-w1', '#training-wm'], ['#training-wl', '#training-wm'], ['#training-wo', '#training-wm']],
   ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
-  kontext: [['#kontext-mt', '#kontext-mo']],
+  kontext: [['#kontext-mt', '#kontext-mo'], ['#kontext-r', '#kontext-live']],
   aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
   energie: [['#energie-cn', '#energie-cr']],
 };

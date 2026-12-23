@@ -1,18 +1,21 @@
-**Version 1.8.5: Wie ein Regler aus Sätzen lernt, lässt sich jetzt Schritt für Schritt ausprobieren und nachrechnen.**
+**Version 1.8.6: Jede Übung sagt jetzt genau, worauf du achten sollst, auch bei Turi.**
 
 | Datei | Für wen |
 |---|---|
 | `turi-explains-ai.html` | **Turi erklärt KI**: für Kinder ab etwa 9 Jahren, spielerisch mit dem Roboter Turi |
 | `ai-under-the-hood.html` | **KI unter der Haube**: für Jugendliche ab etwa 14 Jahren und Erwachsene |
 
-**KI unter der Haube**
-- **Station 3 „Training“, Teil 2 neu:** Statt Strichliste hat das Mini-Modell hier einen Regler. Vier Kästen erklären ihn:
-  - **Regler zum Ausprobieren:** Du schiebst selbst und siehst, dass die Balken für „blau“ und „grau“ nur die Stellung des Reglers zeigen.
-  - **Ein Satz schiebt den Regler:** Das Modell liest Satz für Satz. Ein Bild zeigt, wie viel bis zum Ziel fehlte und um welches Stück der Regler rückt (ein Fünftel davon). Die Rechnung steht darunter, zum Nachrechnen. Der Test „Der Himmel war …“ läuft mit: Die Strichliste kennt diesen Satz nicht, der Regler schon.
-  - **Durchgänge:** 40 Sätze mit einem Zehntel, einem Fünftel oder der Hälfte als Schrittweite, jede als eigene Kurve. So siehst du, was eine Lernrate ist.
-  - **Warum gerade 80 %?** Ein Gedankenspiel wie beim Tauziehen zeigt, warum sich der Regler dort einpendelt, wo auch die Strichliste landet.
+**Turi erklärt KI**
+- **„👀 Schau mal“:** In den Stationen 1 bis 10 stellt Turi an 23 Stellen eine kurze Frage direkt über dem Knopf oder Regler. So wissen Kinder vor dem Antippen, was sie beobachten sollen.
+- **Regler auf dem Handy:** Alle Regler sind jetzt so breit wie der Bildschirm und gut zu greifen. Der Gedächtnis-Regler war vorher winzig.
+- **Zahlen stimmen mit dem Bild überein:** In Station 1 sind jetzt genau so viele Knöpfe gelb, wie Turi nennt, und „grau“ zählt mit. Der Kasten zu „Käse“ passt auch, wenn der Regler auf „wild“ steht.
 
-Alles aus Version 1.8 bis 1.8.4 ist enthalten.
+**KI unter der Haube**
+- **„Achte auf“ in 14 weiteren Übungen:** Die Zeile direkt über dem Bedienelement nennt, was du auf dem Bildschirm sehen kannst. Neu ist sie zum Beispiel bei Wortkarte, Aufmerksamkeit, Kontextfenster, Erfundene Antworten, Vorurteile und Leitplanken. Vage Hinweise in den Einleitungen sind weg.
+- **Kontextfenster:** Direkt unter dem Regler siehst du jetzt, wie aus dem echten Budget ein erfundenes wird. Vorher stand das weit unten im Chat.
+- **Leitplanken:** Zwei Beispiele sind klarer: das Programm, das hängt, und die geschwärzte Kreditkartennummer.
+
+Alles aus Version 1.8 bis 1.8.5 ist enthalten.
 
 **Für Lehrkräfte:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
@@ -22,21 +25,24 @@ Alles aus Version 1.8 bis 1.8.4 ist enthalten.
 
 ---
 
-**Version 1.8.5: how a slider learns from sentences can now be tried out and recalculated step by step.**
+**Version 1.8.6: every exercise now says exactly what to watch for, in Turi too.**
 
 | File | For whom |
 |---|---|
 | `turi-explains-ai.html` | **Turi explains AI**: for children aged about 9 and up, playful with the robot Turi |
 | `ai-under-the-hood.html` | **AI under the hood**: for teenagers aged about 14 and up and adults |
 
-**AI under the hood**
-- **Station 3 “Training”, part 2 rebuilt:** instead of a tally the mini model has a slider here. Four boxes explain it:
-  - **Slider to try out:** you move it yourself and see that the bars for “blue” and “grey” show nothing but the slider’s position.
-  - **One sentence moves the slider:** the model reads sentence by sentence. A picture shows how much was missing to the goal and by which step the slider moves (one fifth of it). The calculation is right below, so you can check it. The test “The sky was …” runs along: the tally does not know this sentence, the slider does.
-  - **Runs:** 40 sentences with one tenth, one fifth or half as the step size, each as its own curve. This shows what a learning rate is.
-  - **Why exactly 80 %?** A thought experiment like a tug of war shows why the slider settles where the tally ends up too.
+**Turi explains AI**
+- **“👀 Take a look”:** in stations 1 to 10 Turi asks a short question in 23 places, right above the button or slider. Children know what to watch for before they tap.
+- **Sliders on phones:** all sliders are now as wide as the screen and easy to grab. The memory slider used to be tiny.
+- **Numbers match the picture:** in station 1 exactly as many knobs are yellow as Turi says. The box about “cheese” now also fits when the slider is on “wild”.
 
-Everything from versions 1.8 to 1.8.4 is included.
+**AI under the hood**
+- **“Watch” in 14 more exercises:** the line right above the control names what you can see on the screen. It is new for example in the word map, attention, context window, made-up answers, bias and guardrails. Vague hints in the introductions are gone.
+- **Context window:** right below the slider you now see how the real budget turns into a made-up one. It used to be far down in the chat.
+- **Guardrails:** two examples are clearer: the frozen program and the blacked-out credit card number.
+
+Everything from versions 1.8 to 1.8.5 is included.
 
 **For teachers:** https://anotherkarsten.github.io/turi-explains-ai/teachers.html
 
