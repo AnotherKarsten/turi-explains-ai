@@ -466,6 +466,27 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
     }
+    // Regler im Training: erst die Ansage, dann Bewegung und Rechnung; gezählt werden die fünf Sätze, nicht die Klicks;
+    // ein Testergebnis verfällt beim Weiterlesen, statt sich unbemerkt zu ändern
+    if (geraet === 'Handy' && v === 'training') {
+      const r = await p.evaluate(async () => {
+        const $ = k => document.querySelector('#training-' + k), R = HAUBE_LANG[document.documentElement.lang].stations.find(s => s.id === 'training').lab.land.rg,
+          ansage = (k, mal) => $('rm').firstChild.textContent.startsWith(R.pre(k, 5, mal, '§', '', true).split('§')[0]),
+          rechnung = () => getComputedStyle($('rm').lastChild).visibility === 'visible';
+        $('rn').click(); const vor = $('rx').textContent, f = [];
+        $('r1').click();
+        if (!ansage(1, 1) || rechnung() || $('rx').textContent !== vor) f.push('Ansage steht nicht vor der Bewegung');
+        $('rt').click();
+        for (let i = 0; i < 5; i++) $('r1').click();
+        if ($('rv').querySelector('.gap')) f.push('Bild zeigt neben der neuen Ansage noch den Schritt davor');
+        if (!ansage(1, 2)) f.push('Zähler beginnt nach fünf Sätzen nicht wieder bei Satz 1');
+        if ($('ro').textContent !== R.tStale) f.push('Test zeigt nach dem Weiterlesen noch das alte Ergebnis');
+        await new Promise(z => setTimeout(z, 2600));
+        if (!rechnung() || $('rx').textContent === vor) f.push('Bewegung oder Rechnung bleibt aus');
+        return f;
+      });
+      r.forEach(e => melde(wo2, 'Regler im Training: ' + e));
+    }
     if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(wo2, e));
     // Mehrere Übungen: Beim Durchscrollen wechselt das Kräftige direkt von Gruppe zu Gruppe, jede ist genau einmal dran, in den Lücken
     // leuchten nicht alle auf. Der Wechsel wartet einen Moment; damit die Prüfung nicht wartet, laufen Zeitgeber darin sofort ab.
