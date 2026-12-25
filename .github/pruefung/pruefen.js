@@ -168,7 +168,7 @@ const TURI_LOOK = [2, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
 // Turi: Paare aus Bedienelement und Ergebnis je Station (ab 0 gezählt), die auf dem Handy gemeinsam zwischen oberem Rand
 // und Weiter-Leiste passen müssen. Knöpfe werden vorher gedrückt; ein Regler haftet oben, dort zählt der Platz darunter.
 const TURI_NAH = {
-  3: [['[data-why="0"]', '#whyBars'], ['[data-why="1"]', '#whyBars'], ...[0, 1, 2].map(k => [`[data-pair="${k}"]`, '#pairDuo .diff:nth-last-child(2)'])],
+  3: [['[data-why="0"]', '#whyDots'], ['[data-why="1"]', '#whyDots'], ...[0, 1, 2].map(k => [`[data-pair="${k}"]`, '#pairDuo .diff:nth-last-child(2)'])],
   5: [['#win', '#chat .ans']],
   6: [['#temp', '#bars'], ['#roll1', '#bars'], ['#roll100', '#bars']],
   7: [...Array(4).fill(['#step1', '#cand']), ['#step1', '#sent'], ['[data-pk="0"]', '#picCv'], ['#picNew', '#picCv']],

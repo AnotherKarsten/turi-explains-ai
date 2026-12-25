@@ -48,7 +48,7 @@ Die Kinder begleiten einen Satz durch elf Stationen, so wie er auch durch ein ec
 | 1. Training | Ein Mini-Modell liest Sätze, deckt Wörter ab, rät und dreht seine „Knöpfe“, bis es besser wird. Danach geben Menschen den Feinschliff. |
 | 2. Schnipsel | Die Kinder schneiden ihren Satz selbst mit der Schere in Tokens, in einer Werkstatt auch eigene Sätze. |
 | 3. Zahlen | Jeder Schnipsel hat eine Nummer; für den Computer wird die Frage zur Zahlenreihe. |
-| 4. Landkarte | Wörter wohnen auf einer Bedeutungs-Landkarte. „Nur Nummern“ gegen „Mit Landkarte“ zeigt, wozu: Was Turi über den Hund gelernt hat, hilft ihm auch bei der Katze. Koordinaten, Nachbarn und ein „Steckbrief“ zeigen, warum ein Modell Tausende Zahlen pro Wort braucht. |
+| 4. Landkarte | Wörter liegen auf einer Bedeutungs-Landkarte. „Nur Nummern“ gegen „Mit Landkarte“ zeigt mit Punkten, wozu: Was Turi in Station 1 über Hunde gelesen hat, guckt er bei den Katzen ab. Koordinaten, Nachbarn und ein „Steckbrief“ zeigen, warum ein Modell Tausende Zahlen pro Wort braucht. |
 | 5. Aufmerksamkeit | Tokens schauen, welche anderen Wörter wichtig sind, und warum die Reihenfolge zählt („Hund beißt Mann“). |
 | 6. Kontext | Ein Wort mit zwei Bedeutungen, Vorhersagen, die sich mit einem Wort ändern, und das Kontextfenster als Kurzzeit-Gedächtnis. |
 | 7. Raten | Das nächste Wort wird gewürfelt; ein Kreativitäts-Regler (Temperatur) macht die KI vorsichtig oder wild. |
