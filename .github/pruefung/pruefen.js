@@ -170,6 +170,8 @@ const TURI_LOOK = [2, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
 const TURI_NAH = {
   3: [['[data-why="0"]', '#whyBars'], ['[data-why="1"]', '#whyBars'], ...[0, 1, 2].map(k => [`[data-pair="${k}"]`, '#pairDuo .diff:nth-last-child(2)'])],
   5: [['#win', '#chat .ans']],
+  6: [['#temp', '#bars'], ['#roll1', '#bars'], ['#roll100', '#bars']],
+  7: [...Array(4).fill(['#step1', '#cand']), ['#step1', '#sent'], ['[data-pk="0"]', '#picCv'], ['#picNew', '#picCv']],
   8: [['#calcGuess', '#calcOut .msg'], ['#calcTool', '#calcOut .lkstep:nth-of-type(4)']],
 };
 async function pruefeSeite(browser, lang, geraet, opt, melde) {
