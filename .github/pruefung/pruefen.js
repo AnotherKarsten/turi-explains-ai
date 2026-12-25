@@ -405,6 +405,7 @@ const NAH = {
   ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
   kontext: [['#kontext-mt', '#kontext-mo'], ['#kontext-r', '#kontext-live']],
   aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
+  wortkarte: [['#wortkarte [data-why="0"]', '#wortkarte-wb'], ['#wortkarte [data-why="1"]', '#wortkarte-wb']],
   energie: [['#energie-cn', '#energie-cr']],
 };
 async function pruefeHaube(browser, lang, geraet, opt, melde) {
