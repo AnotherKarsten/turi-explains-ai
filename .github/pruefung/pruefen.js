@@ -214,22 +214,26 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
       }
       return out;
     })).forEach(e => melde(`${wo} ${st}`, e));
-    // Aus- und Einblenden: Beim Scrollen ist höchstens eine Übung kräftig, jede kommt an die Reihe, und Antippen macht eine blasse kräftig
+    // Aus- und Einblenden: Beim Scrollen ist genau eine Gruppe von Übungen kräftig, jede kommt einmal an die Reihe, keine Gruppe ist
+    // niedriger als 60 % des Bildschirms (sonst wechselt es zu schnell), und Antippen macht eine blasse kräftig.
+    // Der Wechsel wartet einen Moment; damit die Prüfung nicht wartet, laufen Zeitgeber darin sofort ab.
     (await p.evaluate(() => {
-      const out = [], K = [...document.querySelector('#content').children], blass = e => e.classList.contains('fx-dim'), start = scrollY, war = new Set();
+      const out = [], K = [...document.querySelector('#content').children], blass = e => e.classList.contains('fx-dim'), start = scrollY, lauf = [];
+      const warten = window.setTimeout; window.setTimeout = f => { f(); return 0; };
       const hin = y => { scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll')); };
       const ende = document.documentElement.scrollHeight - innerHeight;
       for (let y = 0; y < ende + 40; y += 40) {
         hin(Math.min(y, ende));
         const s = K.filter(e => !blass(e));
         if (!s.length) out.push(`bei Scrollstand ${y} ist alles blass`);
-        if (s.length < K.length) s.forEach(e => war.add(e));
+        if (s.length < K.length && lauf[lauf.length - 1]?.[0] !== s[0]) lauf.push(s);
       }
-      if (war.size < K.length) out.push('beim Scrollen nie allein kräftig: ' + K.filter(e => !war.has(e)).map(e => e.id || e.className).join(', '));
+      if (lauf.length && lauf.flat().map(e => K.indexOf(e)).join() !== K.map((e, i) => i).join()) out.push('beim Scrollen wird nicht jede Übung genau einmal kräftig');
+      for (const g of lauf) { const h = (g[g.length - 1].getBoundingClientRect().bottom - g[0].getBoundingClientRect().top) / innerHeight; if (h < .55) out.push(`Gruppe ab „${g[0].id || g[0].className}“ ist nur ${Math.round(h * 100)} % des Bildschirms hoch`); }
       const b = K.find(blass);
-      if (!b) out.push('am Seitenende ist keine Übung blass');
-      else { b.dispatchEvent(new Event('click', {bubbles: true})); if (blass(b)) out.push('Antippen macht eine blasse Übung nicht kräftig'); }
-      hin(start);
+      if (lauf.length && !b) out.push('am Seitenende ist keine Übung blass');
+      if (b) { b.dispatchEvent(new Event('click', {bubbles: true})); if (blass(b)) out.push('Antippen macht eine blasse Übung nicht kräftig'); }
+      hin(start); window.setTimeout = warten;
       return out;
     })).forEach(e => melde(`${wo} ${st}`, e));
     // Sprechblasen „👀 Schau mal“: richtige Anzahl, direkt über einem Bedienelement (ein Tipp-Hinweis darf dazwischen stehen), kurz
@@ -445,18 +449,20 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
     }
     if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(wo2, e));
-    // Mehrere Übungen: Beim Durchscrollen wechselt das Kräftige direkt von Kasten zu Kasten, in den Lücken leuchten nicht alle auf
+    // Mehrere Übungen: Beim Durchscrollen wechselt das Kräftige direkt von Gruppe zu Gruppe, jede ist genau einmal dran, in den Lücken
+    // leuchten nicht alle auf. Der Wechsel wartet einen Moment; damit die Prüfung nicht wartet, laufen Zeitgeber darin sofort ab.
     if (geraet === 'Handy') (await p.evaluate(() => {
       const P = [...document.querySelectorAll('.fx-part')], start = scrollY; if (P.length < 2) return [];
+      const warten = window.setTimeout; window.setTimeout = f => { f(); return 0; };
       const lauf = [];
       for (let y = 0; y <= document.documentElement.scrollHeight - innerHeight; y += 6) {
         scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll'));
         const k = P.map((e, i) => e.classList.contains('fx-dim') ? '' : i + 1).filter(Boolean).join('+');
         if (lauf[lauf.length - 1] !== k) lauf.push(k);
       }
-      scrollTo({top: start, behavior: 'instant'});
-      const alle = P.map((e, i) => i + 1).join('+'), soll = [alle, ...P.map((e, i) => String(i + 1)), alle].join(' > ');
-      return lauf.join(' > ') === soll ? [] : [`Übungen werden beim Scrollen falsch eingeblendet: ${lauf.join(' > ')}`];
+      scrollTo({top: start, behavior: 'instant'}); window.setTimeout = warten;
+      const alle = P.map((e, i) => i + 1).join('+'), mitte = lauf.slice(1, -1);
+      return lauf.length === 1 || lauf[0] === alle && lauf[lauf.length - 1] === alle && mitte.join('+') === alle ? [] : [`Übungen werden beim Scrollen falsch eingeblendet: ${lauf.join(' > ')}`];
     })).forEach(e => melde(wo2, e));
     // Beobachtungsaufträge („Achte auf“-Zeilen): richtige Anzahl, direkt über einem Bedienelement, sichtbar, kurz
     if (v) {

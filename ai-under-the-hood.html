@@ -635,9 +635,10 @@ a.btn.tryl{text-decoration:none}
 .fx-sub{margin-top:18px}
 .fx-sub>.extra{border-top:0;margin-top:0;padding-top:0}
 .fx-sub>.stair{border:0;padding:0}
-.fx-part{transition:opacity .35s}
+.fx-part{transition:opacity .5s}
 .fx-dim{opacity:.3}
-.fx-dim:hover,.fx-dim:focus-within{opacity:1}
+.fx-dim:focus-within{opacity:1}
+@media (hover:hover){.fx-dim:hover{opacity:1;transition-delay:.4s}} /* nicht schon beim Vorbeiscrollen */
 @media (prefers-reduced-motion:reduce){.fx-part{transition:none}}
 .crumb{position:sticky;top:0;z-index:30;background:var(--paper);padding:8px 0;box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
 .crumb .cl{display:flex;flex-wrap:wrap;gap:4px 16px}
@@ -6333,13 +6334,27 @@ function fxSplit(id){const lab=document.querySelector(`#${id} .lab`);if(!lab)ret
     while(n&&n!==stop&&!(stop&&n.contains(stop))){const nx=n.nextElementSibling;box.append(n);n=nx}
     prev.after(box);prev=box;parts.push(box)});
   lab.querySelectorAll('.land').forEach(l=>{if(!l.children.length)l.hidden=true});   /* leer gewordener Behälter */
-  parts.forEach(p=>p.classList.add('fx-part'));fxTick()}
-const fxTick=()=>{const parts=[...document.querySelectorAll('.fx-part')];if(parts.length<2)return;const y=innerHeight*.45;let best=-1,min=Infinity;
-  /* In der Lücke zwischen zwei Kästen gilt der nächstgelegene, sonst leuchten dort kurz alle auf. Davor und danach ist nichts blass. */
-  const box=parts.map(p=>p.getBoundingClientRect());
-  if(box[0].top<=y&&box[box.length-1].bottom>=y)box.forEach((r,i)=>{const d=Math.max(r.top-y,y-r.bottom,0);if(d<min){min=d;best=i}});
-  parts.forEach((p,i)=>p.classList.toggle('fx-dim',best>=0&&i!==best))};
-addEventListener('scroll',fxTick,{passive:true});addEventListener('resize',fxTick);
+  parts.forEach(p=>p.classList.add('fx-part'));fxCut=null;fxTick()}
+/* Kleine Abschnitte zusammenfassen, sonst wechselt es beim Scrollen zu schnell: Was niedriger ist als FX_MIN Bildschirmhöhen,
+   kommt zum niedrigeren Nachbarn. box: [oben, unten] je Abschnitt; Ergebnis: Nummer des ersten Abschnitts jeder Gruppe. */
+const FX_MIN=.6,FX_RAND=.1,FX_RUHE=150;
+function fxMerge(box){const g=box.map((b,i)=>({i,h:b[1]-b[0]}));
+  while(g.length>1){let k=0;g.forEach((x,i)=>{if(x.h<g[k].h)k=i});if(g[k].h>=innerHeight*FX_MIN)break;
+    const n=k===0?1:k===g.length-1||g[k-1].h<=g[k+1].h?k-1:k+1,a=Math.min(k,n);g[a].h+=g[a+1].h;g.splice(a+1,1)}
+  return g.map(x=>x.i)}
+/* Kräftig ist die Gruppe an der Leselinie (45 % der Höhe), davor und danach ist nichts blass. Gewechselt wird erst, wenn die Linie
+   ein Stück in der nächsten Gruppe liegt (FX_RAND) und dort kurz bleibt (FX_RUHE Millisekunden). fxCut merkt sich die Gruppen,
+   damit sie sich nicht ändern, während jemand übt. fxOn: kräftige Gruppe, -1 = nichts blass. */
+let fxCut=null,fxW=0,fxOn=-1,fxT=null;
+function fxTick(now){const parts=[...document.querySelectorAll('.fx-part')];clearTimeout(fxT);if(parts.length<2)return;
+  const H=innerHeight,y=H*.45,box=parts.map(p=>{const r=p.getBoundingClientRect();return [r.top,r.bottom]});let want=-1,min=Infinity;
+  if(!fxCut||fxW!==innerWidth){fxCut=fxMerge(box);fxW=innerWidth;fxOn=-1}
+  const bx=fxCut.map((c,i)=>[box[c][0],box[(fxCut[i+1]||box.length)-1][1]]);
+  if(bx.length>1&&bx[0][0]<=y&&bx[bx.length-1][1]>=y){bx.forEach(([a,b],i)=>{const d=Math.max(a-y,y-b,0);if(d<min){min=d;want=i}});
+    const c=bx[fxOn];if(c&&y>c[0]-H*FX_RAND&&y<c[1]+H*FX_RAND)want=fxOn}
+  if(want!==fxOn&&now!==true)fxT=setTimeout(()=>fxTick(true),FX_RUHE);else fxOn=want;
+  parts.forEach((p,i)=>p.classList.toggle('fx-dim',fxOn>=0&&!(i>=fxCut[fxOn]&&i<(fxCut[fxOn+1]||parts.length))))}
+addEventListener('scroll',()=>fxTick(),{passive:true});addEventListener('resize',()=>fxTick());
 const RSENT=[0,0,1,0,0];
 /* Station Training, Schritt 3: Wörter mit eigenem Regler. Jedes vordere Wort (W.subj) hat einen Platz f auf einer Linie
    (0…1), das ist sein Regler. Dazu hat jedes hintere Wort (W.pred) zwei Antwort-Regler a, b: Sie legen fest, an welchem
