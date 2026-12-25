@@ -214,6 +214,24 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
       }
       return out;
     })).forEach(e => melde(`${wo} ${st}`, e));
+    // Aus- und Einblenden: Beim Scrollen ist höchstens eine Übung kräftig, jede kommt an die Reihe, und Antippen macht eine blasse kräftig
+    (await p.evaluate(() => {
+      const out = [], K = [...document.querySelector('#content').children], blass = e => e.classList.contains('fx-dim'), start = scrollY, war = new Set();
+      const hin = y => { scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll')); };
+      const ende = document.documentElement.scrollHeight - innerHeight;
+      for (let y = 0; y < ende + 40; y += 40) {
+        hin(Math.min(y, ende));
+        const s = K.filter(e => !blass(e));
+        if (!s.length) out.push(`bei Scrollstand ${y} ist alles blass`);
+        if (s.length < K.length) s.forEach(e => war.add(e));
+      }
+      if (war.size < K.length) out.push('beim Scrollen nie allein kräftig: ' + K.filter(e => !war.has(e)).map(e => e.id || e.className).join(', '));
+      const b = K.find(blass);
+      if (!b) out.push('am Seitenende ist keine Übung blass');
+      else { b.dispatchEvent(new Event('click', {bubbles: true})); if (blass(b)) out.push('Antippen macht eine blasse Übung nicht kräftig'); }
+      hin(start);
+      return out;
+    })).forEach(e => melde(`${wo} ${st}`, e));
     // Sprechblasen „👀 Schau mal“: richtige Anzahl, direkt über einem Bedienelement (ein Tipp-Hinweis darf dazwischen stehen), kurz
     (await p.evaluate(([soll, max]) => {
       const out = [], B = [...document.querySelectorAll('#content .tlook')];
