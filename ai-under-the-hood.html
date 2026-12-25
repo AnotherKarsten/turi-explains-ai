@@ -543,6 +543,8 @@ canvas.c2d{width:100%;height:240px;border:2px solid var(--edge);border-radius:14
 svg.pole{width:100%;max-width:560px;height:auto;display:block}
 .dfb{min-height:4.6em}
 .mres{margin:0}
+/* Regler im Training: Bild, Knopf und Rechnung passen auf dem Handy zusammen auf den Bildschirm */
+@media (max-width:600px){.mres.eng{font-size:1rem;line-height:1.4}.mres.eng p{margin:0 0 6px}}
 .msg.memo{align-self:stretch;max-width:100%;border-style:dashed;border-color:var(--teal);background:var(--soft)}
 .wbadge{margin:0;font-family:var(--f-mono);font-size:.85rem;color:var(--ink-soft)}
 .rpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
@@ -869,7 +871,7 @@ stations:[
  gap:m=>`fehlte: ${m}`,fifth:d=>`ein Fünftel: ${d}`,
  start:(a,b)=>`Noch nichts gelesen. Der Regler steht in der Mitte: Das Modell erwartet „${a}“ und „${b}“ gleich stark.`,
  pre:(k,n,r,s,w,right)=>`Satz ${k} von ${n}${r>1?` (${r}-mal gelesen)`:''}: „${s}“ Er zieht den Regler nach ${right?'rechts':'links'}, zu „${w}“.`,tStale:'Der Regler ist seit deinem Test weitergerückt. Teste noch einmal!',
- step:(w,pc,low,m,ex,d,right,from,to,a)=>`Das Modell hatte „${w}“ ${low?'nur ':''}zu ${pc} erwartet${right?'':`, denn der Regler stand bei ${from} % „${a}“`}. Bis ${right?100:0} % „${a}“, also ganz ${right?'rechts':'links'}, fehlten ${m} (gelb). Ein Fünftel davon ist ${ex===null?d:ex+', gerundet '+d} (Pfeil): Der Regler rückt ${d} nach ${right?'rechts':'links'}, von ${from} auf ${to} „${a}“.`+(right?'':` Bei „${w}“ fehlte mehr als bei den „${a}“-Sätzen, darum rückt der Regler diesmal ein größeres Stück.`),
+ step:(w,pc,low,m,ex,d,right,from,to,a)=>`Das Modell hatte „${w}“ ${low?'nur ':''}zu ${pc} erwartet${right?'':`, denn der Regler stand bei ${from} % „${a}“`}. Bis ${right?100:0} % (ganz ${right?'rechts':'links'}) fehlten ${m}. Ein Fünftel davon ist ${ex===null?d:ex+', gerundet '+d}: Der Regler rückt von ${from} auf ${to} „${a}“.`+(right?'':` Das ist weiter als bei „${a}“, weil mehr fehlte.`),
  tqH:'Der Himmel <b>war</b> …',
  test:(q,a,pc,moved)=>`<p><b>Strichliste:</b> Einen Satz mit „${q}“ hat das Modell nie gelesen. Die Strichliste dafür ist leer und kann nichts sagen.</p><p><b>Regler im Training:</b> `+(moved?`Er gehört zum Wort „Himmel“ und gilt deshalb auch hier. Er steht gerade bei ${pc} „${a}“, also erwartet das Modell „${a}“ zu ${pc}, obwohl es diesen Anfang nie gelesen hat.`:`Er gilt auch hier, steht aber noch in der Mitte, weil das Modell noch keinen Satz gelesen hat. Lies erst ein paar Sätze und teste dann noch einmal.`)+'</p>',
  ct:'Durchgänge: Wohin wandert der Regler?',
@@ -1760,7 +1762,7 @@ stations:[
  gap:m=>`missing: ${m}`,fifth:d=>`one fifth: ${d}`,
  start:(a,b)=>`Nothing read yet. The slider is in the middle: the model expects “${a}” and “${b}” equally.`,
  pre:(k,n,r,s,w,right)=>`Sentence ${k} of ${n}${r>1?` (read ${r} times)`:''}: “${s}” It pulls the slider to the ${right?'right':'left'}, towards “${w}”.`,tStale:'The slider has moved since your test. Test again!',
- step:(w,pc,low,m,ex,d,right,from,to,a)=>`The model had expected “${w}” at ${low?'only ':''}${pc}${right?'':`, because the slider was at ${from} % “${a}”`}. ${m} was missing to ${right?100:0} % “${a}”, all the way ${right?'right':'left'} (yellow). One fifth of that is ${ex===null?d:ex+', rounded '+d} (arrow): the slider moves ${d} to the ${right?'right':'left'}, from ${from} to ${to} “${a}”.`+(right?'':` For “${w}” more was missing than for the “${a}” sentences, so the slider moves a bigger step this time.`),
+ step:(w,pc,low,m,ex,d,right,from,to,a)=>`The model had expected “${w}” at ${low?'only ':''}${pc}${right?'':`, because the slider was at ${from} % “${a}”`}. ${m} was missing to ${right?100:0} % (all the way ${right?'right':'left'}). One fifth of that is ${ex===null?d:ex+', rounded '+d}: the slider moves from ${from} to ${to} “${a}”.`+(right?'':` That is further than for “${a}”, because more was missing.`),
  tqH:'The sky <b>was</b> …',
  test:(q,a,pc,moved)=>`<p><b>Tally:</b> The model has never read a sentence with “${q}”. The tally for it is empty and cannot say anything.</p><p><b>Training slider:</b> `+(moved?`It belongs to the word “sky”, so it applies here too. It is currently at ${pc} “${a}”, so the model expects “${a}” at ${pc}, even though it has never read this start.`:`It applies here too, but it is still in the middle because the model has not read a single sentence yet. Read a few sentences first, then test again.`)+'</p>',
  ct:'Runs: where does the slider go?',
@@ -2649,7 +2651,7 @@ stations:[
  gap:m=>`manquait : ${m}`,fifth:d=>`un cinquième : ${d}`,
  start:(a,b)=>`Rien lu pour l’instant. Le curseur est au milieu : le modèle s’attend autant à « ${a} » qu’à « ${b} ».`,
  pre:(k,n,r,s,w,right)=>`Phrase ${k} sur ${n}${r>1?` (lue ${r} fois)`:''} : « ${s} » Elle tire le curseur vers la ${right?'droite':'gauche'}, vers « ${w} ».`,tStale:'Le curseur a bougé depuis ton test. Teste encore une fois !',
- step:(w,pc,low,m,ex,d,right,from,to,a)=>`Le modèle attendait « ${w} » ${low?'seulement ':''}à ${pc}${right?'':`, car le curseur était à ${from} % « ${a} »`}. Il manquait ${m} jusqu’à ${right?100:0} % « ${a} », tout à ${right?'droite':'gauche'} (en jaune). Un cinquième, c’est ${ex===null?d:ex+', arrondi à '+d} (flèche) : le curseur ${right?'avance':'recule'} de ${d} vers la ${right?'droite':'gauche'}, de ${from} à ${to} « ${a} ».`+(right?'':` Pour « ${w} », il manquait plus que pour les phrases en « ${a} » : le curseur fait donc cette fois un plus grand pas.`),
+ step:(w,pc,low,m,ex,d,right,from,to,a)=>`Le modèle attendait « ${w} » ${low?'seulement ':''}à ${pc}${right?'':`, car le curseur était à ${from} % « ${a} »`}. Jusqu’à ${right?100:0} % (tout à ${right?'droite':'gauche'}), il manquait ${m}. Un cinquième, c’est ${ex===null?d:ex+', arrondi à '+d} : le curseur passe de ${from} à ${to} « ${a} ».`+(right?'':` C’est plus loin que pour « ${a} », car il manquait plus.`),
  tqH:'Le ciel <b>était</b> …',
  test:(q,a,pc,moved)=>`<p><b>Comptage :</b> le modèle n’a jamais lu de phrase avec « ${q} ». Le comptage est vide et ne peut rien dire.</p><p><b>Curseur d’entraînement :</b> `+(moved?`il appartient au mot « ciel » et vaut donc ici aussi. Il est en ce moment à ${pc} « ${a} », donc le modèle s’attend à « ${a} » à ${pc}, alors qu’il n’a jamais lu ce début.`:`il vaut ici aussi, mais il est encore au milieu, parce que le modèle n’a encore lu aucune phrase. Lis d’abord quelques phrases, puis teste à nouveau.`)+'</p>',
  ct:'Séries : où va le curseur ?',
@@ -3536,7 +3538,7 @@ stations:[
  gap:m=>`mancava: ${m}`,fifth:d=>`un quinto: ${d}`,
  start:(a,b)=>`Ancora niente letto. Il cursore è al centro: il modello si aspetta «${a}» e «${b}» allo stesso modo.`,
  pre:(k,n,r,s,w,right)=>`Frase ${k} di ${n}${r>1?` (letta ${r} volte)`:''}: «${s}» Tira il cursore verso ${right?'destra':'sinistra'}, verso «${w}».`,tStale:'Il cursore si è spostato dopo la tua prova. Prova di nuovo!',
- step:(w,pc,low,m,ex,d,right,from,to,a)=>`Il modello si aspettava «${w}» ${low?'solo ':''}${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}${right?'':`, perché il cursore era ${/^(8|11\D)/.test(String(from))?'all’':'al '}${from} % «${a}»`}. Per arrivare ${right?'al 100':'allo 0'} % «${a}», tutto a ${right?'destra':'sinistra'}, mancavano ${m} (in giallo). Un quinto è ${ex===null?d:ex+', arrotondato '+d} (freccia): il cursore si sposta di ${d} a ${right?'destra':'sinistra'}, da ${from} a ${to} «${a}».`+(right?'':` Per «${w}» mancava più che per le frasi con «${a}», quindi questa volta il cursore fa un passo più grande.`),
+ step:(w,pc,low,m,ex,d,right,from,to,a)=>`Il modello si aspettava «${w}» ${low?'solo ':''}${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}${right?'':`, perché il cursore era ${/^(8|11\D)/.test(String(from))?'all’':'al '}${from} % «${a}»`}. Per arrivare ${right?'al 100':'allo 0'} % (tutto a ${right?'destra':'sinistra'}) mancavano ${m}. Un quinto è ${ex===null?d:ex+', arrotondato '+d}: il cursore passa da ${from} a ${to} «${a}».`+(right?'':` È più lontano che per «${a}», perché mancava di più.`),
  tqH:'Il cielo <b>era</b> …',
  test:(q,a,pc,moved)=>`<p><b>Conteggio:</b> il modello non ha mai letto una frase con «${q}». Il conteggio è vuoto e non può dire niente.</p><p><b>Cursore in addestramento:</b> `+(moved?`appartiene alla parola «cielo» e quindi vale anche qui. In questo momento è ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc} «${a}», quindi il modello si aspetta «${a}» ${/^(8|11\D)/.test(pc)?'all’':'al '}${pc}, anche se non ha mai letto questo inizio.`:`vale anche qui, ma è ancora al centro, perché il modello non ha ancora letto nessuna frase. Leggi prima qualche frase e poi prova di nuovo.`)+'</p>',
  ct:'Giri: dove va il cursore?',
@@ -4424,7 +4426,7 @@ stations:[
  gap:m=>`faltaba: ${m}`,fifth:d=>`una quinta parte: ${d}`,
  start:(a,b)=>`Todavía no ha leído nada. El regulador está en el centro: el modelo espera «${a}» y «${b}» por igual.`,
  pre:(k,n,r,s,w,right)=>`Frase ${k} de ${n}${r>1?` (leída ${r} veces)`:''}: «${s}» Tira del regulador hacia la ${right?'derecha':'izquierda'}, hacia «${w}».`,tStale:'El regulador se ha movido desde tu prueba. ¡Prueba otra vez!',
- step:(w,pc,low,m,ex,d,right,from,to,a)=>`El modelo esperaba «${w}» ${low?'solo ':''}en un ${pc}${right?'':`, porque el regulador estaba en un ${from} % «${a}»`}. Hasta el ${right?100:0} % «${a}», del todo a la ${right?'derecha':'izquierda'}, faltaban ${m} (en amarillo). Una quinta parte es ${ex===null?d:ex+', redondeado '+d} (flecha): el regulador se mueve ${d} a la ${right?'derecha':'izquierda'}, de ${from} a ${to} «${a}».`+(right?'':` Para «${w}» faltaba más que en las frases con «${a}», así que esta vez el regulador da un paso más grande.`),
+ step:(w,pc,low,m,ex,d,right,from,to,a)=>`El modelo esperaba «${w}» ${low?'solo ':''}en un ${pc}${right?'':`, porque el regulador estaba en un ${from} % «${a}»`}. Hasta el ${right?100:0} % (del todo a la ${right?'derecha':'izquierda'}) faltaban ${m}. Una quinta parte es ${ex===null?d:ex+', redondeado '+d}: el regulador pasa de ${from} a ${to} «${a}».`+(right?'':` Es más lejos que para «${a}», porque faltaba más.`),
  tqH:'El cielo <b>estaba</b> …',
  test:(q,a,pc,moved)=>`<p><b>Conteo:</b> el modelo nunca ha leído una frase con «${q}». El conteo está vacío y no puede decir nada.</p><p><b>Regulador en entrenamiento:</b> `+(moved?`pertenece a la palabra «cielo» y por eso también vale aquí. Ahora está en un ${pc} «${a}», así que el modelo espera «${a}» en un ${pc}, aunque nunca ha leído este comienzo.`:`también vale aquí, pero sigue en el centro porque el modelo aún no ha leído ninguna frase. Lee primero unas frases y luego vuelve a probar.`)+'</p>',
  ct:'Rondas: ¿adónde va el regulador?',
@@ -5311,7 +5313,7 @@ stations:[
  gap:m=>`ontbrak: ${m}`,fifth:d=>`een vijfde: ${d}`,
  start:(a,b)=>`Nog niets gelezen. Het schuifje staat in het midden: het model verwacht „${a}” en „${b}” even sterk.`,
  pre:(k,n,r,s,w,right)=>`Zin ${k} van ${n}${r>1?` (${r} keer gelezen)`:''}: „${s}” Die trekt het schuifje naar ${right?'rechts':'links'}, naar „${w}”.`,tStale:'Het schuifje is sinds je test verschoven. Test nog een keer!',
- step:(w,pc,low,m,ex,d,right,from,to,a)=>`Het model had „${w}” ${low?'maar ':''}voor ${pc} verwacht${right?'':`, want het schuifje stond op ${from} % „${a}”`}. Tot ${right?100:0} % „${a}”, helemaal ${right?'rechts':'links'}, ontbrak ${m} (geel). Een vijfde daarvan is ${ex===null?d:ex+', afgerond '+d} (pijl): het schuifje schuift ${d} naar ${right?'rechts':'links'}, van ${from} naar ${to} „${a}”.`+(right?'':` Bij „${w}” ontbrak meer dan bij de „${a}”-zinnen, dus schuift het schuifje deze keer een groter stuk.`),
+ step:(w,pc,low,m,ex,d,right,from,to,a)=>`Het model had „${w}” ${low?'maar ':''}voor ${pc} verwacht${right?'':`, want het schuifje stond op ${from} % „${a}”`}. Tot ${right?100:0} % (helemaal ${right?'rechts':'links'}) ontbrak ${m}. Een vijfde daarvan is ${ex===null?d:ex+', afgerond '+d}: het schuifje schuift van ${from} naar ${to} „${a}”.`+(right?'':` Dat is verder dan bij „${a}”, omdat er meer ontbrak.`),
  tqH:'De lucht <b>was</b> …',
  test:(q,a,pc,moved)=>`<p><b>Turflijst:</b> een zin met „${q}” heeft het model nooit gelezen. De turflijst daarvoor is leeg en kan niets zeggen.</p><p><b>Trainingsschuifje:</b> `+(moved?`het hoort bij het woord „lucht” en geldt dus ook hier. Het staat nu op ${pc} „${a}”, dus verwacht het model „${a}” voor ${pc}, hoewel het dit begin nooit heeft gelezen.`:`het geldt ook hier, maar staat nog in het midden, omdat het model nog geen enkele zin heeft gelezen. Lees eerst een paar zinnen en test dan opnieuw.`)+'</p>',
  ct:'Rondes: waar gaat het schuifje heen?',
@@ -6425,11 +6427,12 @@ const landHtml=(d,id)=>{const L=d.land,R=L.rg,A=L.words[0],B=L.words[1],stem=L.p
     <div class="bars" id="${id}-rp"></div><p class="small" id="${id}-rh" aria-live="polite"></p></div>
   <div class="stair"><h4>${R.bt}</h4><p class="small">${R.bp(esc(A),esc(B))}</p><p class="small">${R.why}</p>
     <p class="rglbl" id="${id}-rx"></p>
+    <div class="bars" id="${id}-rq"></div>
     <div class="rgends" aria-hidden="true"><span id="${id}-reb">← ${esc(B)}</span><span id="${id}-rea">${esc(A)} →</span></div>
     <svg class="rgsvg" id="${id}-rv" role="img" aria-label="${esc(R.bAlt)}"></svg>
-    <div class="bars" id="${id}-rq"></div>
-    ${look(R.blook(esc(A),esc(B)),`${id}-rb`)}<div class="row"><button class="btn primary go" id="${id}-r1">${R.oneB}</button><button class="btn ghost undo" id="${id}-rn">${R.newB(pct(.5))}</button></div>
-    <div class="outbox"><span class="rlabel">${R.msgLbl}</span><div class="mres" id="${id}-rm" aria-live="polite"></div></div>
+    ${look(R.blook(esc(A),esc(B)),`${id}-rb`)}<div class="row"><button class="btn primary go" id="${id}-r1">${R.oneB}</button></div>
+    <div class="outbox"><span class="rlabel">${R.msgLbl}</span><div class="mres eng" id="${id}-rm" aria-live="polite"></div></div>
+    <div class="row"><button class="btn ghost undo" id="${id}-rn">${R.newB(pct(.5))}</button></div>
     <h4>${R.tt}</h4><p class="small">${R.tp}</p>
     <div class="row"><button class="btn" id="${id}-rt">${R.testB(esc(R.tq))}</button></div>
     <div class="outbox" id="${id}-ro" aria-live="polite" hidden></div></div>
