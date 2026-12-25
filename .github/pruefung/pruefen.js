@@ -476,6 +476,8 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         $('rn').click(); const vor = $('rx').textContent, f = [];
         $('r1').click();
         if (!ansage(1, 1) || rechnung() || $('rx').textContent !== vor) f.push('Ansage steht nicht vor der Bewegung');
+        const hoch = $('rm').parentNode.getBoundingClientRect().bottom - $('rv').getBoundingClientRect().top, platz = innerHeight - document.querySelector('.crumb').offsetHeight;
+        if (hoch > platz) f.push(`Bild, Knopf und Rechnung passen nicht zusammen auf den Bildschirm (${Math.round(hoch)} px, Platz ${platz} px)`);
         $('rt').click();
         for (let i = 0; i < 5; i++) $('r1').click();
         if ($('rv').querySelector('.gap')) f.push('Bild zeigt neben der neuen Ansage noch den Schritt davor');
