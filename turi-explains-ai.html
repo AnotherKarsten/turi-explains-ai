@@ -538,6 +538,11 @@ footer a{color:inherit}
 }
 /* Der Gedächtnis-Regler bleibt beim Scrollen oben stehen, solange das Gespräch darunter zu sehen ist */
 @media (max-width:600px) and (min-height:480px){.winslider{position:sticky;top:0;z-index:4;background:var(--card);margin:0 -14px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 0;border-bottom:2px dashed var(--track)}}
+/* Handy, Stationen 7 und 8: Wort, Balken und Zahl in einer Zeile, altes und neues Bild nebeneinander */
+@media (max-width:600px){.bars.eng{display:grid;grid-template-columns:fit-content(120px) minmax(40px,1fr) auto minmax(1rem,auto);gap:5px 8px;align-items:center}
+.bars.eng .bar{display:contents}.bars.eng .bar>*{grid-area:auto}.bars.eng>:not(.bar){grid-column:1/-1}.bars.eng .tr{height:16px}.bars.eng .p,.bars.eng .c{font-size:.78rem}
+.picrow:has(.picprev:not([hidden])){flex-wrap:nowrap;align-items:flex-start}.picrow:has(.picprev:not([hidden]))>*{flex:1 1 0}
+#sent{min-height:0;padding:8px 14px;font-size:1.15rem;line-height:1.4}.gpanel{gap:5px;padding:9px 14px}.gpanel .panel-title{font-size:.92rem;line-height:1.25}.gpanel .small{margin:0;line-height:1.3}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
@@ -726,10 +731,10 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
     bank:w=>`Auf welche Seite der Karte rutscht das Wort ${w}?`,
     feel:'Welches Wort hat jetzt den längsten Balken?',
     win:'Welche Nachrichten werden blass? Stimmt die Antwort ganz unten noch?',
-    temp:'Was machen die kleinen Balken oben, wenn du zu „wild“ schiebst?',
+    temp:'Was machen die kleinen Balken unten, wenn du zu „wild“ schiebst?',
     roll:'Würfle ein paar Mal: Kommt immer das Wort mit dem längsten Balken dran?',
-    gen:'Welches Wort kommt oben dazu? Hat es unten den längsten Balken?',
-    pic:'Ab wann erkennst du, was auf dem Bild ist?',
+    gen:'Welches Wort kommt im Satz dazu? Hat es unten den längsten Balken?',
+    pic:'Schieb den Regler: Ab wann erkennst du, was auf dem Bild ist?',
     search:'Bei welchem Knopf siehst du, woher die Antwort kommt?',
     calc:'Kommt bei beiden Knöpfen dieselbe Zahl heraus?',
     think:'Welche Antwort stimmt? Was macht die KI da anders?',
@@ -1135,10 +1140,10 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
     bank:w=>`To which side of the map does the word ${w} slide?`,
     feel:'Which word has the longest bar now?',
     win:'Which messages turn pale? Is the answer at the very bottom still right?',
-    temp:'What do the small bars above do when you slide towards “wild”?',
+    temp:'What do the small bars below do when you slide towards “wild”?',
     roll:'Roll a few times: does the word with the longest bar always come up?',
-    gen:'Which word is added at the top? Does it have the longest bar below?',
-    pic:'From when can you tell what is in the picture?',
+    gen:'Which word is added to the sentence? Does it have the longest bar below?',
+    pic:'Move the slider: from when can you tell what is in the picture?',
     search:'Which button shows you where the answer comes from?',
     calc:'Do both buttons give the same number?',
     think:'Which answer is right? What does the AI do differently there?',
@@ -1543,10 +1548,10 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
     bank:w=>`De quel côté de la carte glisse le mot ${w} ?`,
     feel:'Quel mot a maintenant la barre la plus longue ?',
     win:'Quels messages pâlissent ? La réponse tout en bas est-elle encore juste ?',
-    temp:'Que font les petites barres en haut quand tu vas vers « fou » ?',
+    temp:'Que font les petites barres en bas quand tu vas vers « fou » ?',
     roll:'Lance le dé plusieurs fois : est-ce toujours le mot avec la plus longue barre ?',
-    gen:'Quel mot s’ajoute en haut ? A-t-il la plus longue barre en bas ?',
-    pic:'À partir de quand vois-tu ce qu’il y a sur l’image ?',
+    gen:'Quel mot s’ajoute à la phrase ? A-t-il la plus longue barre en bas ?',
+    pic:'Bouge le curseur : à partir de quand vois-tu ce qu’il y a sur l’image ?',
     search:'Avec quel bouton vois-tu d’où vient la réponse ?',
     calc:'Les deux boutons donnent-ils le même nombre ?',
     think:'Quelle réponse est juste ? Que fait l’IA autrement ?',
@@ -1951,10 +1956,10 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
     bank:w=>`Verso quale lato della mappa scivola la parola ${w}?`,
     feel:'Quale parola ha adesso la barra più lunga?',
     win:'Quali messaggi diventano pallidi? La risposta in fondo è ancora giusta?',
-    temp:'Che cosa fanno le barre piccole in alto se vai verso «pazzo»?',
+    temp:'Che cosa fanno le barre piccole in basso se vai verso «pazzo»?',
     roll:'Tira qualche volta: esce sempre la parola con la barra più lunga?',
-    gen:'Quale parola si aggiunge in alto? Ha la barra più lunga in basso?',
-    pic:'Da quando riconosci che cosa c’è nell’immagine?',
+    gen:'Quale parola si aggiunge alla frase? Ha la barra più lunga in basso?',
+    pic:'Sposta il cursore: da quando riconosci che cosa c’è nell’immagine?',
     search:'Con quale pulsante vedi da dove viene la risposta?',
     calc:'I due pulsanti danno lo stesso numero?',
     think:'Quale risposta è giusta? Che cosa fa l’IA di diverso?',
@@ -2360,10 +2365,10 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
     bank:w=>`¿Hacia qué lado del mapa se desliza la palabra ${w}?`,
     feel:'¿Qué palabra tiene ahora la barra más larga?',
     win:'¿Qué mensajes se ponen pálidos? ¿Sigue siendo correcta la respuesta de abajo del todo?',
-    temp:'¿Qué hacen las barras pequeñas de arriba si vas hacia «loco»?',
+    temp:'¿Qué hacen las barras pequeñas de abajo si vas hacia «loco»?',
     roll:'Tira varias veces: ¿sale siempre la palabra con la barra más larga?',
-    gen:'¿Qué palabra se añade arriba? ¿Tiene abajo la barra más larga?',
-    pic:'¿Desde cuándo reconoces lo que hay en la imagen?',
+    gen:'¿Qué palabra se añade a la frase? ¿Tiene abajo la barra más larga?',
+    pic:'Mueve el regulador: ¿desde cuándo reconoces lo que hay en la imagen?',
     search:'¿Con qué botón ves de dónde viene la respuesta?',
     calc:'¿Dan los dos botones el mismo número?',
     think:'¿Qué respuesta es correcta? ¿Qué hace la IA de otra manera?',
@@ -2769,10 +2774,10 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
     bank:w=>`Naar welke kant van de kaart schuift het woord ${w}?`,
     feel:'Welk woord heeft nu de langste balk?',
     win:'Welke berichten worden bleek? Klopt het antwoord helemaal onderaan nog?',
-    temp:'Wat doen de kleine balken hierboven als je naar ‘wild’ schuift?',
+    temp:'Wat doen de kleine balken hieronder als je naar ‘wild’ schuift?',
     roll:'Gooi een paar keer: komt altijd het woord met de langste balk eruit?',
-    gen:'Welk woord komt er bovenaan bij? Heeft het onderaan de langste balk?',
-    pic:'Vanaf wanneer herken je wat er op het plaatje staat?',
+    gen:'Welk woord komt er in de zin bij? Heeft het onderaan de langste balk?',
+    pic:'Verschuif de knop: vanaf wanneer herken je wat er op het plaatje staat?',
     search:'Bij welke knop zie je waar het antwoord vandaan komt?',
     calc:'Komt er bij beide knoppen hetzelfde getal uit?',
     think:'Welk antwoord klopt? Wat doet de AI daar anders?',
@@ -3621,14 +3626,12 @@ function stGuess(){
   return {title:u.gTitle,say:u.gSay,
    html:`<div class="panel">
       <div class="question">${esc(P().text)} <span class="slot" id="slot">${S.last?esc(S.last):'?'}</span></div>
-      <p class="small of100">${u.of100}</p><div class="bars" id="bars"></div>
-      <span class="small">${u.gRest}</span>
-    </div>
-    <div class="panel">
       <div class="panel-title">${u.gTemp}</div>
       ${turiLook(u.look.temp)}<div class="slider"><span class="small">${u.gCareful}</span><input type="range" id="temp" min="0.2" max="2.5" step="0.1" value="${S.temp}" aria-label="${esc(u.gTempAria)}"><span class="small">${u.gWild}</span></div>
+      <p class="small of100">${u.of100}</p><div class="bars eng" id="bars"></div>
       ${turiLook(u.look.roll)}<div class="row"><button class="btn primary" id="roll1">🎲 ${u.gRoll1}</button><button class="btn" id="roll100">${u.gRoll100}</button><button class="btn" id="reset">${u.gReset}</button></div>
       <div class="result" id="result"></div>
+      <span class="small">${u.gRest}</span>
     </div>
     <div class="fact"><b>${u.gSurprise}</b> ${P().odd}</div>`,
    bind(){
@@ -3650,10 +3653,11 @@ function stopAuto(){if(S.auto){clearInterval(S.auto);S.auto=null}}
 function stGen(){
   const G=P().gen;
   return {title:u.genTitle,say:u.genSay,
-   html:`<div class="sentence" id="sent"></div>
-    <div class="loop" id="loop"><span>${u.loop[0]}</span><em>→</em><span>${u.loop[1]}</span><em>→</em><span>${u.loop[2]}</span><em>→</em><span>${u.loop[3]}</span><em>↺</em></div>
-    ${turiLook(u.look.gen)}<div class="row"><button class="btn primary" id="step1">${u.genStep}</button><button class="btn teal" id="autoB">▶ ${u.genAuto}</button><button class="btn" id="restart">${u.genRestart}</button><span class="small" id="round"></span></div>
-    <div class="panel"><div class="panel-title" id="candT">${u.genCand}</div><p class="small of100">${u.of100}</p><div class="bars" id="cand"></div></div>
+   html:`<div class="loop" id="loop"><span>${u.loop[0]}</span><em>→</em><span>${u.loop[1]}</span><em>→</em><span>${u.loop[2]}</span><em>→</em><span>${u.loop[3]}</span><em>↺</em></div>
+    ${turiLook(u.look.gen)}<div class="row"><button class="btn primary" id="step1">${u.genStep}</button><button class="btn teal" id="autoB">▶ ${u.genAuto}</button></div>
+    <div class="sentence" id="sent"></div>
+    <div class="panel gpanel"><span class="small" id="round"></span><div class="panel-title" id="candT">${u.genCand}</div><p class="small of100">${u.of100}</p><div class="bars eng" id="cand"></div></div>
+    <div class="row"><button class="btn" id="restart">${u.genRestart}</button></div>
     <div class="panel">
       <div class="panel-title">${u.genOther}</div>
       <p>${u.genOtherP}</p>
@@ -3711,9 +3715,9 @@ const picHtml=()=>`<div class="panel">
       <div class="row" id="picKinds">${u.picKinds.map((t,i)=>`<button class="preset" data-pk="${i}" aria-pressed="${S.pic.picked&&i===S.pic.kind}">${esc(t)}</button>`).join('')}</div>
       <div class="picrow"><canvas class="piccv" id="picCv" width="${PIC_W}" height="${PIC_H}" role="img" aria-label="${esc(u.picAlt)}"></canvas>
         <figure class="picprev" id="picPrev" ${S.pic.prev?'':'hidden'}><canvas id="picPv" width="${PIC_W}" height="${PIC_H}" role="img" aria-label="${esc(u.picPrev)}"></canvas><figcaption class="small">${u.picPrev}</figcaption></figure></div>
+      <div class="row"><button class="btn teal" id="picNew" ${S.pic.picked?'':'disabled'}>🎲 ${u.picNew}</button></div>
       ${turiLook(u.look.pic)}<div class="slider"><span class="small">${u.picNoise}</span><input type="range" id="picK" min="0" max="${PIC_N}" step="1" value="${S.pic.k}" aria-label="${esc(u.picAria)}"><span class="small">${u.picImage}</span></div>
       <p id="picSt" aria-live="polite" style="min-height:3em"></p>
-      <div class="row"><button class="btn teal" id="picNew" ${S.pic.picked?'':'disabled'}>🎲 ${u.picNew}</button></div>
       <p id="picNote" ${S.pic.prev?'':'hidden'}>${u.picNewNote(qt(L.st[6]))}</p>
       <div class="fact">${u.picFact}</div>
     </div>`;
