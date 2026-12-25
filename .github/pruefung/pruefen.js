@@ -164,10 +164,11 @@ async function ruhe(p) {
 
 // Eine Sprache auf einem Gerät prüfen
 // Turi: Anzahl der Sprechblasen „👀 Schau mal“ je Station (Beobachtungsaufträge, siehe CLAUDE.md)
-const TURI_LOOK = [2, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
+const TURI_LOOK = [3, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
 // Turi: Paare aus Bedienelement und Ergebnis je Station (ab 0 gezählt), die auf dem Handy gemeinsam zwischen oberem Rand
 // und Weiter-Leiste passen müssen. Knöpfe werden vorher gedrückt; ein Regler haftet oben, dort zählt der Platz darunter.
 const TURI_NAH = {
+  0: [['[data-own="2,1"]', '#ownSay'], ...Array(16).fill(['#trOne', '#trRead .kb']), ['[data-pr="0"]', '#trBars']],
   3: [['[data-why="0"]', '#whyDots'], ['[data-why="1"]', '#whyDots'], ...[0, 1, 2].map(k => [`[data-pair="${k}"]`, '#pairDuo .diff:nth-last-child(2)'])],
   5: [['#win', '#chat .ans']],
   6: [['#temp', '#bars'], ['#roll1', '#bars'], ['#roll100', '#bars']],
@@ -204,14 +205,31 @@ async function pruefeSeite(browser, lang, geraet, opt, melde) {
     if (geraet === 'Desktop') await bediene(p);
     await zuStation(p, i, tippen);
 
-    // Station 1: Die Meldung nennt genau so viele gedrehte Knöpfe, wie gelb zu sehen sind
+    // Station 1: Selbst drehen wirkt; beim Lesen dreht genau der Knopf des gelesenen Wortes auf; „Frag Turi“ ändert sich nur beim Fragen
     if (i === 0 && geraet === 'Desktop') (await p.evaluate(() => {
       const out = [], k = s => document.querySelector(s); k('#trReset').click();
+      const quatsch = document.querySelectorAll('#own .kw b')[2].textContent;
+      for (let n = 0; n < 6; n++) k('[data-own="2,1"]').click();
+      if (!k('#ownSay').textContent.includes(quatsch)) out.push(`„${quatsch}“ ist ganz aufgedreht, Turi sagt aber: ${k('#ownSay').textContent}`);
+      k('[data-pr="0"]').click();
+      if (!k('#trBars')) out.push('Nach dem Fragen fehlen die Balken');
+      let gedreht = 0;
       while (!k('#trOne').disabled) {
         k('#trOne').click();
-        const gelb = document.querySelectorAll('.knob.moved').length, zahl = k('#trEx').innerText.match(/\d+/g) || [];
-        if (!zahl.includes(String(gelb))) out.push(`${gelb} Knöpfe sind gelb, die Meldung nennt ${zahl.join(', ')}`);
+        if (k('#trBars')) out.push('„Frag Turi“ zeigt beim Lesen weiter Balken, sie würden sich unbemerkt ändern');
+        const wort = k('#trRead .exercise div:nth-child(3) b'), neu = [...document.querySelectorAll('#trRead .kw.neu')];
+        gedreht++;
+        if (neu.length !== 1 || neu[0].querySelector('b').textContent !== wort.textContent) { out.push(`gelb ist ${neu.map(e => e.textContent).join(', ') || 'nichts'}, gelesen wurde ${wort.textContent}`); continue; }
+        const b = neu[0].querySelector('.tr>span');
+        if (parseFloat(b.dataset.v) * 100 <= parseFloat(b.style.width)) out.push(`Balken für ${wort.textContent} wächst nicht`);
+        if (document.querySelectorAll('#trRead .knob.moved').length !== 1) out.push('nicht genau ein Knopf ist gelb');
       }
+      if (document.querySelector('.trturn').compareDocumentPosition(k('#trRead .kb')) !== Node.DOCUMENT_POSITION_FOLLOWING) out.push('Der Hinweis, welcher Knopf aufdreht, steht nicht über den Knöpfen');
+      if (gedreht !== 16) out.push(`${gedreht} statt 16 Sätze drehen sichtbare Knöpfe`);
+      k('[data-pr="0"]').click();
+      if (!k('#trBars')) out.push('Nach dem erneuten Fragen fehlen die Balken');
+      // Die Klicks halten ihre Übung kräftig, bis man weiterscrollt: einmal ans Ende und zurück, sonst stört das die nächste Prüfung
+      for (const y of [document.documentElement.scrollHeight, 0]) { scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll')); }
       return out;
     })).forEach(e => melde(`${wo} ${st}`, e));
     // Aus- und Einblenden: Beim Scrollen ist genau eine Gruppe von Übungen kräftig, jede kommt einmal an die Reihe, keine Gruppe ist

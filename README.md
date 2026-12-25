@@ -45,7 +45,7 @@ Die Kinder begleiten einen Satz durch elf Stationen, so wie er auch durch ein ec
 
 | Station | Worum es geht |
 |---|---|
-| 1. Training | Ein Mini-Modell liest Sätze, deckt Wörter ab, rät und dreht seine „Knöpfe“, bis es besser wird. Danach geben Menschen den Feinschliff. |
+| 1. Training | Die Kinder drehen zuerst selbst an „Knöpfen“ und sehen, wie Balken wachsen und Turi sogar „Der Himmel ist Käse!“ sagt. Dann liest Turi Sätze, deckt Wörter ab, rät, und der Knopf des richtigen Wortes dreht auf. Zum Schluss fragen sie ihn ab. Danach geben Menschen den Feinschliff. |
 | 2. Schnipsel | Die Kinder schneiden ihren Satz selbst mit der Schere in Tokens, in einer Werkstatt auch eigene Sätze. |
 | 3. Zahlen | Jeder Schnipsel hat eine Nummer; für den Computer wird die Frage zur Zahlenreihe. |
 | 4. Landkarte | Wörter liegen auf einer Bedeutungs-Landkarte. „Nur Nummern“ gegen „Mit Landkarte“ zeigt mit Punkten, wozu: Was Turi in Station 1 über Hunde gelesen hat, guckt er bei den Katzen ab. Koordinaten, Nachbarn und ein „Steckbrief“ zeigen, warum ein Modell Tausende Zahlen pro Wort braucht. |
