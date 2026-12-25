@@ -331,6 +331,14 @@ span.mw{box-shadow:none}
 .qcard{border:2px solid var(--edge);border-radius:14px;background:var(--paper);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .qhead{font-family:var(--f-display);font-weight:600;font-size:1.3rem}
 .whyw{display:flex;flex-wrap:wrap;gap:8px}
+.whyread{margin:0;padding-left:1.2em}
+.whydots{border-collapse:collapse;width:100%;max-width:460px}
+.whydots th,.whydots td{padding:5px 6px;text-align:left;border-bottom:2px solid var(--track);line-height:1.25}
+.whydots th{font-family:var(--f-display);font-weight:600}
+.wd{display:inline-block;width:16px;height:16px;margin-right:5px;border-radius:50%;border:3px solid var(--teal);background:var(--teal);vertical-align:-2px}
+.wd.leer{background:var(--paper)}
+.whyleg{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0}
+#whyNote p{margin:0 0 8px}
 /* Ergebnisfläche: gestrichelt umrandet und beschriftet, damit sie nicht wie eine Auswahl aussieht */
 .result{border:2px dashed var(--ink-soft);border-radius:14px;padding:8px 12px 10px;margin:4px 0 8px}
 .result .rlabel{display:block;font-size:.8rem;color:var(--ink-soft);margin-bottom:6px}
@@ -513,7 +521,6 @@ footer a{color:inherit}
 /* Handy: Regler in eigener Zeile und voller Breite, die Beschriftungen darüber */
 @media (max-width:600px){.slider{grid-template-columns:auto auto;justify-content:space-between}.slider span:last-child{text-align:right}.slider input{order:2;grid-column:1/-1}}
 /* Handy: Bedienelement und Ergebnis zusammen auf dem Bildschirm (Paare in TURI_NAH, siehe pruefen.js) */
-.sentence.whyq{min-height:0}
 .qcard.duo{display:none}
 @media (max-width:640px){
   #pairCards{display:none}
@@ -660,9 +667,9 @@ probes:[{q:'Der Himmel ist',ctx:['himmel','ist'],c:['blau','grau','heute','volle
  {q:'Hunde sind',ctx:['hunde','sind'],c:['treue','laut','gute','grün','eckig']},
  {q:'Die Hauptstadt von Frankreich ist',ctx:['von','frankreich','ist'],c:['Paris','Berlin','sehr','Rom','blau']}],
 traits:['Ist es lebendig?','Kann man es essen?','Ist es ein Ort?','Hat es mit Himmel und Wetter zu tun?','Hat es mit Freundschaft zu tun?','Ist es ein kleines Hilfswort?'],
-pairs:[{q:['Bellt es?','Miaut es?'],note:'Auf der Karte wohnen „Hund“ und „Katze“ ganz nah beieinander. Bei den 6 Fragen oben sind sie sich auch sehr ähnlich. Erst die zusätzlichen Fragen zeigen den Unterschied: Der eine bellt, die andere miaut.'},
+pairs:[{q:['Bellt es?','Miaut es?'],note:'Auf der Karte liegen „Hund“ und „Katze“ ganz nah beieinander. Bei den 6 Fragen oben sind sie sich auch sehr ähnlich. Erst die zusätzlichen Fragen zeigen den Unterschied: Der eine bellt, die andere miaut.'},
  {q:['Liegt es in Frankreich?','Liegt es in Deutschland?'],note:'Beide sind Städte und liegen auf der Karte dicht beieinander. Erst zusätzliche Richtungen speichern, dass Paris in Frankreich liegt und Berlin in Deutschland. Ohne sie würde das Modell die beiden leicht verwechseln.'},
- {q:['Passt es zu Sonnenwetter?','Passt es zu Regenwetter?'],note:'Beide sind Farben am Himmel und wohnen nah beieinander. Zusätzliche Richtungen zeigen: Blau passt eher zu Sonne, Grau eher zu Regen.'}],
+ {q:['Passt es zu Sonnenwetter?','Passt es zu Regenwetter?'],note:'Beide sind Farben am Himmel und liegen nah beieinander. Zusätzliche Richtungen zeigen: Blau passt eher zu Sonne, Grau eher zu Regen.'}],
 amb:'Bank', cregions:['Sitzen & Draußen','Geld'],
 cmap:['Park','Stuhl','Sofa','sitzen','Garten','Geld','Konto','Euro','sparen','Münzen'],
 bank:[{t:'Bank',w:null,note:'Nur das Wort „Bank“ allein: Ist eine Sitzbank gemeint oder eine Bank für Geld? Das Modell weiß es nicht. Darum steht „Bank“ genau in der Mitte zwischen beiden Gegenden.'},
@@ -725,7 +732,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
     cut:'In wie viele Schnipsel zerfällt dein Satz?',
     sand:'Welche Wörter werden in mehrere Schnipsel geschnitten?',
     flip:'Was steht auf der Rückseite von jedem Schnipsel?',
-    why:w=>`Was passiert mit dem Balken bei ${w}?`,
+    why:'Tippe auf „Mit Landkarte“: Wo bekommen die Katzen Punkte? Welches Wort bekommt keinen?',
     card:'Welche Balken sind bei einem Tier lang? Welche bei etwas zum Essen?',
     pair:'Such unten die gelben Fragen: Wo sind die Balken verschieden lang?',
     att:'Unter welchem Schnipsel ist der rote Balken am längsten?',
@@ -742,7 +749,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
     think:'Welche Antwort stimmt? Was macht die KI da anders?',
     cheese:w=>`Merkt die KI, dass ${w} nicht passt? Wie schreibt sie weiter?`,
     verify:'Gibt es das Buch wirklich?'},
-  lookKick:'Schau mal:', mapLook:w=>`Wer wohnt nah bei ${w}, wer weit weg?`, picPick:'Wähle oben, was gemalt werden soll. Dann räumt die KI das Rauschen auf.',
+  lookKick:'Schau mal:', mapLook:w=>`Welche Wörter liegen nah bei ${w}, welche weit weg?`, picPick:'Wähle oben, was gemalt werden soll. Dann räumt die KI das Rauschen auf.',
   pDone:'geschafft', pCount:(n,l)=>`${n} von ${l} bis zum Ende ausprobiert`, station:'Station', pos:(n,l)=>`Station ${n} von ${l}`,
 
  trTitle:'Erst mal lernen',
@@ -780,13 +787,13 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  idSees:'So sieht das Modell deinen Satz', idSmall:'Für das Modell ist dein Satz jetzt nur noch eine Zahlenreihe. Ab hier wird nur noch gerechnet.',
 
  mapTitle:'Die Bedeutungs-Landkarte',
- mapSay:'Eine Nummer allein sagt noch nichts darüber, was ein Wort <i>bedeutet</i>. Darum bekommt jedes Token einen Platz auf einer riesigen <b>Bedeutungs-Landkarte</b>. Wörter mit ähnlicher Bedeutung wohnen nah beieinander. <b>Tippe auf ein Wort</b> und schau dir an, wo es wohnt und wer seine Nachbarn sind.',
+ mapSay:'Eine Nummer allein sagt noch nichts darüber, was ein Wort <i>bedeutet</i>. Darum bekommt jedes Token einen Platz auf einer riesigen <b>Bedeutungs-Landkarte</b>. Wörter mit ähnlicher Bedeutung liegen nah beieinander. <b>Tippe auf ein Wort</b> und schau dir an, wo es liegt und welche Wörter seine Nachbarn sind.',
  whyTitle:'🤔 Warum braucht Turi eine Landkarte?',
- whyP:'Turi hat beim Training oft gelesen: „Der Hund schläft im Körbchen.“ Über Katzen stand da fast nichts. Was rät Turi bei „Die Katze schläft im …“? Vergleiche:',
- whyBtn:['🔢 Nur Nummern','🗺️ Mit Landkarte'], whyStore:'So merkt sich Turi die Wörter:', whyQ:'Die Katze schläft im …', whyW:['Körbchen','Kühlschrank','Himmel'], whyNr:n=>`Nummer ${n}`, whyPlace:(x,y)=>`Platz ${x} | ${y}`,
- whyNum:'Mit Nummern sieht Turi nicht, dass Hund und Katze sich ähneln. Nummern sind wie Hausnummern: Wer nebeneinander wohnt, muss sich nicht ähnlich sein. Was Turi über Hunde weiß, hilft ihm hier nicht. Turi rät blind.',
- whyMap:'Auf der Landkarte wohnt die Katze direkt neben dem Hund, das Brot weit weg. Darum denkt Turi: Was für Hunde stimmt, stimmt oft auch für Katzen, und rät „Körbchen“. Dafür ist die Landkarte da: <b>Was Turi über ein Wort lernt, hilft ihm auch bei den Nachbarn.</b>',
- whyChainT:'So hängt alles zusammen:', whyChain:['Jeder Schnipsel bekommt eine Nummer.','Mit der Nummer schaut Turi nach, wo das Wort auf der Landkarte wohnt.','Mit diesen Plätzen rechnet Turi weiter und rät das nächste Wort.'],
+ whyP:'<b>Weißt du noch?</b> In Station 1 hat Turi diese Sätze gelesen:', whyP2:'Für jedes Mal Lesen bekommt das Wort einen Punkt. „Katzen sind …“ hat Turi nie gelesen. Was rät er da?',
+ whyBtn:['🔢 Nur Nummern','🗺️ Mit Landkarte'], whyStore:'So merkt sich Turi die Wörter:', whyCat:'Katzen sind', whyLeg:['selbst gelesen', 'vom Nachbarwort abgeguckt'], whyNr:n=>`Nummer ${n}`, whyPlace:(x,y)=>`Platz ${x} | ${y}`,
+ whyNum:'„Katzen sind …“ hat Turi nie gelesen. Darum gibt es bei den Katzen keinen Punkt. An den Nummern sieht er nicht, dass Katzen und Hunde sich ähneln. Er rät blind. Sogar „eckig“ findet er genauso gut wie „treue“.',
+ whyMap:'Turi hat nichts Neues gelesen. Aber auf der Landkarte liegt die Katze ganz nah beim Hund. Darum guckt er bei den Hunden ab. Die leeren Punkte zeigen: Das hat er nicht selbst über Katzen gelesen, das ist nur abgeguckt. Jetzt rät er am ehesten „treue“, denn dort sind die meisten Punkte. Beim Brot guckt er nicht ab, denn es liegt weit weg.</p><p><b>Was Turi über ein Wort lernt, hilft ihm auch bei den Nachbarn des Wortes.</b> Nachbarn sind die Wörter, die auf der Landkarte daneben liegen.',
+ whyChainT:'So hängt alles zusammen:', whyChain:['Jeder Schnipsel bekommt eine Nummer.','Mit der Nummer schaut Turi nach, wo das Wort auf der Landkarte liegt.','Mit diesen Plätzen rechnet Turi und rät das nächste Wort. Liegen zwei Wörter nah beieinander, rät er bei beiden Ähnliches. Das ist das „Abgucken“.'],
  mapTap:'Tippe auf ein Wort auf der Karte', mapLegend:'Gelber Ring: Dieses Wort kommt in deinem Satz vor.',
  cardTitle:'Der Steckbrief eines Wortes',
  cardP:w=>`Unsere Karte hat nur <b>2 Richtungen</b>: nach rechts und nach unten. Darum hat jedes Wort hier nur 2 Zahlen. Eine echte KI speichert für jedes Wort eine <b>lange Liste von Zahlen</b>, oft über 4.000 Stück. Stell dir jede Zahl wie die Antwort auf eine Frage vor: Je länger der Balken, desto mehr passt „ja“. So sieht ein Teil vom Steckbrief für ${w} aus:`,
@@ -1069,9 +1076,9 @@ probes:[{q:'The sky is',ctx:['sky','is'],c:['blue','grey','clear','full','cheese
  {q:'Dogs are',ctx:['dogs','are'],c:['loyal','loud','good','green','square']},
  {q:'The capital of France is',ctx:['of','france','is'],c:['Paris','Berlin','very','Rome','blue']}],
 traits:['Is it alive?','Can you eat it?','Is it a place?','Is it about sky and weather?','Is it about friendship?','Is it a small helper word?'],
-pairs:[{q:['Does it bark?','Does it meow?'],note:'On the map, “dog” and “cat” live very close together. For the 6 questions above they are also very similar. Only the extra questions show the difference: one barks, the other meows.'},
- {q:['Is it in France?','Is it in Germany?'],note:'Both are cities and live close together on the map. Only extra directions store that Paris is in France and Berlin is in Germany. Without them the model could easily mix them up.'},
- {q:['Does it go with sunny weather?','Does it go with rainy weather?'],note:'Both are colours of the sky and live close together. Extra directions show: blue goes with sunshine, grey goes with rain.'}],
+pairs:[{q:['Does it bark?','Does it meow?'],note:'On the map, “dog” and “cat” are very close together. For the 6 questions above they are also very similar. Only the extra questions show the difference: one barks, the other meows.'},
+ {q:['Is it in France?','Is it in Germany?'],note:'Both are cities and are close together on the map. Only extra directions store that Paris is in France and Berlin is in Germany. Without them the model could easily mix them up.'},
+ {q:['Does it go with sunny weather?','Does it go with rainy weather?'],note:'Both are colours of the sky and are close together. Extra directions show: blue goes with sunshine, grey goes with rain.'}],
 amb:'bank', cregions:['River & nature','Money'],
 cmap:['river','water','grass','fishing','picnic','money','account','dollar','saving','coins'],
 bank:[{t:'bank',w:null,note:'Just the word “bank” on its own: is it the edge of a river, or a bank for money? The model does not know. That is why “bank” sits right in the middle between the two areas.'},
@@ -1134,7 +1141,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
     cut:'How many snippets does your sentence fall into?',
     sand:'Which words are cut into several snippets?',
     flip:'What is on the back of each snippet?',
-    why:w=>`What happens to the bar for ${w}?`,
+    why:'Tap “With the map”: Where do the cats get dots? Which word gets none?',
     card:'Which bars are long for an animal? Which for something to eat?',
     pair:'Find the yellow questions below: where are the bars different lengths?',
     att:'Under which snippet is the red bar longest?',
@@ -1151,7 +1158,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
     think:'Which answer is right? What does the AI do differently there?',
     cheese:w=>`Does the AI notice that ${w} does not fit? How does it go on writing?`,
     verify:'Does the book really exist?'},
-  lookKick:'Take a look:', mapLook:w=>`Who lives close to ${w}, who far away?`, picPick:'Choose above what should be painted. Then the AI tidies up the noise.',
+  lookKick:'Take a look:', mapLook:w=>`Which words are close to ${w}, which are far away?`, picPick:'Choose above what should be painted. Then the AI tidies up the noise.',
   pDone:'done', pCount:(n,l)=>`${n} of ${l} tried to the end`, station:'Station', pos:(n,l)=>`Station ${n} of ${l}`,
 
  trTitle:'First, learning',
@@ -1189,13 +1196,13 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  idSees:'This is how the model sees your sentence', idSmall:'For the model, your sentence is now just a row of numbers. From here on, it is all calculating.',
 
  mapTitle:'The meaning map',
- mapSay:'A number alone says nothing about what a word <i>means</i>. That is why every token gets a place on a huge <b>meaning map</b>. Words with similar meanings live close together. <b>Tap a word</b> and see where it lives and who its neighbours are.',
+ mapSay:'A number alone says nothing about what a word <i>means</i>. That is why every token gets a place on a huge <b>meaning map</b>. Words with similar meanings are close together. <b>Tap a word</b> and see where it is and which words are its neighbours.',
  whyTitle:'🤔 Why does Turi need a map?',
- whyP:'During training Turi often read: “The dog sleeps in its basket.” There was hardly anything about cats. What does Turi guess for “The cat sleeps in its …”? Compare:',
- whyBtn:['🔢 Only numbers','🗺️ With the map'], whyStore:'This is how Turi stores the words:', whyQ:'The cat sleeps in its …', whyW:['basket','fridge','sky'], whyNr:n=>`number ${n}`, whyPlace:(x,y)=>`place ${x} | ${y}`,
- whyNum:'With numbers Turi cannot see that dog and cat are alike. Numbers are like house numbers: people who live next door do not have to be alike. What Turi knows about dogs does not help here. Turi guesses blindly.',
- whyMap:'On the map the cat lives right next to the dog, the bread far away. So Turi thinks: what is true for dogs is often true for cats too, and guesses “basket”. That is what the map is for: <b>what Turi learns about one word also helps with its neighbours.</b>',
- whyChainT:'How it all fits together:', whyChain:['Every snippet gets a number.','With the number, Turi looks up where the word lives on the map.','Turi calculates with these places and guesses the next word.'],
+ whyP:'<b>Do you remember?</b> In station 1 Turi read these sentences:', whyP2:'Each time Turi reads a word, it gets a dot. Turi never read “Cats are …”. What does he guess there?',
+ whyBtn:['🔢 Only numbers','🗺️ With the map'], whyStore:'This is how Turi stores the words:', whyCat:'Cats are', whyLeg:['read it himself', 'copied from the word next door'], whyNr:n=>`number ${n}`, whyPlace:(x,y)=>`place ${x} | ${y}`,
+ whyNum:'Turi never read “Cats are …”. That is why the cats have no dots. The numbers do not show him that cats and dogs are alike. He guesses blindly. Even “square” seems just as good to him as “loyal”.',
+ whyMap:'Turi has not read anything new. But on the map, the cat is very close to the dog. So he copies from the dogs. The empty dots show: he did not read this about cats himself, he only copied it. Now his best guess is “loyal”, because it has the most dots. He does not copy for the bread, because it is far away.</p><p><b>What Turi learns about one word also helps him with that word’s neighbours.</b> Neighbours are the words right next to it on the map.',
+ whyChainT:'How it all fits together:', whyChain:['Every snippet gets a number.','With the number, Turi looks up where the word is on the map.','Turi calculates with these places and guesses the next word. If two words are close together, his guesses for both are similar. That is the “copying”.'],
  mapTap:'Tap a word on the map', mapLegend:'Yellow ring: this word appears in your sentence.',
  cardTitle:'A word’s profile',
  cardP:w=>`Our map has only <b>2 directions</b>: to the right and down. That is why every word here has only 2 numbers. A real AI stores a <b>long list of numbers</b> for every word, often more than 4,000 of them. Think of each number as the answer to a question: the longer the bar, the more the answer is “yes”. Here is part of the profile for ${w}:`,
@@ -1477,9 +1484,9 @@ probes:[{q:'Le ciel est',ctx:['ciel','est'],c:['bleu','gris','clair','plein','fr
  {q:'Les chiens sont',ctx:['chiens','sont'],c:['fidèles','nos','bruyants','gentils','verts','carrés']},
  {q:'La capitale de la France est',ctx:['la','france','est'],c:['Paris','Berlin','très','Rome','bleu']}],
 traits:['Est-ce vivant ?','Est-ce qu’on peut le manger ?','Est-ce un lieu ?','Est-ce lié au ciel et à la météo ?','Est-ce lié à l’amitié ?','Est-ce un petit mot outil ?'],
-pairs:[{q:['Il aboie ?','Il miaule ?'],note:'Sur la carte, « chien » et « chat » habitent tout près l’un de l’autre. Pour les 6 questions du dessus, ils se ressemblent aussi beaucoup. Seules les questions en plus montrent la différence : l’un aboie, l’autre miaule.'},
+pairs:[{q:['Il aboie ?','Il miaule ?'],note:'Sur la carte, « chien » et « chat » sont tout près l’un de l’autre. Pour les 6 questions du dessus, ils se ressemblent aussi beaucoup. Seules les questions en plus montrent la différence : l’un aboie, l’autre miaule.'},
  {q:['C’est en France ?','C’est en Allemagne ?'],note:'Ce sont deux villes, et elles sont proches sur la carte. Seules d’autres directions retiennent que Paris est en France et Berlin en Allemagne. Sans elles, le modèle les confondrait facilement.'},
- {q:['Ça va avec le soleil ?','Ça va avec la pluie ?'],note:'Ce sont deux couleurs du ciel, et elles habitent tout près. D’autres directions montrent : le bleu va plutôt avec le soleil, le gris plutôt avec la pluie.'}],
+ {q:['Ça va avec le soleil ?','Ça va avec la pluie ?'],note:'Ce sont deux couleurs du ciel, et elles sont tout près. D’autres directions montrent : le bleu va plutôt avec le soleil, le gris plutôt avec la pluie.'}],
 amb:'glace', cregions:['Dessert et froid','Salle de bain'],
 cmap:['crème','cornet','vanille','dessert','sorbet','miroir','reflet','brosse','peigne','lavabo'],
 bank:[{t:'glace',w:null,note:'Juste le mot « glace » tout seul : est-ce une glace à manger ou une glace pour se regarder ? Le modèle ne le sait pas. C’est pour ça que « glace » est pile au milieu, entre les deux zones.'},
@@ -1542,7 +1549,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
     cut:'En combien de morceaux ta phrase est-elle coupée ?',
     sand:'Quels mots sont coupés en plusieurs morceaux ?',
     flip:'Qu’y a-t-il au dos de chaque morceau ?',
-    why:w=>`Que devient la barre de ${w} ?`,
+    why:'Touche « Avec la carte » : où les chats reçoivent-ils des points ? Quel mot n’en reçoit pas ?',
     card:'Quelles barres sont longues pour un animal ? Et pour quelque chose à manger ?',
     pair:'Cherche les questions en jaune plus bas : où les barres n’ont-elles pas la même longueur ?',
     att:'Sous quel morceau la barre rouge est-elle la plus longue ?',
@@ -1559,7 +1566,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
     think:'Quelle réponse est juste ? Que fait l’IA autrement ?',
     cheese:w=>`L’IA remarque-t-elle que ${w} ne va pas ? Comment continue-t-elle ?`,
     verify:'Ce livre existe-t-il vraiment ?'},
-  lookKick:'Regarde :', mapLook:w=>`Qui habite près de ${w}, qui loin ?`, picPick:'Choisis ci-dessus ce qu’il faut dessiner. L’IA range alors le bruit.',
+  lookKick:'Regarde :', mapLook:w=>`Quels mots sont près de ${w}, lesquels sont loin ?`, picPick:'Choisis ci-dessus ce qu’il faut dessiner. L’IA range alors le bruit.',
   pDone:'fait', pCount:(n,l)=>`${n} sur ${l} essayées jusqu’au bout`, station:'Étape', pos:(n,l)=>`Étape ${n} sur ${l}`,
 
  trTitle:'D’abord, apprendre',
@@ -1597,13 +1604,13 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  idSees:'Voilà comment le modèle voit ta phrase', idSmall:'Pour le modèle, ta phrase n’est plus qu’une suite de nombres. À partir d’ici, on ne fait plus que calculer.',
 
  mapTitle:'La carte des sens',
- mapSay:'Un numéro tout seul ne dit rien sur ce qu’un mot <i>veut dire</i>. C’est pour ça que chaque jeton reçoit une place sur une immense <b>carte des sens</b>. Les mots de sens proche habitent près les uns des autres. <b>Touche un mot</b> et regarde où il habite et qui sont ses voisins.',
+ mapSay:'Un numéro tout seul ne dit rien sur ce qu’un mot <i>veut dire</i>. C’est pour ça que chaque jeton reçoit une place sur une immense <b>carte des sens</b>. Les mots de sens proche sont près les uns des autres. <b>Touche un mot</b> et regarde où il se trouve et quels mots sont ses voisins.',
  whyTitle:'🤔 Pourquoi Turi a-t-il besoin d’une carte ?',
- whyP:'Pendant l’entraînement, Turi a souvent lu : « Le chien dort dans son panier. » Sur les chats, il n’y avait presque rien. Que devine Turi pour « Le chat dort dans son … » ? Compare :',
- whyBtn:['🔢 Seulement des numéros','🗺️ Avec la carte'], whyStore:'Voici comment Turi retient les mots :', whyQ:'Le chat dort dans son …', whyW:['panier','frigo','ciel'], whyNr:n=>`numéro ${n}`, whyPlace:(x,y)=>`place ${x} | ${y}`,
- whyNum:'Avec des numéros, Turi ne voit pas que le chien et le chat se ressemblent. Les numéros sont comme des numéros de maison : des voisins ne se ressemblent pas forcément. Ce que Turi sait sur les chiens ne l’aide pas ici. Turi devine à l’aveugle.',
- whyMap:'Sur la carte, le chat habite juste à côté du chien, le pain loin. Turi se dit donc : ce qui est vrai pour les chiens l’est souvent aussi pour les chats, et devine « panier ». C’est à ça que sert la carte : <b>ce que Turi apprend sur un mot l’aide aussi pour ses voisins.</b>',
- whyChainT:'Comment tout s’enchaîne :', whyChain:['Chaque morceau reçoit un numéro.','Avec le numéro, Turi regarde où le mot habite sur la carte.','Turi calcule avec ces places et devine le mot suivant.'],
+ whyP:'<b>Tu te souviens ?</b> À la station 1, Turi a lu ces phrases :', whyP2:'Chaque fois que Turi lit un mot, ce mot reçoit un point. Turi n’a jamais lu « Les chats sont … ». Que devine-t-il alors ?',
+ whyBtn:['🔢 Seulement des numéros','🗺️ Avec la carte'], whyStore:'Voici comment Turi retient les mots :', whyCat:'Les chats sont', whyLeg:['lu par Turi', 'copié sur le mot voisin'], whyNr:n=>`numéro ${n}`, whyPlace:(x,y)=>`place ${x} | ${y}`,
+ whyNum:'Turi n’a jamais lu « Les chats sont … ». Les chats n’ont donc aucun point. Les numéros ne lui montrent pas que les chats et les chiens se ressemblent. Il devine à l’aveugle. Même « carrés » lui semble aussi bien que « fidèles ».',
+ whyMap:'Turi n’a rien lu de nouveau. Mais sur la carte, le chat est tout près du chien. Alors il copie sur les chiens. Les points vides montrent : il ne l’a pas lu lui-même sur les chats, il l’a seulement copié. Maintenant, il devine plutôt un des mots avec un point. « Carrés » n’en a pas, car il ne l’a jamais lu pour les chiens non plus. Pour le pain, il ne copie pas, car il est loin.</p><p><b>Ce que Turi apprend sur un mot l’aide aussi pour les voisins de ce mot.</b> Les voisins sont les mots placés juste à côté sur la carte.',
+ whyChainT:'Comment tout s’enchaîne :', whyChain:['Chaque morceau reçoit un numéro.','Avec le numéro, Turi regarde où le mot se trouve sur la carte.','Turi calcule avec ces places et devine le mot suivant. Si deux mots sont proches, il devine à peu près la même chose pour les deux. C’est ça, « copier ».'],
  mapTap:'Touche un mot sur la carte', mapLegend:'Anneau jaune : ce mot apparaît dans ta phrase.',
  cardTitle:'La carte d’identité d’un mot',
  cardP:w=>`Notre carte n’a que <b>2 directions</b> : vers la droite et vers le bas. C’est pour ça qu’ici chaque mot n’a que 2 nombres. Une vraie IA garde pour chaque mot une <b>longue liste de nombres</b>, souvent plus de 4 000. Imagine chaque nombre comme la réponse à une question : plus la barre est longue, plus la réponse est « oui ». Voici une partie de la carte d’identité de ${w} :`,
@@ -1885,9 +1892,9 @@ probes:[{q:'Il cielo è',ctx:['cielo','è'],c:['blu','grigio','sereno','pieno','
  {q:'I cani sono',ctx:['cani','sono'],c:['amici','compagni','rumorosi','buoni','verdi','quadrati']},
  {q:'La capitale della Francia è',ctx:['della','francia','è'],c:['Parigi','Berlino','molto','Roma','blu']}],
 traits:['È vivo?','Si può mangiare?','È un luogo?','Ha a che fare con cielo e tempo?','Ha a che fare con l’amicizia?','È una piccola parola di aiuto?'],
-pairs:[{q:['Abbaia?','Miagola?'],note:'Sulla mappa «cane» e «gatto» abitano vicinissimi. Anche nelle 6 domande qui sopra si somigliano molto. Solo le domande in più mostrano la differenza: uno abbaia, l’altro miagola.'},
+pairs:[{q:['Abbaia?','Miagola?'],note:'Sulla mappa «cane» e «gatto» sono vicinissimi. Anche nelle 6 domande qui sopra si somigliano molto. Solo le domande in più mostrano la differenza: uno abbaia, l’altro miagola.'},
  {q:['Si trova in Francia?','Si trova in Germania?'],note:'Sono entrambe città e sulla mappa stanno vicine. Solo altre direzioni memorizzano che Parigi è in Francia e Berlino in Germania. Senza di loro il modello le confonderebbe facilmente.'},
- {q:['Va con il bel tempo?','Va con la pioggia?'],note:'Sono entrambi colori del cielo e abitano vicini. Altre direzioni mostrano: il blu va più con il sole, il grigio più con la pioggia.'}],
+ {q:['Va con il bel tempo?','Va con la pioggia?'],note:'Sono entrambi colori del cielo e sono vicini. Altre direzioni mostrano: il blu va più con il sole, il grigio più con la pioggia.'}],
 amb:'pesca', cregions:['Acqua e lago','Frutta'],
 cmap:['lago','canna','pesce','barca','amo','mela','frutta','dolce','succo','albero'],
 bank:[{t:'pesca',w:null,note:'Solo la parola «pesca» da sola: si parla del frutto o di prendere i pesci? Il modello non lo sa. Per questo «pesca» sta proprio a metà tra le due zone.'},
@@ -1950,7 +1957,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
     cut:'In quanti pezzetti si divide la tua frase?',
     sand:'Quali parole vengono tagliate in più pezzetti?',
     flip:'Che cosa c’è sul retro di ogni pezzetto?',
-    why:w=>`Che cosa succede alla barra di ${w}?`,
+    why:'Tocca «Con la mappa»: dove ricevono punti i gatti? Quale parola non ne riceve?',
     card:'Quali barre sono lunghe per un animale? E per qualcosa da mangiare?',
     pair:'Cerca più in basso le domande in giallo: dove le barre hanno lunghezze diverse?',
     att:'Sotto quale pezzetto la barra rossa è più lunga?',
@@ -1967,7 +1974,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
     think:'Quale risposta è giusta? Che cosa fa l’IA di diverso?',
     cheese:w=>`L’IA si accorge che ${w} non c’entra? Come continua a scrivere?`,
     verify:'Il libro esiste davvero?'},
-  lookKick:'Guarda:', mapLook:w=>`Chi abita vicino a ${w}, chi lontano?`, picPick:'Scegli qui sopra che cosa disegnare. Poi l’IA mette in ordine il rumore.',
+  lookKick:'Guarda:', mapLook:w=>`Quali parole sono vicine a ${w}, quali lontane?`, picPick:'Scegli qui sopra che cosa disegnare. Poi l’IA mette in ordine il rumore.',
   pDone:'fatto', pCount:(n,l)=>`${n} di ${l} provate fino alla fine`, station:'Tappa', pos:(n,l)=>`Tappa ${n} di ${l}`,
 
  trTitle:'Prima di tutto si impara',
@@ -2005,13 +2012,13 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  idSees:'Così il modello vede la tua frase', idSmall:'Per il modello la tua frase ora è solo una fila di numeri. Da qui in poi si calcola e basta.',
 
  mapTitle:'La mappa dei significati',
- mapSay:'Un numero da solo non dice niente su cosa <i>significa</i> una parola. Per questo ogni token riceve un posto su un’enorme <b>mappa dei significati</b>. Le parole con significato simile abitano vicine. <b>Tocca una parola</b> e guarda dove abita e chi sono i suoi vicini.',
+ mapSay:'Un numero da solo non dice niente su cosa <i>significa</i> una parola. Per questo ogni token riceve un posto su un’enorme <b>mappa dei significati</b>. Le parole con significato simile sono vicine. <b>Tocca una parola</b> e guarda dove si trova e quali parole sono le sue vicine.',
  whyTitle:'🤔 Perché Turi ha bisogno di una mappa?',
- whyP:'Durante l’allenamento Turi ha letto spesso: «Il cane dorme nella cuccia.» Sui gatti non c’era quasi niente. Che cosa indovina Turi per «Il gatto dorme nella …»? Confronta:',
- whyBtn:['🔢 Solo numeri','🗺️ Con la mappa'], whyStore:'Così Turi si ricorda le parole:', whyQ:'Il gatto dorme nella …', whyW:['cuccia','pentola','nuvola'], whyNr:n=>`numero ${n}`, whyPlace:(x,y)=>`posto ${x} | ${y}`,
- whyNum:'Con i numeri Turi non vede che cane e gatto si somigliano. I numeri sono come i numeri civici: chi abita accanto non deve per forza somigliarsi. Ciò che Turi sa sui cani qui non aiuta. Turi tira a indovinare alla cieca.',
- whyMap:'Sulla mappa il gatto abita proprio accanto al cane, il pane lontano. Allora Turi pensa: ciò che vale per i cani vale spesso anche per i gatti, e indovina «cuccia». A questo serve la mappa: <b>ciò che Turi impara su una parola lo aiuta anche con i vicini.</b>',
- whyChainT:'Come si collega tutto:', whyChain:['Ogni pezzetto riceve un numero.','Con il numero Turi guarda dove abita la parola sulla mappa.','Con questi posti Turi continua a calcolare e indovina la parola successiva.'],
+ whyP:'<b>Ti ricordi?</b> Nella stazione 1 Turi ha letto queste frasi:', whyP2:'Ogni volta che Turi legge una parola, quella parola riceve un punto. Turi non ha mai letto «I gatti sono …». Che cosa indovina?',
+ whyBtn:['🔢 Solo numeri','🗺️ Con la mappa'], whyStore:'Così Turi si ricorda le parole:', whyCat:'I gatti sono', whyLeg:['letto da Turi', 'copiato dalla parola vicina'], whyNr:n=>`numero ${n}`, whyPlace:(x,y)=>`posto ${x} | ${y}`,
+ whyNum:'Turi non ha mai letto «I gatti sono …». Per questo i gatti non hanno punti. I numeri non gli mostrano che gatti e cani si somigliano. Tira a indovinare alla cieca. Perfino «quadrati» gli sembra giusto quanto «amici».',
+ whyMap:'Turi non ha letto niente di nuovo. Ma sulla mappa il gatto è vicinissimo al cane. Allora copia dai cani. I punti vuoti mostrano: non l’ha letto lui stesso sui gatti, l’ha solo copiato. Ora indovina più facilmente una delle parole con un punto. «Quadrati» non ne ha, perché non l’ha mai letto nemmeno per i cani. Per il pane non copia, perché è lontano.</p><p><b>Ciò che Turi impara su una parola lo aiuta anche con le vicine di quella parola.</b> Le vicine sono le parole che sulla mappa stanno lì accanto.',
+ whyChainT:'Come si collega tutto:', whyChain:['Ogni pezzetto riceve un numero.','Con il numero Turi guarda dove si trova la parola sulla mappa.','Con questi posti Turi calcola e indovina la parola successiva. Se due parole sono vicine, per entrambe indovina cose simili. Questo è il «copiare».'],
  mapTap:'Tocca una parola sulla mappa', mapLegend:'Anello giallo: questa parola è nella tua frase.',
  cardTitle:'La carta d’identità di una parola',
  cardP:w=>`La nostra mappa ha solo <b>2 direzioni</b>: verso destra e verso il basso. Per questo qui ogni parola ha solo 2 numeri. Una vera IA salva per ogni parola una <b>lunga lista di numeri</b>, spesso più di 4.000. Immagina ogni numero come la risposta a una domanda: più la barra è lunga, più la risposta è «sì». Ecco una parte della carta d’identità di ${w}:`,
@@ -2294,9 +2301,9 @@ probes:[{q:'El cielo es',ctx:['cielo','es'],c:['azul','gris','claro','enorme','q
  {q:'Los perros son',ctx:['perros','son'],c:['amigos','compañeros','ruidosos','buenos','verdes','cuadrados']},
  {q:'La capital de Francia es',ctx:['de','francia','es'],c:['París','Berlín','muy','Roma','azul']}],
 traits:['¿Está vivo?','¿Se puede comer?','¿Es un lugar?','¿Tiene que ver con el cielo y el tiempo?','¿Tiene que ver con la amistad?','¿Es una palabra pequeña de ayuda?'],
-pairs:[{q:['¿Ladra?','¿Maúlla?'],note:'En el mapa, «perro» y «gato» viven muy cerca. En las 6 preguntas de arriba también se parecen mucho. Solo las preguntas extra muestran la diferencia: uno ladra y el otro maúlla.'},
- {q:['¿Está en Francia?','¿Está en Alemania?'],note:'Las dos son ciudades y viven cerca en el mapa. Solo otras direcciones guardan que París está en Francia y Berlín en Alemania. Sin ellas, el modelo las confundiría fácilmente.'},
- {q:['¿Va con el sol?','¿Va con la lluvia?'],note:'Los dos son colores del cielo y viven cerca. Otras direcciones muestran: el azul va más con el sol y el gris más con la lluvia.'}],
+pairs:[{q:['¿Ladra?','¿Maúlla?'],note:'En el mapa, «perro» y «gato» están muy cerca. En las 6 preguntas de arriba también se parecen mucho. Solo las preguntas extra muestran la diferencia: uno ladra y el otro maúlla.'},
+ {q:['¿Está en Francia?','¿Está en Alemania?'],note:'Las dos son ciudades y están cerca en el mapa. Solo otras direcciones guardan que París está en Francia y Berlín en Alemania. Sin ellas, el modelo las confundiría fácilmente.'},
+ {q:['¿Va con el sol?','¿Va con la lluvia?'],note:'Los dos son colores del cielo y están cerca. Otras direcciones muestran: el azul va más con el sol y el gris más con la lluvia.'}],
 amb:'banco', cregions:['Sentarse y aire libre','Dinero'],
 cmap:['parque','silla','sofá','sentarse','jardín','dinero','cuenta','euro','ahorrar','monedas'],
 bank:[{t:'banco',w:null,note:'Solo la palabra «banco» sola: ¿es un banco para sentarse o un banco para el dinero? El modelo no lo sabe. Por eso «banco» está justo en medio de las dos zonas.'},
@@ -2359,7 +2366,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
     cut:'¿En cuántos trocitos se divide tu frase?',
     sand:'¿Qué palabras se cortan en varios trocitos?',
     flip:'¿Qué hay detrás de cada trocito?',
-    why:w=>`¿Qué pasa con la barra de ${w}?`,
+    why:'Toca «Con el mapa»: ¿dónde reciben puntos los gatos? ¿Qué palabra no recibe ninguno?',
     card:'¿Qué barras son largas en un animal? ¿Y en algo de comer?',
     pair:'Busca abajo las preguntas en amarillo: ¿dónde tienen las barras distinta longitud?',
     att:'¿Debajo de qué trocito es más larga la barra roja?',
@@ -2376,7 +2383,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
     think:'¿Qué respuesta es correcta? ¿Qué hace la IA de otra manera?',
     cheese:w=>`¿Nota la IA que ${w} no encaja? ¿Cómo sigue escribiendo?`,
     verify:'¿Existe de verdad el libro?'},
-  lookKick:'Mira:', mapLook:w=>`¿Quién vive cerca de ${w} y quién lejos?`, picPick:'Elige arriba qué hay que pintar. Luego la IA ordena el ruido.',
+  lookKick:'Mira:', mapLook:w=>`¿Qué palabras están cerca de ${w} y cuáles lejos?`, picPick:'Elige arriba qué hay que pintar. Luego la IA ordena el ruido.',
   pDone:'hecho', pCount:(n,l)=>`${n} de ${l} probadas hasta el final`, station:'Etapa', pos:(n,l)=>`Etapa ${n} de ${l}`,
 
  trTitle:'Primero, aprender',
@@ -2414,13 +2421,13 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  idSees:'Así ve el modelo tu frase', idSmall:'Para el modelo, tu frase ahora es solo una fila de números. A partir de aquí, todo es calcular.',
 
  mapTitle:'El mapa de los significados',
- mapSay:'Un número solo no dice nada de lo que <i>significa</i> una palabra. Por eso cada token recibe un lugar en un enorme <b>mapa de significados</b>. Las palabras con significado parecido viven cerca. <b>Toca una palabra</b> y mira dónde vive y quiénes son sus vecinos.',
+ mapSay:'Un número solo no dice nada de lo que <i>significa</i> una palabra. Por eso cada token recibe un lugar en un enorme <b>mapa de significados</b>. Las palabras con significado parecido están cerca. <b>Toca una palabra</b> y mira dónde está y qué palabras son sus vecinas.',
  whyTitle:'🤔 ¿Por qué necesita Turi un mapa?',
- whyP:'Durante el entrenamiento, Turi leyó a menudo: «El perro duerme en su cesta.» Sobre gatos casi no había nada. ¿Qué adivina Turi en «El gato duerme en su …»? Compara:',
- whyBtn:['🔢 Solo números','🗺️ Con el mapa'], whyStore:'Así guarda Turi las palabras:', whyQ:'El gato duerme en su …', whyW:['cesta','nevera','nube'], whyNr:n=>`número ${n}`, whyPlace:(x,y)=>`sitio ${x} | ${y}`,
- whyNum:'Con números, Turi no ve que el perro y el gato se parecen. Los números son como los números de las casas: los vecinos no tienen por qué parecerse. Lo que Turi sabe de los perros aquí no le ayuda. Turi adivina a ciegas.',
- whyMap:'En el mapa, el gato vive justo al lado del perro, y el pan muy lejos. Así que Turi piensa: lo que vale para los perros a menudo también vale para los gatos, y adivina «cesta». Para eso está el mapa: <b>lo que Turi aprende sobre una palabra también le ayuda con sus vecinas.</b>',
- whyChainT:'Así encaja todo:', whyChain:['Cada trocito recibe un número.','Con el número, Turi busca dónde vive la palabra en el mapa.','Turi calcula con esos sitios y adivina la palabra siguiente.'],
+ whyP:'<b>¿Te acuerdas?</b> En la estación 1, Turi leyó estas frases:', whyP2:'Cada vez que Turi lee una palabra, esa palabra recibe un punto. Turi nunca leyó «Los gatos son …». ¿Qué adivina ahí?',
+ whyBtn:['🔢 Solo números','🗺️ Con el mapa'], whyStore:'Así guarda Turi las palabras:', whyCat:'Los gatos son', whyLeg:['leído por Turi', 'copiado de la palabra vecina'], whyNr:n=>`número ${n}`, whyPlace:(x,y)=>`sitio ${x} | ${y}`,
+ whyNum:'Turi nunca leyó «Los gatos son …». Por eso los gatos no tienen puntos. Los números no le muestran que los gatos y los perros se parecen. Adivina a ciegas. Hasta «cuadrados» le parece tan bueno como «amigos».',
+ whyMap:'Turi no ha leído nada nuevo. Pero en el mapa, el gato está muy cerca del perro. Por eso copia de los perros. Los puntos vacíos muestran: no lo leyó él mismo sobre los gatos, solo lo copió. Ahora lo más fácil es que adivine una de las palabras con punto. «Cuadrados» no tiene, porque tampoco lo leyó nunca sobre los perros. Para el pan no copia, porque está lejos.</p><p><b>Lo que Turi aprende sobre una palabra también le ayuda con las vecinas de esa palabra.</b> Las vecinas son las palabras que están justo al lado en el mapa.',
+ whyChainT:'Así encaja todo:', whyChain:['Cada trocito recibe un número.','Con el número, Turi busca dónde está la palabra en el mapa.','Turi calcula con esos sitios y adivina la palabra siguiente. Si dos palabras están cerca, adivina cosas parecidas para las dos. Eso es «copiar».'],
  mapTap:'Toca una palabra del mapa', mapLegend:'Anillo amarillo: esta palabra está en tu frase.',
  cardTitle:'La ficha de una palabra',
  cardP:w=>`Nuestro mapa solo tiene <b>2 direcciones</b>: hacia la derecha y hacia abajo. Por eso aquí cada palabra tiene solo 2 números. Una IA de verdad guarda para cada palabra una <b>larga lista de números</b>, a menudo más de 4.000. Imagina cada número como la respuesta a una pregunta: cuanto más larga es la barra, más es la respuesta «sí». Así es una parte de la ficha de ${w}:`,
@@ -2703,9 +2710,9 @@ probes:[{q:'De lucht is',ctx:['lucht','is'],c:['blauw','grijs','vandaag','vol','
  {q:'Honden zijn',ctx:['honden','zijn'],c:['trouwe','luid','goede','groen','vierkant']},
  {q:'De hoofdstad van Frankrijk is',ctx:['van','frankrijk','is'],c:['Parijs','Berlijn','heel','Rome','blauw']}],
 traits:['Leeft het?','Kun je het eten?','Is het een plaats?','Heeft het met lucht en weer te maken?','Heeft het met vriendschap te maken?','Is het een klein hulpwoord?'],
-pairs:[{q:['Blaft het?','Miauwt het?'],note:'Op de kaart wonen ‘hond’ en ‘kat’ heel dicht bij elkaar. Bij de 6 vragen hierboven lijken ze ook erg op elkaar. Pas de extra vragen laten het verschil zien: de een blaft, de ander miauwt.'},
+pairs:[{q:['Blaft het?','Miauwt het?'],note:'Op de kaart liggen ‘hond’ en ‘kat’ heel dicht bij elkaar. Bij de 6 vragen hierboven lijken ze ook erg op elkaar. Pas de extra vragen laten het verschil zien: de een blaft, de ander miauwt.'},
  {q:['Ligt het in Frankrijk?','Ligt het in Duitsland?'],note:'Allebei zijn het steden en ze liggen dicht bij elkaar op de kaart. Pas extra richtingen onthouden dat Parijs in Frankrijk ligt en Berlijn in Duitsland. Zonder die richtingen zou het model ze makkelijk verwarren.'},
- {q:['Past het bij zonnig weer?','Past het bij regenweer?'],note:'Allebei zijn het kleuren van de lucht en ze wonen dicht bij elkaar. Extra richtingen laten zien: blauw past meer bij zon, grijs meer bij regen.'}],
+ {q:['Past het bij zonnig weer?','Past het bij regenweer?'],note:'Allebei zijn het kleuren van de lucht en ze liggen dicht bij elkaar. Extra richtingen laten zien: blauw past meer bij zon, grijs meer bij regen.'}],
 amb:'bank', cregions:['Zitten & thuis','Geld'],
 cmap:['woonkamer','stoel','kussen','zitten','tv','geld','rekening','euro','sparen','munten'],
 bank:[{t:'bank',w:null,note:'Alleen het woord ‘bank’: gaat het om de bank waarop je zit, of om een bank voor geld? Het model weet het niet. Daarom staat ‘bank’ precies in het midden tussen de twee gebieden.'},
@@ -2768,7 +2775,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
     cut:'In hoeveel stukjes valt je zin uiteen?',
     sand:'Welke woorden worden in meer stukjes geknipt?',
     flip:'Wat staat er op de achterkant van elk stukje?',
-    why:w=>`Wat gebeurt er met de balk bij ${w}?`,
+    why:'Tik op „Met de kaart”: waar krijgen de katten stippen? Welk woord krijgt er geen?',
     card:'Welke balken zijn lang bij een dier? En bij iets om te eten?',
     pair:'Zoek hieronder de gele vragen: waar zijn de balken verschillend lang?',
     att:'Onder welk stukje is de rode balk het langst?',
@@ -2785,7 +2792,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
     think:'Welk antwoord klopt? Wat doet de AI daar anders?',
     cheese:w=>`Merkt de AI dat ${w} niet past? Hoe schrijft ze verder?`,
     verify:'Bestaat het boek echt?'},
-  lookKick:'Kijk eens:', mapLook:w=>`Wie woont dicht bij ${w}, wie ver weg?`, picPick:'Kies hierboven wat er getekend moet worden. Dan ruimt de AI de ruis op.',
+  lookKick:'Kijk eens:', mapLook:w=>`Welke woorden liggen dicht bij ${w}, welke ver weg?`, picPick:'Kies hierboven wat er getekend moet worden. Dan ruimt de AI de ruis op.',
   pDone:'klaar', pCount:(n,l)=>`${n} van ${l} tot het einde geprobeerd`, station:'Station', pos:(n,l)=>`Station ${n} van ${l}`,
 
  trTitle:'Eerst leren',
@@ -2823,13 +2830,13 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  idSees:'Zo ziet het model jouw zin', idSmall:'Voor het model is je zin nu alleen nog een rij getallen. Vanaf hier wordt er alleen nog gerekend.',
 
  mapTitle:'De betekeniskaart',
- mapSay:'Een nummer alleen zegt nog niets over wat een woord <i>betekent</i>. Daarom krijgt elk token een plek op een enorme <b>betekeniskaart</b>. Woorden met een vergelijkbare betekenis wonen dicht bij elkaar. <b>Tik op een woord</b> en kijk waar het woont en wie zijn buren zijn.',
+ mapSay:'Een nummer alleen zegt nog niets over wat een woord <i>betekent</i>. Daarom krijgt elk token een plek op een enorme <b>betekeniskaart</b>. Woorden met een vergelijkbare betekenis liggen dicht bij elkaar. <b>Tik op een woord</b> en kijk waar het ligt en welke woorden zijn buren zijn.',
  whyTitle:'🤔 Waarom heeft Turi een kaart nodig?',
- whyP:'Tijdens de training las Turi vaak: „De hond slaapt in zijn mand.” Over katten stond er bijna niets. Wat raadt Turi bij „De kat slaapt in zijn …”? Vergelijk:',
- whyBtn:['🔢 Alleen nummers','🗺️ Met de kaart'], whyStore:'Zo onthoudt Turi de woorden:', whyQ:'De kat slaapt in zijn …', whyW:['mand','koelkast','wolk'], whyNr:n=>`nummer ${n}`, whyPlace:(x,y)=>`plek ${x} | ${y}`,
- whyNum:'Met nummers ziet Turi niet dat hond en kat op elkaar lijken. Nummers zijn als huisnummers: buren hoeven niet op elkaar te lijken. Wat Turi over honden weet, helpt hier niet. Turi raadt blind.',
- whyMap:'Op de kaart woont de kat vlak naast de hond, het brood ver weg. Daarom denkt Turi: wat voor honden geldt, geldt vaak ook voor katten, en raadt „mand”. Daar is de kaart voor: <b>wat Turi over één woord leert, helpt ook bij de buren.</b>',
- whyChainT:'Zo hangt alles samen:', whyChain:['Elk stukje krijgt een nummer.','Met het nummer kijkt Turi waar het woord op de kaart woont.','Met deze plekken rekent Turi verder en raadt het volgende woord.'],
+ whyP:'<b>Weet je nog?</b> In station 1 heeft Turi deze zinnen gelezen:', whyP2:'Elke keer dat Turi een woord leest, krijgt dat woord een stip. „Katten zijn …” heeft Turi nooit gelezen. Wat raadt hij daar?',
+ whyBtn:['🔢 Alleen nummers','🗺️ Met de kaart'], whyStore:'Zo onthoudt Turi de woorden:', whyCat:'Katten zijn', whyLeg:['zelf gelezen', 'afgekeken van het buurwoord'], whyNr:n=>`nummer ${n}`, whyPlace:(x,y)=>`plek ${x} | ${y}`,
+ whyNum:'„Katten zijn …” heeft Turi nooit gelezen. Daarom hebben de katten geen stippen. Aan de nummers ziet hij niet dat katten en honden op elkaar lijken. Hij raadt blind. Zelfs „vierkant” vindt hij net zo goed als „trouwe”.',
+ whyMap:'Turi heeft niets nieuws gelezen. Maar op de kaart ligt de kat heel dicht bij de hond. Daarom kijkt hij af bij de honden. De lege stippen laten zien: dit heeft hij niet zelf over katten gelezen, het is alleen afgekeken. Nu raadt hij het liefst „trouwe”, want daar staan de meeste stippen. Voor het brood kijkt hij niet af, want dat ligt ver weg.</p><p><b>Wat Turi over een woord leert, helpt hem ook bij de buren van dat woord.</b> Buren zijn de woorden die er op de kaart naast liggen.',
+ whyChainT:'Zo hangt alles samen:', whyChain:['Elk stukje krijgt een nummer.','Met het nummer kijkt Turi waar het woord op de kaart ligt.','Met deze plekken rekent Turi en raadt het volgende woord. Liggen twee woorden dicht bij elkaar, dan raadt hij bij allebei iets vergelijkbaars. Dat is het „afkijken”.'],
  mapTap:'Tik op een woord op de kaart', mapLegend:'Gele ring: dit woord staat in jouw zin.',
  cardTitle:'Het paspoort van een woord',
  cardP:w=>`Onze kaart heeft maar <b>2 richtingen</b>: naar rechts en naar beneden. Daarom heeft elk woord hier maar 2 getallen. Een echte AI bewaart voor elk woord een <b>lange lijst met getallen</b>, vaak meer dan 4.000. Zie elk getal als het antwoord op een vraag: hoe langer de balk, hoe meer het antwoord ‘ja’ is. Zo ziet een deel van het paspoort van ${w} eruit:`,
@@ -3409,6 +3416,11 @@ const trow=(t,v,d)=>`<div class="trow ${d?'diff':''}"><span class="tl">${esc(t)}
 S.pair=0;
 /* Schnellwahl im Steckbrief: ein Wort aus jeder Gegend der Karte (Tiere, Menschen, Himmel, Orte, kleine Wörter, Essen) */
 const CARD_PICK=[0,6,11,17,22,29];
+/* „Warum braucht Turi eine Landkarte?“: die Hunde-Sätze aus dem Lernstapel von Station 1, wie oft jedes Wort darin vorkam, dazu ein nie gelesenes Wort */
+function whyRead(){const n={},sents=[];
+  CORPUS.forEach(s=>{const w=wordsOf(s),k=w.findIndex((_,j)=>probeAt(w,j)===1);if(k<0)return;
+    const m=w[k];n[m[0]]=(n[m[0]]||0)+1;sents.push(`${esc(s.slice(0,m.index))}<b>${esc(m[0])}</b>${esc(s.slice(m.index+m[0].length))}`)});
+  return {sents,words:[...Object.entries(n),[PROBES[1].c[PROBES[1].c.length-1],0]]}}
 function stMap(){
   const words=new Set(P().text.toLowerCase().match(/[\p{L}]+/gu));
   if(S.mapSel===null){const f=MAP.findIndex(m=>words.has(m[0].toLowerCase()));S.mapSel=f<0?0:f}
@@ -3428,11 +3440,13 @@ function stMap(){
     <div class="panel" id="whyPanel">
       <div class="panel-title">${u.whyTitle}</div>
       <p>${u.whyP}</p>
-      <div class="sentence whyq"><span class="pr">${esc(u.whyQ)}</span></div>
-      ${turiLook(u.look.why(qt(esc(u.whyW[0]))))}<div class="row">${u.whyBtn.map((t,k)=>`<button class="preset" data-why="${k}" aria-pressed="${k===0}">${esc(t)}</button>`).join('')}</div>
-      <p class="small of100">${u.of100}</p><div class="bars" id="whyBars"></div>
+      <ul class="whyread">${whyRead().sents.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <p>${u.whyP2}</p>
+      ${turiLook(u.look.why)}<div class="row">${u.whyBtn.map((t,k)=>`<button class="preset" data-why="${k}" aria-pressed="${k===0}">${esc(t)}</button>`).join('')}</div>
+      <table class="whydots" id="whyDots"></table>
+      <p class="small whyleg"><span><i class="wd"></i> ${u.whyLeg[0]}</span><span><i class="wd leer"></i> ${u.whyLeg[1]}</span></p>
       <div class="result"><span class="rlabel">${u.whyStore}</span><div class="whyw" id="whyW"></div></div>
-      <p id="whyNote"></p>
+      <div id="whyNote"></div>
       <p><b>${u.whyChainT}</b></p><ol class="whychain">${u.whyChain.map(x=>`<li>${x}</li>`).join('')}</ol>
     </div>
     <div class="panel" id="cardPanel">
@@ -3491,9 +3505,12 @@ function stMap(){
      /* Warum die Landkarte? Hund (0), Katze (2), Brot (31): mit Nummern ohne, mit Plätzen mit Nachbarschaft */
      const drawWhy=k=>{document.querySelectorAll('[data-why]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.why===k)));
        $('#whyW').innerHTML=[0,2,31].map((i,j)=>{const m=MAP[i],o=tokenize(m[0])[0];return `<span class="tok c${j}">${esc(m[0])} · ${k?u.whyPlace(Math.round(m[1]/5),Math.round(m[2]/5)):u.whyNr(o.id)}</span>`}).join(' ');
-       const P=k?[.78,.12,.1]:[.34,.33,.33];
-       $('#whyBars').innerHTML=u.whyW.map((w,i)=>`<div class="bar ${k&&!i?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${P[i]*100}%"></span></span><span class="p">${u.times(Math.round(P[i]*100))}</span><span class="c"></span></div>`).join('');
-       $('#whyNote').innerHTML=k?u.whyMap:u.whyNum};
+       const r=whyRead(),dots=(n,c)=>n?`<i class="wd ${c}"></i>`.repeat(n):'–';
+       $('#whyDots').innerHTML=`<tr><td></td><th scope="col">${esc(PROBES[1].q)} …</th><th scope="col">${esc(u.whyCat)} …</th></tr>`+r.words.map(([w,n])=>`<tr><th scope="row">${esc(w)}</th><td>${dots(n,'')}</td><td>${dots(k?n:0,'leer')}</td></tr>`).join('');
+       /* Mit Landkarte: Die leeren Punkte wandern sichtbar von den Hunden zu den Katzen */
+       if(k&&!reduce)document.querySelectorAll('#whyDots .leer').forEach((d,i)=>{const tr=d.closest('tr'),j=[...d.parentNode.children].indexOf(d),from=tr.cells[1].children[j].getBoundingClientRect().left-d.getBoundingClientRect().left;
+         d.animate([{transform:`translateX(${from}px)`},{transform:'none'}],{duration:900,delay:i*250,easing:'ease-in-out',fill:'backwards'})});
+       $('#whyNote').innerHTML=`<p>${k?u.whyMap:u.whyNum}</p>`};
      document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>drawWhy(+b.dataset.why));drawWhy(0);
      draw();drawPair();
    }};
