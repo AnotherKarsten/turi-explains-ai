@@ -149,7 +149,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .trwarn{background:var(--hi);color:var(--on-hi);border:2px solid var(--edge);border-radius:14px;padding:12px 16px;margin:10px 0}
 .trwarn b{font-family:var(--f-display);font-weight:600;font-size:1.15em;display:block}
 .trwarn p{margin:6px 0 10px}
-.bars.blind{opacity:.55}
 .fact b{font-family:var(--f-display);font-weight:600}
 .small{font-size:.85rem;color:var(--ink-soft)}
 
@@ -239,7 +238,7 @@ span.mw{box-shadow:none}
 /* Training */
 .trgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media (max-width:760px){.trgrid{grid-template-columns:1fr}}
-.corpus{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:250px;overflow-y:auto;font-size:.95rem}
+.corpus{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:150px;overflow-y:auto;font-size:.95rem}
 .corpus li{padding:3px 8px;border-radius:8px;color:var(--ink-soft)}
 .corpus li.read{color:var(--ink)}
 .corpus li.read::before{content:"✓ ";color:var(--teal);font-weight:700}
@@ -249,10 +248,22 @@ span.mw{box-shadow:none}
 .exercise .line{font-family:var(--f-display);font-size:1.15rem;font-weight:500}
 .blank{display:inline-block;min-width:3em;border-bottom:3px dashed var(--coral);text-align:center;color:var(--coral)}
 .v-ok{color:var(--teal);font-weight:700}.v-no{color:var(--coral);font-weight:700}
-.knobs{display:flex;flex-wrap:wrap;gap:7px}
-.knob{width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);background:var(--t3);position:relative;transition:transform .6s cubic-bezier(.3,1.4,.5,1),background .3s}
-.knob::after{content:"";position:absolute;left:50%;top:2px;width:3px;height:8px;margin-left:-1.5px;background:var(--edge);border-radius:2px}
-.knob.moved{background:var(--hi)}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.kctl{display:flex;align-items:center;gap:8px}
+.kctl .btn{width:44px;height:44px;padding:0}.kctl .btn[aria-disabled="true"]{opacity:.4}
+.knob{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);background:var(--t3);position:relative;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.knob::after{content:"";position:absolute;left:50%;top:2px;width:4px;height:12px;margin-left:-2px;background:var(--tok-ink);border-radius:2px}
+.knob.moved{background:var(--hi)}.knob.moved::after{background:var(--on-hi)}
+.kw{display:flex;flex-direction:column;gap:3px}.kw b{font-family:var(--f-display);font-weight:500;line-height:1.2}
+.kw .tr{display:block;height:16px;background:var(--track);border-radius:7px;overflow:hidden}
+.kw .tr>span{display:block;height:100%;background:var(--teal);border-radius:7px;transition:width .8s}.kw.neu .tr>span{background:var(--hi)}
+.trread .kb{row-gap:5px}.trread{display:flex;flex-direction:column;gap:10px;min-height:335px}.trread p{margin:0}
+.trread .exercise{min-height:0;padding:8px 14px;gap:2px}
+.trturn{background:var(--hi);color:var(--on-hi);border-radius:10px;padding:6px 12px;line-height:1.35}
+@media (max-width:600px){.trread .knob{width:28px;height:28px}.trread .kw{display:grid;grid-template-columns:6.3rem minmax(0,1fr);gap:8px;align-items:center}}
+.exercise.ownsay{display:block;min-height:0;font-family:var(--f-display);font-size:1.2rem;font-weight:500}
+#trBars .bar.cnt{grid-template-columns:34px minmax(80px,140px) minmax(0,1fr) 7.5rem}
+.stale{background:var(--paper);border:2px dashed var(--edge);border-radius:14px;padding:12px 16px}
 .probes{display:flex;flex-wrap:wrap;gap:8px}
 .probes .preset{padding:5px 12px;font-size:.92rem}
 .choices{display:flex;flex-direction:column;gap:10px}
@@ -554,7 +565,7 @@ footer a{color:inherit}
 .mine{margin:0 0 -5px;text-align:right;font-size:.85rem;font-weight:700;line-height:1.2}#bars .c{color:var(--ink);font-weight:700}
 /* Handy, Stationen 7 und 8: Wort, Balken und Zahl in einer Zeile, altes und neues Bild nebeneinander */
 @media (max-width:600px){.bars.eng{display:grid;grid-template-columns:fit-content(120px) minmax(40px,1fr) auto minmax(1rem,auto);gap:5px 8px;align-items:center}
-.bars.eng .bar{display:contents}.bars.eng .bar>*{grid-area:auto}.bars.eng>:not(.bar){grid-column:1/-1}.bars.eng .w{line-height:1.2}.bars.eng .tr{height:16px}.bars.eng .p,.bars.eng .c{font-size:.78rem}
+.bars.eng .bar{display:contents}.bars.eng .bar>*{grid-area:auto}.bars.eng>:not(.bar){grid-column:1/-1}.bars.eng .w{line-height:1.2}.bars.eng .tr{height:16px}.bars.eng .p,.bars.eng .c{font-size:.78rem}#trBars{grid-template-columns:auto fit-content(120px) minmax(40px,1fr) auto}
 .picrow:has(.picprev:not([hidden])){flex-wrap:nowrap;align-items:flex-start}.picrow:has(.picprev:not([hidden]))>*{flex:1 1 0}
 #sent{min-height:0;padding:8px 14px;font-size:1.15rem;line-height:1.4}.gpanel{gap:5px;padding:9px 14px}.gpanel .panel-title{font-size:.92rem;line-height:1.25}.gpanel .small{margin:0;line-height:1.3}}
 </style>
@@ -732,8 +743,9 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  anfNow:'Dein Satz:', anfSwitch:'wechseln', anfDone:n=>`Gewechselt: Ab jetzt zeigen alle Stationen ${n}. Zurückwechseln geht jederzeit.`,
   of100:'Wenn man Turi 100-mal fragt, sagt er jedes Wort ungefähr so oft:', times:v=>v<1?'selten':`${v}-mal`, trNever:'nie gelesen',
   attPts:'Ein Wort verteilt 100 Aufmerksamkeits-Punkte. Die Zahl zeigt, wie viele jedes Wort davon bekommt.', one100:'1 von 100',
-  look:{train:'Rät das Modell richtig? Wie viele Knöpfe im Modell drehen sich danach?',
-    test:'Welcher Balken ist am längsten? Welche bleiben ganz kurz?',
+  look:{own:w=>`Welcher Balken wächst, wenn du ${w} aufdrehst? Was sagt Turi dann?`,
+    train:'Welcher Knopf wird gelb? Was macht der Balken daneben?',
+    test:'Welche Wörter hat Turi gelesen? Wie weit sind ihre Knöpfe aufgedreht?',
     cut:'In wie viele Schnipsel zerfällt dein Satz?',
     sand:'Welche Wörter werden in mehrere Schnipsel geschnitten?',
     flip:'Was steht auf der Rückseite von jedem Schnipsel?',
@@ -758,24 +770,26 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
   pDone:'geschafft', pCount:(n,l)=>`${n} von ${l} bis zum Ende ausprobiert`, station:'Station', pos:(n,l)=>`Station ${n} von ${l}`,
 
  trTitle:'Erst mal lernen',
- trSay:'Hi, ich bin <b>Turi</b>! Bevor ein Sprachmodell irgendetwas beantworten kann, muss es lernen. Am Anfang weiß es gar nichts. In ihm stecken unzählige kleine <b>Knöpfe</b> (Profis sagen <i>Parameter</i>), und die stehen zuerst völlig zufällig. Wie die Knöpfe stehen, bestimmt, welches Wort das Modell als Nächstes erwartet. So kann es später ganze Sätze bauen. Beim Training liest das Modell riesige Mengen Text und spielt dabei immer dasselbe Spiel: <b>Wort zudecken, raten, nachschauen.</b> Lag es falsch, werden die Knöpfe ein kleines Stück gedreht. <b>Lies mit dem Mini-Modell die Sätze und schau zu, wie es schlauer wird!</b>',
+ trSay:'Hi, ich bin <b>Turi</b>! Bevor ein Sprachmodell irgendetwas beantworten kann, muss es lernen. Am Anfang weiß es gar nichts. In ihm stecken unzählige kleine <b>Knöpfe</b> (Profis sagen <i>Parameter</i>), und am Anfang ist noch keiner richtig eingestellt. Wie die Knöpfe stehen, bestimmt, welches Wort das Modell als Nächstes erwartet. So kann es später ganze Sätze bauen. Beim Training liest das Modell riesige Mengen Text und spielt dabei immer dasselbe Spiel: <b>Wort zudecken, raten, nachschauen.</b> Danach drehen sich die Knöpfe ein kleines Stück, damit es beim nächsten Mal besser klappt. <b>In mir steckt so ein Mini-Modell. Dreh erst selbst an den Knöpfen, dann lies mit mir die Sätze und schau zu, wie ich schlauer werde!</b>',
  trStack:'Lernstapel: Texte zum Üben', trOne:'Nächsten Satz lesen', trAll:'Alle lesen', trReset:'Alles vergessen',
- trExTitle:'Übung: Wort zudecken und raten', trKnobs:'Knöpfe im Modell', trTest:'Teste das Modell: Was kommt als Nächstes?',
+ trOwnT:'Dreh selbst an den Knöpfen', trOwnP:'Kennst du den Knopf für die Lautstärke am Radio? Weiter aufgedreht heißt lauter. Bei Turi gehört hier jeder Knopf zu einem Wort. Weiter aufgedreht heißt: Turi sagt dieses Wort eher.',
+ trOwnTie:(q,w)=>`${q} … hm, ${w.join(' oder ')}?`, trUp:w=>`${w} aufdrehen`, trDown:w=>`${w} zudrehen`,
+ trReadT:'Jetzt dreht das Lesen', trReadP:'Beim Training dreht niemand von Hand. Turi liest einen Satz, deckt dabei ein Wort zu und rät. Danach drehen sich die Knöpfe von allein.', trCount:(r,l)=>`${r} von ${l} gelesen`,
+ trTurn:w=>`Der Knopf für ${w} dreht auf, die anderen ein Stück zurück.`, trTurnAll:'Alles gelesen! So stehen die Knöpfe jetzt.',
+ trReal:'In echt gehört kein Knopf zu nur einem Wort. Milliarden Knöpfe wirken zusammen.',
+ trAskT:'Frag Turi: Was kommt als Nächstes?', trAskTap:'Tippe auf einen Satzanfang.', trStale:n=>`Turi hat seit deiner letzten Frage ${n===1?'1 Satz':n+' Sätze'} gelesen. <b>Frag ihn noch einmal!</b>`, trStale0:'Turi hat alles vergessen. <b>Frag ihn noch einmal!</b>',
  trFact:'<b>So groß ist das in echt:</b> Unser Mini-Modell hat 16 Sätze gelesen. Ein echtes Modell liest so viel Text, dass ein Mensch dafür über 100.000 Jahre bräuchte, auch wenn er jeden Tag 8 Stunden liest. Es hat Milliarden Knöpfe, und Tausende Spezialcomputer rechnen dafür wochen- oder monatelang.',
  trFineTitle:'Danach: Feinschliff mit Menschen',
  trFineP:'Nach dem Vorlernen kann das Modell Texte gut weiterschreiben. Es weiß aber noch nicht, wie man eine Frage hilfreich beantwortet. Darum zeigen Menschen ihm gute Beispiel-Antworten und bewerten, welche Antworten besser sind. <b>Sei du der Trainer: Welche Antwort ist besser?</b>',
  trFineQ:'Was ist die Hauptstadt von Frankreich?', trA:'Was ist die Hauptstadt von Italien? Was ist die Hauptstadt von Spanien?', trB:'Die Hauptstadt von Frankreich ist Paris.',
  trAfter:'Wenn das Training fertig ist, bleiben die Knöpfe so stehen, wie sie sind. Ab jetzt benutzt das Modell nur noch, was es gelernt hat. Wie es damit auf deinen Satz antwortet, siehst du in den nächsten Stationen.',
- trExEmpty:'Drück auf „Nächsten Satz lesen“. Das Modell deckt ein Wort zu und versucht es zu erraten.',
- trGuess:'Modell rät:', trTruth:'Richtig ist:', trHit:'✓ Treffer!', trMiss:'✗ Daneben!',
- trSmallTurn:n=>`Die Knöpfe werden nur ein kleines bisschen gedreht (${n} Knöpfe).`,
- trBigTurn:(n,w)=>`${n} Knöpfe werden so gedreht, dass ${w} beim nächsten Mal wahrscheinlicher wird.`,
- trKnobCount:(r,l,k)=>`${r} von ${l} Sätzen gelesen, insgesamt ${k}-mal an Knöpfen gedreht. Gelb heißt: gerade gedreht.`,
- trNoKnobs:'Noch nichts gelernt: Alle Knöpfe stehen zufällig.', trReadTimes:n=>`${n}× gelesen`,
- trWarn0:'Das Modell hat noch nichts gelernt!', trWarn1:'Dazu hat das Modell noch nichts gelesen.', trWarnGo:'Lass es oben Sätze aus dem Lernstapel lesen oder tippe hier. Dann schau dir die Balken noch einmal an.', trWarnBtn:'Jetzt einen Satz lesen',
- trNote0:'Das Modell hat noch nichts gelesen. Alle Wörter sind gleich wahrscheinlich, sogar „Käse“. Es rät völlig ins Blaue.',
- trNote1:'Zu diesem Satzanfang hat das Modell noch kein Beispiel gelesen. Es rät noch ins Blaue. Lies weiter!',
- trNoteN:(n,w)=>`Das Modell hat ${n===1?'1 passendes Beispiel':n+' passende Beispiele'} gelesen. Je öfter ein Wort vorkam, desto länger ist sein Balken.`+(w?` ${w} hat es hier nie gelesen, darum ist sein Balken ganz kurz. Raten könnte Turi es trotzdem, nur ganz selten.`:''),
+ trExEmpty:'Drück auf „Nächsten Satz lesen“. Turi deckt ein Wort zu und versucht es zu erraten.',
+ trGuess:'Turi rät:', trTruth:'Richtig ist:', trHit:'✓ Treffer!', trMiss:'✗ Daneben!',
+ trReadTimes:n=>`${n}× gelesen`,
+ trWarn0:'Turi hat noch nichts gelernt!', trWarn1:'Dazu hat Turi noch nichts gelesen.', trWarnGo:'Lies oben mit Turi Sätze aus dem Lernstapel. Dann frag ihn noch einmal.',
+ trNote0:'Alle Knöpfe stehen gleich, sogar der für „Käse“. Turi rät völlig ins Blaue.',
+ trNote1:'Er rät noch ins Blaue. Lies oben weiter!',
+ trNoteN:(n,w)=>`Turi hat ${n===1?'1 Satz gelesen, der so anfängt':n+' Sätze gelesen, die so anfangen'}. Je öfter ein Wort vorkam, desto weiter ist sein Knopf aufgedreht und desto länger ist sein Balken.`+(w?` ${w} hat er hier nie gelesen, darum ist der Balken ganz kurz. Raten könnte Turi es trotzdem, nur ganz selten.`:''),
  trFbB:'<span class="v-ok">Genau!</span> Antwort B wird belohnt, und das Modell dreht seine Knöpfe so, dass es solche Antworten öfter gibt. Antwort A klingt wie ein Quizblatt. Ein Modell, das nur vorgelernt hat, schreibt manchmal einfach weitere Fragen, statt zu antworten.',
  trFbA:'<span class="v-no">Hmm, eher nicht.</span> A beantwortet die Frage gar nicht. Es schreibt einfach weitere Fragen, wie auf einem Quizblatt. Genau das passiert, wenn ein Modell nur vorgelernt hat. Probier B!',
 
@@ -1141,8 +1155,9 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  anfNow:'Your sentence:', anfSwitch:'change', anfDone:n=>`Changed: from now on all stations show ${n}. You can switch back any time.`,
   of100:'If you ask Turi 100 times, he says each word about this often:', times:v=>v<1?'rarely':v===1?'1 time':`${v} times`, trNever:'never read',
   attPts:'A word hands out 100 attention points. The number shows how many of them each word gets.', one100:'1 in 100',
-  look:{train:'Does the model guess right? How many knobs inside the model turn afterwards?',
-    test:'Which bar is the longest? Which ones stay very short?',
+  look:{own:w=>`Which bar grows when you turn up ${w}? What does Turi say then?`,
+    train:'Which knob turns yellow? What does the bar next to it do?',
+    test:'Which words has Turi read? How far are their knobs turned up?',
     cut:'How many snippets does your sentence fall into?',
     sand:'Which words are cut into several snippets?',
     flip:'What is on the back of each snippet?',
@@ -1167,24 +1182,26 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
   pDone:'done', pCount:(n,l)=>`${n} of ${l} tried to the end`, station:'Station', pos:(n,l)=>`Station ${n} of ${l}`,
 
  trTitle:'First, learning',
- trSay:'Hi, I am <b>Turi</b>! Before a language model can answer anything, it has to learn. At the start it knows nothing at all. Inside it are countless little <b>knobs</b> (experts call them <i>parameters</i>), and at first they are set completely at random. How the knobs are set decides which word the model expects next. That is how it can later build whole sentences. During training the model reads huge amounts of text and plays the same game over and over: <b>cover a word, guess, check.</b> If the guess was wrong, the knobs are turned a little bit. <b>Read the sentences with the mini model and watch it get smarter!</b>',
+ trSay:'Hi, I am <b>Turi</b>! Before a language model can answer anything, it has to learn. At the start it knows nothing at all. Inside it are countless little <b>knobs</b> (experts call them <i>parameters</i>), and at the start none of them is set properly yet. How the knobs are set decides which word the model expects next. That is how it can later build whole sentences. During training the model reads huge amounts of text and plays the same game over and over: <b>cover a word, guess, check.</b> Then the knobs turn a little bit, so that it works better next time. <b>There is a mini model like that inside me. First turn the knobs yourself, then read the sentences with me and watch me get smarter!</b>',
  trStack:'Learning pile: practice texts', trOne:'Read next sentence', trAll:'Read all', trReset:'Forget everything',
- trExTitle:'Practice: cover a word and guess', trKnobs:'Knobs inside the model', trTest:'Test the model: what comes next?',
+ trOwnT:'Turn the knobs yourself', trOwnP:'Do you know the volume knob on a radio? Turned up further means louder. Here, each of Turi’s knobs belongs to one word. Turned up further means: Turi is more likely to say this word.',
+ trOwnTie:(q,w)=>`${q} … hmm, ${w.join(' or ')}?`, trUp:w=>`Turn up ${w}`, trDown:w=>`Turn down ${w}`,
+ trReadT:'Now reading turns the knobs', trReadP:'In training, nobody turns the knobs by hand. Turi reads a sentence, covers one word and guesses it. Then the knobs turn by themselves.', trCount:(r,l)=>`${r} of ${l} read`,
+ trTurn:w=>`The knob for ${w} turns up, the others turn back a little.`, trTurnAll:'All read! This is how the knobs are set now.',
+ trReal:'In a real model, no knob belongs to just one word. Billions of knobs work together.',
+ trAskT:'Ask Turi: what comes next?', trAskTap:'Tap the start of a sentence.', trStale:n=>`Turi has read ${n===1?'1 more sentence':n+' more sentences'} since your last question. <b>Ask him again!</b>`, trStale0:'Turi has forgotten everything. <b>Ask him again!</b>',
  trFact:'<b>How big this really is:</b> Our mini model has read 16 sentences. A real model reads so much text that a person would need more than 100,000 years for it, even reading 8 hours every day. It has billions of knobs, and thousands of special computers work on it for weeks or months.',
  trFineTitle:'After that: polishing with people',
  trFineP:'After pre-training, the model is good at continuing texts. But it does not yet know how to answer a question helpfully. So people show it good example answers and rate which answers are better. <b>You be the trainer: which answer is better?</b>',
  trFineQ:'What is the capital of France?', trA:'What is the capital of Italy? What is the capital of Spain?', trB:'The capital of France is Paris.',
  trAfter:'When training is finished, the knobs stay exactly where they are. From now on the model only uses what it has learned. In the next stations you will see how it uses that to respond to your sentence.',
- trExEmpty:'Press “Read next sentence”. The model covers a word and tries to guess it.',
- trGuess:'Model guesses:', trTruth:'Correct is:', trHit:'✓ Got it!', trMiss:'✗ Missed!',
- trSmallTurn:n=>`The knobs are only turned a tiny bit (${n} knobs).`,
- trBigTurn:(n,w)=>`${n} knobs are turned so that ${w} becomes more likely next time.`,
- trKnobCount:(r,l,k)=>`${r} of ${l} sentences read, knobs turned ${k} times in total. Yellow means: just turned.`,
- trNoKnobs:'Nothing learned yet: all knobs are set at random.', trReadTimes:n=>`read ${n}×`,
- trWarn0:'The model has not learned anything yet!', trWarn1:'The model has not read anything about this yet.', trWarnGo:'Let it read sentences from the learning pile above, or tap here. Then look at the bars again.', trWarnBtn:'Read a sentence now',
- trNote0:'The model has not read anything yet. All words are equally likely, even “cheese”. It is guessing completely blindly.',
- trNote1:'The model has not read an example for this sentence start yet. It is still guessing blindly. Keep reading!',
- trNoteN:(n,w)=>`The model has read ${n===1?'1 matching example':n+' matching examples'}. The more often a word came up, the longer its bar.`+(w?` It never read ${w} here, so its bar is very short. Turi could still guess it, just very rarely.`:''),
+ trExEmpty:'Press “Read next sentence”. Turi covers a word and tries to guess it.',
+ trGuess:'Turi guesses:', trTruth:'Correct is:', trHit:'✓ Got it!', trMiss:'✗ Missed!',
+ trReadTimes:n=>`read ${n}×`,
+ trWarn0:'Turi has not learned anything yet!', trWarn1:'Turi has not read anything about this yet.', trWarnGo:'Read sentences from the learning pile above with Turi. Then ask him again.',
+ trNote0:'All knobs are set the same, even the one for “cheese”. Turi is guessing completely blindly.',
+ trNote1:'He is still guessing blindly. Keep reading above!',
+ trNoteN:(n,w)=>`Turi has read ${n===1?'1 sentence that starts':n+' sentences that start'} like this. The more often a word came up, the further its knob is turned up and the longer its bar.`+(w?` He never read ${w} here, so its bar is very short. Turi could still guess it, just very rarely.`:''),
  trFbB:'<span class="v-ok">Exactly!</span> Answer B is rewarded, and the model turns its knobs so that it gives answers like that more often. Answer A sounds like a quiz sheet. A model that has only been pre-trained sometimes just writes more questions instead of answering.',
  trFbA:'<span class="v-no">Hmm, not really.</span> A does not answer the question at all. It just writes more questions, like a quiz sheet. That is exactly what happens when a model has only been pre-trained. Try B!',
 
@@ -1549,8 +1566,9 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  anfNow:'Ta phrase :', anfSwitch:'changer', anfDone:n=>`C’est changé : désormais, toutes les étapes montrent ${n}. Tu peux revenir en arrière à tout moment.`,
   of100:'Si on pose la question 100 fois à Turi, il dit chaque mot à peu près autant de fois :', times:v=>v<1?'rarement':`${v} fois`, trNever:'jamais lu',
   attPts:'Un mot distribue 100 points d’attention. Le nombre indique combien chaque mot en reçoit.', one100:'1 sur 100',
-  look:{train:'Le modèle devine-t-il juste ? Combien de boutons tournent ensuite dans le modèle ?',
-    test:'Quelle barre est la plus longue ? Lesquelles restent toutes petites ?',
+  look:{own:w=>`Quelle barre grandit quand tu montes ${w} ? Que dit alors Turi ?`,
+    train:'Quel bouton devient jaune ? Que fait la barre à côté ?',
+    test:'Quels mots Turi a-t-il lus ? Jusqu’où leurs boutons sont-ils montés ?',
     cut:'En combien de morceaux ta phrase est-elle coupée ?',
     sand:'Quels mots sont coupés en plusieurs morceaux ?',
     flip:'Qu’y a-t-il au dos de chaque morceau ?',
@@ -1575,24 +1593,26 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
   pDone:'fait', pCount:(n,l)=>`${n} sur ${l} essayées jusqu’au bout`, station:'Étape', pos:(n,l)=>`Étape ${n} sur ${l}`,
 
  trTitle:'D’abord, apprendre',
- trSay:'Salut, je suis <b>Turi</b> ! Avant qu’un modèle de langage puisse répondre à quoi que ce soit, il doit apprendre. Au début, il ne sait rien du tout. À l’intérieur, il y a d’innombrables petits <b>boutons</b> (les spécialistes disent <i>paramètres</i>), et au départ ils sont réglés complètement au hasard. La position des boutons décide quel mot le modèle attend ensuite. C’est ainsi qu’il pourra plus tard construire des phrases entières. Pendant l’entraînement, le modèle lit d’énormes quantités de texte et joue toujours au même jeu : <b>cacher un mot, deviner, vérifier.</b> S’il s’est trompé, les boutons sont tournés un tout petit peu. <b>Lis les phrases avec le mini-modèle et regarde-le devenir plus malin !</b>',
+ trSay:'Salut, je suis <b>Turi</b> ! Avant qu’un modèle de langage puisse répondre à quoi que ce soit, il doit apprendre. Au début, il ne sait rien du tout. À l’intérieur, il y a d’innombrables petits <b>boutons</b> (les spécialistes disent <i>paramètres</i>), et au départ aucun n’est encore bien réglé. La position des boutons décide quel mot le modèle attend ensuite. C’est ainsi qu’il pourra plus tard construire des phrases entières. Pendant l’entraînement, le modèle lit d’énormes quantités de texte et joue toujours au même jeu : <b>cacher un mot, deviner, vérifier.</b> Ensuite, les boutons tournent un tout petit peu, pour que ça marche mieux la prochaine fois. <b>J’ai un mini-modèle comme ça en moi. Tourne d’abord les boutons toi-même, puis lis les phrases avec moi et regarde-moi devenir plus malin !</b>',
  trStack:'Pile d’entraînement : textes pour s’exercer', trOne:'Lire la phrase suivante', trAll:'Tout lire', trReset:'Tout oublier',
- trExTitle:'Exercice : cacher un mot et deviner', trKnobs:'Boutons dans le modèle', trTest:'Teste le modèle : qu’est-ce qui vient après ?',
+ trOwnT:'Tourne les boutons toi-même', trOwnP:'Tu connais le bouton du volume sur une radio ? Plus on le monte, plus c’est fort. Ici, chaque bouton de Turi va avec un mot. Plus on le monte, plus Turi a tendance à dire ce mot.',
+ trOwnTie:(q,w)=>`${q} … euh, ${w.join(' ou ')} ?`, trUp:w=>`Monter ${w}`, trDown:w=>`Baisser ${w}`,
+ trReadT:'Maintenant, c’est la lecture qui tourne', trReadP:'Pendant l’entraînement, personne ne tourne les boutons à la main. Turi lit une phrase, cache un mot et le devine. Ensuite, les boutons tournent tout seuls.', trCount:(r,l)=>`${r} sur ${l} lues`,
+ trTurn:w=>`Le bouton pour ${w} monte, les autres redescendent un peu.`, trTurnAll:'Tout est lu ! Voilà comment sont les boutons maintenant.',
+ trReal:'En vrai, aucun bouton ne va avec un seul mot. Des milliards de boutons agissent ensemble.',
+ trAskT:'Demande à Turi : qu’est-ce qui vient après ?', trAskTap:'Touche un début de phrase.', trStale:n=>`Depuis ta dernière question, Turi a lu ${n===1?'1 phrase':n+' phrases'}. <b>Demande-lui encore une fois !</b>`, trStale0:'Turi a tout oublié. <b>Demande-lui encore une fois !</b>',
  trFact:'<b>Voilà la taille en vrai :</b> notre mini-modèle a lu 16 phrases. Un vrai modèle lit tellement de texte qu’une personne aurait besoin de plus de 100 000 ans, même en lisant 8 heures par jour. Il a des milliards de boutons, et des milliers d’ordinateurs spéciaux calculent pendant des semaines ou des mois.',
  trFineTitle:'Ensuite : la finition avec des humains',
  trFineP:'Après le pré-entraînement, le modèle sait bien continuer des textes. Mais il ne sait pas encore répondre utilement à une question. Alors des humains lui montrent de bonnes réponses d’exemple et notent quelles réponses sont meilleures. <b>Sois l’entraîneur : quelle réponse est la meilleure ?</b>',
  trFineQ:'Quelle est la capitale de la France ?', trA:'Quelle est la capitale de l’Italie ? Quelle est la capitale de l’Espagne ?', trB:'La capitale de la France est Paris.',
  trAfter:'Quand l’entraînement est terminé, les boutons restent comme ils sont. À partir de maintenant, le modèle utilise seulement ce qu’il a appris. Comment il répond ainsi à ta phrase, tu le verras aux étapes suivantes.',
- trExEmpty:'Appuie sur « Lire la phrase suivante ». Le modèle cache un mot et essaie de le deviner.',
- trGuess:'Le modèle devine :', trTruth:'La bonne réponse :', trHit:'✓ Gagné !', trMiss:'✗ Raté !',
- trSmallTurn:n=>`Les boutons ne sont tournés qu’un tout petit peu (${n} boutons).`,
- trBigTurn:(n,w)=>`${n} boutons sont tournés pour que ${w} soit plus probable la prochaine fois.`,
- trKnobCount:(r,l,k)=>`${r} phrases lues sur ${l}, boutons tournés ${k} fois en tout. Jaune veut dire : vient de tourner.`,
- trNoKnobs:'Rien appris pour l’instant : tous les boutons sont au hasard.', trReadTimes:n=>`lu ${n}×`,
- trWarn0:'Le modèle n’a encore rien appris !', trWarn1:'Le modèle n’a encore rien lu à ce sujet.', trWarnGo:'Fais-lui lire des phrases de la pile d’entraînement plus haut, ou touche ici. Puis regarde à nouveau les barres.', trWarnBtn:'Lire une phrase maintenant',
- trNote0:'Le modèle n’a encore rien lu. Tous les mots sont aussi probables, même « fromage ». Il devine complètement au hasard.',
- trNote1:'Pour ce début de phrase, le modèle n’a encore lu aucun exemple. Il devine encore au hasard. Continue à lire !',
- trNoteN:(n,w)=>`Le modèle a lu ${n===1?'1 exemple qui correspond':n+' exemples qui correspondent'}. Plus un mot revenait souvent, plus sa barre est longue.`+(w?` Il n’a jamais lu ${w} ici, alors sa barre est toute petite. Turi pourrait quand même le deviner, mais très rarement.`:''),
+ trExEmpty:'Appuie sur « Lire la phrase suivante ». Turi cache un mot et essaie de le deviner.',
+ trGuess:'Turi devine :', trTruth:'La bonne réponse :', trHit:'✓ Gagné !', trMiss:'✗ Raté !',
+ trReadTimes:n=>`lu ${n}×`,
+ trWarn0:'Turi n’a encore rien appris !', trWarn1:'Turi n’a encore rien lu à ce sujet.', trWarnGo:'Lis plus haut avec Turi des phrases de la pile d’entraînement. Puis demande-lui encore une fois.',
+ trNote0:'Tous les boutons sont réglés pareil, même celui de « fromage ». Turi devine complètement au hasard.',
+ trNote1:'Il devine encore au hasard. Continue à lire plus haut !',
+ trNoteN:(n,w)=>`Turi a lu ${n===1?'1 phrase qui commence':n+' phrases qui commencent'} comme ça. Plus un mot revenait souvent, plus son bouton est monté et plus sa barre est longue.`+(w?` Il n’a jamais lu ${w} ici, alors la barre est toute petite. Turi pourrait quand même le deviner, mais très rarement.`:''),
  trFbB:'<span class="v-ok">Exactement !</span> La réponse B est récompensée, et le modèle tourne ses boutons pour donner plus souvent ce genre de réponse. La réponse A ressemble à une feuille de quiz. Un modèle seulement pré-entraîné écrit parfois juste d’autres questions au lieu de répondre.',
  trFbA:'<span class="v-no">Hum, plutôt non.</span> A ne répond pas du tout à la question. Elle écrit juste d’autres questions, comme sur une feuille de quiz. C’est exactement ce qui arrive quand un modèle est seulement pré-entraîné. Essaie B !',
 
@@ -1957,8 +1977,9 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  anfNow:'La tua frase:', anfSwitch:'cambia', anfDone:n=>`Cambiata: d’ora in poi tutte le tappe mostrano ${n}. Puoi tornare indietro quando vuoi.`,
   of100:'Se fai la domanda a Turi 100 volte, dice ogni parola più o meno così spesso:', times:v=>v<1?'di rado':v===1?'1 volta':`${v} volte`, trNever:'mai letto',
   attPts:'Una parola distribuisce 100 punti di attenzione. Il numero indica quanti ne riceve ogni parola.', one100:'1 su 100',
-  look:{train:'Il modello indovina? Quante manopole nel modello girano dopo?',
-    test:'Quale barra è la più lunga? Quali restano cortissime?',
+  look:{own:w=>`Quale barra cresce se alzi ${w}? Che cosa dice allora Turi?`,
+    train:'Quale manopola diventa gialla? Che cosa fa la barra accanto?',
+    test:'Quali parole ha letto Turi? Quanto sono alzate le loro manopole?',
     cut:'In quanti pezzetti si divide la tua frase?',
     sand:'Quali parole vengono tagliate in più pezzetti?',
     flip:'Che cosa c’è sul retro di ogni pezzetto?',
@@ -1983,24 +2004,26 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
   pDone:'fatto', pCount:(n,l)=>`${n} di ${l} provate fino alla fine`, station:'Tappa', pos:(n,l)=>`Tappa ${n} di ${l}`,
 
  trTitle:'Prima di tutto si impara',
- trSay:'Ciao, sono <b>Turi</b>! Prima che un modello linguistico possa rispondere a qualcosa, deve imparare. All’inizio non sa proprio niente. Dentro ha tantissime piccole <b>manopole</b> (gli esperti le chiamano <i>parametri</i>), e all’inizio sono girate a caso. Come sono girate le manopole decide quale parola il modello si aspetta dopo. Così più avanti può costruire frasi intere. Durante l’allenamento il modello legge enormi quantità di testo e fa sempre lo stesso gioco: <b>coprire una parola, indovinare, controllare.</b> Se ha sbagliato, le manopole vengono girate un pochino. <b>Leggi le frasi con il mini-modello e guarda come diventa più bravo!</b>',
+ trSay:'Ciao, sono <b>Turi</b>! Prima che un modello linguistico possa rispondere a qualcosa, deve imparare. All’inizio non sa proprio niente. Dentro ha tantissime piccole <b>manopole</b> (gli esperti le chiamano <i>parametri</i>), e all’inizio nessuna è ancora regolata bene. Come sono girate le manopole decide quale parola il modello si aspetta dopo. Così più avanti può costruire frasi intere. Durante l’allenamento il modello legge enormi quantità di testo e fa sempre lo stesso gioco: <b>coprire una parola, indovinare, controllare.</b> Poi le manopole girano un pochino, così la prossima volta va meglio. <b>Dentro di me c’è un mini-modello così. Prima gira tu le manopole, poi leggi le frasi con me e guarda come divento più bravo!</b>',
  trStack:'Pila di studio: testi per esercitarsi', trOne:'Leggi la frase dopo', trAll:'Leggi tutte', trReset:'Dimentica tutto',
- trExTitle:'Esercizio: copri una parola e indovina', trKnobs:'Manopole nel modello', trTest:'Metti alla prova il modello: cosa viene dopo?',
+ trOwnT:'Gira tu le manopole', trOwnP:'Conosci la manopola del volume della radio? Più la alzi, più il suono è forte. Qui ogni manopola di Turi appartiene a una parola. Più la alzi, più è facile che Turi dica quella parola.',
+ trOwnTie:(q,w)=>`${q} … mmm, ${w.join(' o ')}?`, trUp:w=>`Alza ${w}`, trDown:w=>`Abbassa ${w}`,
+ trReadT:'Ora è la lettura a girare', trReadP:'Durante l’allenamento nessuno gira le manopole a mano. Turi legge una frase, copre una parola e la indovina. Poi le manopole girano da sole.', trCount:(r,l)=>`${r} di ${l} lette`,
+ trTurn:w=>`La manopola di ${w} si alza, le altre tornano un po’ indietro.`, trTurnAll:'Tutto letto! Ecco come stanno ora le manopole.',
+ trReal:'Nella realtà nessuna manopola appartiene a una sola parola. Miliardi di manopole lavorano insieme.',
+ trAskT:'Chiedi a Turi: che cosa viene dopo?', trAskTap:'Tocca un inizio di frase.', trStale:n=>`Dalla tua ultima domanda Turi ha letto ${n===1?'1 frase':n+' frasi'}. <b>Chiediglielo di nuovo!</b>`, trStale0:'Turi ha dimenticato tutto. <b>Chiediglielo di nuovo!</b>',
  trFact:'<b>Quanto è grande nella realtà:</b> il nostro mini-modello ha letto 16 frasi. Un modello vero legge così tanto testo che a una persona servirebbero più di 100.000 anni, anche leggendo 8 ore al giorno. Ha miliardi di manopole, e migliaia di computer speciali ci lavorano per settimane o mesi.',
  trFineTitle:'Dopo: la rifinitura con le persone',
  trFineP:'Dopo il pre-allenamento il modello sa continuare bene i testi. Ma non sa ancora rispondere in modo utile a una domanda. Per questo le persone gli mostrano buone risposte di esempio e valutano quali risposte sono migliori. <b>Fai tu l’allenatore: quale risposta è migliore?</b>',
  trFineQ:'Qual è la capitale della Francia?', trA:'Qual è la capitale dell’Italia? Qual è la capitale della Spagna?', trB:'La capitale della Francia è Parigi.',
  trAfter:'Quando l’allenamento è finito, le manopole restano come sono. Da ora il modello usa solo quello che ha imparato. Come risponde così alla tua frase lo vedi nelle prossime tappe.',
- trExEmpty:'Premi «Leggi la frase dopo». Il modello copre una parola e prova a indovinarla.',
- trGuess:'Il modello indovina:', trTruth:'Quella giusta è:', trHit:'✓ Centrato!', trMiss:'✗ Sbagliato!',
- trSmallTurn:n=>`Le manopole vengono girate solo un pochino (${n} manopole).`,
- trBigTurn:(n,w)=>`${n} manopole vengono girate in modo che ${w} sia più probabile la prossima volta.`,
- trKnobCount:(r,l,k)=>`${r} di ${l} frasi lette, manopole girate ${k} volte in tutto. Giallo vuol dire: appena girata.`,
- trNoKnobs:'Non ha ancora imparato niente: tutte le manopole sono a caso.', trReadTimes:n=>`letta ${n}×`,
- trWarn0:'Il modello non ha ancora imparato niente!', trWarn1:'Su questo il modello non ha ancora letto niente.', trWarnGo:'Fagli leggere le frasi della pila di studio qui sopra, oppure tocca qui. Poi guarda di nuovo le barre.', trWarnBtn:'Leggi una frase adesso',
- trNote0:'Il modello non ha ancora letto niente. Tutte le parole sono ugualmente probabili, perfino «formaggio». Tira a indovinare alla cieca.',
- trNote1:'Per questo inizio di frase il modello non ha ancora letto nessun esempio. Indovina ancora alla cieca. Continua a leggere!',
- trNoteN:(n,w)=>`Il modello ha letto ${n===1?'1 esempio adatto':n+' esempi adatti'}. Più spesso compariva una parola, più lunga è la sua barra.`+(w?` ${w} qui non l’ha mai letto, perciò la sua barra è cortissima. Turi potrebbe comunque indovinarlo, ma molto di rado.`:''),
+ trExEmpty:'Premi «Leggi la frase dopo». Turi copre una parola e prova a indovinarla.',
+ trGuess:'Turi indovina:', trTruth:'Quella giusta è:', trHit:'✓ Centrato!', trMiss:'✗ Sbagliato!',
+ trReadTimes:n=>`letta ${n}×`,
+ trWarn0:'Turi non ha ancora imparato niente!', trWarn1:'Su questo Turi non ha ancora letto niente.', trWarnGo:'Leggi qui sopra con Turi le frasi della pila di studio. Poi chiediglielo di nuovo.',
+ trNote0:'Tutte le manopole sono uguali, perfino quella di «formaggio». Turi tira a indovinare alla cieca.',
+ trNote1:'Indovina ancora alla cieca. Continua a leggere qui sopra!',
+ trNoteN:(n,w)=>`Turi ha letto ${n===1?'1 frase che comincia':n+' frasi che cominciano'} così. Più spesso compariva una parola, più la sua manopola è alzata e più lunga è la sua barra.`+(w?` ${w} qui non l’ha mai letto, perciò la barra è cortissima. Turi potrebbe comunque indovinarlo, ma molto di rado.`:''),
  trFbB:'<span class="v-ok">Esatto!</span> La risposta B viene premiata, e il modello gira le sue manopole per dare più spesso risposte così. La risposta A sembra un foglio di quiz. Un modello solo pre-allenato a volte scrive altre domande invece di rispondere.',
  trFbA:'<span class="v-no">Mmm, non proprio.</span> A non risponde affatto alla domanda. Scrive solo altre domande, come in un foglio di quiz. È proprio quello che succede quando un modello è solo pre-allenato. Prova B!',
 
@@ -2366,8 +2389,9 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  anfNow:'Tu frase:', anfSwitch:'cambiar', anfDone:n=>`Cambiada: a partir de ahora todas las etapas muestran ${n}. Puedes volver a cambiar cuando quieras.`,
   of100:'Si le preguntas a Turi 100 veces, dice cada palabra más o menos estas veces:', times:v=>v<1?'rara vez':v===1?'1 vez':`${v} veces`, trNever:'nunca leído',
   attPts:'Una palabra reparte 100 puntos de atención. El número indica cuántos recibe cada palabra.', one100:'1 de 100',
-  look:{train:'¿Acierta el modelo? ¿Cuántos botones giran después dentro del modelo?',
-    test:'¿Qué barra es la más larga? ¿Cuáles se quedan muy cortas?',
+  look:{own:w=>`¿Qué barra crece si subes ${w}? ¿Qué dice entonces Turi?`,
+    train:'¿Qué botón se pone amarillo? ¿Qué hace la barra de al lado?',
+    test:'¿Qué palabras ha leído Turi? ¿Cuánto están subidos sus botones?',
     cut:'¿En cuántos trocitos se divide tu frase?',
     sand:'¿Qué palabras se cortan en varios trocitos?',
     flip:'¿Qué hay detrás de cada trocito?',
@@ -2392,24 +2416,26 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
   pDone:'hecho', pCount:(n,l)=>`${n} de ${l} probadas hasta el final`, station:'Etapa', pos:(n,l)=>`Etapa ${n} de ${l}`,
 
  trTitle:'Primero, aprender',
- trSay:'¡Hola, soy <b>Turi</b>! Antes de que un modelo de lenguaje pueda responder algo, tiene que aprender. Al principio no sabe nada de nada. Dentro tiene muchísimos <b>botones</b> pequeños (los expertos los llaman <i>parámetros</i>), y al principio están girados al azar. Cómo están girados los botones decide qué palabra espera el modelo a continuación. Así más adelante puede construir frases enteras. En el entrenamiento, el modelo lee cantidades enormes de texto y juega siempre al mismo juego: <b>tapar una palabra, adivinar, comprobar.</b> Si se equivocó, los botones se giran un poquito. <b>¡Lee las frases con el minimodelo y mira cómo se vuelve más listo!</b>',
+ trSay:'¡Hola, soy <b>Turi</b>! Antes de que un modelo de lenguaje pueda responder algo, tiene que aprender. Al principio no sabe nada de nada. Dentro tiene muchísimos <b>botones</b> pequeños (los expertos los llaman <i>parámetros</i>), y al principio ninguno está bien ajustado todavía. Cómo están girados los botones decide qué palabra espera el modelo a continuación. Así más adelante puede construir frases enteras. En el entrenamiento, el modelo lee cantidades enormes de texto y juega siempre al mismo juego: <b>tapar una palabra, adivinar, comprobar.</b> Después los botones giran un poquito, para que la próxima vez salga mejor. <b>Dentro de mí hay un minimodelo así. ¡Primero gira tú los botones, luego lee las frases conmigo y mira cómo me vuelvo más listo!</b>',
  trStack:'Montón de estudio: textos para practicar', trOne:'Leer la siguiente frase', trAll:'Leer todas', trReset:'Olvidarlo todo',
- trExTitle:'Ejercicio: tapar una palabra y adivinar', trKnobs:'Botones del modelo', trTest:'Pon a prueba el modelo: ¿qué viene después?',
+ trOwnT:'Gira tú los botones', trOwnP:'¿Conoces el botón del volumen de una radio? Cuanto más lo subes, más fuerte suena. Aquí cada botón de Turi pertenece a una palabra. Cuanto más lo subes, más fácil es que Turi diga esa palabra.',
+ trOwnTie:(q,w)=>`${q} … mmm, ¿${w.join(' o ')}?`, trUp:w=>`Subir ${w}`, trDown:w=>`Bajar ${w}`,
+ trReadT:'Ahora gira la lectura', trReadP:'En el entrenamiento nadie gira los botones a mano. Turi lee una frase, tapa una palabra y la adivina. Después los botones giran solos.', trCount:(r,l)=>`${r} de ${l} leídas`,
+ trTurn:w=>`El botón de ${w} sube, los demás bajan un poco.`, trTurnAll:'¡Todo leído! Así están ahora los botones.',
+ trReal:'En la realidad ningún botón pertenece a una sola palabra. Miles de millones de botones actúan juntos.',
+ trAskT:'Pregunta a Turi: ¿qué viene después?', trAskTap:'Toca un comienzo de frase.', trStale:n=>`Desde tu última pregunta Turi ha leído ${n===1?'1 frase':n+' frases'}. <b>¡Pregúntale otra vez!</b>`, trStale0:'Turi lo ha olvidado todo. <b>¡Pregúntale otra vez!</b>',
  trFact:'<b>Así de grande es de verdad:</b> nuestro minimodelo ha leído 16 frases. Un modelo de verdad lee tanto texto que una persona necesitaría más de 100.000 años, aunque leyera 8 horas cada día. Tiene miles de millones de botones, y miles de ordenadores especiales calculan durante semanas o meses.',
  trFineTitle:'Después: el pulido con personas',
  trFineP:'Tras el preentrenamiento, el modelo sabe continuar textos muy bien. Pero todavía no sabe responder a una pregunta de forma útil. Por eso, las personas le enseñan buenas respuestas de ejemplo y valoran qué respuestas son mejores. <b>Sé tú el entrenador: ¿qué respuesta es mejor?</b>',
  trFineQ:'¿Cuál es la capital de Francia?', trA:'¿Cuál es la capital de Italia? ¿Cuál es la capital de España?', trB:'La capital de Francia es París.',
  trAfter:'Cuando el entrenamiento termina, los botones se quedan como están. A partir de ahora, el modelo solo usa lo que ha aprendido. En las siguientes etapas verás cómo responde así a tu frase.',
- trExEmpty:'Pulsa «Leer la siguiente frase». El modelo tapa una palabra e intenta adivinarla.',
- trGuess:'El modelo adivina:', trTruth:'Lo correcto es:', trHit:'✓ ¡Acierto!', trMiss:'✗ ¡Fallo!',
- trSmallTurn:n=>`Los botones solo se giran un poquito (${n} botones).`,
- trBigTurn:(n,w)=>`Se giran ${n} botones para que ${w} sea más probable la próxima vez.`,
- trKnobCount:(r,l,k)=>`${r} de ${l} frases leídas, botones girados ${k} veces en total. Amarillo significa: recién girado.`,
- trNoKnobs:'Aún no ha aprendido nada: todos los botones están al azar.', trReadTimes:n=>`leída ${n}×`,
- trWarn0:'¡El modelo todavía no ha aprendido nada!', trWarn1:'Sobre esto el modelo todavía no ha leído nada.', trWarnGo:'Haz que lea frases del montón de estudio de arriba, o toca aquí. Luego mira otra vez las barras.', trWarnBtn:'Leer una frase ahora',
- trNote0:'El modelo todavía no ha leído nada. Todas las palabras son igual de probables, incluso «queso». Adivina totalmente a ciegas.',
- trNote1:'Para este comienzo de frase el modelo aún no ha leído ningún ejemplo. Sigue adivinando a ciegas. ¡Sigue leyendo!',
- trNoteN:(n,w)=>`El modelo ha leído ${n===1?'1 ejemplo que encaja':n+' ejemplos que encajan'}. Cuanto más a menudo salía una palabra, más larga es su barra.`+(w?` ${w} no lo ha leído nunca aquí, por eso su barra es muy corta. Turi aún podría adivinarlo, pero muy pocas veces.`:''),
+ trExEmpty:'Pulsa «Leer la siguiente frase». Turi tapa una palabra e intenta adivinarla.',
+ trGuess:'Turi adivina:', trTruth:'Lo correcto es:', trHit:'✓ ¡Acierto!', trMiss:'✗ ¡Fallo!',
+ trReadTimes:n=>`leída ${n}×`,
+ trWarn0:'¡Turi todavía no ha aprendido nada!', trWarn1:'Sobre esto Turi todavía no ha leído nada.', trWarnGo:'Lee arriba con Turi frases del montón de estudio. Luego pregúntale otra vez.',
+ trNote0:'Todos los botones están igual, incluso el de «queso». Turi adivina totalmente a ciegas.',
+ trNote1:'Sigue adivinando a ciegas. ¡Sigue leyendo arriba!',
+ trNoteN:(n,w)=>`Turi ha leído ${n===1?'1 frase que empieza':n+' frases que empiezan'} así. Cuanto más a menudo salía una palabra, más subido está su botón y más larga es su barra.`+(w?` ${w} no lo ha leído nunca aquí, por eso la barra es muy corta. Turi aún podría adivinarlo, pero muy pocas veces.`:''),
  trFbB:'<span class="v-ok">¡Exacto!</span> La respuesta B recibe un premio, y el modelo gira sus botones para dar respuestas así más a menudo. La respuesta A parece una hoja de examen. Un modelo que solo está preentrenado a veces escribe más preguntas en lugar de responder.',
  trFbA:'<span class="v-no">Mmm, mejor no.</span> A no responde a la pregunta. Solo escribe más preguntas, como en una hoja de examen. Justo eso pasa cuando un modelo solo está preentrenado. ¡Prueba con B!',
 
@@ -2775,8 +2801,9 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  anfNow:'Jouw zin:', anfSwitch:'wisselen', anfDone:n=>`Gewisseld: vanaf nu laten alle stations ${n} zien. Terugwisselen kan altijd.`,
   of100:'Als je Turi 100 keer iets vraagt, zegt hij elk woord ongeveer zo vaak:', times:v=>v<1?'zelden':`${v} keer`, trNever:'nooit gelezen',
   attPts:'Een woord deelt 100 aandachtspunten uit. Het getal laat zien hoeveel elk woord er krijgt.', one100:'1 op 100',
-  look:{train:'Raadt het model goed? Hoeveel knoppen in het model draaien daarna?',
-    test:'Welke balk is het langst? Welke blijven heel kort?',
+  look:{own:w=>`Welke balk groeit als je ${w} opendraait? Wat zegt Turi dan?`,
+    train:'Welke knop wordt geel? Wat doet de balk ernaast?',
+    test:'Welke woorden heeft Turi gelezen? Hoe ver staan hun knoppen open?',
     cut:'In hoeveel stukjes valt je zin uiteen?',
     sand:'Welke woorden worden in meer stukjes geknipt?',
     flip:'Wat staat er op de achterkant van elk stukje?',
@@ -2801,24 +2828,26 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
   pDone:'klaar', pCount:(n,l)=>`${n} van ${l} tot het einde geprobeerd`, station:'Station', pos:(n,l)=>`Station ${n} van ${l}`,
 
  trTitle:'Eerst leren',
- trSay:'Hoi, ik ben <b>Turi</b>! Voordat een taalmodel iets kan beantwoorden, moet het leren. In het begin weet het helemaal niets. Er zitten ontelbaar veel kleine <b>knoppen</b> in (experts zeggen <i>parameters</i>), en die staan eerst helemaal willekeurig. Hoe de knoppen staan, bepaalt welk woord het model als volgende verwacht. Zo kan het later hele zinnen bouwen. Tijdens de training leest het model enorm veel tekst en speelt het steeds hetzelfde spel: <b>woord afdekken, raden, nakijken.</b> Was het fout, dan worden de knoppen een klein stukje gedraaid. <b>Lees de zinnen met het mini-model en kijk hoe het slimmer wordt!</b>',
+ trSay:'Hoi, ik ben <b>Turi</b>! Voordat een taalmodel iets kan beantwoorden, moet het leren. In het begin weet het helemaal niets. Er zitten ontelbaar veel kleine <b>knoppen</b> in (experts zeggen <i>parameters</i>), en in het begin staat er nog geen een goed. Hoe de knoppen staan, bepaalt welk woord het model als volgende verwacht. Zo kan het later hele zinnen bouwen. Tijdens de training leest het model enorm veel tekst en speelt het steeds hetzelfde spel: <b>woord afdekken, raden, nakijken.</b> Daarna draaien de knoppen een klein stukje, zodat het de volgende keer beter gaat. <b>In mij zit zo’n mini-model. Draai eerst zelf aan de knoppen, lees dan met mij de zinnen en kijk hoe ik slimmer word!</b>',
  trStack:'Leerstapel: oefenteksten', trOne:'Volgende zin lezen', trAll:'Alles lezen', trReset:'Alles vergeten',
- trExTitle:'Oefening: woord afdekken en raden', trKnobs:'Knoppen in het model', trTest:'Test het model: wat komt er hierna?',
+ trOwnT:'Draai zelf aan de knoppen', trOwnP:'Ken je de volumeknop van een radio? Verder opengedraaid betekent harder. Hier hoort elke knop van Turi bij één woord. Verder opengedraaid betekent: Turi zegt dat woord eerder.',
+ trOwnTie:(q,w)=>`${q} … hm, ${w.join(' of ')}?`, trUp:w=>`${w} opendraaien`, trDown:w=>`${w} dichtdraaien`,
+ trReadT:'Nu draait het lezen', trReadP:'Tijdens de training draait niemand met de hand. Turi leest een zin, dekt een woord af en raadt het. Daarna draaien de knoppen vanzelf.', trCount:(r,l)=>`${r} van ${l} gelezen`,
+ trTurn:w=>`De knop voor ${w} draait open, de andere een stukje terug.`, trTurnAll:'Alles gelezen! Zo staan de knoppen nu.',
+ trReal:'In het echt hoort geen knop bij maar één woord. Miljarden knoppen werken samen.',
+ trAskT:'Vraag het Turi: wat komt er hierna?', trAskTap:'Tik op een zinsbegin.', trStale:n=>`Turi heeft sinds je laatste vraag ${n===1?'1 zin':n+' zinnen'} gelezen. <b>Vraag het hem nog een keer!</b>`, trStale0:'Turi is alles vergeten. <b>Vraag het hem nog een keer!</b>',
  trFact:'<b>Zo groot is het echt:</b> ons mini-model heeft 16 zinnen gelezen. Een echt model leest zoveel tekst dat een mens er meer dan 100.000 jaar over zou doen, ook als hij elke dag 8 uur leest. Het heeft miljarden knoppen, en duizenden speciale computers rekenen er weken of maanden aan.',
  trFineTitle:'Daarna: bijschaven met mensen',
  trFineP:'Na het vooraf leren kan het model teksten goed verder schrijven. Maar het weet nog niet hoe je een vraag behulpzaam beantwoordt. Daarom laten mensen het goede voorbeeldantwoorden zien en beoordelen ze welke antwoorden beter zijn. <b>Wees jij de trainer: welk antwoord is beter?</b>',
  trFineQ:'Wat is de hoofdstad van Frankrijk?', trA:'Wat is de hoofdstad van Italië? Wat is de hoofdstad van Spanje?', trB:'De hoofdstad van Frankrijk is Parijs.',
  trAfter:'Als de training klaar is, blijven de knoppen staan zoals ze staan. Vanaf nu gebruikt het model alleen nog wat het heeft geleerd. Hoe het daarmee op jouw zin antwoordt, zie je bij de volgende stations.',
- trExEmpty:'Druk op ‘Volgende zin lezen’. Het model dekt een woord af en probeert het te raden.',
- trGuess:'Model raadt:', trTruth:'Goed is:', trHit:'✓ Raak!', trMiss:'✗ Mis!',
- trSmallTurn:n=>`De knoppen worden maar een heel klein beetje gedraaid (${n} knoppen).`,
- trBigTurn:(n,w)=>`${n} knoppen worden zo gedraaid dat ${w} de volgende keer waarschijnlijker wordt.`,
- trKnobCount:(r,l,k)=>`${r} van ${l} zinnen gelezen, in totaal ${k} keer aan knoppen gedraaid. Geel betekent: net gedraaid.`,
- trNoKnobs:'Nog niets geleerd: alle knoppen staan willekeurig.', trReadTimes:n=>`${n}× gelezen`,
- trWarn0:'Het model heeft nog niets geleerd!', trWarn1:'Hierover heeft het model nog niets gelezen.', trWarnGo:'Laat het hierboven zinnen uit de leerstapel lezen, of tik hier. Kijk daarna nog eens naar de balken.', trWarnBtn:'Nu een zin lezen',
- trNote0:'Het model heeft nog niets gelezen. Alle woorden zijn even waarschijnlijk, zelfs ‘kaas’. Het raadt helemaal in het wilde weg.',
- trNote1:'Bij dit zinsbegin heeft het model nog geen voorbeeld gelezen. Het raadt nog in het wilde weg. Lees verder!',
- trNoteN:(n,w)=>`Het model heeft ${n===1?'1 passend voorbeeld':n+' passende voorbeelden'} gelezen. Hoe vaker een woord voorkwam, hoe langer zijn balk.`+(w?` ${w} heeft het hier nooit gelezen, daarom is zijn balk heel kort. Turi zou het toch kunnen raden, maar heel zelden.`:''),
+ trExEmpty:'Druk op ‘Volgende zin lezen’. Turi dekt een woord af en probeert het te raden.',
+ trGuess:'Turi raadt:', trTruth:'Goed is:', trHit:'✓ Raak!', trMiss:'✗ Mis!',
+ trReadTimes:n=>`${n}× gelezen`,
+ trWarn0:'Turi heeft nog niets geleerd!', trWarn1:'Hierover heeft Turi nog niets gelezen.', trWarnGo:'Lees hierboven met Turi zinnen uit de leerstapel. Vraag het hem daarna nog een keer.',
+ trNote0:'Alle knoppen staan gelijk, zelfs die voor ‘kaas’. Turi raadt helemaal in het wilde weg.',
+ trNote1:'Hij raadt nog in het wilde weg. Lees hierboven verder!',
+ trNoteN:(n,w)=>`Turi heeft ${n===1?'1 zin gelezen die zo begint':n+' zinnen gelezen die zo beginnen'}. Hoe vaker een woord voorkwam, hoe verder zijn knop open staat en hoe langer zijn balk is.`+(w?` ${w} heeft hij hier nooit gelezen, daarom is de balk heel kort. Turi zou het toch kunnen raden, maar heel zelden.`:''),
  trFbB:'<span class="v-ok">Precies!</span> Antwoord B wordt beloond, en het model draait zijn knoppen zo dat het vaker zulke antwoorden geeft. Antwoord A klinkt als een quizblad. Een model dat alleen vooraf heeft geleerd, schrijft soms gewoon meer vragen in plaats van te antwoorden.',
  trFbA:'<span class="v-no">Hmm, eerder niet.</span> A beantwoordt de vraag helemaal niet. Het schrijft gewoon meer vragen, zoals op een quizblad. Dat gebeurt precies als een model alleen vooraf heeft geleerd. Probeer B!',
 
@@ -3253,7 +3282,7 @@ function setLang(code,first){
   if(!first){
     /* Fortschritt bleibt, nur die sprachabhängigen Inhalte werden neu aufgebaut */
     stopAuto();S.flips.clear();S.mapSel=null;S.attSel=null;S.tally={};S.last=null;S.gen=0;S.sandbox=null;
-    const n=T.read;T.read=0;T.counts={};T.vocab=[];T.knobs=0;T.ex=null;for(let k=0;k<n;k++)trainOne();T.moved=[];
+    const n=T.read;T.read=0;T.counts={};T.ex=null;T.probe=-1;T.asked={};for(let k=0;k<n;k++)trainOne();
     if(!$('#final').hidden)showFinal();
   }
   S.ctx.win=winMax();
@@ -3261,51 +3290,59 @@ function setLang(code,first){
 }
 
 /* ---------- Station 1: Training ---------- */
-const T={read:0,counts:{},vocab:[],knobs:0,ang:Array.from({length:24},()=>Math.floor(Math.random()*360)),moved:[],probe:0,ex:null,fb:null};
+/* counts: wie oft Turi je Satzanfang (PROBES) welches Wort gelesen hat; own: Stellung der drei Knöpfe zum Selbstdrehen (0 bis 6);
+   asked: was Turi beim letzten Fragen je Satzanfang wusste. Die Balken unter „Frag Turi“ ändern sich nur beim Fragen, nie unbemerkt beim Lesen. */
+const T={read:0,counts:{},own:[2,2,2],probe:-1,asked:{},ex:null,fb:null};
+const OWN_C=[0,1,4];/* Kandidaten aus PROBES[0] zum Selbstdrehen, der letzte ist der Quatsch („Käse“) */
 const wordsOf=s=>[...s.matchAll(/\p{L}+/gu)];
 function probeAt(w,i){return PROBES.findIndex(p=>{const k=p.ctx.length;return i>=k&&p.ctx.every((c,j)=>w[i-k+j][0].toLowerCase()===c)})}
-function trProbs(pi){const p=PROBES[pi],cnt=T.counts[pi]||{},cand=[...p.c];
+/* Satzanfänge, die nur einmal vorkommen („Katzen schlafen gern in der …“), haben die Nummern ab PROBES.length. Zur Wahl stehen dort
+   die letzten Wörter all dieser Sätze, so dreht jeder Satz an Knöpfen, die man sieht. */
+const candOf=pi=>pi<PROBES.length?PROBES[pi].c:CORPUS.map(hiddenWord).filter(x=>x[2]>=PROBES.length).map(([w,i])=>w[i][0]);
+function trProbs(pi,cnt=T.counts[pi]||{}){const cand=[...candOf(pi)];
   Object.keys(cnt).forEach(w=>{if(!cand.includes(w))cand.push(w)});
   const a=.3,tot=cand.reduce((s,w)=>s+(cnt[w]||0)+a,0);
   return cand.map(w=>[w,((cnt[w]||0)+a)/tot]).sort((x,y)=>y[1]-x[1])}
+/* Das zugedeckte Wort eines Satzes: [Wörter, Stelle, Nummer des Satzanfangs] */
+function hiddenWord(s){const w=wordsOf(s);for(let k=0;k<w.length;k++){const q=probeAt(w,k);if(q>=0)return [w,k,q]}return [w,w.length-1,PROBES.length+CORPUS.indexOf(s)]}
+/* Knöpfe zu einem Satzanfang: alle Wörter, die im Lernstapel dort vorkommen, und eins, das nie vorkommt. So bleibt die Liste beim Lesen gleich. */
+function knobWords(pi){const c=candOf(pi),l=[];if(pi>=PROBES.length)return c;CORPUS.forEach(s=>{const [w,i,q]=hiddenWord(s);if(q===pi&&!l.includes(w[i][0]))l.push(w[i][0])});
+  const no=pi===0?c[OWN_C[2]]:c[c.length-1];return l.includes(no)?l:[...l,no]}
 function trainOne(){
   if(T.read>=CORPUS.length)return;
-  const s=CORPUS[T.read],w=wordsOf(s);
-  let i=-1,pi=-1;for(let k=0;k<w.length;k++){const q=probeAt(w,k);if(q>=0){i=k;pi=q;break}}
-  if(i<0)i=w.length-1;
-  const truth=w[i][0];let guess;
-  if(pi>=0) guess=T.counts[pi]?trProbs(pi)[0][0]:PROBES[pi].c[Math.floor(Math.random()*PROBES[pi].c.length)];
-  else guess=T.vocab.length?T.vocab[Math.floor(Math.random()*T.vocab.length)]:'???';
-  const right=guess===truth;
-  w.forEach((m,k)=>{const q=probeAt(w,k);if(q>=0){T.counts[q]=T.counts[q]||{};T.counts[q][m[0]]=(T.counts[q][m[0]]||0)+1}if(!T.vocab.includes(m[0]))T.vocab.push(m[0])});
-  const n=right?2+Math.floor(Math.random()*3):6+Math.floor(Math.random()*6);
-  T.moved=[];/* lauter verschiedene Knöpfe, damit man genau so viele gelbe zählt, wie die Meldung sagt */
-  while(T.moved.length<n){const j=Math.floor(Math.random()*T.ang.length);if(T.moved.includes(j))continue;T.ang[j]+=(Math.random()<.5?-1:1)*(30+Math.random()*90);T.moved.push(j)}
-  T.knobs+=n;T.ex={before:s.slice(0,w[i].index),truth,guess,right,n};T.read++;if(pi>=0)T.probe=pi;
+  const s=CORPUS[T.read],[w,i,pi]=hiddenWord(s),truth=w[i][0],old={...T.counts[pi]};T.read++;
+  T.ex={before:s.slice(0,w[i].index),truth,pi,old};
+  const guess=T.counts[pi]?trProbs(pi)[0][0]:candOf(pi)[Math.floor(Math.random()*candOf(pi).length)];
+  T.ex.guess=guess;T.ex.right=guess===truth;T.counts[pi]={...old,[truth]:(old[truth]||0)+1};
 }
+const KNOB=v=>`rotate(${Math.round(-135+270*v)}deg)`;
+/* Ein Knopf mit dem Balken seines Wortes: v = Stellung 0 bis 1, from = Stellung davor (die Änderung läuft dann sichtbar ab) */
+const knobRow=(w,v,{from=v,neu=false,a='',b=''}={})=>`<div class="kctl">${a}<span class="knob ${neu?'moved':''}" data-v="${v}" style="transform:${KNOB(from)}"></span>${b}</div><div class="kw ${neu?'neu':''}"><b>${esc(w)}</b><span class="tr"><span data-v="${v}" style="width:${from*100}%"></span></span></div>`;
+function runTo(root,ms){const go=()=>root.querySelectorAll('[data-v]').forEach(e=>{const v=+e.dataset.v;if(e.matches('.knob'))e.style.transform=KNOB(v);else e.style.width=v*100+'%'});
+  if(reduce)go();else setTimeout(go,ms)}
 function stTrain(){
+  const own=OWN_C.map(i=>PROBES[0].c[i]);
   return {title:u.trTitle,say:u.trSay,
-   html:`<div class="trgrid">
-      <div class="panel">
-        <div class="panel-title">${u.trStack}</div>
-        <ul class="corpus" id="corpus"></ul>
-        ${turiLook(u.look.train)}<div class="row"><button class="btn primary" id="trOne">${u.trOne}</button><button class="btn" id="trAll">${u.trAll}</button><button class="btn" id="trReset">${u.trReset}</button></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">${u.trExTitle}</div>
-        <div class="exercise" id="trEx"></div>
-        <div class="panel-title">${u.trKnobs}</div>
-        <div class="knobs" id="knobs"></div>
-        <span class="small" id="knobCount"></span>
-      </div>
+   html:`<div class="panel">
+      <div class="panel-title">${u.trOwnT}</div>
+      <p>${u.trOwnP}</p>
+      ${turiLook(u.look.own(qt(esc(own[2]))))}<div class="kb" id="own">${own.map((w,i)=>knobRow(w,T.own[i]/6,{a:`<button class="btn" data-own="${i},-1" aria-label="${esc(u.trDown(qt(w)))}">−</button>`,b:`<button class="btn" data-own="${i},1" aria-label="${esc(u.trUp(qt(w)))}">+</button>`})).join('')}</div>
+      <div class="exercise ownsay" id="ownSay" role="status"></div>
     </div>
     <div class="panel">
-      <div class="panel-title">${u.trTest}</div>
-      ${turiLook(u.look.test)}<div class="probes" id="probes"></div>
-      <div class="question" id="probeQ"></div>
-      <div id="trWarn"></div>
-      <div class="bars" id="trBars"></div>
-      <p class="trnote" id="trNote"></p>
+      <div class="panel-title">${u.trReadT}</div>
+      <p>${u.trReadP}</p>
+      <p class="small"><b>${u.trStack}</b> · <span id="trCount"></span></p>
+      <ul class="corpus" id="corpus"></ul>
+      ${turiLook(u.look.train)}<div class="row"><button class="btn primary" id="trOne">${u.trOne}</button></div>
+      <div class="trread" id="trRead"></div>
+      <div class="row"><button class="btn" id="trAll">${u.trAll}</button><button class="btn" id="trReset">${u.trReset}</button></div>
+      <p class="small">${u.trReal}</p>
+    </div>
+    <div class="panel">
+      <div class="panel-title">${u.trAskT}</div>
+      ${turiLook(u.look.test)}<div class="probes" id="probes">${PROBES.map((p,i)=>`<button class="preset" data-pr="${i}">${esc(p.q)} …</button>`).join('')}</div>
+      <div id="trAns" role="status"></div>
     </div>
     <div class="fact">${u.trFact}</div>
     <div class="panel">
@@ -3320,38 +3357,49 @@ function stTrain(){
     </div>
     <p class="small">${u.trAfter}</p>`,
    bind(){
-     const draw=()=>{
+     const ownSay=()=>{const m=Math.max(...T.own),t=own.filter((_,i)=>T.own[i]===m),q=esc(PROBES[0].q);
+       $('#ownSay').innerHTML=t.length>1?u.trOwnTie(q,t.map(esc)):`${q} <b>${esc(t[0])}</b>!`;
+       document.querySelectorAll('[data-own]').forEach(b=>{const [i,d]=b.dataset.own.split(',').map(Number);b.setAttribute('aria-disabled',String(T.own[i]===(d>0?6:0)))})};
+     document.querySelectorAll('[data-own]').forEach(b=>b.onclick=()=>{const [i,d]=b.dataset.own.split(',').map(Number);
+       T.own[i]=Math.max(0,Math.min(6,T.own[i]+d));
+       [$('#own').querySelectorAll('.knob')[i],$('#own').querySelectorAll('.tr>span')[i]].forEach(e=>e.dataset.v=T.own[i]/6);runTo($('#own'),0);ownSay()});
+     /* from: Stand vor dem Tippen, damit Knöpfe und Balken sichtbar von dort loslaufen; ohne from (Station neu geöffnet) steht alles still */
+     const draw=(from,all)=>{
        $('#corpus').innerHTML=CORPUS.map((s,i)=>`<li class="${i<T.read?'read':''} ${i===T.read-1?'cur':''}">${esc(s)}</li>`).join('');
        const cur=document.querySelector('#corpus .cur');if(cur)scrollInside($('#corpus'),cur,'y');
+       $('#trCount').textContent=u.trCount(T.read,CORPUS.length);
        $('#trOne').disabled=$('#trAll').disabled=T.read>=CORPUS.length;
        const e=T.ex;
-       $('#trEx').innerHTML=!e?`<span class="small">${u.trExEmpty}</span>`:
-         `<div class="line">${esc(e.before)}<span class="blank">?</span></div>
-          <div>${u.trGuess} <b>${esc(e.guess)}</b></div>
-          <div>${u.trTruth} <b>${esc(e.truth)}</b> <span class="${e.right?'v-ok':'v-no'}">${e.right?u.trHit:u.trMiss}</span></div>
-          <div class="small">${e.right?u.trSmallTurn(e.n):u.trBigTurn(e.n,qt(esc(e.truth)))}</div>`;
-       $('#knobs').innerHTML=T.ang.map((a,i)=>`<span class="knob ${T.moved.includes(i)?'moved':''}" style="transform:rotate(${a}deg)"></span>`).join('');
-       $('#knobCount').textContent=T.read?u.trKnobCount(T.read,CORPUS.length,T.knobs):u.trNoKnobs;
-       $('#probes').innerHTML=PROBES.map((p,i)=>`<button class="preset" data-pr="${i}" aria-pressed="${i===T.probe}">${esc(p.q)} …</button>`).join('');
-       document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{T.probe=+b.dataset.pr;draw()});
-       const p=PROBES[T.probe],ps=trProbs(T.probe),cnt=T.counts[T.probe];
-       $('#probeQ').innerHTML=`${esc(p.q)} <span class="slot">?</span>`;
-       $('#trBars').innerHTML=ps.slice(0,6).map(([w,v],i)=>`<div class="bar cnt ${cnt&&i===0?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${v*100}%"></span></span><span class="c">${cnt&&cnt[w]?u.trReadTimes(cnt[w]):u.trNever}</span></div>`).join('');
-       const sum=cnt?Object.values(cnt).reduce((a,b)=>a+b,0):0;
-       /* Noch nichts gelernt: groß direkt über den Balken, mit Taste zum Lesen, damit der Grund nicht weggescrollt ist */
-       const blind=!T.read||!sum,more=T.read<CORPUS.length;
-       $('#trWarn').innerHTML=blind?`<div class="trwarn" role="status"><b>${!T.read?u.trWarn0:u.trWarn1}</b><p>${!T.read?u.trNote0:u.trNote1}${more&&!T.read?' '+u.trWarnGo:''}</p>${more?`<button class="btn primary" id="trWarnBtn">${u.trWarnBtn}</button>`:''}</div>`:'';
-       $('#trBars').classList.toggle('blind',blind);
-       const wb=$('#trWarnBtn');if(wb)wb.onclick=()=>{trainOne();draw()};
-       const rare=ps.slice(0,6).filter(([w])=>!(cnt&&cnt[w])).pop();$('#trNote').innerHTML=blind?'':u.trNoteN(sum,rare?qt(esc(rare[0])):'');
+       if(!e)$('#trRead').innerHTML=`<div class="exercise"><span class="small">${u.trExEmpty}</span></div>`;
+       else{const now=T.counts[e.pi],old=from?from[e.pi]||{}:e.old,sh=(c,w)=>trProbs(e.pi,c).find(x=>x[0]===w)[1];
+         $('#trRead').innerHTML=`<div class="exercise"><div class="line">${esc(e.before)}<span class="blank">?</span></div>
+            <div>${u.trGuess} <b>${esc(e.guess)}</b></div>
+            <div>${u.trTruth} <b>${esc(e.truth)}</b> <span class="${e.right?'v-ok':'v-no'}">${e.right?u.trHit:u.trMiss}</span></div></div>
+          <p class="trturn">${all?u.trTurnAll:u.trTurn(`<b>${qt(esc(e.truth))}</b>`)}</p>
+          <div class="kb">${knobWords(e.pi).map(w=>knobRow(w,sh(now,w),{from:from?sh(old,w):sh(now,w),neu:!all&&w===e.truth})).join('')}</div>`;
+         if(from)runTo($('#trRead'),1400)}/* erst den Hinweis lesen, dann drehen sich die Knöpfe */
+       ask();
        document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===T.fb)));
        $('#fbOut').innerHTML=!T.fb?'':T.fb==='b'?u.trFbB:u.trFbA;
      };
-     $('#trOne').onclick=()=>{trainOne();draw()};
-     $('#trAll').onclick=()=>{while(T.read<CORPUS.length)trainOne();draw()};
-     $('#trReset').onclick=()=>{T.read=0;T.counts={};T.vocab=[];T.knobs=0;T.moved=[];T.ex=null;T.ang=T.ang.map(()=>Math.floor(Math.random()*360));draw()};
+     /* Frag Turi: Die Antwort gilt für den Stand beim Fragen. Liest Turi weiter, verschwindet sie, bis man wieder fragt. */
+     const ask=from=>{
+       document.querySelectorAll('[data-pr]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pr===T.probe&&T.asked[T.probe].read===T.read)));
+       const a=T.asked[T.probe],box=t=>`<div class="stale">${t}</div>`;
+       if(!a){$('#trAns').innerHTML=box(u.trAskTap);return}
+       if(a.read!==T.read){$('#trAns').innerHTML=box(T.read>a.read?u.trStale(T.read-a.read):u.trStale0);return}
+       const cnt=a.cnt,sum=Object.values(cnt).reduce((x,y)=>x+y,0),kw=knobWords(T.probe),ps=trProbs(T.probe,cnt).filter(([w])=>kw.includes(w)),was=from&&Object.fromEntries(trProbs(T.probe,from));
+       const rare=ps.filter(([w])=>!cnt[w]).pop();
+       $('#trAns').innerHTML=`${sum?'':`<div class="trwarn"><b>${T.read?u.trWarn1:u.trWarn0}</b><p>${T.read?u.trNote1:u.trNote0+' '+u.trWarnGo}</p></div>`}
+         <div class="bars eng" id="trBars">${ps.map(([w,v])=>`<div class="bar cnt"><span class="knob" data-v="${v}" style="transform:${KNOB(was?was[w]??0:v)}"></span><span class="w">${esc(w)}</span><span class="tr"><span data-v="${v}" style="width:${(was?was[w]??0:v)*100}%"></span></span><span class="c">${cnt[w]?u.trReadTimes(cnt[w]):u.trNever}</span></div>`).join('')}</div>
+         ${sum?`<p class="trnote">${u.trNoteN(sum,rare?qt(esc(rare[0])):'')}</p>`:''}`;
+       if(from)runTo($('#trAns'),150)};
+     document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pr,old=T.asked[k];T.probe=k;T.asked[k]={read:T.read,cnt:T.counts[k]||{}};ask(old?old.cnt:{})});
+     $('#trOne').onclick=()=>{const from={...T.counts};trainOne();draw(from)};
+     $('#trAll').onclick=()=>{const from={...T.counts};while(T.read<CORPUS.length)trainOne();draw(from,true)};
+     $('#trReset').onclick=()=>{T.read=0;T.counts={};T.ex=null;draw()};
      document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{T.fb=b.dataset.c;draw()});
-     draw();
+     draw();ownSay();
    }};
 }
 
