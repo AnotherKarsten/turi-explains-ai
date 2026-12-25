@@ -538,6 +538,8 @@ footer a{color:inherit}
 }
 /* Der Gedächtnis-Regler bleibt beim Scrollen oben stehen, solange das Gespräch darunter zu sehen ist */
 @media (max-width:600px) and (min-height:480px){.winslider{position:sticky;top:0;z-index:4;background:var(--card);margin:0 -14px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 0;border-bottom:2px dashed var(--track)}}
+/* Station 7: Beschriftung über der Spalte mit den eigenen Würfen */
+.mine{margin:0 0 -5px;text-align:right;font-size:.85rem;font-weight:700;line-height:1.2}#bars .c{color:var(--ink);font-weight:700}
 /* Handy, Stationen 7 und 8: Wort, Balken und Zahl in einer Zeile, altes und neues Bild nebeneinander */
 @media (max-width:600px){.bars.eng{display:grid;grid-template-columns:fit-content(120px) minmax(40px,1fr) auto minmax(1rem,auto);gap:5px 8px;align-items:center}
 .bars.eng .bar{display:contents}.bars.eng .bar>*{grid-area:auto}.bars.eng>:not(.bar){grid-column:1/-1}.bars.eng .w{line-height:1.2}.bars.eng .tr{height:16px}.bars.eng .p,.bars.eng .c{font-size:.78rem}
@@ -827,7 +829,7 @@ ui:{navStart:'Startseite',ver:(v,d)=>`Version ${v} · Stand: ${d}`,
  gTitle:'Das nächste Wort raten',
  gSay:'Jetzt rät das Modell das <b>nächste Token</b>. Beim Training (erinnerst du dich an Station 1?) hat es Milliarden Sätze gelesen und dabei immer wieder geübt: <i>Welches Wort kommt als Nächstes?</i> Heraus kommt keine feste Antwort, sondern eine Liste mit Wahrscheinlichkeiten. Dann wird gewürfelt!',
  gRest:'Viele andere Wörter wären auch möglich. Sie kommen aber so selten dran, dass sie hier nicht stehen.', gTemp:'Kreativitäts-Regler (heißt bei Profis „Temperatur“)',
- gCareful:'vorsichtig', gWild:'wild', gTempAria:'Temperatur', gRoll1:'1× würfeln', gRoll100:'100× würfeln', gReset:'Zähler löschen',
+ gCareful:'vorsichtig', gWild:'wild', gTempAria:'Temperatur', gRoll1:'1× würfeln', gRoll100:'100× würfeln', gMine:'Deine Würfe', gReset:'Zähler löschen',
  gSurprise:'Achtung, Überraschung:', gRolled:w=>`Gewürfelt: ${w}`, gMost:(w,n)=>`Am häufigsten bisher: ${w} (${n}×). Schieb den Regler und würfle nochmal!`,
 
  genTitle:'Wort für Wort zur Antwort',
@@ -1236,7 +1238,7 @@ ui:{navStart:'Start page',ver:(v,d)=>`Version ${v} · Last updated: ${d}`,
  gTitle:'Guessing the next word',
  gSay:'Now the model guesses the <b>next token</b>. In training (remember station 1?) it read billions of sentences and practised again and again: <i>Which word comes next?</i> The result is not one fixed answer but a list of probabilities. Then the dice are rolled!',
  gRest:'Many other words would be possible too. But they come up so rarely that they are not listed here.', gTemp:'Creativity slider (experts call it “temperature”)',
- gCareful:'careful', gWild:'wild', gTempAria:'Temperature', gRoll1:'Roll once', gRoll100:'Roll 100×', gReset:'Clear counter',
+ gCareful:'careful', gWild:'wild', gTempAria:'Temperature', gRoll1:'Roll once', gRoll100:'Roll 100×', gMine:'Your rolls', gReset:'Clear counter',
  gSurprise:'Watch out, surprise:', gRolled:w=>`Rolled: ${w}`, gMost:(w,n)=>`Most frequent so far: ${w} (${n}×). Move the slider and roll again!`,
 
  genTitle:'Word by word to the answer',
@@ -1644,7 +1646,7 @@ ui:{navStart:'Accueil',ver:(v,d)=>`Version ${v} · Mise à jour : ${d}`,
  gTitle:'Deviner le mot suivant',
  gSay:'Maintenant, le modèle devine le <b>jeton suivant</b>. Pendant l’entraînement (tu te souviens de l’étape 1 ?), il a lu des milliards de phrases et s’est entraîné encore et encore : <i>Quel mot vient après ?</i> Le résultat n’est pas une réponse fixe, mais une liste de probabilités. Et ensuite, on lance le dé !',
  gRest:'Beaucoup d’autres mots seraient possibles aussi. Mais ils sortent si rarement qu’ils ne figurent pas ici.', gTemp:'Curseur de créativité (les spécialistes disent « température »)',
- gCareful:'prudent', gWild:'fou', gTempAria:'Température', gRoll1:'Lancer 1 fois', gRoll100:'Lancer 100 fois', gReset:'Remettre à zéro',
+ gCareful:'prudent', gWild:'fou', gTempAria:'Température', gRoll1:'Lancer 1 fois', gRoll100:'Lancer 100 fois', gMine:'Tes lancers', gReset:'Remettre à zéro',
  gSurprise:'Attention, surprise :', gRolled:w=>`Résultat : ${w}`, gMost:(w,n)=>`Le plus fréquent jusqu’ici : ${w} (${n}×). Bouge le curseur et relance !`,
 
  genTitle:'Mot à mot jusqu’à la réponse',
@@ -2052,7 +2054,7 @@ ui:{navStart:'Pagina iniziale',ver:(v,d)=>`Versione ${v} · Aggiornata a ${d}`,
  gTitle:'Indovinare la parola successiva',
  gSay:'Ora il modello indovina il <b>token successivo</b>. Nell’allenamento (ti ricordi la tappa 1?) ha letto miliardi di frasi esercitandosi sempre: <i>Quale parola viene dopo?</i> Il risultato non è una risposta fissa, ma una lista di probabilità. Poi si tirano i dadi!',
  gRest:'Anche tante altre parole sarebbero possibili. Ma escono così di rado che qui non compaiono.', gTemp:'Regolatore della creatività (gli esperti lo chiamano «temperatura»)',
- gCareful:'prudente', gWild:'pazzo', gTempAria:'Temperatura', gRoll1:'Tira 1 volta', gRoll100:'Tira 100 volte', gReset:'Azzera il contatore',
+ gCareful:'prudente', gWild:'pazzo', gTempAria:'Temperatura', gRoll1:'Tira 1 volta', gRoll100:'Tira 100 volte', gMine:'I tuoi tiri', gReset:'Azzera il contatore',
  gSurprise:'Attenzione, sorpresa:', gRolled:w=>`Uscito: ${w}`, gMost:(w,n)=>`Il più frequente finora: ${w} (${n}×). Sposta il cursore e tira di nuovo!`,
 
  genTitle:'Parola per parola fino alla risposta',
@@ -2461,7 +2463,7 @@ ui:{navStart:'Inicio',ver:(v,d)=>`Versión ${v} · Actualizada en ${d}`,
  gTitle:'Adivinar la siguiente palabra',
  gSay:'Ahora el modelo adivina el <b>siguiente token</b>. En el entrenamiento (¿te acuerdas de la etapa 1?) leyó miles de millones de frases y practicó una y otra vez: <i>¿Qué palabra viene después?</i> El resultado no es una respuesta fija, sino una lista de probabilidades. ¡Y luego se tiran los dados!',
  gRest:'También serían posibles muchas otras palabras. Pero salen tan pocas veces que aquí no aparecen.', gTemp:'Regulador de creatividad (los expertos lo llaman «temperatura»)',
- gCareful:'prudente', gWild:'loco', gTempAria:'Temperatura', gRoll1:'Tirar 1 vez', gRoll100:'Tirar 100 veces', gReset:'Borrar contador',
+ gCareful:'prudente', gWild:'loco', gTempAria:'Temperatura', gRoll1:'Tirar 1 vez', gRoll100:'Tirar 100 veces', gMine:'Tus tiradas', gReset:'Borrar contador',
  gSurprise:'Atención, sorpresa:', gRolled:w=>`Ha salido: ${w}`, gMost:(w,n)=>`Lo más frecuente hasta ahora: ${w} (${n}×). ¡Mueve el regulador y vuelve a tirar!`,
 
  genTitle:'Palabra a palabra hasta la respuesta',
@@ -2870,7 +2872,7 @@ ui:{navStart:'Startpagina',ver:(v,d)=>`Versie ${v} · Bijgewerkt: ${d}`,
  gTitle:'Het volgende woord raden',
  gSay:'Nu raadt het model het <b>volgende token</b>. In de training (weet je nog, station 1?) heeft het miljarden zinnen gelezen en steeds geoefend: <i>Welk woord komt er hierna?</i> Er komt geen vast antwoord uit, maar een lijst met kansen. Daarna wordt er gegooid!',
  gRest:'Veel andere woorden zouden ook kunnen. Maar ze komen zo zelden voor dat ze hier niet staan.', gTemp:'Creativiteitsknop (experts noemen het ‘temperatuur’)',
- gCareful:'voorzichtig', gWild:'wild', gTempAria:'Temperatuur', gRoll1:'1× gooien', gRoll100:'100× gooien', gReset:'Teller wissen',
+ gCareful:'voorzichtig', gWild:'wild', gTempAria:'Temperatuur', gRoll1:'1× gooien', gRoll100:'100× gooien', gMine:'Jouw worpen', gReset:'Teller wissen',
  gSurprise:'Let op, verrassing:', gRolled:w=>`Gegooid: ${w}`, gMost:(w,n)=>`Tot nu toe het vaakst: ${w} (${n}×). Verschuif de knop en gooi nog eens!`,
 
  genTitle:'Woord voor woord naar het antwoord',
@@ -3636,7 +3638,7 @@ function stGuess(){
     <div class="fact"><b>${u.gSurprise}</b> ${P().odd}</div>`,
    bind(){
      const draw=()=>{const ps=probs();
-       $('#bars').innerHTML=ps.map(([w,p])=>`<div class="bar ${S.last===w?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${Math.max(1,p*100)}%"></span></span><span class="p">${u.times(Math.round(p*100))}</span><span class="c">${S.tally[w]?S.tally[w]+'×':''}</span></div>`).join('');
+       $('#bars').innerHTML=`<p class="mine"${Object.keys(S.tally).length?'':' style="visibility:hidden"'}>${u.gMine} ↓</p>`+ps.map(([w,p])=>`<div class="bar ${S.last===w?'win':''}"><span class="w">${esc(w)}</span><span class="tr"><span style="width:${Math.max(1,p*100)}%"></span></span><span class="p">${u.times(Math.round(p*100))}</span><span class="c">${S.tally[w]?S.tally[w]+'×':''}</span></div>`).join('');
        $('#slot').textContent=S.last||'?';
      };
      $('#temp').oninput=e=>{S.temp=+e.target.value;S.done.temp=true;draw()};
