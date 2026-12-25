@@ -6332,8 +6332,10 @@ function fxSplit(id){const lab=document.querySelector(`#${id} .lab`);if(!lab)ret
     prev.after(box);prev=box;parts.push(box)});
   lab.querySelectorAll('.land').forEach(l=>{if(!l.children.length)l.hidden=true});   /* leer gewordener Behälter */
   parts.forEach(p=>p.classList.add('fx-part'));fxTick()}
-const fxTick=()=>{const parts=[...document.querySelectorAll('.fx-part')];if(parts.length<2)return;const y=innerHeight*.45;let best=-1;
-  parts.forEach((p,i)=>{const r=p.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)best=i});
+const fxTick=()=>{const parts=[...document.querySelectorAll('.fx-part')];if(parts.length<2)return;const y=innerHeight*.45;let best=-1,min=Infinity;
+  /* In der Lücke zwischen zwei Kästen gilt der nächstgelegene, sonst leuchten dort kurz alle auf. Davor und danach ist nichts blass. */
+  const box=parts.map(p=>p.getBoundingClientRect());
+  if(box[0].top<=y&&box[box.length-1].bottom>=y)box.forEach((r,i)=>{const d=Math.max(r.top-y,y-r.bottom,0);if(d<min){min=d;best=i}});
   parts.forEach((p,i)=>p.classList.toggle('fx-dim',best>=0&&i!==best))};
 addEventListener('scroll',fxTick,{passive:true});addEventListener('resize',fxTick);
 const RSENT=[0,0,1,0,0];

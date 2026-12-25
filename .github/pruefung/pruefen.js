@@ -444,6 +444,19 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
     }
     if (geraet === 'Handy') (await gleichBreit(p)).forEach(e => melde(wo2, e));
+    // Mehrere Übungen: Beim Durchscrollen wechselt das Kräftige direkt von Kasten zu Kasten, in den Lücken leuchten nicht alle auf
+    if (geraet === 'Handy') (await p.evaluate(() => {
+      const P = [...document.querySelectorAll('.fx-part')], start = scrollY; if (P.length < 2) return [];
+      const lauf = [];
+      for (let y = 0; y <= document.documentElement.scrollHeight - innerHeight; y += 6) {
+        scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll'));
+        const k = P.map((e, i) => e.classList.contains('fx-dim') ? '' : i + 1).filter(Boolean).join('+');
+        if (lauf[lauf.length - 1] !== k) lauf.push(k);
+      }
+      scrollTo({top: start, behavior: 'instant'});
+      const alle = P.map((e, i) => i + 1).join('+'), soll = [alle, ...P.map((e, i) => String(i + 1)), alle].join(' > ');
+      return lauf.join(' > ') === soll ? [] : [`Übungen werden beim Scrollen falsch eingeblendet: ${lauf.join(' > ')}`];
+    })).forEach(e => melde(wo2, e));
     // Beobachtungsaufträge („Achte auf“-Zeilen): richtige Anzahl, direkt über einem Bedienelement, sichtbar, kurz
     if (v) {
       const r = await p.evaluate(([v, soll, lang]) => {
