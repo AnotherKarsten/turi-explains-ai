@@ -127,6 +127,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bubble h2{font-size:1.45rem;margin-bottom:6px}
 .readbtn{margin-top:10px}
 .content{display:flex;flex-direction:column;gap:18px;min-width:0}
+/* Die Übung in der Bildschirmmitte ist kräftig, die anderen sind blass (fxTick) */
+.content>*{transition:opacity .5s}
+.content>.fx-dim{opacity:.3}
+@media (hover:hover){.content>.fx-dim:hover{opacity:1}}
+@media (prefers-contrast:more){.content>.fx-dim{opacity:1}}
 .navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:2px dashed var(--track);padding-top:16px}
 .navrow .pos{font-family:var(--f-mono);font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
@@ -3385,7 +3390,7 @@ function stIds(){
       <div class="toks">${t.map((o,i)=>`<button class="flip ${S.flips.has(i)?'on':''}" data-i="${i}" aria-label="${esc(u.idAria(o.t))}"><span class="inner">${chip(o)}<span class="tok back">${o.id}</span></span></button>`).join('')}</div>
       <div class="row"><button class="btn" id="flipAll">${u.idAll}</button></div>
     </div>
-    <div class="panel">
+    <div class="panel" data-mit>
       <div class="panel-title">${u.idSees}</div>
       <div class="code" id="idline"></div>
       <span class="small">${u.idSmall}</span>
@@ -3658,7 +3663,7 @@ function stGen(){
    html:`<div class="loop" id="loop"><span>${u.loop[0]}</span><em>→</em><span>${u.loop[1]}</span><em>→</em><span>${u.loop[2]}</span><em>→</em><span>${u.loop[3]}</span><em>↺</em></div>
     ${turiLook(u.look.gen)}<div class="row"><button class="btn primary" id="step1">${u.genStep}</button><button class="btn teal" id="autoB">▶ ${u.genAuto}</button></div>
     <div class="sentence" id="sent"></div>
-    <div class="panel gpanel"><span class="small" id="round"></span><div class="panel-title" id="candT">${u.genCand}</div><p class="small of100">${u.of100}</p><div class="bars eng" id="cand"></div></div>
+    <div class="panel gpanel" data-mit><span class="small" id="round"></span><div class="panel-title" id="candT">${u.genCand}</div><p class="small of100">${u.of100}</p><div class="bars eng" id="cand"></div></div>
     <div class="row"><button class="btn" id="restart">${u.genRestart}</button></div>
     <div class="panel">
       <div class="panel-title">${u.genOther}</div>
@@ -3980,8 +3985,35 @@ function taskHost(sel){const t=$('#content').querySelector(sel);if(!t)return nul
   /* Das Schild steht über Tipp-Hinweis und Turi-Sprechblase, damit diese direkt am Bedienelement bleiben */
   let h=t.closest('.mapwrap')||t.parentElement;while(h.previousElementSibling&&h.previousElementSibling.matches('.tlook,.taphint'))h=h.previousElementSibling;
   return [h,'beforebegin']}
+/* Übungen einer Station: Jeder Kasten (.panel, .trgrid) beginnt eine neue Übung, was danach lose folgt (Merksatz, Legende),
+   gehört noch dazu. data-mit: Der Kasten zeigt das Ergebnis der Übung davor und bleibt mit ihr zusammen.
+   Nach „Weißt du noch?“ und „Was glaubst du?“ beginnt immer eine neue Übung, auch ohne eigenen Kasten. */
+function fxGroups(){const gs=[];let last=null;
+  for(const e of $('#content').children){
+    if(!last||(e.matches('.panel,.trgrid')&&e.dataset.mit===undefined)||last.matches('.recall,.myth'))gs.push([]);
+    gs[gs.length-1].push(e);last=e}
+  return gs}
+/* Kräftig ist die Übung an der Leselinie (knapp über der Bildschirmmitte), in einer Lücke die nächstgelegene. Am Seitenende
+   wandert die Linie nach unten, damit auch die letzte kurze Übung an die Reihe kommt. Steht die Linie noch im Text darüber,
+   ist nichts blass. Antippen oder „Hinspringen“ hält eine Übung kräftig (fxPin), bis man weiterscrollt. */
+let fxPin=null;
+function fxTick(){const gs=fxGroups();let best=-1;
+  if(fxPin){if(performance.now()<fxPin.until)fxPin.y=scrollY;
+    if(!fxPin.el.isConnected||Math.abs(scrollY-fxPin.y)>120)fxPin=null;else best=gs.findIndex(g=>g.some(e=>e.contains(fxPin.el)))}
+  if(best<0&&gs.length>1){const H=innerHeight,rest=document.documentElement.scrollHeight-H-scrollY;let min=Infinity;
+    const box=gs.map(g=>[g[0].getBoundingClientRect().top,g[g.length-1].getBoundingClientRect().bottom]);
+    /* end: wo die Mitte der letzten Übung liegt, wenn man ganz unten ist */
+    const mid=H*.45,l=box[box.length-1],end=Math.max(mid,(l[0]+l[1])/2-rest),y=mid+(end-mid)*Math.max(0,1-rest/(H*.5));
+    if(box[0][0]<=y)box.forEach(([a,b],i)=>{const d=Math.max(a-y,y-b,0);if(d<min){min=d;best=i}})}
+  gs.forEach((g,i)=>g.forEach(e=>e.classList.toggle('fx-dim',best>=0&&i!==best)))}
+function fxHold(el,ms){fxPin={el,y:scrollY,until:performance.now()+(ms||0)};fxTick()}
+addEventListener('scroll',fxTick,{passive:true});addEventListener('resize',fxTick);
+['click','focusin'].forEach(t=>$('#content').addEventListener(t,e=>{
+  /* Beim Neuzeichnen kann das angetippte Element verschwinden: dann den Kasten nehmen, der stehen bleibt */
+  const top=e.composedPath().find(x=>x.parentElement===$('#content'));if(top)fxHold(top)},true));
 function jumpTask(k){if(k>=0){S.focus={st:S.st,k};updTasks()}
   const el=k<0?$('#tasks'):document.querySelector('.tfocus')||document.querySelector(`.tbadges[data-k~="${k}"]`)||$('#tasks');
+  if(k>=0&&$('#content').contains(el))fxHold(el.closest('#content>*')||el,1200);
   el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}
 /* Hervorhebung der Aufgabe, auf die zuletzt verwiesen wurde. Ist sie erledigt, wandert sie zur nächsten offenen Aufgabe. */
 function markFocus(ts){
@@ -4007,6 +4039,7 @@ function updTasks(){
     d.innerHTML=v.ks.map(k=>`<span class="tbadge ${ts[k][0]?'ok':''}">${ts[k][0]?'✓ '+u.tBadgeDone(k+1):'🎯 '+u.tBadge(k+1)}</span>`).join('');
     el.insertAdjacentElement(v.pos,d)});
   markFocus(ts);
+  fxTick();
   checkProgress();
   const chip=$('#taskChip'),m=S.chipMsg,allDone=!!S.finalShown&&STATIONS.every((_,i)=>!missing(i).length);
   chip.classList.toggle('all',all&&!m);chip.classList.toggle('msg',!!m&&!m.win);chip.classList.toggle('win',!!m&&!!m.win);
