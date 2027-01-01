@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 725" font-family="Verdana, 'DejaVu Sans', sans-serif" role="img" aria-label="Skizze: ein Satz läuft durch drei Schichten zum nächsten Wort">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5574"/></marker><marker id="q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef5b48"/></marker></defs>
+<rect width="1200" height="725" fill="#f7f6f0"/>
+<text x="30" y="40" font-size="20" text-anchor="start" font-weight="700" fill="#1c2541">1. Turm: Der Satz steigt durch die Schichten</text>
+<polygon points="40,570 75,520 545,520 510,570" fill="#eceef5" stroke="#1c2541" stroke-width="1.5"/><polygon points="40,570 510,570 510,590 40,590" fill="#d5d9e6" stroke="#1c2541"/><polygon points="510,570 545,520 545,540 510,590" fill="#bfc5d6" stroke="#1c2541"/>
+<text x="50" y="585" font-size="14" text-anchor="start" font-weight="700" fill="#1c2541">Schicht 1</text>
+<rect x="82" y="556" width="26" height="8" rx="2" fill="#ffe08a" stroke="#1c2541" />
+<rect x="160" y="556" width="26" height="8" rx="2" fill="#a8e6cf" stroke="#1c2541" />
+<rect x="238" y="556" width="26" height="8" rx="2" fill="#ffb8ab" stroke="#1c2541" />
+<rect x="316" y="556" width="26" height="8" rx="2" fill="#bccaff" stroke="#1c2541" />
+<rect x="394" y="556" width="26" height="8" rx="2" fill="#f6c4ef" stroke="#1c2541" />
+<rect x="472" y="556" width="26" height="8" rx="2" fill="#cdef94" stroke="#1c2541" />
+<polygon points="40,450 75,400 545,400 510,450" fill="#fff3c4" stroke="#1c2541" stroke-width="3"/><polygon points="40,450 510,450 510,470 40,470" fill="#ffd23f" stroke="#1c2541"/><polygon points="510,450 545,400 545,420 510,470" fill="#e8b820" stroke="#1c2541"/>
+<text x="50" y="465" font-size="14" text-anchor="start" font-weight="700" fill="#1c2541">Schicht 2 (geöffnet)</text>
+<rect x="82" y="436" width="26" height="8" rx="2" fill="#ffe08a" stroke="#1c2541" />
+<rect x="82" y="428" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="82" y="420" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="160" y="436" width="26" height="8" rx="2" fill="#a8e6cf" stroke="#1c2541" />
+<rect x="160" y="428" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="160" y="420" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="238" y="436" width="26" height="8" rx="2" fill="#ffb8ab" stroke="#1c2541" />
+<rect x="238" y="428" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="238" y="420" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="316" y="436" width="26" height="8" rx="2" fill="#bccaff" stroke="#1c2541" />
+<rect x="316" y="428" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="316" y="420" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="394" y="436" width="26" height="8" rx="2" fill="#f6c4ef" stroke="#1c2541" />
+<rect x="394" y="428" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="394" y="420" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="472" y="436" width="26" height="8" rx="2" fill="#cdef94" stroke="#1c2541" />
+<rect x="472" y="428" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="472" y="420" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<polygon points="40,330 75,280 545,280 510,330" fill="#eceef5" stroke="#1c2541" stroke-width="1.5"/><polygon points="40,330 510,330 510,350 40,350" fill="#d5d9e6" stroke="#1c2541"/><polygon points="510,330 545,280 545,300 510,350" fill="#bfc5d6" stroke="#1c2541"/>
+<text x="50" y="345" font-size="14" text-anchor="start" font-weight="700" fill="#1c2541">Schicht 3</text>
+<rect x="82" y="316" width="26" height="8" rx="2" fill="#ffe08a" stroke="#1c2541" />
+<rect x="82" y="308" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="82" y="300" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="82" y="292" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="82" y="284" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="160" y="316" width="26" height="8" rx="2" fill="#a8e6cf" stroke="#1c2541" />
+<rect x="160" y="308" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="160" y="300" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="160" y="292" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="160" y="284" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="238" y="316" width="26" height="8" rx="2" fill="#ffb8ab" stroke="#1c2541" />
+<rect x="238" y="308" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="238" y="300" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="238" y="292" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="238" y="284" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="316" y="316" width="26" height="8" rx="2" fill="#bccaff" stroke="#1c2541" />
+<rect x="316" y="308" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="316" y="300" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="316" y="292" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="316" y="284" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="394" y="316" width="26" height="8" rx="2" fill="#f6c4ef" stroke="#1c2541" />
+<rect x="394" y="308" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="394" y="300" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="394" y="292" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="394" y="284" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="472" y="316" width="26" height="8" rx="2" fill="#cdef94" stroke="#1c2541" />
+<rect x="472" y="308" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="472" y="300" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="472" y="292" width="26" height="8" rx="2" fill="#17917f" stroke="#1c2541" />
+<rect x="472" y="284" width="26" height="8" rx="2" fill="#3a5bd9" stroke="#1c2541" />
+<rect x="58" y="640" width="74" height="34" rx="8" fill="#ffe08a" stroke="#1c2541" />
+<text x="95" y="662" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">Die</text>
+<path d="M95 638V594" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><rect x="136" y="640" width="74" height="34" rx="8" fill="#a8e6cf" stroke="#1c2541" />
+<text x="173" y="662" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">Haupt</text>
+<path d="M173 638V594" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><rect x="214" y="640" width="74" height="34" rx="8" fill="#ffb8ab" stroke="#1c2541" />
+<text x="251" y="662" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">stadt</text>
+<path d="M251 638V594" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><rect x="292" y="640" width="74" height="34" rx="8" fill="#bccaff" stroke="#1c2541" />
+<text x="329" y="662" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">von</text>
+<path d="M329 638V594" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><rect x="370" y="640" width="74" height="34" rx="8" fill="#f6c4ef" stroke="#1c2541" />
+<text x="407" y="662" font-size="12" text-anchor="middle" font-weight="700" fill="#1c2541">Frankreich</text>
+<path d="M407 638V594" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><rect x="448" y="640" width="74" height="34" rx="8" fill="#cdef94" stroke="#1c2541" />
+<text x="485" y="662" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">heißt</text>
+<path d="M485 638V594" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M95 514V472" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M95 394V352" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M173 514V472" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M173 394V352" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M251 514V472" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M251 394V352" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M329 514V472" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M329 394V352" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M407 514V472" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M407 394V352" stroke="#4b5574" stroke-width="2" marker-end="url(#p)"/><path d="M485 514V472" stroke="#ef5b48" stroke-width="4" marker-end="url(#q)"/><path d="M485 394V352" stroke="#ef5b48" stroke-width="4" marker-end="url(#q)"/><path d="M485 262V218" stroke="#ef5b48" stroke-width="4" marker-end="url(#q)"/><text x="40" y="700" font-size="14" text-anchor="start" font-weight="400" fill="#4b5574">Jedes Stück ist eine Spalte. Grün und blau: dazugeschriebene Notizen.</text>
+<rect x="250" y="70" width="305" height="142" rx="8" fill="#fff" stroke="#1c2541" />
+<text x="265" y="94" font-size="15" text-anchor="start" font-weight="700" fill="#1c2541">Nächstes Wort</text>
+<text x="265" y="123" font-size="14" text-anchor="start" font-weight="400" fill="#1c2541">Paris</text>
+<rect x="345" y="108" width="140.65" height="20" rx="3" fill="#ef5b48" stroke="none" />
+<text x="493.65" y="123" font-size="14" text-anchor="start" font-weight="700" fill="#1c2541">97 %</text>
+<text x="265" y="155" font-size="14" text-anchor="start" font-weight="400" fill="#1c2541">Lyon</text>
+<rect x="345" y="140" width="3" height="20" rx="3" fill="#bccaff" stroke="none" />
+<text x="356" y="155" font-size="14" text-anchor="start" font-weight="700" fill="#1c2541">2 %</text>
+<text x="265" y="187" font-size="14" text-anchor="start" font-weight="400" fill="#1c2541">Marseille</text>
+<rect x="345" y="172" width="3" height="20" rx="3" fill="#bccaff" stroke="none" />
+<text x="356" y="187" font-size="14" text-anchor="start" font-weight="700" fill="#1c2541">1 %</text>
+<path d="M548 425C575 400 575 250 598 220" fill="none" stroke="#1c2541" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p)"/><text x="610" y="40" font-size="20" text-anchor="start" font-weight="700" fill="#1c2541">2. Schicht: antippen und hineinschauen</text>
+<rect x="605" y="60" width="565" height="400" rx="8" fill="#fff3c4" stroke="#1c2541" />
+<text x="620" y="88" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">Umhören (Aufmerksamkeit)</text>
+<path d="M1115 208Q885 58 655 208" fill="none" stroke="#3a5bd9" stroke-opacity="0.35" stroke-width="1.5"/><path d="M1115 208Q931 58 747 208" fill="none" stroke="#3a5bd9" stroke-opacity="0.35" stroke-width="1.5"/><path d="M1115 208Q977 62.079999999999984 839 208" fill="none" stroke="#3a5bd9" stroke-opacity="0.9" stroke-width="4"/><path d="M1115 208Q1023 100.72 931 208" fill="none" stroke="#3a5bd9" stroke-opacity="0.35" stroke-width="1.5"/><path d="M1115 208Q1069 139.36 1023 208" fill="none" stroke="#ef5b48" stroke-opacity="1" stroke-width="10"/><rect x="614" y="210" width="82" height="34" rx="8" fill="#ffe08a" stroke="#1c2541" />
+<text x="655" y="232" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">Die</text>
+<rect x="706" y="210" width="82" height="34" rx="8" fill="#a8e6cf" stroke="#1c2541" />
+<text x="747" y="232" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">Haupt</text>
+<rect x="798" y="210" width="82" height="34" rx="8" fill="#ffb8ab" stroke="#1c2541" />
+<text x="839" y="232" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">stadt</text>
+<rect x="890" y="210" width="82" height="34" rx="8" fill="#bccaff" stroke="#1c2541" />
+<text x="931" y="232" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">von</text>
+<rect x="982" y="210" width="82" height="34" rx="8" fill="#f6c4ef" stroke="#1c2541" />
+<text x="1023" y="232" font-size="12" text-anchor="middle" font-weight="700" fill="#1c2541">Frankreich</text>
+<rect x="1074" y="210" width="82" height="34" rx="8" fill="#cdef94" stroke="#1c2541" />
+<text x="1115" y="232" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">heißt</text>
+<text x="1023" y="262" font-size="15" text-anchor="middle" font-weight="700" fill="#c23c2b">83 %</text>
+<text x="839" y="262" font-size="15" text-anchor="middle" font-weight="700" fill="#3a5bd9">11 %</text>
+<text x="620" y="300" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">Verarbeiten (zweites Netz, jede Spalte für sich)</text>
+<path d="M633 352L643 324" stroke="#4b5574"/><path d="M633 352L667 324" stroke="#4b5574"/><path d="M655 352L643 324" stroke="#4b5574"/><path d="M655 352L667 324" stroke="#4b5574"/><path d="M677 352L643 324" stroke="#4b5574"/><path d="M677 352L667 324" stroke="#4b5574"/><circle cx="633" cy="354" r="7" fill="#ffe08a" stroke="#1c2541"/><circle cx="655" cy="354" r="7" fill="#ffe08a" stroke="#1c2541"/><circle cx="677" cy="354" r="7" fill="#ffe08a" stroke="#1c2541"/><circle cx="643" cy="322" r="7" fill="#fff" stroke="#1c2541"/><circle cx="667" cy="322" r="7" fill="#fff" stroke="#1c2541"/><path d="M725 352L735 324" stroke="#4b5574"/><path d="M725 352L759 324" stroke="#4b5574"/><path d="M747 352L735 324" stroke="#4b5574"/><path d="M747 352L759 324" stroke="#4b5574"/><path d="M769 352L735 324" stroke="#4b5574"/><path d="M769 352L759 324" stroke="#4b5574"/><circle cx="725" cy="354" r="7" fill="#a8e6cf" stroke="#1c2541"/><circle cx="747" cy="354" r="7" fill="#a8e6cf" stroke="#1c2541"/><circle cx="769" cy="354" r="7" fill="#a8e6cf" stroke="#1c2541"/><circle cx="735" cy="322" r="7" fill="#fff" stroke="#1c2541"/><circle cx="759" cy="322" r="7" fill="#fff" stroke="#1c2541"/><path d="M817 352L827 324" stroke="#4b5574"/><path d="M817 352L851 324" stroke="#4b5574"/><path d="M839 352L827 324" stroke="#4b5574"/><path d="M839 352L851 324" stroke="#4b5574"/><path d="M861 352L827 324" stroke="#4b5574"/><path d="M861 352L851 324" stroke="#4b5574"/><circle cx="817" cy="354" r="7" fill="#ffb8ab" stroke="#1c2541"/><circle cx="839" cy="354" r="7" fill="#ffb8ab" stroke="#1c2541"/><circle cx="861" cy="354" r="7" fill="#ffb8ab" stroke="#1c2541"/><circle cx="827" cy="322" r="7" fill="#fff" stroke="#1c2541"/><circle cx="851" cy="322" r="7" fill="#fff" stroke="#1c2541"/><path d="M909 352L919 324" stroke="#4b5574"/><path d="M909 352L943 324" stroke="#4b5574"/><path d="M931 352L919 324" stroke="#4b5574"/><path d="M931 352L943 324" stroke="#4b5574"/><path d="M953 352L919 324" stroke="#4b5574"/><path d="M953 352L943 324" stroke="#4b5574"/><circle cx="909" cy="354" r="7" fill="#bccaff" stroke="#1c2541"/><circle cx="931" cy="354" r="7" fill="#bccaff" stroke="#1c2541"/><circle cx="953" cy="354" r="7" fill="#bccaff" stroke="#1c2541"/><circle cx="919" cy="322" r="7" fill="#fff" stroke="#1c2541"/><circle cx="943" cy="322" r="7" fill="#fff" stroke="#1c2541"/><path d="M1001 352L1011 324" stroke="#4b5574"/><path d="M1001 352L1035 324" stroke="#4b5574"/><path d="M1023 352L1011 324" stroke="#4b5574"/><path d="M1023 352L1035 324" stroke="#4b5574"/><path d="M1045 352L1011 324" stroke="#4b5574"/><path d="M1045 352L1035 324" stroke="#4b5574"/><circle cx="1001" cy="354" r="7" fill="#f6c4ef" stroke="#1c2541"/><circle cx="1023" cy="354" r="7" fill="#f6c4ef" stroke="#1c2541"/><circle cx="1045" cy="354" r="7" fill="#f6c4ef" stroke="#1c2541"/><circle cx="1011" cy="322" r="7" fill="#fff" stroke="#1c2541"/><circle cx="1035" cy="322" r="7" fill="#fff" stroke="#1c2541"/><path d="M1093 352L1103 324" stroke="#4b5574"/><path d="M1093 352L1127 324" stroke="#4b5574"/><path d="M1115 352L1103 324" stroke="#4b5574"/><path d="M1115 352L1127 324" stroke="#4b5574"/><path d="M1137 352L1103 324" stroke="#4b5574"/><path d="M1137 352L1127 324" stroke="#4b5574"/><circle cx="1093" cy="354" r="7" fill="#cdef94" stroke="#1c2541"/><circle cx="1115" cy="354" r="7" fill="#cdef94" stroke="#1c2541"/><circle cx="1137" cy="354" r="7" fill="#cdef94" stroke="#1c2541"/><circle cx="1103" cy="322" r="7" fill="#fff" stroke="#1c2541"/><circle cx="1127" cy="322" r="7" fill="#fff" stroke="#1c2541"/><text x="620" y="394" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">Dazuschreiben (nichts wird gelöscht)</text>
+<rect x="620" y="408" width="120" height="34" rx="8" fill="#cdef94" stroke="#1c2541" />
+<text x="680" y="430" font-size="14" text-anchor="middle" font-weight="400" fill="#1c2541">bisherige Liste</text>
+<text x="755" y="431" font-size="20" text-anchor="middle" font-weight="700" fill="#1c2541">+</text>
+<rect x="770" y="408" width="130" height="34" rx="8" fill="#17917f" stroke="#1c2541" />
+<text x="835" y="430" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">vom Umhören</text>
+<text x="915" y="431" font-size="20" text-anchor="middle" font-weight="700" fill="#1c2541">+</text>
+<rect x="930" y="408" width="150" height="34" rx="8" fill="#3a5bd9" stroke="#1c2541" />
+<text x="1005" y="430" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">vom Verarbeiten</text>
+<path d="M1046 256C1120 256 1186 290 1186 400C1186 450 1160 470 1140 498" fill="none" stroke="#1c2541" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p)"/><text x="610" y="490" font-size="20" text-anchor="start" font-weight="700" fill="#1c2541">3. Rechnung: einen Bogen antippen</text>
+<rect x="605" y="504" width="565" height="200" rx="8" fill="#fff" stroke="#1c2541" />
+<text x="625" y="534" font-size="15" text-anchor="start" font-weight="400" fill="#1c2541">„heißt“ sucht</text>
+<text x="790" y="534" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">(2 | 1)</text>
+<text x="880" y="534" font-size="14" text-anchor="start" font-weight="400" fill="#4b5574">ein Land, ein wenig das Thema</text>
+<text x="625" y="566" font-size="15" text-anchor="start" font-weight="400" fill="#1c2541">„Frankreich“ bietet</text>
+<text x="790" y="566" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">(2 | 0)</text>
+<text x="880" y="566" font-size="15" text-anchor="start" font-weight="700" fill="#c23c2b">2 · 2 + 1 · 0 = 4 Punkte</text>
+<text x="625" y="598" font-size="15" text-anchor="start" font-weight="400" fill="#1c2541">„stadt“ bietet</text>
+<text x="790" y="598" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">(0 | 2)</text>
+<text x="880" y="598" font-size="15" text-anchor="start" font-weight="700" fill="#3a5bd9">2 · 0 + 1 · 2 = 2 Punkte</text>
+<text x="625" y="630" font-size="15" text-anchor="start" font-weight="400" fill="#1c2541">alle anderen</text>
+<text x="790" y="630" font-size="16" text-anchor="start" font-weight="700" fill="#1c2541">(0 | 0)</text>
+<text x="880" y="630" font-size="15" text-anchor="start" font-weight="700" fill="#1c2541">0 Punkte</text>
+<rect x="625" y="654" width="435" height="26" rx="4" fill="#ef5b48" stroke="none" />
+<rect x="1060" y="654" width="58" height="26" rx="0" fill="#3a5bd9" stroke="none" />
+<rect x="1118" y="654" width="31" height="26" rx="0" fill="#bccaff" stroke="none" />
+<text x="842" y="673" font-size="14" text-anchor="middle" font-weight="700" fill="#1c2541">Frankreich 83 %</text>
+<text x="1089" y="673" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">11 %</text>
+<text x="1133" y="673" font-size="12" text-anchor="middle" font-weight="700" fill="#1c2541">6 %</text>
+</svg>
