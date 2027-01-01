@@ -1,404 +1,318 @@
-# Konzept: „Wie ein Sprachmodell gebaut ist“
+# Konzept: „Im Maschinenraum“ – wie ein Sprachmodell gebaut ist
 
-Erweiterung für „KI unter der Haube“. **Stand 2. Januar 2027: Entwurf, noch nichts davon ist gebaut.** Er liegt nur in diesem Branch und
-ist zum Weiterbearbeiten gedacht. Alle Texte und Zahlen sind Vorschläge; die Beispielzahlen sind nachgerechnet.
+**Stand 2. Januar 2027: Entwurf mit Mockup, noch nichts davon ist auf der Seite eingebaut.** Er liegt nur in diesem Branch. Texte und Zahlen sind
+Vorschläge; die Beispielzahlen sind nachgerechnet.
 
-1. [Idee in Kürze](#1-idea)
-2. [Was heute fehlt](#2-gap)
-3. [Detailwissen, das mitwächst](#3-levels)
-4. [Der rote Faden: ein Satz](#4-thread)
-5. [Die Stationen mit Erklärketten](#5-stations)
-6. [Der Durchlauf als Bild](#6-visual)
-7. [Tests und Abschlussprojekt](#7-tests)
-8. [Einbau in die Seite](#8-integration)
-9. [Reihenfolge der Umsetzung](#9-steps)
-10. [Offene Entscheidungen](#10-decisions)
-11. [Quellen](#11-sources)
+1. [Idee in Kürze](#idea)
+2. [Der Turm als Mittelpunkt](#tower)
+3. [Detailwissen, das mitwächst](#levels)
+4. [Die Stationen](#stations)
+5. [Erklärketten](#chains)
+6. [Aufbau der neuen Seite](#page)
+7. [Was aus „KI unter der Haube“ umziehen könnte](#move)
+8. [Reihenfolge der Umsetzung](#steps)
+9. [Entscheidungen](#decisions)
+10. [Quellen](#sources)
 
-<a id="1-idea"></a>
+<a id="idea"></a>
 ## 1. Idee in Kürze
 
-Ein freiwilliger fünfter Teil mit dem Arbeitstitel **„Im Maschinenraum“** zeigt, wie ein Sprachmodell aufgebaut ist. Ein einziger Satz läuft
-durch alle Stationen. Die Lernenden bauen dabei Stück für Stück den Bauplan des Modells zusammen und lassen den Satz am Ende
-durch das fertige Modell laufen.
+Eine eigene, kurze Lernseite zeigt, was in einem Sprachmodell vorgeht, während es eine Antwort erzeugt. Im Mittelpunkt steht ein
+räumlich gezeichnetes Modell, durch das ein Satz wandert. Wer mehr wissen will, öffnet einen Block und rechnet auf Wunsch nach.
 
-- **Für wen:** Erwachsene und Jugendliche, die Teil 2 („So funktioniert ein Sprachmodell“) kennen und mehr wissen wollen.
-- **Ohne Vorwissen in Mathematik:** Malnehmen und Zusammenzählen genügen. Formeln stehen nur in der tiefsten Stufe.
-- **Der Einstieg bleibt leicht:** Die heutigen 24 Stationen ändern sich nicht, und niemand muss den neuen Teil machen.
-- **Lernziel:** „Ich kann an einem Bild erklären, was zwischen meinem Satz und dem nächsten Wort passiert.“
-
-<a id="2-gap"></a>
-## 2. Was heute fehlt
-
-| Thema | Heute in „KI unter der Haube“ | Lücke |
+| Seite | Für wen | Frage |
 |---|---|---|
-| Neuron, Netz | nur als Begriff in der Klappe (Station `ki`) | was ein Neuron rechnet, warum es Schichten braucht |
-| Lernen | Regler, Lernrate, Fehler-Landschaft (`training`); Backpropagation nur in der Klappe | wie ein Fehler mehrere Regler hintereinander korrigiert |
-| Wortreihenfolge | fehlt | woher das Modell weiß, was zuerst kam |
-| Aufmerksamkeit | Wer schaut auf wen, mit fertigen Prozentwerten (`aufmerksamkeit`) | woher die Prozentwerte kommen |
-| Schichten | Übung „Schicht für Schicht zur Bedeutung“ mit dem Wort „Bank“ | was in einer Schicht steckt: Aufmerksamkeit, zweites Netz, Mitschrift |
-| Ausgabe | Temperatur (`zufall`); Softmax nur in der Klappe | wie aus einer Zahlenliste Wörter werden |
-| Feinschliff | Antworten bewerten (`zustimmung`, Übung `rate`) | wie das Modell vorher klang und was ein Chat technisch ist |
-| Das Ganze | sechs Schritte als Ablauf (`flow`) | ein Bild, in dem alle Teile an ihrem Platz sitzen |
+| Turi erklärt KI | Kinder ab etwa 9 Jahren | Was macht eine KI? |
+| KI unter der Haube | Jugendliche und Erwachsene | Wie nutze ich KI klug, und warum irrt sie sich? |
+| **Im Maschinenraum** (neu) | alle, die es genau wissen wollen | Was passiert im Modell, bis die Antwort dasteht? |
 
-Die neuen Stationen wiederholen das Vorhandene nicht, sondern verweisen darauf.
+- **Lernziel:** „Ich kann an einem Bild erklären, wie aus meinem Satz das nächste Wort wird und wie daraus eine Antwort entsteht.“
+- **Ohne Vorwissen in Mathematik:** Malnehmen und Zusammenzählen genügen, und auch das nur in der tiefsten Stufe.
+- **Kurz:** sieben Stationen, im Überblick zusammen etwa 30 Minuten (geschätzt).
 
-<a id="3-levels"></a>
-## 3. Detailwissen, das mitwächst
+<a id="tower"></a>
+## 2. Der Turm als Mittelpunkt
 
-Wer mehr weiß, soll mehr sehen können. Dafür gibt es zwei Mittel.
+![Mockup: Der Satz „Die Hauptstadt von Frankreich heißt“ steht im Block „Umhören“, Bögen führen von „heißt“ zu „Hauptstadt“ und „Frankreich“](konzept-llm-aufbau.png)
 
-### Drei Stufen in jeder Station
+Anklickbar in [konzept-llm-aufbau-mockup.html](konzept-llm-aufbau-mockup.html) (herunterladen und im Browser öffnen).
 
-| Stufe | Inhalt | Beispiel Aufmerksamkeit | Darstellung |
-|---|---|---|---|
-| 1 **Die Idee** | Alltagsbild und eine Übung, kein Fachwort nötig | „heißt“ sucht im Satz nach einem Land | offen |
-| 2 **So funktioniert es** | dieselbe Übung mit sichtbaren Teilen und Fachbegriffen | Suche, Schild, Inhalt (Query, Key, Value) | zum Aufklappen |
-| 3 **Nachgerechnet** | kleine Zahlen, die man im Kopf prüfen kann, dann die Formel und echte Größen | 2 · 2 + 1 · 0 = 4, daraus werden 83 % | zum Aufklappen |
+### Überblick zuerst: Was passiert, bis die Antwort dasteht?
 
-- Jede Stufe ist für sich vollständig. Wer nach Stufe 1 weitergeht, versteht trotzdem die nächste Station.
-- Stufe 2 und 3 zeigen **dieselbe Übung mit mehr Einzelheiten**, kein neues Beispiel.
-- Nichts ist gesperrt. Am Ende von Stufe 1 steht nur ein Angebot: „Willst du sehen, wie das gerechnet wird?“
-- Ein Schalter „Details: Idee · Funktion · Rechnung“ am Anfang des Teils legt fest, welche Stufen schon offen sind.
+Der Einstieg erklärt nicht die Bauteile, sondern was jeder Block **zur Antwort beiträgt**. Unter jedem Schritt steht, was das Modell jetzt hat.
 
-### Ein Bauplan, der sich füllt
-
-Oben in jeder Station steht ein kleiner Bauplan des Modells. Am Anfang sind alle Teile blass. Jede besuchte Station macht ihr Teil farbig
-und beschriftet es. Antippen führt zur passenden Station, auch zu den vorhandenen (`tokens`, `wortkarte`, `zufall`). So ist der
-Bauplan zugleich Fortschrittsanzeige, Inhaltsverzeichnis und Nachschlagewerk.
-
-Technisch genügt dafür die vorhandene Liste besuchter Stationen (`haube-seen`).
-
-<a id="4-thread"></a>
-## 4. Der rote Faden: ein Satz
-
-**„Die Hauptstadt von Frankreich heißt …“ → „Paris“**
-
-- Das Beispiel ist aus dem Ablauf „Der Weg deiner Frage“ bekannt (Paris 97 %, Lyon 2 %).
-- Es braucht jedes Bauteil: die Reihenfolge, die Aufmerksamkeit (das letzte Wort muss „Frankreich“ finden) und gelerntes
-  Wissen („Frankreich“ und „Hauptstadt“ führen zu „Paris“).
-- Es funktioniert in allen sechs Sprachen und endet überall mit dem Verb:
-
-| Sprache | Satz | Stücke laut heutigem Tokenizer der Seite |
+| Block | Frage | Danach hat das Modell |
 |---|---|---|
-| de | Die Hauptstadt von Frankreich heißt | Die · Haupt · stadt · von · Frank · reich · heißt |
-| en | The capital of France is | The · capital · of · France · is |
-| fr | La capitale de la France est | La · capi · tale · de · la · France · est |
-| it | La capitale della Francia è | La · capi · tale · della · Francia · è |
-| es | La capital de Francia es | La · capital · de · Francia · es |
-| nl | De hoofdstad van Frankrijk is | De · hoofd · stad · van · Frank · rijk · is |
+| Übersetzen | Was bedeuten die Wörter? | jedes Wort als Zahlenliste, aber jedes nur für sich |
+| Umhören | Worum geht es? | bei „heißt“ die Notizen „Hauptstadt“ und „Frankreich“ |
+| Verarbeiten | Was folgt daraus? | eine Richtung: „Paris“ |
+| Auswählen | Was kommt hin? | „Paris“ mit 97 % |
+| Anhängen | Und dann? | ein Wort der Antwort; der längere Satz läuft wieder durch alle Blöcke, bis ein Ende-Zeichen gewinnt |
 
-**Vorschlag:** „Frankreich“ und „Frankrijk“ in den Tokenizer-Regeln als ganzes Stück eintragen. Sonst müsste man zusätzlich erklären, wie zwei
-Wortteile zueinanderfinden. Dann hat der deutsche Satz sechs Stücke. Die Rechnungen unten gehen davon aus. Weil die Anzahl je
-Sprache abweicht, müssen Prozentwerte im Programm berechnet und dürfen nicht in die Texte geschrieben werden.
-
-<a id="5-stations"></a>
-## 5. Die Stationen mit Erklärketten
-
-Neun Stationen. Die ids sind Vorschläge und nach der Veröffentlichung fest. Jede Kette nennt pro Schritt höchstens einen neuen Gedanken.
-
-| Nr. | id | Titel | Bauteil |
-|---|---|---|---|
-| 1 | `bauplan` | Der Bauplan | Überblick |
-| 2 | `neuron` | Ein Neuron rechnet | kleinster Baustein |
-| 3 | `netz` | Viele Neuronen lernen gemeinsam | Netz und Korrektur |
-| 4 | `reihenfolge` | Wer steht wo? | Platz im Satz |
-| 5 | `suchen` | Suchen und gefunden werden | Aufmerksamkeit von innen |
-| 6 | `schicht` | Eine Schicht von innen | Aufmerksamkeit, zweites Netz, Mitschrift |
-| 7 | `durchlauf` | Ein Satz läuft durch | das ganze Modell |
-| 8 | `assistent` | Vom Weiterschreiber zum Assistenten | Feinschliff |
-| 9 | `minimodell` | Dein eigenes Mini-Modell | Abschlussprojekt |
-
-### 5.1 `bauplan`: Der Bauplan
-
-**Vorher:** Ich kenne die Schritte Zerlegen, Zahlen, Aufmerksamkeit, Würfeln. **Danach:** Ich weiß, wo sie im Modell sitzen und dass die Mitte sich wiederholt.
-
-1. Ein Haus mit Stockwerken: Unten kommt etwas herein, jedes Stockwerk arbeitet daran, oben kommt das Ergebnis heraus.
-2. Unten kommen die Stücke deines Satzes herein, nebeneinander, jedes als Zahlenliste.
-3. Jedes Stockwerk heißt Schicht. Alle sind gleich gebaut, haben aber eigene Gewichte.
-4. Oben wird nur die Liste des letzten Stücks abgelesen. Daraus entsteht das nächste Wort.
-5. Das neue Wort wird angehängt, und alles beginnt von vorn.
-
-- **Übung:** Den Satz Stockwerk für Stockwerk nach oben schicken. Danach die Zahl der Schichten ansehen: 3 im Bild, 12 in einem kleinen echten Modell.
-- **Achte auf:** die Spalte ganz rechts. Nur sie führt am Ende zum nächsten Wort.
-- **Stufe 2:** Begriffe Embedding, Schicht, Ausgabe; Verweise auf die vorhandenen Stationen.
-- **Stufe 3:** GPT-2 in der kleinsten Fassung: 50.257 Tokens im Vorrat, 768 Zahlen pro Token, 12 Schichten, rund 124 Millionen Gewichte. Davon
-  stecken etwa 32 % in der Wortkarte, 23 % in der Aufmerksamkeit und 46 % in den zweiten Netzen (eigene Rechnung, gerundet).
-
-### 5.2 `neuron`: Ein Neuron rechnet
-
-**Vorher:** Ein Gewicht ist ein Regler. **Danach:** Ein Neuron gewichtet, zählt zusammen und gibt nur etwas weiter, wenn genug zusammenkommt.
-
-1. Ohne KI: „Gehe ich spazieren?“ Sonne spricht dafür (+2), Freunde kommen mit noch mehr (+3), Regen stark dagegen (−4).
-2. Was zutrifft, zusammenzählen: Sonne und Freunde ergeben 5.
-3. Kommt Regen dazu, bleibt 1. Die Lust ist klein, aber noch da.
-4. Nur Sonne und Regen ergeben −2. Unter null heißt: bleib zu Hause. Wie weit unter null, ist egal, also gilt 0.
-5. Genau das ist ein Neuron: Eingaben mal Gewichte, zusammenzählen, unter null wird 0.
-6. Im Sprachmodell sind die Eingaben keine Wetterfragen, sondern die Zahlen eines Wortes, und die Gewichte hat das Training eingestellt.
-
-- **Übung:** Drei Schalter für das, was zutrifft, und drei Regler für die Gewichte. Ein Balken zeigt das Ergebnis.
-- **Achte auf:** den Balken, wenn du den Regen einschaltest. Wann fällt er auf 0?
-- **Stufe 2:** Startwert (Bias) und Aktivierungsfunktion.
-- **Stufe 3:** Formel `max(0, 2·Sonne + 3·Freunde − 4·Regen)`. Echte Modelle nutzen meist weichere Kurven als diese.
-
-### 5.3 `netz`: Viele Neuronen lernen gemeinsam
-
-**Vorher:** Ich weiß, was ein Neuron rechnet. **Danach:** Ich weiß, warum man sie hintereinanderschaltet und wie ein Fehler alle Gewichte korrigiert.
-
-**Teil A, warum mehrere Schichten**
-
-1. Treppenhaus mit zwei Schaltern: Das Licht brennt, wenn genau einer oben ist.
-2. Ein einzelnes Neuron schafft das nicht, egal wie man die Regler stellt. (Selbst ausprobieren.)
-3. Zwei Neuronen davor lösen es: Eines zählt, wie viele Schalter oben sind, das andere meldet sich erst bei zweien.
-4. Das Neuron dahinter rechnet: erstes minus zweimal das zweite.
-
-| Schalter | Neuron 1: a + b | Neuron 2: a + b − 1, mindestens 0 | Ergebnis: N1 − 2 · N2 |
-|---|---|---|---|
-| beide unten | 0 | 0 | 0 (aus) |
-| einer oben | 1 | 0 | 1 (an) |
-| beide oben | 2 | 1 | 0 (aus) |
-
-**Teil B, wie ein Fehler rückwärts läuft**
-
-1. Zwei Regler hintereinander: Eingabe 1, mal 2, mal 3 ergibt 6. Richtig wäre 10, es fehlen 4.
-2. Welcher Regler ist schuld? Beide. Wer mehr bewirkt, rückt weiter.
-3. Den Einfluss findet man durch Ausprobieren: Den ersten Regler um 0,1 höher, und das Ergebnis steigt um 0,3. Beim zweiten steigt es um 0,2.
-4. Mit Schrittweite 0,05 rückt der erste um 0,05 · 4 · 3 = 0,6 auf 2,6 und der zweite um 0,05 · 4 · 2 = 0,4 auf 3,4.
-5. Neues Ergebnis: 2,6 · 3,4 = 8,84. Es fehlen nur noch 1,16.
-6. In echten Netzen rechnet man vom Ergebnis aus Schicht für Schicht zurück, damit man nicht jeden Regler einzeln ausprobieren muss.
-
-- **Übung:** Schritt für Schritt; zuerst läuft die Rechnung nach vorn, dann der Fehler sichtbar zurück.
-- **Achte auf:** beide Regler. Welcher rückt weiter, und warum?
-- **Stufe 2:** Backpropagation und Gradient. **Stufe 3:** Ableitung als „Wirkung pro kleinem Schubs“, Verkettung als Malnehmen.
-- **Anschluss:** Schrittweite und Fehler-Landschaft aus `training`.
-
-### 5.4 `reihenfolge`: Wer steht wo?
-
-**Vorher:** Jedes Wort ist eine Zahlenliste. **Danach:** Auch der Platz im Satz steckt in den Zahlen.
-
-1. „Hund beißt Mann.“ und „Mann beißt Hund.“ bestehen aus denselben Stücken.
-2. Die Aufmerksamkeit mischt, was sie findet. Wie in einer Schüssel sieht man danach nicht, was zuerst hineinkam.
-3. Abhilfe im Alltag: Seitenzahlen auf losen Blättern.
-4. Das Modell macht es ähnlich: Es rechnet den Platz in die Zahlen hinein.
-5. Danach sind „Hund“ an Platz 1 und „Hund“ an Platz 3 leicht verschieden, und die beiden Sätze lassen sich unterscheiden.
-
-- **Übung:** Schalter „Platz mitrechnen“. Zwei Sätze nebeneinander, darunter die Mischung am Satzpunkt als Zahlenliste.
-- **Achte auf:** die beiden Zahlenlisten. Sind sie ohne Platz gleich?
-- **Stufe 2:** Positions-Embedding. **Stufe 3:** Viele neuere Modelle drehen die Listen je nach Platz (RoPE), statt etwas zu addieren.
-- **Vereinfachung, die im Text stehen muss:** Das gilt so für eine einzelne Schicht. Weil jedes Wort nur nach links schaut, steckt in
-  mehreren Schichten schon etwas Reihenfolge.
-
-### 5.5 `suchen`: Suchen und gefunden werden
-
-**Vorher:** Wörter schauen verschieden stark aufeinander. **Danach:** Ich weiß, woher diese Prozentwerte kommen.
-
-1. Ohne KI: ein Flohmarkt. Du hast einen Suchzettel, jeder Stand ein Schild und dahinter seine Ware.
-2. Du vergleichst deinen Zettel mit jedem Schild. Je besser es passt, desto mehr nimmst du von dort mit.
-3. Jedes Stück im Satz hat alle drei: Suchzettel, Schild, Ware. Alle drei sind Zahlenlisten, und wie sie entstehen, lernt das Training.
-4. „heißt“ sucht vor allem ein Land und ein wenig das Thema: Suchzettel (2 | 1).
-5. Schild von „Frankreich“: (2 | 0). Vergleich: 2 · 2 + 1 · 0 = **4**. Schild von „stadt“: (0 | 2), also 2 · 0 + 1 · 2 = **2**. Alle anderen: 0.
-6. Aus den Punkten werden Anteile, die zusammen 100 % ergeben: „Frankreich“ rund 83 %, „stadt“ rund 11 %, die übrigen vier je rund 1,5 %.
-7. Zu diesen Anteilen mischt „heißt“ die Waren in seine eigene Liste. Jetzt „weiß“ es, um welches Land es geht.
-
-- **Übung:** Den Suchzettel mit zwei Reglern verändern; Punkte und Anteile laufen mit.
-- **Achte auf:** die Anteile. Was ändert sich, wenn „heißt“ kein Land mehr sucht?
-- **Stufe 2:** Query, Key, Value; warum nur nach links geschaut wird.
-- **Stufe 3:** Skalarprodukt und Softmax. Echte Modelle teilen die Punkte vorher durch die Wurzel aus der Listenlänge. Hier wären es
-  dann rund 68, 16 und viermal 4 %.
-- **Vereinfachung, die im Text stehen muss:** Dass eine Zahl für „Land“ steht, haben wir festgelegt. Gelernte Listen tragen keine Namen.
-
-### 5.6 `schicht`: Eine Schicht von innen
-
-**Vorher:** Ich kenne Neuron und Aufmerksamkeit. **Danach:** Ich weiß, was in einer Schicht passiert und warum man viele davon stapelt.
-
-1. Eine Schicht hat zwei Arbeitsschritte. Erst **umhören** (Aufmerksamkeit): Die Wörter tauschen sich aus.
-2. Dann **verarbeiten** (zweites Netz): Jedes Wort rechnet für sich weiter, mit Neuronen wie in `neuron`.
-3. Beide Schritte ersetzen die Liste nicht, sie schreiben etwas dazu, wie Randnotizen: (2 | 1) plus (1 | 3) ergibt (3 | 4).
-4. Mehrere Köpfe hören sich gleichzeitig um, jeder nach etwas anderem.
-5. Die nächste Schicht bekommt die Liste mit allen Notizen und kann darauf aufbauen.
-
-- **Übung:** Je einen Arbeitsschritt ausschalten und sehen, welche Notiz dann fehlt.
-- **Achte auf:** die Liste rechts. Was kommt beim Umhören dazu, was beim Verarbeiten?
-- **Stufe 2:** Köpfe, Feed-Forward-Netz, Residualverbindung. **Stufe 3:** Normalisierung; das zweite Netz ist innen meist breiter (bei GPT-2 viermal).
-- **Vorsicht bei der Aussage zum Wissen:** Forschung deutet darauf hin, dass im zweiten Netz viel Gelerntes steckt. „Hier liegt der Fakt Paris“ wäre zu viel behauptet.
-
-### 5.7 `durchlauf`: Ein Satz läuft durch
-
-**Vorher:** Ich kenne alle Teile einzeln. **Danach:** Ich kann den Weg vom Satz zum nächsten Wort am Bild erzählen.
-
-1. Der Satz kommt unten an: Stücke, Zahlenlisten, Platz.
-2. Schicht 1 bis 3: umhören, verarbeiten, dazuschreiben.
-3. Oben bekommt jedes Wort im Vorrat Punkte dafür, wie gut es zur letzten Liste passt: Paris 5, Lyon 1, Marseille 0,5.
-4. Daraus werden Wahrscheinlichkeiten: unter diesen drei Wörtern 97 %, 2 % und 1 %.
-5. „Paris“ wird gewählt und angehängt. Der nächste Durchlauf beginnt.
-
-- **Übung:** das große Bild aus [Abschnitt 6](#6-visual), zum Weiterklicken oder Ablaufenlassen.
-- **Achte auf:** die Spalte „heißt“. In welcher Schicht führt zum ersten Mal „Paris“?
-- **Stufe 2:** In jede Schicht hineinschauen. **Stufe 3:** Zahlen an jeder Stelle, dazu der Zwischenspeicher (KV-Cache), der wiederholte Arbeit spart.
-- **Ehrlichkeit:** Das Modell im Bild ist von Hand gebaut, und die Seite sagt das.
-
-### 5.8 `assistent`: Vom Weiterschreiber zum Assistenten
-
-**Vorher:** Das Modell schreibt Text weiter. **Danach:** Ich weiß, warum es trotzdem antwortet.
-
-1. Frage an ein Modell direkt nach dem Vortraining: „Wie heißt die Hauptstadt von Frankreich?“
-2. Mögliche Fortsetzung: „Wie heißt die Hauptstadt von Italien? Wie heißt …“ Das ist kein Fehler: So geht ein Quizbogen weiter.
-3. Ein Chat ist für das Modell ebenfalls nur Text, mit Markierungen für „Mensch“ und „Assistent“. Es schreibt den Teil des Assistenten weiter.
-4. Zuerst lernt es aus vielen Musterantworten, wie dieser Teil aussieht.
-5. Dann aus Bewertungen, welche von zwei Antworten besser ist (Verweis auf die Übung in `zustimmung`).
-6. Es ist dasselbe Modell mit denselben Bauteilen. Nur die Gewichte sind ein Stück gerückt.
-
-- **Übung:** dieselbe Frage in drei Fassungen: nach dem Vortraining, nach Musterantworten, nach Bewertungen. Dazu ein Schalter „Chat als reinen Text zeigen“.
-- **Achte auf:** die erste Fassung. Warum kommt keine Antwort?
-- **Stufe 2:** Basismodell, Instruction Tuning, RLHF. **Stufe 3:** Belohnung für prüfbar richtige Lösungen.
-
-### 5.9 `minimodell`: Dein eigenes Mini-Modell
-
-Siehe [Abschnitt 7](#7-tests).
-
-### Spätere Ausbaustufe
-
-Diese Themen bauen auf dem Bauplan auf und kommen erst, wenn die neun Stationen stehen.
-
-| id | Thema | Kernfrage |
-|---|---|---|
-| `denkzeit` | Modelle, die erst nachdenken | Warum helfen Zwischenschritte, und was kosten sie? Führt „Nachdenken“ aus `nachschlagen` weiter |
-| `groesse` | Groß, klein, gerundet | Was bringen mehr Daten und Gewichte, und wie passt ein Modell durch Runden der Gewichte auf den eigenen Rechner? |
-| `messen` | Wie gut ist ein Modell? | Was messen Vergleichstests, und was verschweigen sie? |
-| `innenleben` | Blick ins Innere | Was erkennt die Forschung schon, und was nicht? Rasch veraltend, daher mit Stand versehen |
-
-<a id="6-visual"></a>
-## 6. Der Durchlauf als Bild
-
-![Skizze: Links ein Turm aus drei Schichten, durch den ein Satz von unten nach oben läuft, rechts eine Schicht vergrößert, darunter die Rechnung](konzept-llm-aufbau.svg)
-
-*Ideenskizze, kein fertiger Entwurf. Vor dem Bau kommt ein Mockup zur Freigabe.*
-
-**Grundidee:** Das Modell ist ein Turm. Jedes Stück des Satzes ist eine Spalte, jede Schicht ein Stockwerk. Die Anfrage steigt von unten nach oben.
-
-**Hineinzoomen statt umblättern.** Die drei Stufen aus Abschnitt 3 sind hier drei Entfernungen:
-
-1. **Turm:** Der Satz steigt auf, das aktive Stockwerk leuchtet.
-2. **Schicht:** Ein Stockwerk antippen öffnet es. Bögen zeigen, wer auf wen schaut, danach arbeitet das zweite Netz an jeder Spalte.
-3. **Rechnung:** Einen Bogen antippen zeigt die Punkte und Anteile aus `suchen`.
-
-**Was sich bewegt, bedeutet etwas:**
-
-| Bewegung | Bedeutung |
-|---|---|
-| Stärke eines Bogens | Anteil der Aufmerksamkeit |
-| neue farbige Felder in einer Spalte | dazugeschriebene Notizen |
-| Spalte rechts mit Zwischenstand | welches Wort nach dieser Schicht vorn läge |
-| neues Stück unten rechts | das gewählte Wort wird angehängt |
-
-**Bedienung:** „Weiter“, „Ablaufen lassen“ und „Von vorn“ wie in der vorhandenen Übung „Schicht für Schicht“. Vor jedem Schritt steht, was gleich passiert.
-
-**Technik:**
-
-- SVG oder Canvas ohne Bibliothek, weil die Seite nichts nachladen darf. Der räumliche Eindruck entsteht durch schräg gezeichnete Ebenen.
-  Frei drehbares 3D wie auf der Wortkarte wäre möglich, macht auf dem Handy aber das Antippen und Lesen schwerer.
-- Handy: Turm in voller Breite, die geöffnete Schicht darunter statt daneben. Sechs Spalten zu 44 px brauchen 264 px. Der
-  französische Satz hat sieben (308 px) und wird bei 320 px Breite knapp; dort zählt die Tippfläche je Stockwerk, nicht je Spalte.
-- Bei „Bewegung reduzieren“ springt das Bild von Zustand zu Zustand. Alles ist mit der Tastatur erreichbar, und jeder Schritt steht auch als Text da.
+Umhören und Verarbeiten bilden zusammen **eine Schicht**. Das Mockup zeigt genau eine; die Station `schicht` stapelt mehrere.
 
 ### Vorbild und Detailgrad
 
-Vorbild für die Darstellungsform ist „LLM Visualization“ von Brendan Bycroft, ein 3D-Rundgang durch ein kleines Modell.
+Vorbild für die Form ist „LLM Visualization“ von Brendan Bycroft, ein 3D-Rundgang durch ein kleines Modell. **Rückmeldung von Karsten (2. Januar
+2027):** Die Darstellung ist sehr ansprechend, für Einsteiger aber noch sehr schwer zu verstehen. Besonders interessiert, was im Modell auf einer höheren
+Ebene vorgeht, um eine Antwort zu erzeugen. Daraus folgt: räumliche Form ja, Detailgrad nein.
 
-**Rückmeldung von Karsten (2. Januar 2027):** Die räumliche Darstellung ist sehr ansprechend. Für Einsteiger ist sie so aber noch sehr
-schwer zu verstehen. Ob der dort gezeigte Detailgrad übernommen werden soll, ist offen.
-
-**Vorschlag, noch nicht freigegeben:** die räumliche Form übernehmen, den Detailgrad nicht.
-
-| | Vorbild | Vorschlag für die Haube |
+| | Vorbild | Hier |
 |---|---|---|
-| Erster Blick | das ganze Modell mit allen Rechenfeldern | wenige große Blöcke, durch die der Satz wandert |
+| Erster Blick | das ganze Modell mit allen Rechenfeldern | vier große Blöcke, durch die der Satz wandert |
 | Beispiel | drei Buchstaben sortieren | ein Satz, dessen nächstes Wort man selbst errät |
 | Ein Schritt | eine Rechenoperation | ein Gedanke in Alltagssprache |
-| Zahlen | an jeder Stelle | nur auf Wunsch und nur an einem kleinen Ausschnitt |
+| Zahlen | an jeder Stelle | nur auf Wunsch, an einem kleinen Beispiel |
 | Ansicht | frei beweglich | fester Blickwinkel, die Seite führt zur richtigen Stelle |
 
-- Zahlen erscheinen nur, wo eine frühere Station sie schon erklärt hat. Auch in Stufe 3 sind es nie alle auf einmal, sondern etwa die Rechnung zu
-  einem Bogen. Das gilt auch für „Zahlen an jeder Stelle“ in Station `durchlauf`: Jede Stelle lässt sich öffnen, aber immer nur eine.
-- **Prüffrage für das Mockup:** Kann jemand ohne Vorwissen nach einem Durchlauf in zwei Sätzen sagen, was passiert ist? Wenn nicht, kommt etwas weg.
+Übernommen wird nur die Idee, kein Code und kein Bild.
 
-Ein zweites Beispiel ist „Transformer Explainer“ (echtes GPT-2 im Browser), das ebenfalls mehr Vorwissen voraussetzt. Übernommen werden nur
-Ideen, kein Code und kein Bild.
+### Erster Teach-back
 
-<a id="7-tests"></a>
-## 7. Tests und Abschlussprojekt
+Zwei Runden mit je einer neuen Testperson (eine KI in der Rolle einer erwachsenen Person ohne Vorwissen). Beide konnten aus dem Überblick allein richtig erklären,
+wie „Paris“ entsteht und wie es weitergeht. „Hineinschauen“ war verstanden, „Nachrechnen“ bei drei Blöcken nur teilweise: Es fehlte, woher Suchzettel, 2,72 und
+die Werte 10 und 5 kommen. Das steht jetzt dabei, wurde danach aber nicht noch einmal geprüft.
 
-**Kurze Tests** nach drei Abschnitten, je drei Fragen mit Erklärung, beliebig oft wiederholbar:
+### Was sich bewegt, bedeutet etwas
 
-| Nach Station | Abschnitt | Beispielfrage |
+- Dicke eines Bogens: wie viel ein Wort vom anderen mitnimmt.
+- Klötzchen auf einem Wort: gelb die Zahlenliste, grün die Notiz vom Umhören, blau das Ergebnis vom Verarbeiten. Nichts wird gelöscht.
+- Säulen ganz oben: Wahrscheinlichkeit der Wörter.
+
+### Technik
+
+SVG ohne Bibliothek, schräg gezeichnete Körper, Bewegung per `requestAnimationFrame`. Bei „Bewegung reduzieren“ springt das Bild direkt zum Ergebnis. Alle
+Schritte sind über Tasten erreichbar, das Antippen der Blöcke ist nur ein Zusatz. Auf dem Handy folgt die Ansicht dem Satz, statt den ganzen
+Turm winzig zu zeigen.
+
+<a id="levels"></a>
+## 3. Detailwissen, das mitwächst
+
+Ein Umschalter mit drei Stufen gilt auf der ganzen Seite und bleibt beim Weitergehen eingestellt:
+
+| Stufe | Inhalt | Beispiel Umhören |
 |---|---|---|
-| `netz` | Bausteine | Zwei Regler hintereinander: Welcher rückt beim Lernen weiter? |
-| `schicht` | Im Inneren einer Schicht | Was würde fehlen, wenn es nur das zweite Netz gäbe? |
-| `assistent` | Das Ganze | Bring die Schritte vom Satz zum nächsten Wort in die richtige Reihenfolge. |
+| **Überblick** | ein Gedanke, kein Fachwort | „heißt“ findet „Hauptstadt“ und „Frankreich“ |
+| **Hineinschauen** | Fachbegriff und eine kleine Übung | Aufmerksamkeit: je knapp 49 % |
+| **Nachrechnen** | Zahlen, die man im Kopf prüfen kann | 2 · 2 + 2 · 0 = 4 Punkte |
 
-**Abschlussprojekt `minimodell`:** ein winziges Modell im eigenen Browser trainieren.
+- Der Überblick allein ergibt eine vollständige Geschichte.
+- Eine Stufe **ersetzt** den Text der vorigen, statt ihn zu verlängern. So bleibt die Seite in jeder Stufe kurz.
+- Nichts ist gesperrt. Formeln und Größen echter Modelle stehen in „Nachrechnen“.
 
-1. Zehn bis zwanzig kurze Sätze wählen oder selbst schreiben.
-2. Zusehen, wie der Fehler sinkt und ähnliche Wörter auf der Karte zusammenrücken.
-3. Das Modell weiterschreiben lassen und vergleichen: vor dem Training, nach kurzem Training, nach langem Training.
-4. Zwei Forschungsfragen: Was passiert bei einem Satzanfang, den es nie gelesen hat? Was, wenn ein Satz zehnmal vorkommt?
+<a id="stations"></a>
+## 4. Die Stationen
 
-Die Sätze bleiben im Browser und werden nicht gespeichert. **Vor der Zusage ist ein technischer Versuch nötig:** Lernt das Modell in wenigen Sekunden
-auch auf einem älteren Handy? Ist es ein einfaches Netz und kein Transformer, muss die Seite das sagen.
+Die ids sind Vorschläge und nach der Veröffentlichung fest.
 
-<a id="8-integration"></a>
-## 8. Einbau in die Seite
+| Nr. | id | Titel | Kernfrage |
+|---|---|---|---|
+| 1 | `antwort` | Wie eine Antwort entsteht | Was passiert zwischen Satz und nächstem Wort? (das Mockup) |
+| 2 | `neuron` | Ein Neuron lernt | Was rechnet der kleinste Baustein, und wie wird er besser? |
+| 3 | `suchen` | Suchen und gefunden werden | Woher weiß ein Wort, welche anderen wichtig sind? |
+| 4 | `schicht` | Viele Schichten | Warum reicht eine Schicht nicht? |
+| 5 | `assistent` | Vom Weiterschreiber zum Assistenten | Warum antwortet das Modell, statt nur weiterzuschreiben? |
+| 6 | `besser` | Wie werden Modelle besser? | Was bringen neue Modelle mit, und woran merkt man das? |
+| 7 | `minimodell` | Dein eigenes Mini-Modell | Abschlussprojekt |
 
-- **Ort:** in `ai-under-the-hood.html` als neuer Teil nach dem Ausblick. Bestehende Nummern, ids und Links bleiben gleich.
-- **Zählung:** Die neuen Stationen zählen eigen („Maschinenraum 3 von 9“). „24 Stationen“, die Bescheinigung und das Quiz bleiben, wie sie sind. So
-  wirkt niemand unfertig, der den freiwilligen Teil auslässt.
-- **Lernpfad:** ein fünfter Pfad „Wie ein LLM gebaut ist“ (`?path=4`). Vorn steht, welche Stationen man kennen sollte: `training`, `tokens`, `wortkarte`,
-  `aufmerksamkeit`, `zufall`.
-- **Dateigröße:** heute 1,4 MB. Die Texte einer Station brauchen im Schnitt rund 35 KB in allen sechs Sprachen, neun also etwa 300 KB, dazu Programmcode.
-- **Mit anpassen:** `pruefen.js`, `docs/haube.md`, `README.md`, `index.html` (Empfehlung) und später `teachers.html`. Viele Stellen gehen heute davon aus,
-  dass jede Station zur gemeinsamen Zählung gehört.
-- **Nebenbei aufgefallen:** „Feed-Forward-Netz“ und „Bild-Tokens“ stehen in der Klappe der Station `ki`, wo sie noch niemand einordnen kann.
-  Sie passen besser zu `aufmerksamkeit` und `tokens`.
-- **Für „Turi erklärt KI“:** Kein neuer Teil, aber das Haus mit Stockwerken könnte in Station 5 oder 8 kurz zeigen, dass Turi den Satz mehrmals durchgeht.
+**Regeln gegen die Länge**
 
-<a id="9-steps"></a>
-## 9. Reihenfolge der Umsetzung
+- Je Station höchstens eine Übung im Überblick und eine in „Hineinschauen“.
+- Überblick je Schritt höchstens rund 80 Wörter (ohne „Achte auf“ und den Kasten „Das hat das Modell jetzt“).
+- Was „KI unter der Haube“ schon erklärt (Tokens, Wortkarte, Temperatur, Kontext), wird verlinkt und nicht wiederholt.
+- Neue Themen ersetzen etwas oder kommen in eine tiefere Stufe. Eine achte Station gibt es nicht.
 
-Jeder Schritt ist ein eigener Pull Request in allen sechs Sprachen, mit Teach-back. Jeder lässt sich veröffentlichen, ohne dass der nächste fertig ist.
+**Kurz heißt: weniger Inhalt auf einmal, nicht dichtere Sätze**
 
-1. **Mockup** von Bauplan und Durchlauf zur Freigabe, am Handy und am Computer.
-2. **Gerüst und `bauplan`:** Teil, eigene Zählung, Lernpfad, Stufen, mitwachsender Bauplan.
-3. **`neuron` und `netz`**, danach der erste Kurztest.
-4. **`reihenfolge` und `suchen`.**
-5. **`schicht`**, danach der zweite Kurztest.
-6. **`durchlauf`** mit dem großen Bild.
-7. **`assistent`**, danach der dritte Kurztest.
-8. **Technischer Versuch**, dann `minimodell`.
-9. **Spätere Ausbaustufe** nach Bedarf.
+Karsten hat dazu angemerkt, dass knappe Sätze oft Wissen voraussetzen, das nicht alle haben. Deshalb gilt für alle Texte:
 
-Noch nicht freigegebene Bauteile bleiben im Bauplan blass und ohne Link.
+- Ganze, ausformulierte Sätze. Wiederholungen sind erwünscht, wenn sie den Zusammenhang herstellen.
+- Greift ein Satz auf etwas Früheres zurück, sagt er kurz, **was das war**, **wo es vorkam** und **was es hier bedeutet**. Das ist wichtig, weil man auf der
+  Seite springen kann.
+- **Hilfsbegriffe** wie Regler, Notiz oder Suchzettel bleiben, weil Vergleiche helfen. Menschen verbinden damit aber stark den Gegenstand aus dem Alltag. Beim ersten
+  Auftreten steht deshalb dabei, was der Begriff im Modell bedeutet und wo der Vergleich hinkt. Später wird er ab und zu mit einem halben Satz aufgefrischt.
+- Jede Zahl ist hergeleitet, oder es steht dabei, dass sie für das Beispiel festgelegt wurde.
 
-<a id="10-decisions"></a>
-## 10. Offene Entscheidungen
-
-| Frage | Vorschlag |
+| Zu knapp | Besser |
 |---|---|
-| Neuer Teil oder eigene Seite? | Neuer Teil. Eine eigene Seite hätte mehr Platz, bräuchte aber alles doppelt: Navigation, Schriften, Sprachen, Pflege |
-| Name des Teils? | „Im Maschinenraum“, Lernpfad „Wie ein LLM gebaut ist“ |
-| Zählen die neuen Stationen mit? | Nein, eigene Zählung |
-| Wie viel Detail zeigt der Durchlauf? | Wenige große Blöcke; Rechnungen nur auf Wunsch und am kleinen Ausschnitt ([Abschnitt 6](#6-visual)) |
-| Fester Blickwinkel oder drehbares 3D? | Räumlicher Turm mit festem Blickwinkel; Drehen höchstens als Zusatz. Im Mockup vergleichen |
-| Gehört das Mini-Modell zur ersten Fassung? | Ja, wenn der technische Versuch gelingt |
+| „Jeder Hinweis bringt 4,9.“ | „Beim Umhören hat ‚heißt‘ eine Notiz bekommen. Sie besteht zu knapp 49 % aus ‚Hauptstadt‘. Zum Rechnen nehmen wir an, dass die ganze Notiz 10 wert ist. Dann ist dieser Hinweis gerundet 4,9 wert.“ |
 
-<a id="11-sources"></a>
-## 11. Quellen
+Die Erklärketten unten sind Notizen für die Umsetzung und noch keine fertigen Texte für die Seite.
+
+<a id="chains"></a>
+## 5. Erklärketten
+
+Je Schritt höchstens ein neuer Gedanke.
+
+### 5.1 `antwort`
+
+**Danach:** Ich kann den Weg vom Satz zum nächsten Wort am Bild erzählen.
+
+Die Kette steht in [Abschnitt 2](#tower). Die Zahlen dazu:
+
+- Jedes Wort hat zwei Zahlen (Land | Stadt): „Hauptstadt“ (0 | 2), „Frankreich“ (2 | 0), die übrigen (0 | 0). „heißt“ sucht (2 | 2).
+- Punkte: 4 und 4, sonst 0. Daraus werden zweimal knapp 49 % und dreimal knapp 1 %.
+- Jede der beiden Notizen zählt 4,9 (gerundet, 49 % von 10). Das Neuron rechnet 4,9 + 4,9 − 5 = 4,8. Mit nur einer Notiz wären es −0,1, also 0.
+- Paris 4,8 Punkte, Lyon 0,8, Berlin 0,3. Das ergibt 97 %, 2 % und 1 %, passend zum Ablauf „Der Weg deiner Frage“ in „KI unter der Haube“.
+
+Vereinfacht: „Hauptstadt“ gilt als ein Stück, obwohl der Tokenizer der Haube „Haupt · stadt“ schneidet. Bei sechs Sprachen müssen die
+Anteile berechnet werden und dürfen nicht im Text stehen, weil die Zahl der Wörter abweicht.
+
+### 5.2 `neuron`
+
+**Danach:** Ein Neuron gewichtet und zählt zusammen, und ein Fehler stellt die Gewichte nach.
+
+1. Ohne KI: „Gehe ich spazieren?“ Sonne spricht dafür (+2), Freunde noch mehr (+3), Regen stark dagegen (−4).
+2. Sonne und Freunde ergeben 5. Kommt Regen dazu, bleibt 1. Nur Sonne und Regen ergeben −2; unter null gilt 0.
+3. Genau das ist ein Neuron. Im Modell sind die Eingaben Zahlen aus dem Satz.
+4. Niemand stellt die Gewichte ein. Das Modell rät, vergleicht und rückt sie ein Stück (bekannt aus `training`).
+5. Bei mehreren Gewichten hintereinander rückt das weiter, das mehr bewirkt.
+
+- **Hineinschauen:** Der Fehler läuft sichtbar rückwärts durch zwei Gewichte (Backpropagation).
+- **Nachrechnen:** 1 · 2 · 3 = 6, richtig wäre 10, es fehlen 4. Mit Schrittweite 0,05 rückt das erste Gewicht um 0,05 · 4 · 3 = 0,6 auf 2,6 und das
+  zweite um 0,05 · 4 · 2 = 0,4 auf 3,4. Neues Ergebnis: 8,84. Es fehlen nur noch 1,16.
+
+### 5.3 `suchen`
+
+**Danach:** Ich weiß, woher die Dicke der Bögen kommt.
+
+1. Ohne KI: ein Flohmarkt. Du hast einen Suchzettel, jeder Stand ein Schild und dahinter seine Ware.
+2. Je besser Zettel und Schild zusammenpassen, desto mehr nimmst du mit.
+3. Jedes Wort hat alle drei: Suchzettel, Schild, Ware. Wie sie aussehen, lernt das Training.
+4. „heißt“ vergleicht seinen Zettel mit allen Schildern davor und mischt die Waren entsprechend.
+
+- **Übung:** den Suchzettel von „heißt“ verändern und die Bögen beobachten.
+- **Hineinschauen:** Query, Key, Value; mehrere Köpfe suchen gleichzeitig nach Verschiedenem; der Platz im Satz („Hund beißt Mann“).
+- **Nachrechnen:** Punkte und Anteile wie in `antwort`. Echte Modelle teilen die Punkte vorher durch die Wurzel aus der Listenlänge.
+
+### 5.4 `schicht`
+
+**Danach:** Ich weiß, warum Modelle Dutzende Schichten stapeln.
+
+1. Treppenhaus mit zwei Schaltern: Das Licht brennt, wenn genau einer oben ist.
+2. Ein einzelnes Neuron schafft das nicht, egal wie man es einstellt. (Selbst ausprobieren.)
+3. Zwei Neuronen davor lösen es: N1 zählt die Schalter oben (0, 1, 2), N2 meldet sich erst bei zweien (0, 0, 1). Dahinter: N1 − 2 · N2 ergibt 0, 1, 0.
+4. Genauso baut im Modell jede Schicht auf den Notizen der vorigen auf.
+5. Im Bild wächst der Turm von einer auf drei Schichten. Ein Satz, der mit einer misslingt, gelingt mit dreien.
+
+- **Hineinschauen:** Nichts wird gelöscht, jede Schicht schreibt dazu (Residualverbindung). Was Forschende im Inneren schon erkennen und was nicht.
+- **Nachrechnen:** GPT-2 in der kleinsten Fassung: 12 Schichten, 768 Zahlen pro Token, rund 124 Millionen Gewichte. Davon etwa 32 % in der Wortkarte, 23 % beim
+  Umhören, 46 % beim Verarbeiten (eigene Rechnung, gerundet).
+- **Vorsicht:** Im Verarbeiten steckt vermutlich viel Gelerntes. „Hier liegt der Fakt Paris“ wäre zu viel behauptet.
+
+### 5.5 `assistent`
+
+**Danach:** Ich weiß, warum ein Weiterschreiber Fragen beantwortet.
+
+1. Nach dem Vortraining setzt ein Modell „Wie heißt die Hauptstadt von Frankreich?“ vielleicht so fort: „Wie heißt die Hauptstadt von Italien?“ So geht ein Quizbogen weiter.
+2. Ein Chat ist für das Modell auch nur Text, mit Markierungen für „Mensch“ und „Assistent“. Es schreibt den Teil des Assistenten weiter.
+3. Aus Musterantworten lernt es, wie dieser Teil aussieht, aus Bewertungen, welche Antwort besser ist.
+4. Es bleibt derselbe Turm. Nur die Gewichte sind ein Stück gerückt.
+
+- **Übung:** dieselbe Frage vor und nach dem Feinschliff. **Hineinschauen:** der Chat als reiner Text. Verweis auf „Bewerte selbst“ in `zustimmung`.
+
+### 5.6 `besser`
+
+**Danach:** Ich kann einordnen, was ein neues Modell wirklich Neues bringt.
+
+Geordnet nach dauerhaften Stellschrauben, nicht nach Modellnamen. So veraltet die Station langsam.
+
+1. Ein neues Modell ist selten ein neuer Bauplan. Meist wird an bekannten Stellen gedreht.
+2. Jede Stellschraube hat ihren Platz im Turm oder im Training und ihren Preis:
+
+| Stellschraube | Was sie bringt | Preis oder Grenze |
+|---|---|---|
+| Mehr und besser ausgewählte Texte | mehr Wissen, weniger Unsinn | gute Texte sind knapp, Auswahl prägt das Modell |
+| Mehr Gewichte | feinere Muster | teurer und langsamer |
+| Feinschliff mit Bewertungen | hilfreichere, vorsichtigere Antworten | kann zum Schmeicheln verleiten |
+| Üben an Aufgaben mit prüfbarer Lösung | besser in Mathe und beim Programmieren | hilft vor allem dort, wo sich „richtig“ prüfen lässt |
+| Länger nachdenken vor der Antwort | weniger Denkfehler bei schweren Fragen | mehr Zeit und Kosten |
+| Werkzeuge | aktuelle Fakten, exaktes Rechnen | nur so gut wie die Quelle |
+| Kleiner und sparsamer machen | günstig, läuft teils auf dem eigenen Gerät | etwas Genauigkeit geht verloren |
+
+3. Gemessen wird Fortschritt mit Vergleichstests. Sie täuschen, wenn Aufgaben schon in den Trainingstexten standen oder gezielt auf den Test geübt wurde.
+4. Für dich zählt deshalb: eigene Aufgaben nehmen und vergleichen.
+
+- **Übung:** vier Ankündigungen („schreibt jetzt fehlerfreieren Programmcode“, „kostet nur noch die Hälfte“ …) der passenden Stellschraube zuordnen.
+- **Hineinschauen:** Ein Modell hat die Testaufgaben vorher gesehen. Wie ändert sich sein Ergebnis bei neuen Aufgaben?
+- **Nachrechnen:** Runden der Gewichte: Wie viel Speicher spart man mit 4 statt 16 Bit? (Ein Viertel bleibt.)
+- **Aktualität:** keine Modellnamen und Ranglisten im Text. Stand an der Station nennen und jährlich prüfen.
+
+### 5.7 `minimodell`
+
+1. Zehn bis zwanzig kurze Sätze wählen oder schreiben.
+2. Zusehen, wie der Fehler sinkt.
+3. Weiterschreiben lassen und vergleichen: vor, nach kurzem und nach langem Training.
+4. Forschen: Was passiert bei einem Satzanfang, den es nie gelesen hat?
+
+Die Sätze bleiben im Browser. **Vorher ist ein technischer Versuch nötig:** Lernt das Modell auch auf einem älteren Handy in wenigen Sekunden? Ist es ein
+einfacheres Netz als im Turm, sagt die Seite das.
+
+**Test statt Quizseite:** Nach Station 4 und 6 je drei kurze Fragen mit Erklärung. Die wichtigste: den Weg vom Satz zum nächsten Wort in die richtige Reihenfolge bringen.
+
+<a id="page"></a>
+## 6. Aufbau der neuen Seite
+
+- **Datei:** `ai-engine-room.html` (Vorschlag, danach fest), wie die anderen eigenständig und ohne Nachladen.
+- **Kein Inhaltsverzeichnis mit Karten:** Der Turm ist die Startansicht. Darunter eine schmale Leiste mit sieben Stationen.
+- **Eine Station füllt ungefähr einen Bildschirm:** Bild, Knöpfe, kurzer Text. Man klickt weiter, statt zu scrollen.
+- **Aussehen und Bausteine** aus „KI unter der Haube“: Farben, Schriften, Tasten, Sprachwahl. Regeln aus [gestaltung.md](gestaltung.md) gelten.
+- **Verweise:** vom Ablauf „Der Weg deiner Frage“ und den Stationen `training`, `aufmerksamkeit`, `zufall` in den Maschinenraum und zurück.
+- **Mit anpassen** (siehe [startseite.md](startseite.md)): Startseite mit Empfehlung, `sitemap.xml`, Vorschaubild, `README.md`, `CLAUDE.md`, Lizenzdateien, `release.yml`,
+  `pruefen.js`, `teachers.html`.
+- **Preis der eigenen Seite:** Sprachen, Navigation und Prüfung gibt es ein drittes Mal. Deshalb bleibt der Umfang klein.
+
+<a id="move"></a>
+## 7. Was aus „KI unter der Haube“ umziehen könnte
+
+Karsten findet die Seite teilweise schon zu groß und lang. Diese Inhalte passen besser in den Maschinenraum. **Erst entscheiden, wenn die neue Seite steht; hier ist nichts geändert.**
+
+| Heute in „KI unter der Haube“ | Künftig |
+|---|---|
+| `training`: Vertiefung „Fehler-Landschaft“; Klappen Backpropagation, Mini-Batches/Momentum/Adam, lokales und globales Minimum | `neuron` |
+| `aufmerksamkeit`: Übung „Schicht für Schicht“; Klappen Köpfe, Rechenaufwand | `schicht`, `suchen` |
+| `zufall`: Klappen Logits und Softmax | `antwort`, Stufe „Nachrechnen“ |
+| `ki`: Klappe Feed-Forward-Netz (steht dort ohne Zusammenhang) | `antwort` oder `schicht` |
+
+Die Klappe „Bild-Tokens“ steht ebenfalls in `ki` und gehört eher zu `tokens`.
+
+**Für „Turi erklärt KI“:** kein neuer Teil. Der Turm könnte in Station 8 kurz zeigen, dass der Satz für jedes neue Wort wieder von vorn durchläuft.
+
+<a id="steps"></a>
+## 8. Reihenfolge der Umsetzung
+
+Jeder Schritt ist ein eigener Pull Request in allen sechs Sprachen, mit Teach-back.
+
+1. **Mockup** der ersten Station beurteilen (liegt vor).
+2. **Seite mit Station `antwort`:** Gerüst, Sprachen, Prüfung. Von der Startseite aus noch nicht verlinkt.
+3. **`neuron` und `suchen`**
+4. **`schicht`**, erster Kurztest. Danach auf der Startseite verlinken.
+5. **`assistent` und `besser`**, zweiter Kurztest.
+6. **Technischer Versuch**, dann `minimodell`.
+7. **Umzug** aus Abschnitt 7, damit „KI unter der Haube“ kürzer wird.
+
+<a id="decisions"></a>
+## 9. Entscheidungen
+
+| Frage | Stand |
+|---|---|
+| Neuer Teil oder eigene Seite? | **Eigene Seite** (2. Januar 2027; Karsten hat die Wahl der besseren Lösung überlassen) |
+| Detailgrad | Vorschlag im Mockup, Rückmeldung offen |
+| Name und Dateiname | Vorschlag: „Im Maschinenraum“, `ai-engine-room.html` |
+| Mini-Modell in der ersten Fassung? | Ja, wenn der technische Versuch gelingt |
+
+Das Mockup gehört nur in diesen Branch und wird nicht nach `main` übernommen.
+
+<a id="sources"></a>
+## 10. Quellen
 
 - Aufbau des Transformers: Vaswani u. a. 2017, [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
-- Drehung nach Platz (RoPE): Su u. a. 2021, [RoFormer](https://arxiv.org/abs/2104.09864)
-- Das zweite Netz als Speicher für Muster: Geva u. a. 2021, [Transformer Feed-Forward Layers Are Key-Value Memories](https://arxiv.org/abs/2012.14913)
+- Verarbeiten als Speicher für Muster: Geva u. a. 2021, [Transformer Feed-Forward Layers Are Key-Value Memories](https://arxiv.org/abs/2012.14913)
 - Feinschliff mit Bewertungen: Ouyang u. a. 2022, [Training language models to follow instructions](https://arxiv.org/abs/2203.02155)
+- Üben an prüfbaren Aufgaben: DeepSeek-AI 2025, [DeepSeek-R1](https://arxiv.org/abs/2501.12948)
+- Größe und Datenmenge: Hoffmann u. a. 2022, [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
+- Wo Vergleichstests täuschen: [BenchChecker](https://arxiv.org/pdf/2610.19447) (2026)
 - Größen von GPT-2: [Counting Number of Parameters in GPT2](https://haadkhan.github.io/posts/transformer-params/index.html); die Anteile sind daraus selbst berechnet
 - Darstellungen: [LLM Visualization](https://bbycroft.net/llm), [Transformer Explainer](https://github.com/poloclub/transformer-explainer)
 
-Vor dem Bau der jeweiligen Station die Aussagen noch einmal an den Quellen prüfen. Für diesen Entwurf
-wurden nur die Angaben zu GPT-2, zum zweiten Netz und zu den Darstellungen nachgeschlagen.
+Die Quellen wurden für diesen Entwurf höchstens über Suchergebnisse geprüft, nicht vollständig gelesen. Vor dem Bau der jeweiligen Station nachlesen.
