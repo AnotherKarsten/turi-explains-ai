@@ -301,9 +301,29 @@ Diese Themen bauen auf dem Bauplan auf und kommen erst, wenn die neun Stationen 
   französische Satz hat sieben (308 px) und wird bei 320 px Breite knapp; dort zählt die Tippfläche je Stockwerk, nicht je Spalte.
 - Bei „Bewegung reduzieren“ springt das Bild von Zustand zu Zustand. Alles ist mit der Tastatur erreichbar, und jeder Schritt steht auch als Text da.
 
-**Vorbilder zum Anschauen:** „LLM Visualization“ von Brendan Bycroft (3D-Rundgang durch ein kleines Modell, vielleicht die Darstellung mit den Schichten,
-an die Karsten sich erinnert) und „Transformer Explainer“ (echtes GPT-2 im Browser). Beide setzen mehr Vorwissen voraus. Übernommen
-wird nur die Idee, kein Code und kein Bild.
+### Vorbild und Detailgrad
+
+Vorbild für die Darstellungsform ist „LLM Visualization“ von Brendan Bycroft, ein 3D-Rundgang durch ein kleines Modell.
+
+**Rückmeldung von Karsten (2. Januar 2027):** Die räumliche Darstellung ist sehr ansprechend. Für Einsteiger ist sie so aber noch sehr
+schwer zu verstehen. Ob der dort gezeigte Detailgrad übernommen werden soll, ist offen.
+
+**Vorschlag, noch nicht freigegeben:** die räumliche Form übernehmen, den Detailgrad nicht.
+
+| | Vorbild | Vorschlag für die Haube |
+|---|---|---|
+| Erster Blick | das ganze Modell mit allen Rechenfeldern | wenige große Blöcke, durch die der Satz wandert |
+| Beispiel | drei Buchstaben sortieren | ein Satz, dessen nächstes Wort man selbst errät |
+| Ein Schritt | eine Rechenoperation | ein Gedanke in Alltagssprache |
+| Zahlen | an jeder Stelle | nur auf Wunsch und nur an einem kleinen Ausschnitt |
+| Ansicht | frei beweglich | fester Blickwinkel, die Seite führt zur richtigen Stelle |
+
+- Zahlen erscheinen nur, wo eine frühere Station sie schon erklärt hat. Auch in Stufe 3 sind es nie alle auf einmal, sondern etwa die Rechnung zu
+  einem Bogen. Das gilt auch für „Zahlen an jeder Stelle“ in Station `durchlauf`: Jede Stelle lässt sich öffnen, aber immer nur eine.
+- **Prüffrage für das Mockup:** Kann jemand ohne Vorwissen nach einem Durchlauf in zwei Sätzen sagen, was passiert ist? Wenn nicht, kommt etwas weg.
+
+Ein zweites Beispiel ist „Transformer Explainer“ (echtes GPT-2 im Browser), das ebenfalls mehr Vorwissen voraussetzt. Übernommen werden nur
+Ideen, kein Code und kein Bild.
 
 <a id="7-tests"></a>
 ## 7. Tests und Abschlussprojekt
@@ -366,7 +386,8 @@ Noch nicht freigegebene Bauteile bleiben im Bauplan blass und ohne Link.
 | Neuer Teil oder eigene Seite? | Neuer Teil. Eine eigene Seite hätte mehr Platz, bräuchte aber alles doppelt: Navigation, Schriften, Sprachen, Pflege |
 | Name des Teils? | „Im Maschinenraum“, Lernpfad „Wie ein LLM gebaut ist“ |
 | Zählen die neuen Stationen mit? | Nein, eigene Zählung |
-| Flacher Turm oder drehbares 3D? | Turm mit schrägen Ebenen; drehbares 3D höchstens als Zusatz |
+| Wie viel Detail zeigt der Durchlauf? | Wenige große Blöcke; Rechnungen nur auf Wunsch und am kleinen Ausschnitt ([Abschnitt 6](#6-visual)) |
+| Fester Blickwinkel oder drehbares 3D? | Räumlicher Turm mit festem Blickwinkel; Drehen höchstens als Zusatz. Im Mockup vergleichen |
 | Gehört das Mini-Modell zur ersten Fassung? | Ja, wenn der technische Versuch gelingt |
 
 <a id="11-sources"></a>
