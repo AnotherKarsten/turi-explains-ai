@@ -1,5 +1,5 @@
 // Prüft turi-explains-ai.html („Turi erklärt KI“), ai-under-the-hood.html („KI unter der Haube“) und die Startseite
-// index.html (GitHub Pages) so, wie es CLAUDE.md verlangt.
+// index.html (GitHub Pages) so, wie es CLAUDE.md und docs/ verlangen.
 // Aufruf im Repository-Ordner: node .github/pruefung/pruefen.js [Datei]
 // (TURI_SEITEN=turi, haube oder start prüft nur eine der Seiten; mehrere mit Komma)
 // Beendet sich mit Code 1, wenn ein Problem gefunden wurde.
@@ -117,7 +117,7 @@ async function bediene(p) {
   await p.waitForTimeout(150);
 }
 
-// Gleichrangige Knöpfe einer Gruppe sind auf dem Handy gleich breit, damit keiner wichtiger wirkt (siehe CLAUDE.md)
+// Gleichrangige Knöpfe einer Gruppe sind auf dem Handy gleich breit, damit keiner wichtiger wirkt (siehe docs/gestaltung.md)
 const GRUPPEN = '.seg, .row, .parts, .langbar, .presets, .probes, .amp';
 async function gleichBreit(p) {
   return p.evaluate(sel => [...document.querySelectorAll(sel)].flatMap(g => {
@@ -163,7 +163,7 @@ async function ruhe(p) {
 }
 
 // Eine Sprache auf einem Gerät prüfen
-// Turi: Anzahl der Sprechblasen „👀 Schau mal“ je Station (Beobachtungsaufträge, siehe CLAUDE.md)
+// Turi: Anzahl der Sprechblasen „👀 Schau mal“ je Station (Beobachtungsaufträge, siehe docs/gestaltung.md)
 const TURI_LOOK = [3, 2, 1, 4, 2, 3, 2, 2, 3, 2, 0];
 // Turi: Paare aus Bedienelement und Ergebnis je Station (ab 0 gezählt), die auf dem Handy gemeinsam zwischen oberem Rand
 // und Weiter-Leiste passen müssen. Knöpfe werden vorher gedrückt; ein Regler haftet oben, dort zählt der Platz darunter.
@@ -416,7 +416,7 @@ function pruefeHaubePakete() {
   return {sprachen: Object.keys(HAUBE_LANG), errs};
 }
 
-// Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe CLAUDE.md)
+// Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe docs/gestaltung.md)
 const LOOK = {training: 8, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 2, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
   zustimmung: 2, freund: 1, lernen: 1, erkennen: 1, vorurteile: 1, energie: 2, leitplanken: 1, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen

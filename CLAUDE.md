@@ -1,165 +1,103 @@
 # turi-explains-ai
 
-Zwei eigenständige HTML-Lernseiten, die erklären, wie ein Sprachmodell funktioniert:
-„Turi erklärt KI“ (`turi-explains-ai.html`, für Kinder ab etwa 9) und „KI unter der Haube“ (`ai-under-the-hood.html`, für
-Jugendliche und Erwachsene, Du-Form), dazu die Startseite `index.html`, die beide vorstellt, und
-`teachers.html` (Seite für Lehrkräfte mit Stundenverläufen und Arbeitsblättern). Veröffentlicht wird mit
-GitHub Pages aus `main` (https://anotherkarsten.github.io/turi-explains-ai/). Das Maskottchen heißt Turi (nach Alan
-Turing). Die Regeln unten gelten für alle Seiten, sofern nicht anders angegeben.
-Kein Build, keine Abhängigkeiten. CSS, JavaScript und die Schriften (Base64, SIL OFL 1.1) stehen inline in der Datei.
-Die Seiten laden nichts aus dem Internet; keine externen Ressourcen (CDNs, Webfonts, Bilder, Tracking) hinzufügen.
-Sprache der Seite, der Commits und der Pull Requests: Deutsch.
+Interaktive Lernseiten, die erklären, wie ein Sprachmodell funktioniert. Veröffentlicht mit GitHub Pages aus `main`:
+https://anotherkarsten.github.io/turi-explains-ai/
 
-## Aufbau
+| Datei | Inhalt | Zielgruppe |
+|---|---|---|
+| `turi-explains-ai.html` | „Turi erklärt KI“, 11 Stationen mit dem Maskottchen Turi (nach Alan Turing) | Kinder ab etwa 9 Jahren |
+| `ai-under-the-hood.html` | „KI unter der Haube“ (kurz: Haube), 24 Stationen in vier Teilen, ohne Maskottchen | Jugendliche ab etwa 14 Jahren und Erwachsene |
+| `index.html` | Startseite, stellt beide Lernseiten vor | alle |
+| `teachers.html` | Stundenverläufe und Arbeitsblätter | Lehrkräfte |
 
-- Im Repository liegen nur die aktuell nötigen Dateien: `turi-explains-ai.html` (Turi), `ai-under-the-hood.html` (KI unter der Haube),
-  `index.html` (Startseite für GitHub Pages), `teachers.html` (für Lehrkräfte), `sitemap.xml` und die Vorschaubilder `share-turi.png`, `share-haube.png`, `share-start.png` (Auffindbarkeit), `.nojekyll`, `README.md`, `CLAUDE.md`, `LICENSE`, `LICENSES/` und `.github/` (Prüf- und Release-Ablauf). Keine Kopien alter
-  Versionen ablegen; die Historie steht in Git.
-- Auffindbarkeit: Jede Seite hat im Kopf eine Beschreibung, Sprachfassungen (`hreflang` für die sechs `?lang=`-Adressen und `x-default`), Vorschau-Angaben für geteilte Links (Open Graph mit einem Bild 1200 × 630) und Angaben als Lernmaterial (JSON-LD, `LearningResource` bzw. `WebSite`). Titel und Beschreibung wechseln mit der Sprache: Das Programm setzt `document.title` und die Beschreibung aus dem Sprachpaket (Turi `L.seo`/`L.desc`, Haube `ui.seo`/`ui.desc`, Startseite `seo`/`desc`, Lehrkräfte `TEACH_META[..].desc`). `sitemap.xml` führt alle Seiten mit ihren Sprachfassungen; bei Änderungen `lastmod` anpassen. Eine `robots.txt` hilft hier nicht, weil sie im Wurzelverzeichnis der Domain liegen müsste; die Sitemap wird in der Google Search Console eingereicht. `pruefen.js` prüft das alles. Neue Seiten bekommen dieselben Angaben und einen Eintrag in der Sitemap.
-- „KI unter der Haube“: 24 Stationen in vier Teilen (`parts`: z „Das große Bild“, a „So funktioniert ein Sprachmodell“
-  mit `flow` „Der Weg deiner Frage“, der als Rückblick auf der Abschlussseite steht, b „Klug damit arbeiten“, o „Ausblick“, Stand 2026, bei Bedarf aktualisieren), je Station Text, ein Labor (`lab.type`: check, compare, layers, team, sort,
-  diffusion, train, tokens, map, attention, window, temperature, confidence, lookup, prompt, bias, cost, ampel, recht, agent, detect;
-  manche Labore haben einen Zusatzteil im selben Paket: `deep` „Schicht für Schicht“ (Weiterklicken, Ablaufen mit 3 Sekunden je Schicht) und `off` „Ohne Aufmerksamkeit“ bei attention, `live` (Beschriftung der Zeile direkt unter dem Regler, in der die erste Angabe mit dem Budget mitläuft), `mem` „Gedächtnis“ und `long` „Wenn der Chat zu lang wird“ bei
-  window, `save` „Warum lange Chats teurer werden“ mit Spar-Liste bei cost, `axes` „Jede KI mit zwei Fragen einordnen“, `levels` „Drei Stufen“ und `here` (Markierung im Kreis) bei sort, `img` „Bildkacheln“ bei tokens, `rate` „Bewerten wie im Feinschliff“ und `how` Hinweiskasten bei compare), die Klappe „Unter der
-  Haube“ (`hood`, Fachbegriffe) und „Im Alltag heißt das“ (`everyday`), dazu Merksatz (`take`), Transferfrage (`ask`) und bei manchen Stationen „Erst schätzen“ (`guess`, Auflösung unter dem Labor). Der erste Satz von `text` steht vor dem Labor, der Rest danach unter „Was dahintersteckt“ (`leadOf()`); den ersten Satz deshalb so schreiben, dass er für sich steht. Jede Station hat ein Lernziel (`goal`, „Danach weißt du …“) und eine Profi-Aufgabe (`pro`: `q`, `a`, Lösung zum Aufklappen), acht Stationen eine Karte „Mit echter KI ausprobieren“ (`try`: `prompt`, `task`), etwa jede zweite ab Station 3 eine Rückfrage zu einer früheren Station (`recall`: `from` = Stations-id, `q`, `opts`, `a`, `why`). Der Mythos-Check (`myth`, sechs Aussagen, `a` 0 = Mythos, 1 = Fakt, `st` = Station zur Aussage) steht vorher als Vorstation `#vorab` (`prePage()`, „0“ in der Nummernleiste, `ui.preKick`) und nachher auf der Abschlussseite. Die Übersicht hat keinen Mythos-Check; ihr Startknopf führt ohne Lernpfad zur Vorstation (`ui.startBtn`), mit Lernpfad zu dessen erster Station (`ui.pathGo`). Station 1 führt mit „Zurück“ zur Vorstation. Die Startseite schickt den vollen Lernpfad nach `#vorab`, kürzere Lernpfade direkt zu ihrer ersten Station. Der rote Faden „Der Fall“ (`story`: `parts` je Teil-id ein Absatz, auf der Übersicht im Teilkopf und oben in der ersten Station des Teils; `cases` sechs Situationen mit `s`, `opts`, `a`, `st` = Station, `why`) wird auf der Abschlussseite entschieden (`caseHtml()`, `#fall`). Die KI-Werkstatt steckt im Labor der Station `einsatz` (`lab.werk`: `tasks` mit `btn`, `ask`, `src`, `out` als Sätze, `bad` = Index des zu prüfenden Satzes, `why`, `check`, optional `outLbl`). Die Teilnahmebescheinigung (`makeCert()`, `#bescheinigung`) nutzt dieselbe PDF-Technik wie der Spickzettel (`pdfBytes()`, `savePdf()`); der Name wird nicht gespeichert. Besuchte Stationen (`haube-seen`), den gewählten Lernpfad (`haube-path`, Stationen je Pfad in `PATHS`; vier Pfade, der vierte „Junge Forschende“ ab 12 Jahren; `?path=0…3` oder `?path=all` in der Adresse wählt ihn, etwa von der Startseite) und die Antworten im Mythos-Check (`haube-myth`) merkt sich der Browser. `QUIZ_ST` ordnet jeder Quizfrage eine Station zu. Wortkarte (`map`, Wörter als `[w,x,y,z]`) und Fehler-Landschaft
-  (`train.land`) lassen sich in 3D drehen (Ziehen, Pfeiltasten). Die Station Training folgt einer Erklärkette in drei Stufen (`land.rg`, Code in `landHtml()`/`reglerBind()`): 1. Zählen mit einer Strichliste, in zwei Schritten: a) erst ohne KI an einem Alltagsbeispiel (`lab.gT`/`gP`, Begrüßungen „Guten …“, Reihenfolge `GSEQ`, `greetHtml()`/`greetBind()`, `#training-g1`/`-gt`/`-gm`); b) dieselbe Darstellung beim Mini-Modell mit Sätzen (`lab.introT`, `lab.intro`). Beide zeichnen echte Striche mit Fünferbündel (`strokes()`, `tallyRows()`, Rechnung `lab.rowOf` „n von gesamt = Anteil“); Anteile sind reines Zählen, ohne Striche steht „–“. Je Sprache ein Alltagsbeispiel, bei dem das gezählte Wort ein eigenes Wort ist (nl „Tot …“, es „Hasta …“, fr „Bonne …“). Beispielsatz zum gewählten Anfang über `onlyEx()`. Der Begriff „Strichliste“ wird hier eingeführt, Teil 2 und 3 beziehen sich darauf; 2. das Mini-Modell wird umgebaut: nur noch zwei Wörter, ein Regler (= Gewicht) statt Strichliste. Die Einleitung (`rg.p`) sagt, warum: Die Strichliste gehört zu einem ganzen Satzanfang und ist bei einem neuen Anfang leer (`rg.tqH`, das geänderte Wort ist fett), ein Regler gehört zu einem einzelnen Wort („Himmel“). Sie nennt den Vorteil positiv: gleich der Test mit „Der Himmel war …“, und in Teil 3 lehrt ein Satz über den Himmel sogar etwas über das Meer (das kann keine Strichliste). Nicht zugeben, dass eine Strichliste nur für „Himmel“ hier dasselbe könnte: Das nimmt Leserinnen den Grund weiterzulesen und lässt den Test geschummelt wirken. Der Regler steht für den Anteil von Wort A in ganzen Prozent. Vier Kästen (je ein `.land>.stair`, also eigene Fokus-Kästen), jeder Regler mit eigenem Namen, damit niemand sie verwechselt: Farben: Balken für „blau“ blau (`.bar.wa`), für „grau“ grau (`.bar.wb`); die Schiebe-Regler in `.rgl` haben eine neutrale Schiene ohne rote Füllung, weil die Füllung sonst auf der grau-Seite läge; der Regler im Training ist ein eckiger Schieber (kein runder Griff), damit niemand ihn anfassen will. a) „Regler zum Ausprobieren“ (`#training-rw`, von Hand; die Balken zeigen genau seine Stellung; `rg.hand` sagt, dass beim Training niemand von Hand schiebt); b) „Regler im Training“ (`#training-r1`/`-rn`, Bild `#training-rv`): Jeder Satz (`RSENT`, Satzanfänge in `land.s1.ctx`) rückt ihn um ein Fünftel dessen, was bis 100 % fehlte, zum Wort im Satz. Im Bild ist gelb, was bis zum Ziel fehlte (Ring am Ziel-Ende), der Pfeil ist das Fünftel, der gestrichelte Kreis der Stand vorher. Nach „Nächsten Satz lesen“ kommt zuerst die Ansage (`rg.pre`: welcher Satz, wohin er zieht; Pfeil und Gelb vom Satz davor sind dann schon weg), nach 1,4 Sekunden die Bewegung und danach die Rechnung (`rg.step`, ihr Platz ist vorher frei). Gezählt werden die fünf Sätze, nicht die Klicks: „Satz 3 von 5 (14-mal gelesen)“. Auf dem Handy passen Bild, Knopf und Rechnung zusammen unter die Kopfzeile: Die Balken stehen deshalb über dem Bild, „Zurück auf 50 %“ unter der Rechnung, und die Rechnung bleibt kurz (`.mres.eng`; `pruefen.js` misst das). Die Rechnung nennt Erwartung (bei „grau“ mit „denn der Regler stand bei 68 % blau“), was bis 100 % bzw. 0 % „blau“ fehlte (immer auf der sichtbaren Skala, nie „100 % grau“, mit „ganz rechts/links“), das Fünftel (bei Bruchzahlen „13,6, gerundet 14“) und den Stand danach, damit man nachrechnen kann; bei „grau“ beantwortet ein Zusatz die Achte-auf-Frage („weiter als bei ‚blau‘, weil mehr fehlte“). Satzteile wie „Der Regler im Training bleibt dabei, wo er ist“ gibt es nicht: Was nicht zu sehen ist, wird nicht angesagt. „Warum ein Fünftel?“ steht offen als Festlegung da (`rg.why`). Darunter der Test „Der Himmel war …“ (`rg.test`, `#training-rt`/`-ro`): Er nimmt genau den Regler im Training, aber nur beim Antippen; liest das Modell danach weiter, steht dort „Der Regler ist seit deinem Test weitergerückt“ (`rg.tStale`), damit sich nichts unbemerkt ändert; c) „Durchgänge“ (`#training-cr`/`-cn`, Kurven `#training-cv`): je 40 Sätze ab 50 % mit wählbarer Schrittweite (ein Zehntel, ein Fünftel, die Hälfte; `data-rs`), jede Schrittweite eine Kurve, Achse in 20er-Schritten mit Hilfslinien, die neueste Kurve dick, ältere dünn; Meldung mit Spanne und Durchschnitt der letzten zehn Stände, ab zwei Kurven das Fazit (`rg.cAll`), dazu der Begriff Lernrate; der Regler im Training bleibt dabei stehen; d) „Probe-Stellung“ (`#training-dw`, 10 bis 95 in Fünferschritten): Zwei Balken zeigen, wie weit die vier „blau“-Sätze nach rechts und der „grau“-Satz nach links schieben würden, alle fünf von derselben Stellung aus (das sagt der Text ausdrücklich, sonst wirkt es wie ein Widerspruch zum Training, wo der Regler nach fünf Sätzen erst bei 70 steht); über den Balken steht, was sie zeigen (`rg.dBar`); die Meldung nennt nur, welcher Zug stärker ist, keine Summe (die Summe führt von jeder Stellung genau auf 80, und Leserinnen rechnen sie trotzdem aus); der Text nennt die Probe-Stellung ausdrücklich ein Gedankenspiel; darum löst `rg.dNote` unter der Meldung auf, warum der Regler im Training nach fünf Sätzen erst bei 70 steht (er rückt nach jedem Satz: von der Mitte aus zöge jeder Satz 10, im Training zogen die „blau“-Sätze 10, 8, 9, 7 und der „grau“-Satz 14; alle Zahlen aus `sim`); bei 80 % sind beide gleich, `rg.dEq` sagt, warum das kein Zufall ist (4-mal so viel fehlt, 4-mal so viele Sätze), und rechnet Zehntel und Hälfte vor (`rg.dEq`, 4 × 4 = 1 × 16). Namen je Sprache: Regler/slider/curseur/cursore/regulador/schuifje, Durchgang/run/série/giro/ronda/ronde, Probe-Stellung/trial position/position d’essai/posizione di prova/posición de prueba/proefstand; 3. Wörter mit eigenem Regler (`land.wk`, Code in `wortHtml()`/`wortBind()`): Himmel, Meer, Kaffee, Tee haben je einen Platz auf einer Linie (fester, gemischter Start `WF0`; blasse Kopien unter der Linie zeigen die Startplätze, sobald sich etwas bewegt hat), dazu Antwort-Regler je hinterem Wort. Die Platz-Schritte werden mit der Zeit kleiner, damit Himmel und Meer in Schritt 2 beieinanderbleiben. Schritt 1 liest vier Sätze 10-mal (`WA`), Himmel/Meer und Kaffee/Tee rücken von allein zusammen; Schritt 2 (erst danach aktiv) nimmt „Der Himmel ist blau“ dazu (`WB`). Die Tabelle zeigt, was das Modell nach Himmel/Meer/Tee erwartet (`WQ`); unter dem Meldungskasten zählt eine Strichliste sichtbar mit (`wk.tallyT`, `#training-wz`); über den Knöpfen steht die Beobachtungsfrage zur Zeile „Das Meer ist …“ (`wk.look`); am Ende vergleicht `wk.cmp` Strichliste (0 % „blau“ beim Meer) und Regler (rund 54 %) und sagt offen, dass das Mini-Modell Himmel und Meer danach kaum unterscheidet. Spanisch nutzt „está tranquilo/azul/caliente“, damit alle Sätze dasselbe Verb haben. Durchgehend ein Wort für die Änderung („Stück“, en step, fr/it/es pas/passo/paso, nl stuk). Die 3D-Landschaft für zwei Regler (`s3`) steht eingeklappt in der Vertiefung (`details.vert`, `land.deepT`/`deepP`). Ihre Trainingstexte sind umschaltbar (`DS`): Dann tauschen die Täler ihre Tiefe, und `swapW()` tauscht in den Hinweisen die beiden Wörter aus `land.words`; diese Wörter dort deshalb unflektiert schreiben. Am Ende Quiz (zwölf Fragen) und Spickzettel; das PDF erzeugt die
-  Seite selbst (A4, Helvetica, WinAnsi-Zeichensatz: nur Zeichen verwenden, die es dort gibt). Gleiche Farben, Schriften
-  und Tasten wie Turi, aber ohne Maskottchen.
-- KI unter der Haube ist in Ansichten derselben Datei aufgeteilt (Hash-Adressen): `#uebersicht` (Startseite, nur Lernpfade, Teile und Karten, keine Inhalte),
-  `#<Stations-id>` (eine Station je Ansicht, mit Nummernleiste und Zurück/Weiter) und `#abschluss` (Mythos-Check, Fall, Quiz,
-  Spickzettel und Bescheinigung; `#quiz`, `#spickzettel`, `#fall` und `#bescheinigung` führen dorthin). Stations-ids sind sprachunabhängig und bleiben stabil, damit
-  Links funktionieren. `pruefen.js` geht alle Ansichten durch und misst auf dem Handy, ob Knopf und Ergebnis gemeinsam auf den Bildschirm passen (`NAH`). Auf GitHub fallen die Schriften breiter aus als lokal (dort bis zu 80 px mehr Höhe); neue oder knappe Paare deshalb lokal mit erzwungener Schrift `*{font-family:"DejaVu Sans" !important}` nachmessen (obere Grenze) und Luft lassen.
-- Karten „Mit echter KI ausprobieren“ (`try`) haben Knöpfe zu ChatGPT (`chatgpt.com/?q=`) und zur Google-Suche, die den Prompt zusätzlich kopieren; `try.inChat:true` blendet sie aus (Übergabe-Notiz im Kontextfenster). Turi hat keine solchen Knöpfe (ChatGPT erst ab 13).
-- Erklärtexte: Ein Gedanke pro Satz, Beispiele aus dem, was gerade zu sehen ist, und jeder Fachbegriff wird beim ersten Auftreten erklärt (siehe Konzept Phase 4).
-- „Jede KI mit zwei Fragen einordnen“ (Station `ki`, `lab.axes`): Die Fragen stehen nummeriert über der Tabelle (`axes.q1`, `axes.q2`); Zeilenköpfe tragen die Farbe von Frage 1, Spaltenköpfe die von Frage 2 (`.qa`/`.qb`). So zeigt die Farbe, welche Frage wo beantwortet wird.
-- Navigation: Oben steht immer die Zeile `.crumb` mit „⌂ Startseite“ (`startUrl()`, die Online-Startseite mit `?lang=`, damit der Link auch im Artefakt und in der heruntergeladenen Datei funktioniert) und „☰ Übersicht“; sie haftet beim Scrollen am oberen Rand. Darunter steht, wo man gerade ist: ohne Lernpfad „Station 3 von 24 · Training“ (`ui.station`), im Lernpfad „Training · Schritt 1 von 5“ (`ui.pathStep`). Turi hat „⌂ Startseite“ in der Sprachleiste (`ui.navStart`).
-- Mehrere Übungen in einer Station: Jede weitere Übung (`.extra`, in der Station Training die Teile 2 und 3 und die Vertiefung) steht in einem eigenen „Ausprobieren“-Kasten (`fxSplit()` nach dem Binden der Station). Beim Scrollen bleibt der Kasten in der Bildschirmmitte kräftig, die anderen werden blass (`fxTick`, `.fx-dim`; Regeln siehe „Aus- und Einblenden, ruhig“); Antippen macht einen blassen Kasten wieder kräftig. Die Trennung zeigt man so, nicht mit Erklärtext wie „hängt nicht von oben ab“. Neue Zusatzübungen deshalb als `.extra` anlegen.
-- Aus- und Einblenden, ruhig (beide Seiten): Es darf beim Scrollen nicht hektisch wechseln. Abschnitte unter 60 % der Bildschirmhöhe kommen deshalb zum niedrigeren Nachbarn (`fxMerge()`, `FX_MIN`); bleibt nur eine Gruppe übrig, wird nichts blass. Gewechselt wird erst, wenn die Leselinie 10 % der Höhe in der nächsten Gruppe liegt (`FX_RAND`) und dort 150 ms bleibt (`FX_RUHE`). Überfahren mit der Maus wirkt erst nach 0,4 Sekunden. Die Gruppen bleiben gleich, solange die Station offen ist. `pruefen.js` prüft, dass jede Gruppe genau einmal kräftig wird.
-- Neue Werkzeuge zuerst ohne KI: Jedes Werkzeug, das eine Erklärung benutzt (auch ein scheinbar einfaches wie eine Strichliste, ein Regler, eine Linie), wird zuerst an einem eigenen Beispiel ohne KI eingeführt und erst danach auf das Modell angewandt. Nie Unbekanntes mit Unbekanntem erklären.
-- Nur ankündigen, was man sieht: Ein Text darf nur sagen „sieh zu, wie …“, wenn genau das sichtbar passiert. Vor dem Pull Request mit Bildschirmfoto prüfen.
-- Erklärketten zuerst: Bevor eine Station neu gebaut oder deutlich umgeschrieben wird, die Kette aus kleinen Schritten aufschreiben (was die Lernenden vorher wissen, was danach). Pro Schritt höchstens ein neuer Gedanke; jeder Begriff hat etwas Sichtbares auf der Seite, an dem man ihn sieht (ein Regler, ein Balken, ein markierter Satz); Begriffe werden erklärt, bevor sie benutzt werden; keine Sprünge wie „Zählen → Gewicht“ ohne den Schritt dazwischen.
-- Teach-back-Prüfung: Neue oder umgebaute Stationen, Labore und längere Erklärtexte prüft vor dem Pull Request ein eigener Agent in der Rolle einer Person mit wenig technischem Vorwissen (z. B. Verkäuferin, 48, Mathe war nie ihr Ding). Er bekommt nur, was auf der Seite steht (Text der Station auf dem Handy, Bildschirmfotos, Meldungen nach den Klicks), erklärt die Kette in eigenen Worten, bewertet jeden Schritt (verstanden/teilweise/nicht verstanden) und nennt Stolpersteine, unklare Wörter und Bedienprobleme. Stolpersteine beheben und erneut prüfen, bis die Kette steht; jede Runde mit einem frischen Agenten, damit er die alte Fassung nicht kennt. Höchstens drei bis vier Runden: Jede Runde findet neue Kleinigkeiten, darum aufhören, wenn die Kernschritte verstanden sind und die Zahlen nachgerechnet werden, und die offenen Kleinigkeiten im Pull Request nennen statt weiterzudrehen. Bleibt derselbe Schritt über mehrere Runden nur „teilweise“ verstanden, fehlt meist etwas zum Ausprobieren, kein besserer Text: dann das Experiment bauen (oder vorschlagen) statt weiter umzuformulieren. Zahlen in Meldungen müssen sich nachrechnen lassen. Das Ergebnis im Pull Request kurz nennen. Bei Turi spielt der Agent ein Kind im passenden Alter.
-- Beobachtungsauftrag: Jede Übung hat drei Teile: Auftrag (was tun), Beobachtung (worauf achten) und Auflösung (was das bedeutet). Die Beobachtung steht als eigene Zeile direkt über den Knöpfen oder dem Regler, beginnt fett mit „Achte auf:“ (`look(text,id)`, Text `ui.lookKick`, Inhalt im Sprachpaket als `look`), hat höchstens 15 Wörter, keine Farbe und keinen Kasten und nennt etwas, das man auf dem Bildschirm sieht (eine Zeile, einen Balken, einen Regler, eine Zahl). Bei Vergleichen nennt sie die Knöpfe beim Namen („Nische“, „Variante 2“), damit klar ist, was man antippt; liegt das Ergebnis nicht direkt darunter, sagt sie, wo („oben im Chat“, „ganz unten“). Hinweise wie „beobachte, was sich ändert“ stehen dann nicht mehr in der Einleitung. Vor dem Einbau per Bildschirmfoto prüfen, dass die angekündigte Änderung zu sehen ist. Die Zeile steht im Sprachpaket am Objekt der Übung (`lab.look`, bei Zusatzteilen `land.look`, `img.look`, `deep.look`, `rate.look`, `save.look`, `wk.look`, `why.look`, `mem.look`, in der Station Training außerdem `gLook` und `tLook` für die beiden Strichlisten; in „Nachschlagen“ je Frage `items[].look`; `deep.look` und `rate.look` sind Funktionen, die das Wort bzw. den Punktnamen einsetzen) und wird im Template nur gezeigt, wenn es sie gibt. `pruefen.js` zählt die Zeilen je Station (`LOOK`) und prüft, dass jede direkt über einem Bedienelement steht, sichtbar ist und kurz bleibt (Deutsch höchstens 15 Wörter, andere Sprachen 20); neue Zeilen dort mitzählen. Konzept und Bestandsaufnahme: Konzeptseite „Beobachtungsaufträge in allen Stationen“. Turi zeigt die Beobachtung als kleine Turi-Sprechblase (siehe „Turi, Beobachtungsauftrag“).
-- KI unter der Haube, offene Übungen: Verlässt man eine Station, in der nicht alle Übungen bedient wurden (`labUnits()`: jedes `.lab` mit Bedienelementen außerhalb einer Vertiefung; bedient = Klick oder Eingabe darin, `TRIED`), erscheint unten kurz ein Hinweis mit „↩ Zurück“ (`toast()`, `ui.skipNote`). Er blockiert nichts, verschwindet nach 7 Sekunden, kommt je Station nur einmal und nicht direkt nach „Zurück“. „Bilder aus Rauschen“ startet mit der Motivwahl; es gibt nur noch „Neu mit anderem Rauschen“.
-- Rückmeldungen trennen, was sinnvoll war, von dem, was stimmt: „Antworten prüfen“ (`type:'check'`) zählt Warnzeichen (`bad` oder `warn`: richtige, aber genaue Zahl) und erfundene Aussagen getrennt (`result(w,W,f,b,x)`). Prozentzahlen, die keine Wahrheit messen, bekommen den Hinweis direkt daneben: In „Erfundene Antworten“ erklärt `barsNote` am höchsten Balken, dass die Zahl sagt, wie oft das Modell diese Antwort wählt, nicht wie wahr sie ist.
-- KI unter der Haube unterscheidet drei Arten von Bedienelementen: Aktionen (`.btn`, Taste mit Schatten; `.primary` mit ▶
-  für die Hauptaktion, `.ghost.undo` mit ↺ zum Zurücksetzen), Auswahlen (`seg()` mit `.opt`, flache Pillen mit Kreis,
-  gewählt dunkel mit gefülltem Kreis, mit Beschriftung wie „Frage:“; auch Antworten in Spielen und im Quiz), und Schalter für an/aus (`tgl()`). Hinweise und Warnungen
-  stehen in Kästen (`callout()`). Gruppen sind sauber ausgerichtet: Die Beschriftung einer Auswahl (`.seglbl`) steht in eigener Zeile;
-  auf dem Handy (bis 600 px) steht jede Option und jeder Knopf einer `.row` in eigener Zeile in voller Breite, Auswahlen aus ganz kurzen
-  Optionen (höchstens 3 Zeichen, `data-short`, z. B. Nummern) gleich breit in einer Zeile; auf Tablet und PC behalten Knöpfe ihre Breite.
-  Gleichrangige Knöpfe einer Gruppe sind auf dem Handy immer gleich breit, keiner darf wichtiger wirken: das gilt auch für Antwortknöpfe im Quiz
-  (`.row>button`), Prompt-Bausteine (`.parts`) und die Sprachwahl (zwei gleich breite Spalten). Turi macht es genauso (`.row`, `.presets`,
-  `.probes`, `.amp`; kurze Wörter mit `data-short` und die Sprachwahl in zwei Spalten). Keine Gruppen in diesem Sinn: Wort-Chips auf Karten,
-  Tokens eines Satzes, Stationsleiste. `pruefen.js` prüft auf dem Handy, dass alle Knöpfe einer Gruppe gleich breit sind (`gleichBreit`, Gruppen in `GRUPPEN`). Beim Tippen bleibt das angetippte Element an seiner Stelle (`hold()`), Ergebnisflächen
-  haben reservierten Platz, damit nichts springt. Anzeigen (Schnipsel, Chips, Schichten) sind flach, ohne Kreis und
-  ohne Schatten; Ergebnisse zu einer Auswahl stehen in einer beschrifteten Fläche (`.outbox`).
-- Turi: In der Sprechblase steht zuerst das Lernziel (`ui.goals`, eins je Station außer der letzten). Station 1 beginnt mit „Was glaubst du?“ (`ui.myth`, vier Sätze als `[Text, wahr?, Erklärung]`), die letzte Station fragt dieselben Sätze noch einmal ab (Aufgabe) und vergleicht. Ab Station 3 steht oben „Weißt du noch?“ (`ui.recall`, je Station ein Eintrag oder `null`), unten eine Profi-Frage (`ui.pro`, `[Frage, Antwort]` oder `null`). Unter dem Lernziel steht die Schulfest-Mission (`ui.story`, ein Satz je Station, `ui.storyKick` mit Doppelpunkt). Die letzte Station verweist Kinder ab 12 auf den Lernpfad „Junge Forschende“ (`ui.bridge`). Die Antworten bleiben nur im Speicher der Seite.
-- Turi zeigt keine Prozente (Kinder ab 9 kennen sie noch nicht): Der Test in Station 1 zählt („3× gelesen“, sonst `ui.trNever`), und der Satz darunter nennt das seltene Wort der gewählten Anfrage (`ui.trNoteN(n,w)`). Rate-Verteilungen stehen als Anzahl unter der Zeile `ui.of100` („Wenn man Turi 100-mal fragt …“, nicht „rät“, weil das Würfeln erst in Station 7 kommt; Zahl mit `ui.times`), Aufmerksamkeit als Punkte von 100 (`ui.attPts`). Auf dem Handy stehen Wort und Zahl über dem Balken, der Balken nutzt die volle Breite.
-- Turi, Training (Station 1): drei Kästen hintereinander, Knopf und Balken stehen immer nebeneinander (`knobRow()`). a) „Dreh selbst“ (`#own`, `T.own`): drei Knöpfe von Hand, eingeführt mit dem Lautstärke-Knopf am Radio; das dritte Wort ist der Quatsch („Käse“, `OWN_C`). b) „Jetzt dreht das Lesen“ (`#trOne`, `#trRead`): Satz, Rateversuch, richtiges Wort, dann der gelbe Hinweis, welcher Knopf aufdreht (`ui.trTurn`, nur das Wort fett), und erst danach (1,4 Sekunden) die Bewegung. Der Hinweis steht nicht direkt unter der Taste, sonst verrät er das Wort vor dem Rateversuch. Jeder der 16 Sätze dreht an sichtbaren Knöpfen; Sätze mit einmaligem Anfang teilen sich ihre letzten Wörter als Auswahl (`candOf()`). c) „Frag Turi“ (`#probes`, `#trAns`): Die Antwort gilt für den Stand beim Fragen (`T.asked`). Liest Turi weiter, verschwindet sie („Frag ihn noch einmal!“), damit sich nichts unbemerkt außerhalb des Blicks ändert. Dass in echt kein Knopf zu nur einem Wort gehört, sagt `ui.trReal`.
-- Turi, Beispielsätze (`PRESETS`; für Kinder heißen sie „Satz“, nicht „Anfrage“): Sie stehen nicht im Seitenkopf, sondern als kleine Zeile „Dein Satz … · wechseln“ (`#anf`, `renderPresets()`) nur in den Stationen, deren Inhalt von ihr abhängt (`ANF_ST`). Nach dem Wechsel bestätigt eine Zeile direkt an der Stelle (`ui.anfDone`), oben in der Zeile oder unter „Probier auch die anderen Sätze“.
-- Turi, Aus- und Einblenden: Wie in „KI unter der Haube“ ist beim Scrollen die Übung in der Bildschirmmitte kräftig, die anderen sind blass (`fxTick()`, `.fx-dim`); solange der Text darüber gelesen wird, ist nichts blass. `fxGroups()` teilt den Inhalt einer Station auf: Jeder Kasten (`.panel`, `.trgrid`) beginnt eine Übung, lose Zeilen danach gehören dazu, nach „Weißt du noch?“ und „Was glaubst du?“ beginnt immer eine neue. Zeigt ein Kasten das Ergebnis der Übung davor, bekommt er `data-mit` und bleibt mit ihr zusammen kräftig. Antippen und „Hinspringen“ halten eine Übung kräftig, bis man weiterscrollt. Am Seitenende wandert die Leselinie nach unten, damit auch die letzte Übung an die Reihe kommt. `pruefen.js` prüft, dass jede Übung einmal kräftig wird und Antippen wirkt.
-- Turi, Beobachtungsauftrag: `turiLook(text)` setzt einen kleinen Turi mit Sprechblase „👀 Schau mal:“ (`ui.lookKick`) direkt über das Bedienelement, in den Stationen 1 bis 10. Die Texte stehen in `ui.look` (ein Schlüssel je Übung; `bank` und `cheese` sind Funktionen, die das Wort einsetzen) und an der Landkarte in `ui.mapLook`: eine oder zwei kurze Fragen in Kindersprache, höchstens 15 Wörter (andere Sprachen 20), die man mit dem beantworten kann, was man sieht („Schnipsel“ statt „Token“, kein „Schau“ am Anfang, weil „Schau mal“ schon davorsteht). Liegt das Gesuchte nicht direkt darunter, sagt die Blase „oben“ oder „unten“. Das Schild „Aufgabe N“ steht über der Sprechblase (`taskHost()`). Keine Sprechblase haben Quiz- und Sortierspiele (Feinschliff, Ampel, „Glauben oder nachprüfen?“), weil dort die Aufgabe schon die Frage ist. `pruefen.js` zählt die Blasen je Station (`TURI_LOOK`) und prüft Platz, Sichtbarkeit und Länge; neue dort mitzählen. Das Bild in „Wort für Wort“ startet mit der Motivwahl, dazu gibt es nur „Nochmal mit neuem Rauschen“.
-- Turi, Begriffe: Für Kinder heißt es „Schnipsel“ (en snippet, fr morceau, it pezzetto, es trocito, nl stukje). Station 5 („Aufmerksamkeit“) spricht durchgehend so, auch in Aufgabe, Hinweisen und Rückfrage; „Token“ steht dort nur einmal in Klammern als Wort der Profis.
-- Turi, Bedeutungs-Landkarte (`MAP_POS`, `REG_POS`, `regionOf()`): Die Plätze gelten für alle Sprachen und Geräte. Sechs Gegenden in zwei Spalten und drei Reihen, je Gegend drei Zeilen Wörter und dann eine Lücke; Zusammengehöriges (Hund/Hunde/Katze, Paris/Berlin, blau/grau) liegt nebeneinander. Auf dem Handy ist die Karte hochkant (`#map`, 8:13, passt so ganz über die Weiter-Leiste). `pruefen.js` prüft, dass sich in keiner Sprache Wörter überdecken, auf dem Handy auch bei 320 px Breite.
-- Turi, „Warum braucht Turi eine Landkarte?“ (Station 4): Die Übung greift die Hunde-Sätze aus dem Lernstapel von Station 1 wieder auf. `whyRead()` liest Sätze, Wörter und Anzahl aus `CORPUS` und `PROBES[1]`; das letzte Wort dort („eckig“) ist das nie gelesene. Ein voller Punkt heißt „selbst gelesen“, ein leerer „vom Nachbarwort abgeguckt“. Keine Prozente und keine erfundenen Anzahlen. Ändern sich die Hunde-Sätze, passen `ui.whyNum` und `ui.whyMap` (nennen „treue“ und „eckig“) mit an. Auf der Landkarte „liegen“ Wörter, sie „wohnen“ dort nicht, und es heißt „Nachbarn des Wortes“, damit Kinder nicht an echte Nachbarn denken.
-- KI unter der Haube, „Warum überhaupt Adressen?“ (Station `wortkarte`, `lab.why`): Die Balken für „Der Hund …“ (`WHY_P0`, 75 und 25 %) stehen fest über denen für „Der Welpe …“ (`WHY_P`), damit man sieht, woher die Erwartung beim Welpen kommt. `why.intro`, `why.num` und `why.map` nennen dieselben Zahlen; bei Änderungen alle zusammen anpassen.
-- Turi, Bedienelement und Ergebnis auf dem Handy: Beide müssen zusammen zwischen oberem Rand und Weiter-Leiste (`.navrow`, bis 159 px hoch) zu sehen sein, bei 664 px Höhe bleiben also rund 505 px. `pruefen.js` prüft die Paare in `TURI_NAH`. In „Warum braucht Turi eine Landkarte?“ steht die Punkte-Tabelle deshalb direkt unter den Knöpfen, der Wörter-Vergleich zeigt bis 640 px einen gemeinsamen Steckbrief (`#pairDuo`, sonst zwei: `#pairCards`), und der Gedächtnis-Regler (`.winslider`) haftet beim Scrollen oben. In Station 7 stehen die Balken zwischen Kreativitäts-Regler und Würfelknöpfen (über der Spalte mit den eigenen Würfen steht `ui.gMine`, sichtbar ab dem ersten Wurf), in Station 8 folgen Knöpfe, Satz und Balken aufeinander („Von vorn“ darunter), und „Nochmal mit neuem Rauschen“ steht direkt unter dem Bild. In diesen beiden Stationen stehen auf dem Handy Wort, Balken und Zahl in einer Zeile (`.bars.eng`), damit alles zusammen passt.
-- Turi unterscheidet ebenso streng: Aktionen sind `.btn` (Taste mit Schatten nach unten, `.primary` für die Hauptaktion),
-  Auswahlen (eine von mehreren Möglichkeiten, auch Antworten in Spielen und im Quiz) sind `.preset` (runde Pille mit
-  Kreis, gewählt gelb mit gefülltem Kreis, `aria-pressed`). Nur was man antippen kann, hat einen Schatten nach unten
-  (auch antippbare Schnipsel und Landkarten-Wörter); Anzeigen und Ergebnisse (Schnipsel zum Ansehen, Steckbriefe,
-  Regelkarten) sind flach. Ergebnisse, die zu einer Auswahl gehören, stehen in einer beschrifteten Fläche (`.result`).
-- Startseite `index.html`: Im `<head>` steht der Meta-Tag `google-site-verification` (Bestätigung für die Google Search Console);
-  er muss dauerhaft und unverändert bleiben.
-- Startseite `index.html`: deutscher Text steht fest im HTML (funktioniert ohne JavaScript), die anderen Sprachen in
-  `INDEX_LANG` (gleiche Schlüssel wie `.de`; Elemente mit `data-k` werden ersetzt). Die Knöpfe führen mit `?lang=` zur
-  gewählten Sprache. „Welche Seite passt zu dir?“ (`#wiz`, nur mit JavaScript, Texte `wiz…`) empfiehlt nach Alter und Zeit eine Seite und einen Lernpfad. Neue oder umbenannte Seiten dort mit aufnehmen. Von dort führt ein Link zu `teachers.html`;
-  deren Texte stehen je Sprache in `TEACH_LANG`, die Arbeitsblätter lassen sich einzeln drucken (`data-print`). Die Seiten verlinken sich gegenseitig über die
-  Pages-Adresse.
-- `README.md` beschreibt Zielgruppe, Inhalte und Benutzung beider Seiten, keine Versionshistorie. Bei neuen oder
-  geänderten Stationen die Beschreibung dort anpassen.
+## Grundregeln
 
-## Lizenz
+- **Eigenständige Dateien:** Kein Build, keine Abhängigkeiten. CSS, JavaScript und Schriften (Base64) stehen inline.
+- **Keine externen Ressourcen:** Die Seiten laden nichts aus dem Internet (keine CDNs, Webfonts, Bilder, kein Tracking).
+- **Sechs Sprachen:** Jede Text- oder Inhaltsänderung erfolgt in de, en, fr, it, es und nl.
+- **Deutsch** ist die Sprache der Commits, Pull Requests und dieser Dokumentation. Die Seiten sprechen die Lernenden mit Du an.
+- **Stabile Adressen:** Dateinamen, Stations-ids und `?lang=`-Adressen bleiben unverändert, damit Links funktionieren.
+- **Keine Altstände:** Im Repository liegt nur, was aktuell gebraucht wird. Die Historie steht in Git.
+- **GitHub Pages:** `.nojekyll` schaltet die Umwandlung durch Jekyll ab und muss bleiben.
 
-- © 2026 Karsten Leick. Programmcode: MIT (`LICENSE`), Inhalte: CC BY-SA 4.0 (`LICENSES/CC-BY-SA-4.0.txt`),
-  Schriften: SIL OFL 1.1 (`LICENSES/OFL-1.1.txt`). Die Lizenzdateien nennen im Kopf beide Seiten; bei neuen oder
-  umbenannten Seiten dort und im Release-Titel (`release.yml`) anpassen. Dateinamen der Seiten sind englisch. Der Lizenzkommentar steht direkt nach `<meta charset>` in der Seite.
-- Die Credits-Zeile im Fußbereich (`ui.credits`) gibt es in allen sechs Sprachen; bei Änderungen alle anpassen.
-- Neue Schriften, Bilder oder Bibliotheken nur mit verträglicher Lizenz einbetten und in `README.md` und `LICENSES/` nennen.
+## Dokumentation
 
-## Sprachen
+Vor einer Änderung den passenden Teil lesen:
 
-- Beide Seiten gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch und Niederländisch. Alle Texte und alle
-  sprachabhängigen Daten (Beispielsätze, Wortkarte, Lernstapel, Tokenizer-Regeln, Wahrscheinlichkeiten) stehen in
-  den Blöcken `TURI_LANG.de`, `.en`, `.fr`, `.it`, `.es`, `.nl` (Turi) bzw. `HAUBE_LANG.de` usw. (KI unter der Haube).
-  Der Programmcode im letzten `<script>` enthält keine Texte.
-- KI unter der Haube, Zusatzteil `deep`: Das mehrdeutige Wort (`word`) ist das letzte Token jedes Satzes, `cue` zeigt auf
-  Wörter davor, ein Satz zieht nach links (`side:-1`), einer nach rechts (`side:1`); das prüft `pruefen.js`.
-- KI unter der Haube: Wortkarten-Koordinaten so wählen, dass sich die Wörter auch auf dem iPhone SE nicht überlappen
-  (prüft `pruefen.js`), und jedes Rätsel in `riddles` (`calc`: A − B + C) muss genau auf ein Wort der Karte führen, auch
-  mit der dritten Koordinate z. Wahrscheinlichkeiten in den Laboren
-  `confidence` und `bias` ergeben je 100 %. Im Labor `tokens` vergleicht jede Sprache mit einer anderen (`other`).
-- Jede Text- oder Inhaltsänderung in allen sechs Sprachen machen. Alle Pakete haben dieselben Schlüssel und gleich
-  lange Listen (Fortschritt wird über Listenpositionen gespeichert und bleibt beim Sprachwechsel erhalten).
-- Gewichte in `attw` und `bank[].w` beziehen sich auf die Tokens, die der Tokenizer der Sprache wirklich erzeugt.
-  Das Doppelbedeutungs-Wort (`amb`) muss das letzte Token der `bank`-Sätze sein.
-- Notrufnummern in `ui.help` sind länderspezifisch; bei Änderungen die Nummer prüfen.
-- Französisch: vor ? ! : ; und innerhalb von « » ein geschütztes Leerzeichen (U+00A0) verwenden.
-- Ausnahme: Der Hinweis für Vorschaufenster ohne JavaScript (`#nojs`, direkt am Anfang der Seite) steht fest im HTML,
-  in allen sechs Sprachen untereinander. Er wird beim Programmstart entfernt. Ohne JavaScript ist nur er sichtbar.
+| Aufgabe | Dokument |
+|---|---|
+| Texte, Übungen, Bedienelemente oder Übersetzungen ändern | [docs/gestaltung.md](docs/gestaltung.md) |
+| „Turi erklärt KI“ ändern | [docs/turi.md](docs/turi.md) |
+| „KI unter der Haube“ ändern | [docs/haube.md](docs/haube.md) |
+| Startseite, Lehrkräfte-Seite, Suchmaschinen-Angaben, neue Seiten | [docs/startseite.md](docs/startseite.md) |
 
-## Änderungen einpflegen
+`README.md` richtet sich an Nutzerinnen und Nutzer: Zielgruppe, Inhalte, Benutzung, keine Versionshistorie. Ändern sich
+Stationen, die Beschreibung dort anpassen. Ändert sich eine Regel, das passende Dokument im selben Pull Request anpassen.
 
-- Änderungen direkt in `turi-explains-ai.html` bzw. `ai-under-the-hood.html` vornehmen; ein Commit pro zusammengehöriger Änderung mit aussagekräftiger
-  Beschreibung auf Deutsch.
-- Kommt eine Fassung aus einem Claude-Artefakt, die beim Veröffentlichen ergänzte Hülle entfernen (erste Zeile
-  `<!doctype html><html><head>…<body>` und das abschließende `</body></html>`). Die Datei beginnt dann mit
-  `<meta charset="utf-8">` und endet mit `</script>`.
+## Arbeitsablauf
+
+1. **Stand holen:** `git log --oneline -15` und die letzten Pull Requests lesen; offene Punkte stehen in deren Beschreibung.
+   `git log vX.Y.Z..main --merges` (neuester Tag) zeigt, was noch in keinem Release steckt.
+2. **Entwerfen:** Vor dem Umbau einer Station ein Mockup zur Freigabe zeigen. Kleine Korrekturen brauchen keins.
+3. **Ändern:** Die HTML-Dateien sind bis zu 1,4 MB groß. Mit `grep -n` nach Funktionsnamen oder Textschlüsseln suchen,
+   nicht ganz ausgeben. Nützt die Änderung auch der anderen Lernseite, sie dort ebenfalls vorschlagen.
+4. **Prüfen:** siehe unten. Ein Commit umfasst eine zusammengehörige Änderung, ein Pull Request einen Arbeitsschritt.
+5. **Pull Request:** Nach dem Push einen Pull Request in `main` erstellen, Checks und Kommentare bearbeiten. Ist „Seite
+   prüfen“ grün und nichts offen, mit Merge-Commit mergen (kein Squash). Diese Schritte sind dauerhaft freigegeben.
+6. **Nach dem Merge:** Den Branch löschen (GitHub erledigt das auch selbst) und die Artefakte aktualisieren.
+
+Rulesets auf GitHub: `main` ist nur per Pull Request mit Merge-Commit änderbar, Release-Tags `v*` sind unveränderlich.
+Keine Force-Pushes, keine umgeschriebene Historie.
+
+### Claude-Artefakte
+
+Private Kopien im Claude-Konto des Maintainers. Beim Aktualisieren die Adresse angeben, damit der Link gleich bleibt.
+Fehlt der Zugriff, im Ergebnis nennen, was noch zu aktualisieren ist.
+
+- „Turi erklärt KI“: https://claude.ai/artifact/1guaZGeT4azJK99MLM2iwU (aus `turi-explains-ai.html`)
+- „KI unter der Haube“: https://claude.ai/artifact/WZK9aGHNrd51eBWr6Qpdki (aus `ai-under-the-hood.html`)
+- Konzeptseite „Beobachtungsaufträge in allen Stationen“: https://claude.ai/artifact/AEYZYowsD4PTqFmZaeQ1ZP (Claude Doc, Stand eintragen)
+
+Kommt umgekehrt eine Fassung aus einem Artefakt, die ergänzte Hülle entfernen (`<!doctype html><html><head>…<body>` am
+Anfang, `</body></html>` am Ende). Die Datei beginnt mit `<meta charset="utf-8">` und endet mit `</script>`.
 
 ## Prüfen
 
-Vor jedem Push alle geänderten Seiten mit Playwright (vorinstalliert, `require('playwright')`) öffnen, durch alle
-Stationen klicken und auf JavaScript-Fehler (`pageerror`) prüfen. Dabei prüfen, dass keine Anfrage ins Internet geht.
-Die Seite muss auf dem iPad gut bedienbar sein: zusätzlich mit iPad-Emulation (`devices['iPad (gen 7)']` hoch,
-`devices['iPad Pro 11 landscape']` quer) prüfen, dass nichts horizontal überläuft und Tippflächen mindestens 44 px hoch sind.
-Hover-Effekte nur in `@media (hover:hover)`, Touch-Anpassungen in `@media (pointer:coarse)`.
-Alle Sprachen prüfen: die Seite mit `?lang=de`, `?lang=en`, `?lang=fr`, `?lang=it`, `?lang=es`, `?lang=nl` öffnen und auf
-Fehler, Überlauf und deutsche Textreste prüfen. Außerdem einmal mit `javaScriptEnabled:false` öffnen: Dann muss der
-Hinweis `#nojs` sichtbar und die eigentliche Seite ausgeblendet sein.
+```sh
+node .github/pruefung/pruefen.js                                        # alles, Pflicht vor jedem Push
+TURI_SEITEN=turi TURI_SPRACHEN=de,fr node .github/pruefung/pruefen.js   # schnelle Probe
+```
 
-Diese Prüfungen macht das Skript `.github/pruefung/pruefen.js` für alle Seiten einschließlich der Startseite und der Seite für Lehrkräfte (`node .github/pruefung/pruefen.js`,
-Exit-Code 1 bei Problemen; `TURI_SPRACHEN=de,fr` und `TURI_SEITEN=turi`, `haube` oder `start` (Startseite und Lehrkräfte) für schnelle Proben). Bei KI unter
-der Haube prüft es zusätzlich den PDF-Spickzettel und die Wortkarte. Die Prüfungen laufen gleichzeitig in so vielen Browser-Fenstern,
-wie der Rechner Prozessorkerne hat (`TURI_PARALLEL=1` prüft nacheinander). Es prüft außerdem die Sprachpakete gegeneinander (Schlüssel,
-Listenlängen, Gewichte, `amb`). Vor jedem Push ausführen; auf GitHub läuft es bei jedem Pull Request als Check
-„Seite prüfen“ (`.github/workflows/pruefung.yml`). Neue Stationen oder Regeln dort mit aufnehmen. Was das Skript nicht
-sieht (Aussehen, Verständlichkeit, Aufgaben-Ablauf), zusätzlich von Hand bzw. mit Screenshots prüfen.
+- `TURI_SEITEN`: `turi`, `haube` oder `start` (Startseite und Lehrkräfte). `TURI_PARALLEL=1` prüft nacheinander statt in
+  einem Browser-Fenster je Prozessorkern. Exit-Code 1 bei Problemen.
+- Voraussetzung ist Playwright. In der Claude-Cloud ist es vorinstalliert, sonst wie in `.github/workflows/pruefung.yml`
+  installieren (`node_modules` nicht einchecken).
+- Geprüft werden alle Seiten, Stationen und Sprachen auf Computer, iPad (hoch und quer) und Handy: keine JavaScript-Fehler,
+  keine Anfragen ins Internet, kein horizontaler Überlauf, Tippflächen mindestens 44 px, keine deutschen Textreste,
+  gleich aufgebaute Sprachpakete, ohne JavaScript nur der Hinweis `#nojs`. Dazu kommen Regeln einzelner Stationen.
+- Auf GitHub läuft dasselbe Skript bei jedem Pull Request als Check „Seite prüfen“.
+- Neue Stationen und Regeln in das Skript aufnehmen.
+- Aussehen, Verständlichkeit und Ablauf der Aufgaben sieht das Skript nicht: mit Bildschirmfotos prüfen, neue Übungstexte
+  mit einem Teach-back (siehe [docs/gestaltung.md](docs/gestaltung.md#teach-back)).
 
 ## Releases
 
-- Releases legt der Ablauf `.github/workflows/release.yml` an („Release erstellen“, `workflow_dispatch` mit dem Input
-  `version` im Format `X.Y.Z`). Er setzt den Tag `vX.Y.Z` und hängt `turi-explains-ai.html` und
-  `ai-under-the-hood.html` an; die Dateien heißen im Repository und im Release gleich. Ein Release enthält immer beide Seiten.
-- Ablauf: `.github/release-notes.md` für die neue Version anpassen (Deutsch und Englisch, was ist neu) und die
-  Versionsangabe `VERSION` und `STAND` in `turi-explains-ai.html`, `ai-under-the-hood.html` und `index.html` setzen
-  (erscheint in der Fußzeile; die Prüfung meldet, wenn sie fehlt oder sich unterscheidet). Per Pull Request mergen, dann den
-  Ablauf starten (`gh api -X POST repos/AnotherKarsten/turi-explains-ai/actions/workflows/release.yml/dispatches -f ref=main
-  -f 'inputs[version]=X.Y.Z'`, oder Actions → „Release erstellen“ → Run workflow) und das Ergebnis prüfen.
-- Versionsnummern: neue Stationen oder größere Inhalte → mittlere Stelle (1.1.0), Korrekturen → letzte Stelle (1.0.1).
-- Nur auf ausdrücklichen Wunsch einen Release erstellen.
+Einen Release gibt es nur auf ausdrücklichen Wunsch. Er enthält immer beide Lernseiten.
 
-## Git-Ablauf
+1. `.github/release-notes.md` für die neue Version schreiben (Deutsch und Englisch).
+2. `VERSION` und `STAND` in `turi-explains-ai.html`, `ai-under-the-hood.html` und `index.html` setzen (Fußzeile; die Prüfung
+   meldet Abweichungen) und per Pull Request mergen.
+3. Den Ablauf „Release erstellen“ (`.github/workflows/release.yml`) starten und das Ergebnis prüfen. Er setzt den Tag `vX.Y.Z`
+   und hängt beide Dateien an:
+   `gh api -X POST repos/AnotherKarsten/turi-explains-ai/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[version]=X.Y.Z'`
 
-- Nach jedem Push automatisch einen Pull Request in `main` erstellen, ohne nachzufragen.
-- Den Pull Request prüfen (Checks, Review-Kommentare, Mergebarkeit) und Fehler beheben. Gemergt wird nur, wenn der
-  Check „Seite prüfen“ grün ist.
-- Rulesets auf GitHub: `main` nur per Pull Request und nur mit Merge-Commit änderbar, kein Löschen, kein Force-Push
-  („RulesetMain“); Release-Tags `v*` können nicht verschoben oder gelöscht werden („RulesetTag“).
-- Ist alles in Ordnung, den Pull Request automatisch in `main` mergen (Merge-Commit, kein Squash).
-- Keine Force-Pushes, keine umgeschriebene Historie auf GitHub.
-- Nach dem Merge den Branch löschen (`git push origin --delete <branch>`), ohne nachzufragen. Lehnt die Sitzung das
-  ab (HTTP 403), übernimmt das die GitHub-Einstellung „Automatically delete head branches“ des Repositorys.
-- Nach dem Merge die veröffentlichten Claude-Artefakte auf den neuesten Stand bringen (Artifact-Tool, `url` angeben,
-  damit der Link gleich bleibt): „Turi erklärt KI“ (https://claude.ai/artifact/1guaZGeT4azJK99MLM2iwU) mit `turi-explains-ai.html`,
-  „KI unter der Haube“ (https://claude.ai/artifact/WZK9aGHNrd51eBWr6Qpdki) mit `ai-under-the-hood.html`.
+Versionsnummern: neue Stationen oder größere Inhalte erhöhen die mittlere Stelle (1.1.0), Korrekturen die letzte (1.0.1).
+
+## Lizenz
+
+© 2026 Karsten Leick. Programmcode: MIT (`LICENSE`), Inhalte: CC BY-SA 4.0 (`LICENSES/CC-BY-SA-4.0.txt`), Schriften:
+SIL OFL 1.1 (`LICENSES/OFL-1.1.txt`).
+
+- Der Lizenzkommentar steht in jeder Seite direkt nach `<meta charset>`, die Credits-Zeile (`ui.credits`) in allen Sprachen.
+- Neue Schriften, Bilder oder Bibliotheken nur mit verträglicher Lizenz einbetten und in `README.md` und `LICENSES/` nennen.
+- Bei neuen oder umbenannten Seiten den Kopf der Lizenzdateien und den Release-Titel in `release.yml` anpassen.
