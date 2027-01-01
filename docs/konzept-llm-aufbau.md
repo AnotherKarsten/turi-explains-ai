@@ -100,6 +100,26 @@ Ein Umschalter mit drei Stufen gilt auf der ganzen Seite und bleibt beim Weiterg
 - Eine Stufe **ersetzt** den Text der vorigen, statt ihn zu verlängern. So bleibt die Seite in jeder Stufe kurz.
 - Nichts ist gesperrt. Formeln und Größen echter Modelle stehen in „Nachrechnen“.
 
+### Zum Nachlesen: Bekanntes wieder aufgreifen
+
+Idee von Karsten (2. Januar 2027): Auf Themen, die es schon als Station gibt, wird hingewiesen, damit man sie wieder nachlesen kann. Im Mockup steht dafür unter dem
+Text ein Kasten „Zum Nachlesen“ mit zwei Teilen:
+
+1. **Eine kurze Erinnerung**, die für sich allein verständlich ist. Wer die Station nicht kennt oder nicht wechseln möchte, kann ohne sie weitermachen.
+2. **Ein Link zur Station** in „KI unter der Haube“. Er öffnet einen neuen Tab, damit der Platz im Maschinenraum erhalten bleibt.
+
+| Schritt | Station | Zusammenhang |
+|---|---|---|
+| Übersetzen | `wortkarte` | Die Zahlenliste ist die Adresse auf der Karte |
+| Umhören | `aufmerksamkeit` | Wörter selbst antippen und sehen, wohin sie schauen |
+| Verarbeiten | `training` | Woher das Modell weiß, dass „Paris“ passt |
+| Auswählen | `zufall` | Wie mutig gelost wird |
+| Anhängen | `kontext` | Warum der ganze bisherige Text wieder gebraucht wird |
+
+- Höchstens ein Verweis je Schritt und immer am Ende, damit er nicht vom Gedanken ablenkt.
+- Der Link übernimmt die Sprache (`?lang=`). `pruefen.js` prüft, dass es die Station gibt.
+- **Auch innerhalb von „KI unter der Haube“ sinnvoll:** Dort greifen viele Stationen auf frühere zurück. Derselbe Kasten würde helfen, und aus den Stationen führt ein Link zurück in den Maschinenraum.
+
 <a id="stations"></a>
 ## 4. Die Stationen
 
