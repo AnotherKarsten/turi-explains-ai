@@ -12,6 +12,11 @@ Gilt für alle Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen 
 - **Neue Werkzeuge zuerst ohne KI:** Auch scheinbar Einfaches (Strichliste, Regler, Linie) zuerst an einem eigenen
   Alltagsbeispiel einführen, erst danach auf das Modell anwenden. Nie Unbekanntes mit Unbekanntem erklären.
 - **Nur ankündigen, was man sieht:** „Sieh zu, wie …“ nur, wenn genau das sichtbar passiert. Mit Bildschirmfoto prüfen.
+- **Kürzen heißt weniger auf einmal, nicht dichtere Sätze.** Wiederholungen und erklärende Zusatzwörter bleiben, wenn sie den Zusammenhang
+  herstellen. Freiwilliges kommt in eine Klappe; ihr Titel sagt, was darin steht.
+- **Bezüge auflösen:** Ein Satz, der auf etwas Früheres zurückgreift, sagt kurz, was es war, wo es vorkam und was es hier bedeutet.
+- **Hilfsbegriffe** wie Regler, Adresse oder Landkarte: den Vergleich behalten, sagen, was er im Modell bedeutet und wo er hinkt, und ihn in späteren
+  Stationen kurz auffrischen.
 - An Erlebtes aus früheren Stationen anknüpfen. Beispielzahlen müssen hergeleitet sein und sich nachrechnen lassen.
 
 ## Übungen

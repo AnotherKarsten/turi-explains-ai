@@ -401,9 +401,11 @@ function pruefeHaubePakete() {
     L.stations.forEach((s, i) => { const r = s.recall; if (!r) return;
       if (!(ids.indexOf(r.from) >= 0 && ids.indexOf(r.from) < i)) errs.push(`${l}: ${s.id}: Rückfrage zeigt nicht auf eine frühere Station (${r.from})`);
       if (!(r.a >= 0 && r.a < r.opts.length)) errs.push(`${l}: ${s.id}: Rückfrage ohne gültige Antwort`); });
+    // Jede Station beginnt mit einer kurzen Einleitung; „Zum Nachlesen“ zeigt auf eine frühere Station
+    L.stations.forEach((s, i) => { if (!s.lead) errs.push(`${l}: ${s.id}: Einleitung (lead) fehlt`);
+      if (s.again && (!s.again.t || !(ids.indexOf(s.again.from) >= 0 && ids.indexOf(s.again.from) < i))) errs.push(`${l}: ${s.id}: „Zum Nachlesen“ ohne Text oder nicht auf eine frühere Station (${s.again.from})`); });
     L.stations.forEach(s => { if (!s.pro || !s.pro.q || !s.pro.a) errs.push(`${l}: ${s.id}: Profi-Aufgabe fehlt`); });
     const ki = (L.stations.find(s => s.id === 'ki') || {}).lab || {};
-    if (!ki.axes || ki.axes.rows.some(r => r.length !== ki.axes.cols.length)) errs.push(`${l}: Was ist KI?: Tabelle „Zwei Fragen“ unvollständig`);
     if (!ki.levels || ki.levels.items.length !== 3) errs.push(`${l}: Was ist KI?: drei Stufen fehlen`);
     const ko = (L.stations.find(s => s.id === 'kontext') || {}).lab || {};
     if (!ko.long || ko.long.ways.some(w => w.length !== 3)) errs.push(`${l}: Kontextfenster: drei Wege unvollständig`);
@@ -418,17 +420,16 @@ function pruefeHaubePakete() {
 }
 
 // Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe docs/gestaltung.md)
-const LOOK = {training: 8, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 2, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
+const LOOK = {training: 7, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 2, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
   zustimmung: 2, freund: 1, lernen: 1, erkennen: 1, vorurteile: 1, energie: 2, leitplanken: 1, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
   training: [['#training-g1', '#training-gt'], ['#training-g1', '#training-gm'], ['#training-rw', '#training-rp'], ['#training-r1', '#training-rv'], ['#training-r1', '#training-rm'], ['#training-rt', '#training-ro'],
-    ['#training-cr', '#training-cv'], ['#training-cr', '#training-cm'], ['#training-dw', '#training-dp'], ['#training-dw', '#training-dm'],
-    ['#training-w1', '#training-wl'], ['#training-w1', '#training-wm'], ['#training-wl', '#training-wm'], ['#training-wo', '#training-wm']],
+    ['#training-cr', '#training-cv'], ['#training-cr', '#training-cm'], ['#training-dw', '#training-dp'], ['#training-dw', '#training-dm']],
   ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
   kontext: [['#kontext-mt', '#kontext-mo'], ['#kontext-r', '#kontext-live']],
   aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
-  wortkarte: [['#wortkarte [data-why="0"]', '#wortkarte-wb'], ['#wortkarte [data-why="1"]', '#wortkarte-wb']],
+  wortkarte: [['#wortkarte-w1', '#wortkarte-wl'], ['#wortkarte-w1', '#wortkarte-wm'], ['#wortkarte-wl', '#wortkarte-wm'], ['#wortkarte-wo', '#wortkarte-wm']],
   energie: [['#energie-cn', '#energie-cr']],
 };
 async function pruefeHaube(browser, lang, geraet, opt, melde) {
@@ -463,6 +464,7 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
     // Knopf und Ergebnis passen gemeinsam auf den Handy-Bildschirm (Ursache und Wirkung im selben Blickfeld)
     if (geraet === 'Handy' && NAH[v]) for (const [k, e] of NAH[v]) {
       const r = await p.evaluate(([k, e]) => { const b = document.querySelector(k), x = document.querySelector(e); if (!b || !x) return 'fehlt';
+        const d = b.closest('details'); if (d) d.open = true;
         b.scrollIntoView({block: 'start'}); scrollBy(0, -12); b.click(); const B = b.getBoundingClientRect(), X = x.getBoundingClientRect(),
         h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
@@ -522,6 +524,12 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
       }, [v, LOOK[v], lang]);
       r.forEach(e => melde(wo2, e));
     }
+    // Abschluss: Adressen wie #quiz klappen ihren Teil auf
+    if (v === 'abschluss') for (const t of ['quiz', 'fall', 'spickzettel', 'bescheinigung']) {
+      await p.evaluate(t => { location.hash = t; }, t);
+      const auf = await p.waitForFunction(t => document.getElementById(t)?.closest('details')?.open, t, {timeout: 3000}).catch(() => null);
+      if (!auf) melde(wo2, `#${t} klappt den Teil nicht auf`);
+    }
     // Alle Regler bewegen, Text eingeben und jeden Knopf in Labor und Quiz einmal drücken
     await p.evaluate(() => {
       for (const r of document.querySelectorAll('.lab input[type=range]')) { r.value = r.min; r.dispatchEvent(new Event('input')); }
@@ -529,7 +537,7 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
     });
     const anzahl = await p.$$eval('.lab button, .quiz button', b => b.length);
     for (let i = 0; i < anzahl; i++) await p.evaluate(i => { const b = [...document.querySelectorAll('.lab button, .quiz button')][i]; if (b && !b.disabled && !b.hidden) b.click(); }, i);
-    await p.evaluate(() => document.querySelectorAll('details.hood').forEach(d => d.open = true));
+    await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
     await p.waitForTimeout(250);
     const breite = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     if (breite[0] > breite[1] + 1) melde(wo2, `läuft horizontal über (${breite[0]} px statt ${breite[1]} px)`);
