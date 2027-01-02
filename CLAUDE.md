@@ -7,7 +7,7 @@ https://anotherkarsten.github.io/turi-explains-ai/
 |---|---|---|
 | `turi-explains-ai.html` | „Turi erklärt KI“, 11 Stationen mit dem Maskottchen Turi (nach Alan Turing) | Kinder ab etwa 9 Jahren |
 | `ai-under-the-hood.html` | „KI unter der Haube“ (kurz: Haube), 24 Stationen in vier Teilen, ohne Maskottchen | Jugendliche ab etwa 14 Jahren und Erwachsene |
-| `ai-engine-room.html` | „Im Maschinenraum“, **im Aufbau**, erste von sieben Stationen; noch nicht verlinkt und `noindex` | alle, die es genau wissen wollen |
+| `ai-engine-room.html` | „Im Maschinenraum“, 7 Stationen zum Aufbau eines Sprachmodells; noch nicht verlinkt und `noindex` | alle, die es genau wissen wollen |
 | `index.html` | Startseite, stellt beide Lernseiten vor | alle |
 | `teachers.html` | Stundenverläufe und Arbeitsblätter | Lehrkräfte |
 
