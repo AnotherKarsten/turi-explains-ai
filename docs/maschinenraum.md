@@ -51,7 +51,7 @@ Station 1 hat eigenen Code für das räumliche Bild (`show()`, `draw()`), die St
 
 - SVG ohne Bibliothek. `P()` rechnet Raumpunkte in Bildpunkte um, `box()` zeichnet Körper, `draw()` das ganze Bild, `target()` beschreibt den Zielzustand je Schritt
   und Stufe, `to()` bewegt dorthin.
-- Kachelbreiten werden gemessen (`measure()`), sobald die Schriften geladen sind.
+- Kachelbreiten werden gemessen (`measure()`), sobald die Schriften geladen sind. `text-rendering: geometricPrecision` sorgt dafür, dass der Browser den Text auch bei starkem Font-Hinting so breit zeichnet wie gemessen.
 - **„Nachrechnen“ zeigt jede Zahl der Rechnung auch im Bild** (`s.nums`, `cell()`, Klasse `num`), mit denselben Namen wie im Text: Zahlenliste in Klammern
   unter dem Wort, z. B. (0, 2); beim Umhören der Suchzettel und je Wort Punkte, Gewicht und Anteil; beim Verarbeiten die Werte am Neuron und als Balken mit
   Abzug; beim Auswählen Punkte und Gewicht über den Säulen. Das gewählte Wort ist hervorgehoben. Der Text sagt, wo im Bild die Zahl steht. `pruefen.js`

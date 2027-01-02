@@ -817,7 +817,8 @@ async function pruefeStartOhneJs(browser, geraet, opt, melde) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  // Volles Font-Hinting wie auf dem GitHub-Rechner: Kleine Schrift wird dort breiter gezeichnet, so fällt das schon lokal auf
+  const browser = await chromium.launch({args: ['--font-render-hinting=full']});
 
   // Alle Prüfungen laufen gleichzeitig in mehreren Browser-Fenstern (so viele wie Prozessorkerne,
   // änderbar mit TURI_PARALLEL). Jede Prüfung sammelt ihre Probleme getrennt; ausgegeben wird in fester Reihenfolge.
