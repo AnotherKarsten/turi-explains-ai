@@ -7,6 +7,7 @@ https://anotherkarsten.github.io/turi-explains-ai/
 |---|---|---|
 | `turi-explains-ai.html` | „Turi erklärt KI“, 11 Stationen mit dem Maskottchen Turi (nach Alan Turing) | Kinder ab etwa 9 Jahren |
 | `ai-under-the-hood.html` | „KI unter der Haube“ (kurz: Haube), 24 Stationen in vier Teilen, ohne Maskottchen | Jugendliche ab etwa 14 Jahren und Erwachsene |
+| `ai-engine-room.html` | „Im Maschinenraum“, **im Aufbau**, erste von sieben Stationen; noch nicht verlinkt und `noindex` | alle, die es genau wissen wollen |
 | `index.html` | Startseite, stellt beide Lernseiten vor | alle |
 | `teachers.html` | Stundenverläufe und Arbeitsblätter | Lehrkräfte |
 
@@ -29,6 +30,7 @@ Vor einer Änderung den passenden Teil lesen:
 | Texte, Übungen, Bedienelemente oder Übersetzungen ändern | [docs/gestaltung.md](docs/gestaltung.md) |
 | „Turi erklärt KI“ ändern | [docs/turi.md](docs/turi.md) |
 | „KI unter der Haube“ ändern | [docs/haube.md](docs/haube.md) |
+| „Im Maschinenraum“ ändern oder weiterbauen | [docs/maschinenraum.md](docs/maschinenraum.md), Plan in [docs/konzept-llm-aufbau.md](docs/konzept-llm-aufbau.md) |
 | Startseite, Lehrkräfte-Seite, Suchmaschinen-Angaben, neue Seiten | [docs/startseite.md](docs/startseite.md) |
 
 `README.md` richtet sich an Nutzerinnen und Nutzer: Zielgruppe, Inhalte, Benutzung, keine Versionshistorie. Ändern sich
@@ -56,6 +58,7 @@ Fehlt der Zugriff, im Ergebnis nennen, was noch zu aktualisieren ist.
 
 - „Turi erklärt KI“: https://claude.ai/artifact/1guaZGeT4azJK99MLM2iwU (aus `turi-explains-ai.html`)
 - „KI unter der Haube“: https://claude.ai/artifact/WZK9aGHNrd51eBWr6Qpdki (aus `ai-under-the-hood.html`)
+- „Im Maschinenraum“: https://claude.ai/artifact/Cp6ZrHHMxTw8ts3bVkeuA9 (aus `ai-engine-room.html`)
 - Konzeptseite „Beobachtungsaufträge in allen Stationen“: https://claude.ai/artifact/AEYZYowsD4PTqFmZaeQ1ZP (Claude Doc, Stand eintragen)
 
 Kommt umgekehrt eine Fassung aus einem Artefakt, die ergänzte Hülle entfernen (`<!doctype html><html><head>…<body>` am
@@ -68,7 +71,7 @@ node .github/pruefung/pruefen.js                                        # alles,
 TURI_SEITEN=turi TURI_SPRACHEN=de,fr node .github/pruefung/pruefen.js   # schnelle Probe
 ```
 
-- `TURI_SEITEN`: `turi`, `haube` oder `start` (Startseite und Lehrkräfte). `TURI_PARALLEL=1` prüft nacheinander statt in
+- `TURI_SEITEN`: `turi`, `haube`, `maschinenraum` oder `start` (Startseite und Lehrkräfte). `TURI_PARALLEL=1` prüft nacheinander statt in
   einem Browser-Fenster je Prozessorkern. Exit-Code 1 bei Problemen.
 - Voraussetzung ist Playwright. In der Claude-Cloud ist es vorinstalliert, sonst wie in `.github/workflows/pruefung.yml`
   installieren (`node_modules` nicht einchecken).

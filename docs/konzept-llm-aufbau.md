@@ -1,7 +1,7 @@
 # Konzept: „Im Maschinenraum“ – wie ein Sprachmodell gebaut ist
 
-**Stand 2. Januar 2027: Entwurf mit Mockup, noch nichts davon ist auf der Seite eingebaut.** Er liegt nur in diesem Branch. Texte und Zahlen sind
-Vorschläge; die Beispielzahlen sind nachgerechnet.
+**Stand 2. Januar 2027: Station 1 ist gebaut** ([ai-engine-room.html](../ai-engine-room.html), Regeln in [maschinenraum.md](maschinenraum.md)), aber noch
+nirgends verlinkt. Alles andere ist Entwurf; die Beispielzahlen sind nachgerechnet.
 
 1. [Idee in Kürze](#idea)
 2. [Der Turm als Mittelpunkt](#tower)
@@ -33,9 +33,9 @@ räumlich gezeichnetes Modell, durch das ein Satz wandert. Wer mehr wissen will,
 <a id="tower"></a>
 ## 2. Der Turm als Mittelpunkt
 
-![Mockup: Der Satz „Die Hauptstadt von Frankreich heißt“ steht im Block „Umhören“, Bögen führen von „heißt“ zu „Hauptstadt“ und „Frankreich“](konzept-llm-aufbau.png)
+![Station 1: Der Satz „Die Hauptstadt von Frankreich heißt“ steht im Block „Umhören“, Bögen führen von „heißt“ zu „Hauptstadt“ und „Frankreich“](konzept-llm-aufbau.png)
 
-Anklickbar in [konzept-llm-aufbau-mockup.html](konzept-llm-aufbau-mockup.html) (herunterladen und im Browser öffnen).
+Anklickbar in [ai-engine-room.html](../ai-engine-room.html) (herunterladen und im Browser öffnen).
 
 ### Überblick zuerst: Was passiert, bis die Antwort dasteht?
 
@@ -49,7 +49,7 @@ Der Einstieg erklärt nicht die Bauteile, sondern was jeder Block **zur Antwort 
 | Auswählen | Was kommt hin? | „Paris“ mit 97 % |
 | Anhängen | Und dann? | ein Wort der Antwort; der längere Satz läuft wieder durch alle Blöcke, bis ein Ende-Zeichen gewinnt |
 
-Umhören und Verarbeiten bilden zusammen **eine Schicht**. Das Mockup zeigt genau eine; die Station `schicht` stapelt mehrere.
+Umhören und Verarbeiten bilden zusammen **eine Schicht**. Station 1 zeigt genau eine; die Station `schicht` stapelt mehrere.
 
 ### Vorbild und Detailgrad
 
@@ -67,11 +67,14 @@ Ebene vorgeht, um eine Antwort zu erzeugen. Daraus folgt: räumliche Form ja, De
 
 Übernommen wird nur die Idee, kein Code und kein Bild.
 
-### Erster Teach-back
+### Teach-back
 
-Zwei Runden mit je einer neuen Testperson (eine KI in der Rolle einer erwachsenen Person ohne Vorwissen). Beide konnten aus dem Überblick allein richtig erklären,
+Zwei Runden am Mockup mit je einer neuen Testperson (eine KI in der Rolle einer erwachsenen Person ohne Vorwissen). Beide konnten aus dem Überblick allein richtig erklären,
 wie „Paris“ entsteht und wie es weitergeht. „Hineinschauen“ war verstanden, „Nachrechnen“ bei drei Blöcken nur teilweise: Es fehlte, woher Suchzettel, 2,72 und
-die Werte 10 und 5 kommen. Das steht jetzt dabei, wurde danach aber nicht noch einmal geprüft.
+die Werte 10 und 5 kommen. Das steht jetzt dabei.
+
+Dritte Runde an der fertigen Station: Ablauf, Schicht und Notiz richtig erklärt, 49 %, 4,8 und 97 % richtig hergeleitet. Danach ergänzt und nicht erneut
+geprüft: dass jedes Wort auch auf sich selbst schaut, warum „heißt“ nach Land und Stadt sucht und was beim Wegnehmen eines Hinweises vereinfacht ist.
 
 ### Was sich bewegt, bedeutet etwas
 
@@ -102,7 +105,7 @@ Ein Umschalter mit drei Stufen gilt auf der ganzen Seite und bleibt beim Weiterg
 
 ### Zum Nachlesen: Bekanntes wieder aufgreifen
 
-Idee von Karsten (2. Januar 2027): Auf Themen, die es schon als Station gibt, wird hingewiesen, damit man sie wieder nachlesen kann. Im Mockup steht dafür unter dem
+Idee von Karsten (2. Januar 2027): Auf Themen, die es schon als Station gibt, wird hingewiesen, damit man sie wieder nachlesen kann. In Station 1 steht dafür unter dem
 Text ein Kasten „Zum Nachlesen“ mit zwei Teilen:
 
 1. **Eine kurze Erinnerung**, die für sich allein verständlich ist. Wer die Station nicht kennt oder nicht wechseln möchte, kann ohne sie weitermachen.
@@ -127,7 +130,7 @@ Die ids sind Vorschläge und nach der Veröffentlichung fest.
 
 | Nr. | id | Titel | Kernfrage |
 |---|---|---|---|
-| 1 | `antwort` | Wie eine Antwort entsteht | Was passiert zwischen Satz und nächstem Wort? (das Mockup) |
+| 1 | `antwort` | Wie eine Antwort entsteht | Was passiert zwischen Satz und nächstem Wort? (gebaut) |
 | 2 | `neuron` | Ein Neuron lernt | Was rechnet der kleinste Baustein, und wie wird er besser? |
 | 3 | `suchen` | Suchen und gefunden werden | Woher weiß ein Wort, welche anderen wichtig sind? |
 | 4 | `schicht` | Viele Schichten | Warum reicht eine Schicht nicht? |
@@ -273,7 +276,7 @@ einfacheres Netz als im Turm, sagt die Seite das.
 <a id="page"></a>
 ## 6. Aufbau der neuen Seite
 
-- **Datei:** `ai-engine-room.html` (Vorschlag, danach fest), wie die anderen eigenständig und ohne Nachladen.
+- **Datei:** `ai-engine-room.html`, wie die anderen eigenständig und ohne Nachladen.
 - **Kein Inhaltsverzeichnis mit Karten:** Der Turm ist die Startansicht. Darunter eine schmale Leiste mit sieben Stationen.
 - **Eine Station füllt ungefähr einen Bildschirm:** Bild, Knöpfe, kurzer Text. Man klickt weiter, statt zu scrollen.
 - **Aussehen und Bausteine** aus „KI unter der Haube“: Farben, Schriften, Tasten, Sprachwahl. Regeln aus [gestaltung.md](gestaltung.md) gelten.
@@ -303,8 +306,8 @@ Die Klappe „Bild-Tokens“ steht ebenfalls in `ki` und gehört eher zu `tokens
 
 Jeder Schritt ist ein eigener Pull Request in allen sechs Sprachen, mit Teach-back.
 
-1. **Mockup** der ersten Station beurteilen (liegt vor).
-2. **Seite mit Station `antwort`:** Gerüst, Sprachen, Prüfung. Von der Startseite aus noch nicht verlinkt.
+1. **Mockup** der ersten Station (erledigt, durch die Station ersetzt).
+2. **Seite mit Station `antwort`:** Gerüst, Sprachen, Prüfung (gebaut). Von der Startseite aus noch nicht verlinkt.
 3. **`neuron` und `suchen`**
 4. **`schicht`**, erster Kurztest. Danach auf der Startseite verlinken.
 5. **`assistent` und `besser`**, zweiter Kurztest.
@@ -317,11 +320,9 @@ Jeder Schritt ist ein eigener Pull Request in allen sechs Sprachen, mit Teach-ba
 | Frage | Stand |
 |---|---|
 | Neuer Teil oder eigene Seite? | **Eigene Seite** (2. Januar 2027; Karsten hat die Wahl der besseren Lösung überlassen) |
-| Detailgrad | Vorschlag im Mockup, Rückmeldung offen |
-| Name und Dateiname | Vorschlag: „Im Maschinenraum“, `ai-engine-room.html` |
+| Detailgrad | wie in Station 1, Rückmeldung offen |
+| Name und Dateiname | „Im Maschinenraum“, `ai-engine-room.html` |
 | Mini-Modell in der ersten Fassung? | Ja, wenn der technische Versuch gelingt |
-
-Das Mockup gehört nur in diesen Branch und wird nicht nach `main` übernommen.
 
 <a id="sources"></a>
 ## 10. Quellen

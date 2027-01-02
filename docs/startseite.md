@@ -18,7 +18,7 @@ Jede Seite hat im Kopf:
 - Titel und Beschreibung, die mit der Sprache wechseln. Quelle: Turi `L.seo`/`L.desc`, Haube `ui.seo`/`ui.desc`, Startseite `seo`/`desc`,
   Lehrkräfte `TEACH_META[..].desc`.
 - Sprachfassungen (`hreflang` für die sechs `?lang=`-Adressen und `x-default`).
-- Vorschau-Angaben für geteilte Links (Open Graph, Bild 1200 × 630: `share-turi.png`, `share-haube.png`, `share-start.png`).
+- Vorschau-Angaben für geteilte Links (Open Graph, Bild 1200 × 630: `share-turi.png`, `share-haube.png`, `share-engine-room.png`, `share-start.png`).
 - Angaben als Lernmaterial (JSON-LD, `LearningResource` bzw. `WebSite`).
 
 `sitemap.xml` führt alle Seiten mit ihren Sprachfassungen und ist für die Google Search Console gedacht; bei Änderungen `lastmod` anpassen. Eine `robots.txt`
