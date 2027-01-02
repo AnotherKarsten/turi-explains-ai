@@ -1,8 +1,9 @@
 MIT License
 
-Applies to the program code (HTML structure, CSS, JavaScript) of both learning pages in this repository:
-turi-explains-ai.html (“Turi explains AI”, German: „Turi erklärt KI“) and
-ai-under-the-hood.html (“AI under the hood”, German: „KI unter der Haube“).
+Applies to the program code (HTML structure, CSS, JavaScript) of the learning pages in this repository:
+turi-explains-ai.html (“Turi explains AI”, German: „Turi erklärt KI“),
+ai-under-the-hood.html (“AI under the hood”, German: „KI unter der Haube“) and
+ai-engine-room.html (“In the engine room”, German: „Im Maschinenraum“).
 
 Copyright (c) 2026 Karsten Leick
 

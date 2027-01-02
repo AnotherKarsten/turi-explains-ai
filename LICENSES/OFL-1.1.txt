@@ -1,4 +1,5 @@
-Die in beiden Lernseiten (turi-explains-ai.html „Turi erklärt KI“ und ai-under-the-hood.html „KI unter der Haube“)
+Die in den Lernseiten (turi-explains-ai.html „Turi erklärt KI“, ai-under-the-hood.html „KI unter der Haube“ und
+ai-engine-room.html „Im Maschinenraum“)
 eingebetteten Schriften stehen unter der SIL Open Font License 1.1:
 
 Fredoka: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)

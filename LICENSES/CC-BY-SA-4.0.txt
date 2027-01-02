@@ -1,5 +1,6 @@
-Die Inhalte beider Lernseiten in diesem Repository stehen unter dieser Lizenz:
-turi-explains-ai.html („Turi erklärt KI“) und ai-under-the-hood.html („KI unter der Haube“).
+Die Inhalte der Lernseiten in diesem Repository stehen unter dieser Lizenz:
+turi-explains-ai.html („Turi erklärt KI“), ai-under-the-hood.html („KI unter der Haube“) und
+ai-engine-room.html („Im Maschinenraum“).
 Dazu gehören Texte und Sprachpakete, Beispiele, Quizfragen, der Spickzettel, die Figur Turi und die Grafiken.
 © 2026 Karsten Leick. Bitte „Karsten Leick“ als Urheber nennen und auf
 https://github.com/AnotherKarsten/turi-explains-ai verweisen.

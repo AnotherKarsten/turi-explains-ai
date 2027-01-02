@@ -1,6 +1,7 @@
 # Gestaltung: Texte, Übungen, Bedienung, Sprachen
 
-Gilt für beide Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen in [turi.md](turi.md) und [haube.md](haube.md).
+Gilt für alle Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen in [turi.md](turi.md), [haube.md](haube.md) und
+[maschinenraum.md](maschinenraum.md).
 
 ## Erklärtexte
 
