@@ -420,7 +420,7 @@ function pruefeHaubePakete() {
 }
 
 // Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe docs/gestaltung.md)
-const LOOK = {training: 7, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 3, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
+const LOOK = {training: 8, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 3, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
   zustimmung: 2, freund: 1, lernen: 1, erkennen: 1, vorurteile: 1, energie: 2, leitplanken: 1, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
@@ -481,8 +481,13 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         if (!ansage(1, 1) || rechnung() || $('rx').textContent !== vor) f.push('Ansage steht nicht vor der Bewegung');
         const hoch = $('rm').parentNode.getBoundingClientRect().bottom - $('rv').getBoundingClientRect().top, platz = innerHeight - document.querySelector('.crumb').offsetHeight;
         if (hoch > platz) f.push(`Bild, Knopf und Rechnung passen nicht zusammen auf den Bildschirm (${Math.round(hoch)} px, Platz ${platz} px)`);
+        // Test: erst nach allen fünf Sätzen und einer Vermutung möglich, dann mit zwei Ergebnissen und einem Fazit
+        const tipp = document.querySelector('#training [data-tg="0"]');
+        tipp.click(); if (!$('rt').disabled) f.push('Test startet, bevor alle fünf Sätze gelesen sind');
+        for (let i = 0; i < 4; i++) $('r1').click();
         $('rt').click();
-        for (let i = 0; i < 5; i++) $('r1').click();
+        if ($('ro').querySelectorAll('.tcard').length !== 2 || !$('ro').textContent.includes(R.test.ok)) f.push('Test zeigt nicht beide Ergebnisse und das Fazit');
+        $('r1').click();
         if ($('rv').querySelector('.gap')) f.push('Bild zeigt neben der neuen Ansage noch den Schritt davor');
         if (!ansage(1, 2)) f.push('Zähler beginnt nach fünf Sätzen nicht wieder bei Satz 1');
         if ($('ro').textContent !== R.tStale) f.push('Test zeigt nach dem Weiterlesen noch das alte Ergebnis');
@@ -625,7 +630,12 @@ async function pruefeMaschine(browser, lang, geraet, opt, melde) {
   };
   for (let s = 0; s < 8; s++) {
     if (s < 1 || s > 4) await schau(`Schritt ${s}`);
-    else for (const d of [0, 1, 2]) {
+    // Runde 2 und 3: Block für Block, das Ergebnis steht erst nach dem letzten Block da
+    if (s > 5) for (let k = 1; k < 5; k++) {
+      await p.click('#rn'); await schau(`Schritt ${s} Block ${k}`);
+      if (await p.evaluate(() => document.getElementById('ra').disabled) !== (k === 4)) melde(wo, `Schritt ${s}: Runde endet nicht nach vier Blöcken`);
+    }
+    if (s > 0 && s < 5) for (const d of [0, 1, 2]) {
       await p.click('#d' + d); await schau(`Schritt ${s} Stufe ${d}`);
       for (const k of await p.evaluate(() => [...document.querySelectorAll('[data-n],[data-w]')].map(x => x.id))) {
         await p.click('#' + k); await schau(`Schritt ${s} Stufe ${d} Knopf ${k}`);
@@ -639,6 +649,14 @@ async function pruefeMaschine(browser, lang, geraet, opt, melde) {
         if (!ok) melde(wo, `Schritt ${s} Stufe ${d}: Knopf ${k} und Ergebnis passen nicht zusammen auf den Bildschirm`);
       }
     }
+    // Erklärungen zu den Elementen im Bild: jede hat einen Text ohne fehlende Werte und bleibt im Bild
+    if (s > 0 && s < 5) for (const x of await p.evaluate(() => { const o = document.querySelector('.stage').getBoundingClientRect();
+      return [...document.querySelectorAll('#s [data-t]')].flatMap(el => { tip(el); const b = document.getElementById('tip'), r = b.getBoundingClientRect(), t = b.textContent;
+        return b.hidden || !t || /\{|undefined|NaN/.test(t) || r.left < o.left || r.right > o.right || r.top < o.top || r.bottom > o.bottom ? [el.dataset.t + ': ' + t] : []; }); })) melde(wo, `Schritt ${s}: Erklärung im Bild fehlerhaft: ${x}`);
+    // … und ist mit Maus und Finger erreichbar: Kein ausgeblendeter Block und keine Vorderfläche liegt darüber
+    if (s > 0 && s < 5) for (const x of await p.evaluate(() => { tip(null); scrollTo(0, 0);
+      const trifft = e => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !h || !h.closest('#s') || h.closest('[data-t]'); };
+      return [...document.querySelectorAll('#s [data-t]:not([data-t^="arc"])')].filter(el => getComputedStyle(el).pointerEvents !== 'none' && ![el, ...el.querySelectorAll('*')].some(trifft)).map(el => el.dataset.t); })) melde(wo, `Schritt ${s}: Element im Bild nicht erreichbar: ${x}`);
     if (s < 7) await p.click('#next');
   }
   await p.click('#next'); if (!await p.evaluate(() => document.getElementById('back').disabled)) melde(wo, '„Von vorn“ führt nicht zum ersten Schritt');

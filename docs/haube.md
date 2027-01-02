@@ -151,8 +151,9 @@ falschen Seite läge. Der Regler im Training ist ein eckiger Schieber, damit er 
 - Auf dem Handy passen Bild, Knopf und Rechnung zusammen unter die Kopfzeile: Balken über dem Bild, „Zurück auf 50 %“ unter der
   kurzen Rechnung (`.mres.eng`).
 - „Warum ein Fünftel?“ steht offen als Festlegung da (`rg.why`).
-- Test „Der Himmel war …“ (`rg.test`, `#training-rt`/`-ro`): nimmt den Regler im Training, aber nur beim Antippen. Danach gelesene Sätze machen
-  ihn ungültig, das sagt `rg.tStale`.
+- Test „Der Himmel war …“ (`rg.test`, `#training-rt`/`-ro`) in drei Schritten: alle fünf Sätze lesen, Vermutung wählen (`data-tg`), Test starten. Erst danach
+  ist der Knopf aktiv. Strichliste und Regler antworten nacheinander, jede mit einem eigenen Ergebnis, zuletzt steht da, ob die Vermutung stimmte. Danach
+  gelesene Sätze machen den Test ungültig, das sagt `rg.tStale`.
 
 **Zu c):** Jede Schrittweite ist eine Kurve, die neueste dick, Achse in 20er-Schritten. Die Meldung nennt Spanne und Durchschnitt der letzten zehn
 Stände, ab zwei Kurven das Fazit (`rg.cAll`), dazu den Begriff Lernrate.

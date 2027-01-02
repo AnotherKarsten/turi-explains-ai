@@ -20,6 +20,8 @@ Lehrkräfte-Seite, `release.yml` sowie `VERSION` und `STAND` ergänzen (siehe [s
 | `more`, `calc` | „Hineinschauen“ und „Nachrechnen“ (Schritte 2 bis 5). Sie ersetzen den Überblick, statt ihn zu verlängern |
 | `pic`, `pts`, `cut` | Beschriftungen der Zahlen im Bild: Suchzettel, Punkte, Gewicht, Anteil; Punkte und Abzug am Neuron |
 
+- `eul`: Klappe „Woher kommt die 2,72?“ in beiden Rechnungen mit Gewichten. `tips`: Erklärungen zu den Elementen im Bild. `rounds`: Runde 2 und 3, je Block
+  ein Text.
 - `read[]`: „Zum Nachlesen“ zu den Schritten 2 bis 6: Stations-id in „KI unter der Haube“, Stationsname, Erinnerung, die allein verständlich ist.
 
 ## Beispielsatz und Modell
@@ -39,6 +41,10 @@ Lehrkräfte-Seite, `release.yml` sowie `VERSION` und `STAND` ergänzen (siehe [s
   unter dem Wort, z. B. (0, 2); beim Umhören der Suchzettel und je Wort Punkte, Gewicht und Anteil; beim Verarbeiten die Werte am Neuron und als Balken mit
   Abzug; beim Auswählen Punkte und Gewicht über den Säulen. Das gewählte Wort ist hervorgehoben. Der Text sagt, wo im Bild die Zahl steht. `pruefen.js`
   meldet fehlende und abgeschnittene Zahlen.
+- **Erklärung am Element:** Was im Bild `data-t` trägt, zeigt beim Zeigen oder Antippen, was es ist und wie es berechnet wird (`tipText()`, `tip()`). Die Blase ist ein
+  Zusatz, alles Nötige steht auch im Text. Neue Elemente bekommen einen Schlüssel und einen Text in `tips`.
+- **Runde 2 und 3** gehen Block für Block weiter (`sub`, `roundStep()`); „Ablaufen lassen“ wartet 5 Sekunden je Block und lässt sich anhalten. Das Ergebnis steht
+  erst nach dem letzten Block da, „Weiter“ überspringt die Runde.
 - Klötzchen auf einem Wort: gelb = Zahlenliste, grün = Notiz vom Umhören, blau = Ergebnis vom Verarbeiten.
 - Ist das Bild klein, stehen die Blocknamen daneben. Auf dem Handy folgt die Ansicht dem Satz.
 - Bei „Bewegung reduzieren“ springt das Bild zum Ergebnis. Das Antippen der Blöcke ist ein Zusatz, alles ist auch über die Knöpfe erreichbar.

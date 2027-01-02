@@ -19,6 +19,7 @@ Gilt für alle Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen 
   Stationen kurz auffrischen.
 - **Grafik und Text gehören zusammen:** Dieselben Zahlen, Namen und Farben in beiden. Der Text sagt, wo in der Grafik etwas zu sehen ist, und eine Rechnung
   ist auch in der Grafik nachvollziehbar.
+- **Feste Zahlen erklären:** Eine Zahl wie 2,72 nicht nur nennen, sondern sagen, woher sie kommt und warum sie gerade hier steht, gern in einer Klappe.
 - An Erlebtes aus früheren Stationen anknüpfen. Beispielzahlen müssen hergeleitet sein und sich nachrechnen lassen.
 
 ## Übungen
@@ -34,6 +35,8 @@ Die Beobachtung
 
 In der Haube ist sie eine Zeile „Achte auf:“, bei Turi eine Sprechblase „👀 Schau mal:“. `pruefen.js` zählt sie je Station
 (`LOOK`, `TURI_LOOK`) und prüft Platz, Sichtbarkeit und Länge; neue dort mitzählen.
+
+Was „Test“ oder „Versuch“ heißt, braucht Frage, Vermutung, Durchführung und ein deutlich gezeigtes Ergebnis. Sonst ist es eine Information und heißt auch so.
 
 Übungen mit Ablauf lassen sich Schritt für Schritt durchgehen. Läuft etwas von allein, dann langsam genug zum Mitlesen und mit Knopf zum Anhalten. Gehört vor die
 Auflösung eine eigene Auswahl, ist sie ein nummerierter Schritt, und der Knopf zum Auflösen wird erst danach aktiv.

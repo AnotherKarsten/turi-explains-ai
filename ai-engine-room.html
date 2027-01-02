@@ -80,6 +80,10 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;
 .again{border:2px dashed var(--teal);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
 .again a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;align-self:start}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:4px}.acts button{font-size:.95rem;padding:8px 6px}
+details{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}details p{margin-bottom:12px}summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}summary::before{content:"+";font-size:1.3em}details[open] summary::before{content:"−"}summary::-webkit-details-marker{display:none}
+/* Erklärung zu einem Element im Bild, erscheint beim Zeigen oder Antippen */
+.tip{position:absolute;max-width:min(290px,calc(100% - 16px));background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 12px;font-size:.92rem;line-height:1.4;pointer-events:none;z-index:2}
+#s [data-t]{cursor:help}#s [data-t]:hover{filter:brightness(1.12)}
 ul{margin:6px 0 0;padding-left:1.2em}li{margin:4px 0}
 footer{margin-top:28px;border-top:2px solid var(--track);padding-top:14px;display:flex;flex-direction:column;gap:8px}footer p{max-width:80ch}footer a{display:inline-block;padding:10px 0;margin:-10px 0}
 #nojs{background:var(--hi);color:var(--on-hi);border:2px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;max-width:760px;margin:24px auto}
@@ -114,6 +118,33 @@ ui:{dec:',',kick:'Im Maschinenraum',title:'Wie eine Antwort entsteht',seo:'Im Ma
  grow:'„Im Maschinenraum“ ist noch im Aufbau. Dies ist die erste Station, weitere folgen.',
  credits:'© 2026 Karsten Leick · Inhalte: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · Programmcode: MIT · Schriften: Fredoka, Atkinson Hyperlegible (SIL Open Font License 1.1) · Erstellt mit Unterstützung von KI (Claude). Diese Seite lädt nichts aus dem Internet und speichert nur deine Spracheinstellung in deinem Browser.'},
 words:['Die','Hauptstadt','von','Frankreich','heißt'],hints:['Hauptstadt','Frankreich'],nothing:'nichts',layer:'eine Schicht',
+eul:{t:'Woher kommt die {e}?',p:['{e} ist die gerundete <b>Eulersche Zahl</b>, in Formeln kurz e genannt. Sie ergibt sich überall dort, wo etwas ständig weiterwächst. Ein Beispiel ist Geld: Bekommst du auf 1 Euro im Jahr 100 % Zinsen, hast du am Ende 2 Euro. Werden die Zinsen auf zwölf Monate verteilt, bringen sie selbst schon wieder Zinsen, und es werden 2,61 Euro. Verteilt auf alle Tage des Jahres sind es 2,71 Euro. Mehr als {e} Euro werden es nie, egal wie fein du verteilst.','Warum steht sie hier? Jeder Punkt soll das Gewicht eines Wortes um denselben Faktor vergrößern. Das ginge auch mit 2 oder 3. Fachleute nehmen {e}, weil sich damit beim Training besonders einfach ausrechnen lässt, wie die Zahlen im Modell verändert werden müssen.']},
+tips:{hint:'Zeig im Bild auf ein Element oder tippe es an. Dann steht dort, was es bedeutet und wie es berechnet wird.',
+ word:'„{w}“ ist für das Modell eine Zahlenliste: {c} {a}, {d} {b}.',
+ c0:'Gelb ist die Zahlenliste von „{w}“.',
+ c1:'Grün ist die Notiz, die „{w}“ beim Umhören bekommen hat.',
+ c2:'Blau ist das Ergebnis, das „{w}“ beim Verarbeiten bekommen hat.',
+ slip:'Der Suchzettel von „{w}“: Es sucht {c} {a} und {d} {b}.',
+ pts:'Punkte von „{w}“: Jede Zahl auf dem Suchzettel mal die passende Zahl des Wortes, dann zusammenzählen: {f} = {n}',
+ wgt:'Gewicht von „{w}“: Es startet bei 1 und wird für jeden Punkt mit {e} malgenommen. Bei {n} Punkten ergibt das rund {v}.',
+ wgt0:'Gewicht von „{w}“: Es startet bei 1 und bleibt dort, weil es keine Punkte gibt.',
+ share:'Anteil von „{w}“: {v} von {t}, das sind {q}. Die {t} sind alle Gewichte zusammen.',
+ arc:'Der Bogen von „{l}“ zu „{w}“: {q} der Notiz kommen von diesem Wort.',
+ clue:'Der Hinweis „{w}“ macht {q} der Notiz aus. Die ganze Notiz zählt hier 10, also ist er gerundet {n} wert.',
+ clue0:'Den Hinweis „{w}“ hast du weggenommen. Er zählt jetzt 0.',
+ neu:'Das Neuron zählt beide Hinweise zusammen und zieht {m} ab: {f}',
+ neu1:'Das Neuron meldet sich nur, wenn beide Hinweise da sind.',
+ bar:'Der Balken zeigt beide Hinweise zusammen: {n}. Die ersten {m} fallen weg, nur was darüber hinausgeht, zählt als Punkte.',
+ cpts:'Diese {n} Punkte für „{w}“ hat das Neuron beim Verarbeiten ausgerechnet: {f}',
+ fpts:'Die {n} Punkte für „{w}“ haben wir für das Beispiel festgelegt.'},
+rounds:{next:'Nächster Block',auto:'Ablaufen lassen',pause:'Anhalten',again:'Runde wiederholen',intro:['Der Satz ist jetzt ein Wort länger, denn „{a}“ steht am Ende. Er beginnt wieder ganz unten und geht durch dieselben vier Blöcke. Klick dich Block für Block weiter oder lass die Runde langsam ablaufen.',
+ 'Jetzt steht auch der Punkt am Satzende. Der Satz beginnt noch einmal ganz unten und geht ein drittes Mal durch die vier Blöcke. Klick dich Block für Block weiter oder lass die Runde langsam ablaufen.'],two:['Auch „{a}“ bekommt jetzt eine Zahlenliste. Die übrigen Wörter werden noch einmal genauso übersetzt wie in der ersten Runde.',
+ 'Diesmal zählen die Bögen von „{a}“, denn „{a}“ ist jetzt das letzte Wort. Die dicksten gehen zu „{h}“ und zu „{f}“. Auf „{a}“ entsteht so eine Notiz, worum es im Satz geht. Diese Runde rechnen wir nicht noch einmal nach. Wie dick die Bögen sind und welche Prozente am Ende herauskommen, haben wir für das Beispiel festgelegt.',
+ 'Aus der Notiz rechnet das Modell aus, was als Nächstes passt. Die Hauptstadt ist genannt, dem Satz fehlt also kein Wort mehr.',
+ 'Am wahrscheinlichsten ist jetzt der Punkt am Satzende mit {p}. Er wird gezogen.'],three:['Auch ein Satzzeichen zählt für das Modell wie ein Wort. Deshalb bekommt der Punkt ebenfalls eine Zahlenliste.',
+ 'Jetzt zählen die Bögen vom Punkt, denn er steht am Ende. Der dickste geht zu „{a}“. Auf dem Punkt entsteht so eine Notiz über den ganzen Satz.',
+ 'Aus der Notiz rechnet das Modell aus, was als Nächstes passt. Der Satz ist vollständig und mit einem Punkt beendet, es muss also nichts mehr folgen.',
+ 'Am wahrscheinlichsten ist jetzt das Zeichen für „Ende“ mit {p}. Es wird gezogen, und damit ist die Antwort fertig.']},
 blocks:['Übersetzen','Umhören','Verarbeiten','Auswählen'],
 cand:[['Paris','Lyon','Berlin'],['Punkt','und','Komma'],['Ende','Die','Es']],
 steps:[
@@ -129,7 +160,7 @@ steps:[
  calc:['Ein dicker Bogen bedeutet: Dieses Wort hat einen großen Anteil an der Notiz von „heißt“. Bei „Frankreich“ sind es zum Beispiel knapp {p} %. Aber woher kommt diese Zahl?','Jedes Wort bekommt neben seiner Zahlenliste auch einen Suchzettel. Darauf steht, wonach es bei den anderen Wörtern sucht. Echte Modelle lernen diese Suchzettel im Training, hier haben wir sie festgelegt. Auf dem Suchzettel von „heißt“ steht: Land 2, Stadt 2. Im Bild ist das der gelbe Zettel mit (2, 2). Es sucht also beides, denn beides hilft dabei, das nächste Wort zu finden. Das Modell vergleicht diesen Suchzettel mit den zwei Zahlen, die jedes Wort im Block „Übersetzen“ bekommen hat. Wähle ein Wort, dann hebt das Bild seine Zahlen hervor:'],
  pic:['Suchzettel','Punkte','Gewicht','Anteil'],look2:'die Felder über dem gewählten Wort im Bild. Welches Wort bekommt keine Punkte?',
  pick:'„{w}“ hat bei Land eine {a} und bei Stadt eine {b}. Jede Zahl wird mit der passenden Zahl auf dem Suchzettel malgenommen:',points:'{f} = {n} Punkte',
- grow:'Jedes Wort startet mit dem Gewicht 1, und jeder Punkt macht dieses Gewicht ungefähr {e}-mal so groß. {e} ist eine feste Zahl aus der Mathematik.',four:'Bei 4 Punkten sind das {e} · {e} · {e} · {e}, also rund {v}.',zero:'Ohne Punkte bleibt es bei 1.',
+ grow:'Jedes Wort startet mit dem Gewicht 1, und jeder Punkt macht dieses Gewicht ungefähr {e}-mal so groß. {e} ist die Eulersche Zahl, eine feste Zahl aus der Mathematik. Woher sie kommt, kannst du weiter unten aufklappen.',four:'Bei 4 Punkten sind das {e} · {e} · {e} · {e}, also rund {v}.',zero:'Ohne Punkte bleibt es bei 1.',
  share:'Alle fünf Wörter zusammen kommen auf {s}, denn „heißt“ schaut nicht nur auf die Wörter davor, sondern auch auf sich selbst. Der Anteil von „{w}“ ist also {v} von {t}, das sind knapp {p} %.'},
 {h:'Verarbeiten: Was folgt daraus?',p:['Im Block darunter, beim Umhören, hat „heißt“ zwei Hinweise gesammelt: „Hauptstadt“ und „Frankreich“. In diesem Block rechnet das Modell aus, was sich aus den beiden Hinweisen zusammen ergibt.','Im Training hat das Modell oft gelesen, dass zur Hauptstadt von Frankreich das Wort „Paris“ gehört. Deshalb führt die Rechnung hier in Richtung „Paris“. Auch die anderen Wörter bekommen ein eigenes Ergebnis, für die Antwort zählt aber nur das am letzten Wort.','Umhören und Verarbeiten gehören immer zusammen. Die beiden Blöcke heißen gemeinsam „eine Schicht“.'],
  look:'das blaue Klötzchen auf „heißt“. Darin steckt das Ergebnis dieses Blocks.',have:'Auf „heißt“ liegt jetzt auch ein Ergebnis: Das Wort „Paris“ passt gut hierher.',have2:'Mit nur einem Hinweis oder ganz ohne Hinweis kommt das Modell hier nicht auf „Paris“.',
@@ -141,12 +172,13 @@ steps:[
 {h:'Auswählen: Was kommt hin?',p:['Nach oben geht nur noch das letzte Wort, „heißt“, denn darauf liegt alles, was das Modell über den Satz herausgefunden hat. Daraus berechnet das Modell für jedes Wort, das es kennt, wie wahrscheinlich es als Nächstes kommt.','Dann wird gelost: Ein Wort mit 97 % wird fast immer gezogen, eins mit 2 % nur selten. Durch das Losen klingen Antworten nicht jedes Mal gleich.'],
  look:'die hohe Säule von „Paris“. Die beiden anderen sind kaum zu sehen.',have:'Das nächste Wort. Gezogen wurde „Paris“, das mit 97 % die größte Wahrscheinlichkeit hatte.',
  more:['Warum bekommen auch „Lyon“ und „Berlin“ ein wenig? Lyon liegt wie Paris in Frankreich, und Berlin ist wie Paris eine Hauptstadt. Beide Wörter passen also zu einem der zwei Hinweise, aber nur „Paris“ passt zu beiden.','In unserem Beispiel stehen nur drei Wörter zur Wahl. Ein echtes Modell kennt Zehntausende Wörter und Wortstücke und berechnet für jedes einzelne eine Wahrscheinlichkeit.'],
- calc:['Jedes Wort bekommt Punkte dafür, wie gut es als nächstes Wort passt. Aus den Punkten wird ein Gewicht: Jedes Wort startet mit dem Gewicht 1, und jeder Punkt macht es ungefähr {e}-mal so groß. {e} ist eine feste Zahl aus der Mathematik. Mit einem Taschenrechner geht das auch bei krummen Punktzahlen wie {n}. Im Bild stehen Punkte und Gewicht über jedem Wort, und die Höhe der Säule ist der Anteil. Alle drei Gewichte zusammen ergeben rund {t}, und der Anteil von „Paris“ ist {v} von {t}:','Die {n} Punkte für „Paris“ kommen aus dem Block „Verarbeiten“. Dort hat das Neuron sie aus den beiden Hinweisen ausgerechnet: {f}. Die Punkte für „Lyon“ und „Berlin“ haben wir für das Beispiel festgelegt.'],th:['Wort','Punkte','Gewicht','Anteil']},
+ calc:['Jedes Wort bekommt Punkte dafür, wie gut es als nächstes Wort passt. Aus den Punkten wird ein Gewicht: Jedes Wort startet mit dem Gewicht 1, und jeder Punkt macht es ungefähr {e}-mal so groß. {e} ist die Eulersche Zahl, eine feste Zahl aus der Mathematik. Woher sie kommt, kannst du weiter unten aufklappen. Mit der Taste eˣ auf einem Taschenrechner geht das auch bei krummen Punktzahlen wie {n}. Im Bild stehen Punkte und Gewicht über jedem Wort, und die Höhe der Säule ist der Anteil. Alle drei Gewichte zusammen ergeben rund {t}, und der Anteil von „Paris“ ist {v} von {t}:','Die {n} Punkte für „Paris“ kommen aus dem Block „Verarbeiten“. Dort hat das Neuron sie aus den beiden Hinweisen ausgerechnet: {f}. Die Punkte für „Lyon“ und „Berlin“ haben wir für das Beispiel festgelegt.'],th:['Wort','Punkte','Gewicht','Anteil']},
 {h:'Anhängen und von vorn',p:['„Paris“ wird an den Satz angehängt. Der ganze Weg durch das Modell hat also nur ein einziges Wort gebracht.','Ist die Antwort damit fertig? Das weiß das Modell noch nicht. Es nimmt den Satz, der jetzt ein Wort länger ist, und schickt ihn noch einmal von unten nach oben durch alle vier Blöcke.'],
  look:'das neue Wort „Paris“ am Ende des Satzes. Es wandert jetzt mit.',have:'Das erste Wort der Antwort.'},
 {h:'Zweite Runde',p:['Der längere Satz ist durch dieselben vier Blöcke gelaufen wie in der ersten Runde. Ganz nach oben ist diesmal das Wort „Paris“ gegangen, denn jetzt ist „Paris“ das letzte Wort im Satz.','Gewonnen hat ein Satzzeichen, nämlich der Punkt am Satzende. Das passt, denn der Satz ist jetzt vollständig.'],
  look:'den obersten Block. Dort stehen andere Vorschläge als in der ersten Runde.',have:'Zwei Teile der Antwort: das Wort „Paris“ und den Punkt am Satzende.'},
 {h:'Dritte Runde: fertig',p:['Auch der Punkt wurde angehängt, und der Satz ist ein drittes Mal durch das Modell gelaufen. Jetzt gewinnt ein besonderes Zeichen, das „Ende“ bedeutet. Du bekommst es im Chat nie zu sehen. Für das Modell heißt es: Die Antwort ist fertig.','So entstehen auch lange Antworten. Für jedes einzelne Wort läuft der gesamte bisherige Text noch einmal durch das ganze Modell.'],
+ look:'den obersten Block. Welches Zeichen gewinnt diesmal?',
  sumT:'Das hat jeder Block zur Antwort beigetragen',sum:['hat aus den Wörtern Zahlen gemacht, die ihre Bedeutung beschreiben.','hat herausgefunden, dass es um die Hauptstadt und um Frankreich geht.','hat aus beiden Hinweisen zusammen „Paris“ gemacht.','hat „Paris“ als nächstes Wort gezogen.'],
  note:'Dieses kleine Modell haben wir von Hand gebaut, damit man den Ablauf sehen kann. Auch die Blöcke sind nur ein Bild: In Wirklichkeit sind es Rechenschritte, die ein Computer nacheinander ausführt. Echte Modelle haben nicht nur einmal „Umhören“ und „Verarbeiten“, sondern Dutzende solcher Schichten übereinander. Was in jeder einzelnen Schicht genau passiert, ist erst zum Teil erforscht.'}],
 read:[['wortkarte','Wortkarte','Auf der Wortkarte liegen Wörter mit ähnlicher Bedeutung nah beieinander. Die Zahlenliste eines Wortes ist so etwas wie seine Adresse auf dieser Karte.'],
@@ -165,6 +197,33 @@ ui:{dec:'.',kick:'In the engine room',title:'How an answer is made',seo:'In the 
  grow:'“In the engine room” is still being built. This is the first station, and more will follow.',
  credits:'© 2026 Karsten Leick · Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Code: MIT · Fonts: Fredoka, Atkinson Hyperlegible (SIL Open Font License 1.1) · Created with the help of AI (Claude). This page loads nothing from the internet and only stores your language setting in your browser.'},
 words:['The','capital','of','France','is'],hints:['capital','France'],nothing:'nothing',layer:'one layer',
+eul:{t:'Where does {e} come from?',p:['{e} is <b>Euler’s number</b>, rounded. In formulas it is simply called e. It turns up wherever something keeps growing all the time. Money is one example: if you get 100 % interest a year on 1 euro, you have 2 euros at the end. If the interest is spread over twelve months, it earns interest itself, and you get 2.61 euros. Spread over all the days of the year, it is 2.71 euros. It never becomes more than {e} euros, however finely you spread it.','Why is it here? Each point should make the weight of a word bigger by the same factor. That would also work with 2 or 3. Experts use {e} because it makes it especially easy to work out, during training, how the numbers in the model have to be changed.']},
+tips:{hint:'Point at an element in the picture or tap it. It then tells you what it means and how it is calculated.',
+ word:'For the model, “{w}” is a list of numbers: {c} {a}, {d} {b}.',
+ c0:'Yellow is the list of numbers of “{w}”.',
+ c1:'Green is the note that “{w}” was given while asking around.',
+ c2:'Blue is the result that “{w}” was given while working it out.',
+ slip:'The search slip of “{w}”: it is looking for {c} {a} and {d} {b}.',
+ pts:'Points of “{w}”: each number on the search slip times the matching number of the word, then added up: {f} = {n}',
+ wgt:'Weight of “{w}”: it starts at 1 and is multiplied by {e} for each point. With {n} points, that makes about {v}.',
+ wgt0:'Weight of “{w}”: it starts at 1 and stays there because there are no points.',
+ share:'Share of “{w}”: {v} out of {t}, which is {q}. The {t} are all weights together.',
+ arc:'The arc from “{l}” to “{w}”: {q} of the note comes from this word.',
+ clue:'The clue “{w}” makes up {q} of the note. The whole note counts as 10 here, so this clue is worth {n}, rounded.',
+ clue0:'You have taken the clue “{w}” away. It now counts as 0.',
+ neu:'The neuron adds up both clues and subtracts {m}: {f}',
+ neu1:'The neuron only responds when both clues are there.',
+ bar:'The bar shows both clues together: {n}. The first {m} are taken away, and only what goes beyond that counts as points.',
+ cpts:'The neuron calculated these {n} points for “{w}” while working it out: {f}',
+ fpts:'We chose the {n} points for “{w}” ourselves for the example.'},
+rounds:{next:'Next block',auto:'Let it run',pause:'Pause',again:'Repeat this round',intro:['The sentence is now one word longer, because “{a}” stands at the end. It starts at the very bottom again and goes through the same four blocks. Click through block by block, or let the round run slowly.',
+ 'Now the full stop is at the end of the sentence, too. The sentence starts at the very bottom once more and goes through the four blocks a third time. Click through block by block, or let the round run slowly.'],two:['“{a}” now gets a list of numbers as well. The other words are translated again just as in the first round.',
+ 'This time the arcs of “{a}” count, because “{a}” is now the last word. The thickest ones go to “{h}” and to “{f}”. This gives “{a}” a note about what the sentence is about. We do not work this round out again. How thick the arcs are and which percentages come out at the end is something we chose for the example.',
+ 'From the note, the model calculates what fits next. The capital has been named, so the sentence is not missing any word.',
+ 'Most likely now is the full stop at the end of the sentence, with {p}. It is drawn.'],three:['For the model, a punctuation mark counts like a word. So the full stop gets a list of numbers, too.',
+ 'Now the arcs of the full stop count, because it stands at the end. The thickest one goes to “{a}”. This gives the full stop a note about the whole sentence.',
+ 'From the note, the model calculates what fits next. The sentence is complete and ends with a full stop, so nothing more has to follow.',
+ 'Most likely now is the sign for “end”, with {p}. It is drawn, and so the answer is finished.']},
 blocks:['Translate','Ask around','Work it out','Choose'],
 cand:[['Paris','Lyon','Berlin'],['full stop','and','comma'],['end','The','It']],
 steps:[
@@ -180,7 +239,7 @@ steps:[
  calc:['A thick arc means that this word has a large share in the note of “is”. For “France”, for example, it is just under {p} %. But where does that number come from?','Besides its list of numbers, every word also gets a search slip. It says what the word is looking for among the other words. Real models learn these search slips during training; here we chose them ourselves. The search slip of “is” says: country 2, city 2. In the picture, this is the yellow slip with (2, 2). So it is looking for both, because both help to find the next word. The model compares this search slip with the two numbers that every word was given in the block “Translate”. Choose a word, and the picture highlights its numbers:'],
  pic:['Search slip','Points','Weight','Share'],look2:'the boxes above the chosen word in the picture. Which word gets no points?',
  pick:'“{w}” has a {a} for country and a {b} for city. Each number is multiplied by the matching number on the search slip:',points:'{f} = {n} points',
- grow:'Every word starts with the weight 1, and each point makes this weight about {e} times as big. {e} is a fixed number from mathematics.',four:'With 4 points, that is {e} · {e} · {e} · {e}, or about {v}.',zero:'Without any points, it stays at 1.',
+ grow:'Every word starts with the weight 1, and each point makes this weight about {e} times as big. {e} is Euler’s number, a fixed number from mathematics. You can unfold where it comes from further down.',four:'With 4 points, that is {e} · {e} · {e} · {e}, or about {v}.',zero:'Without any points, it stays at 1.',
  share:'All five words together come to {s}, because “is” looks not only at the words before it but also at itself. So the share of “{w}” is {v} out of {t}, which is just under {p} %.'},
 {h:'Work it out: what follows?',p:['In the block below, while asking around, “is” collected two clues: “capital” and “France”. In this block, the model calculates what the two clues add up to when taken together.','During training, the model often read that the word “Paris” belongs with the capital of France. That is why the calculation here leads towards “Paris”. The other words get a result of their own too, but for the answer only the one on the last word counts.','Asking around and working it out always belong together. The two blocks together are called “one layer”.'],
  look:'the blue cube on “is”. It holds the result of this block.',have:'There is now a result on “is” as well: the word “Paris” fits well here.',have2:'With only one clue, or with none at all, the model does not arrive at “Paris” here.',
@@ -192,12 +251,13 @@ steps:[
 {h:'Choose: which word goes here?',p:['Only the last word, “is”, goes on to the top, because it carries everything the model has found out about the sentence. From this, the model calculates for every word it knows how likely that word is to come next.','Then the model draws lots: a word with 97 % is drawn almost every time, one with 2 % only rarely. Because of this draw, answers do not sound the same every time.'],
  look:'the tall column of “Paris”. The other two can hardly be seen.',have:'The next word. “Paris” was drawn, which had the highest probability at 97 %.',
  more:['Why do “Lyon” and “Berlin” get a little as well? Lyon is in France, just like Paris, and Berlin is a capital, just like Paris. So each of them matches one of the two clues, but only “Paris” matches both.','In our example there are only three words to choose from. A real model knows tens of thousands of words and pieces of words and calculates a probability for every single one.'],
- calc:['Every word gets points for how well it fits as the next word. The points are turned into a weight: every word starts with the weight 1, and each point makes it about {e} times as big. {e} is a fixed number from mathematics. With a calculator, this also works for uneven numbers of points such as {n}. In the picture, points and weight are shown above each word, and the height of the column is the share. All three weights together come to about {t}, and the share of “Paris” is {v} out of {t}:','The {n} points for “Paris” come from the block “Work it out”. There, the neuron calculated them from the two clues: {f}. We chose the points for “Lyon” and “Berlin” ourselves for the example.'],th:['Word','Points','Weight','Share']},
+ calc:['Every word gets points for how well it fits as the next word. The points are turned into a weight: every word starts with the weight 1, and each point makes it about {e} times as big. {e} is Euler’s number, a fixed number from mathematics. You can unfold where it comes from further down. With the eˣ key on a calculator, this also works for uneven numbers of points such as {n}. In the picture, points and weight are shown above each word, and the height of the column is the share. All three weights together come to about {t}, and the share of “Paris” is {v} out of {t}:','The {n} points for “Paris” come from the block “Work it out”. There, the neuron calculated them from the two clues: {f}. We chose the points for “Lyon” and “Berlin” ourselves for the example.'],th:['Word','Points','Weight','Share']},
 {h:'Add it and start again',p:['“Paris” is added to the sentence. So the whole journey through the model has produced just one single word.','Does that mean the answer is finished? The model does not know yet. It takes the sentence, which is now one word longer, and sends it through all four blocks again from bottom to top.'],
  look:'the new word “Paris” at the end of the sentence. It now travels along.',have:'The first word of the answer.'},
 {h:'Second round',p:['The longer sentence has travelled through the same four blocks as in the first round. This time it was the word “Paris” that went all the way up, because “Paris” is now the last word in the sentence.','The winner is a punctuation mark: the full stop at the end of the sentence. That makes sense, because the sentence is now complete.'],
  look:'the top block. It now shows different suggestions from the first round.',have:'Two parts of the answer: the word “Paris” and the full stop.'},
 {h:'Third round: finished',p:['The full stop was added too, and the sentence has travelled through the model a third time. Now a special sign wins that means “end”. You never get to see it in a chat. To the model it means: the answer is finished.','Long answers are made in the same way. For every single word, the entire text so far travels through the whole model once more.'],
+ look:'the top block. Which sign wins this time?',
  sumT:'What each block contributed to the answer',sum:['turned the words into numbers that describe their meaning.','found out that this is about the capital and about France.','combined the two clues and arrived at “Paris”.','drew “Paris” as the next word.'],
  note:'We built this small model by hand so that you can see how it works. The blocks are only an image, too: in reality they are calculation steps that a computer carries out one after the other. Real models do not “ask around” and “work it out” just once, they have dozens of such layers stacked on top of each other. What exactly happens in each single layer is only partly understood so far.'}],
 read:[['wortkarte','Word map','On the word map, words with similar meanings lie close together. The list of numbers that belongs to a word is something like its address on this map.'],
@@ -216,6 +276,33 @@ ui:{dec:',',kick:'Dans la salle des machines',title:'Comment naît une réponse'
  grow:'« Dans la salle des machines » est encore en construction. Voici la première station, d’autres suivront.',
  credits:'© 2026 Karsten Leick · Contenus : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · Code : MIT · Polices : Fredoka, Atkinson Hyperlegible (SIL Open Font License 1.1) · Créé avec l’aide de l’IA (Claude). Cette page ne charge rien depuis Internet et n’enregistre que ta langue dans ton navigateur.'},
 words:['La','capitale','de','la France','est'],hints:['capitale','France'],nothing:'rien',layer:'une couche',
+eul:{t:'D’où vient {e} ?',p:['{e} est le <b>nombre d’Euler</b>, arrondi. Dans les formules, on l’appelle simplement e. Il apparaît partout où quelque chose grandit sans arrêt. Prenons l’argent : si 1 euro te rapporte 100 % d’intérêts par an, tu as 2 euros à la fin. Si les intérêts sont répartis sur douze mois, ils rapportent eux-mêmes des intérêts, et cela fait 2,61 euros. Répartis sur tous les jours de l’année, cela fait 2,71 euros. On ne dépasse jamais {e} euros, même en répartissant encore plus finement.','Pourquoi est-il ici ? Chaque point doit agrandir le poids d’un mot du même facteur. Cela marcherait aussi avec 2 ou 3. Les spécialistes prennent {e}, car il est alors particulièrement simple de calculer, pendant l’entraînement, comment modifier les nombres du modèle.']},
+tips:{hint:'Montre un élément de l’image avec la souris ou touche-le. Tu verras ce qu’il signifie et comment il est calculé.',
+ word:'Pour le modèle, « {w} » est une liste de nombres : {c} {a}, {d} {b}.',
+ c0:'En jaune : la liste de nombres de « {w} ».',
+ c1:'En vert : la note que « {w} » a reçue en se renseignant.',
+ c2:'En bleu : le résultat que « {w} » a reçu dans le bloc « Combiner ».',
+ slip:'La fiche de recherche de « {w} » : il cherche {c} {a} et {d} {b}.',
+ pts:'Points de « {w} » : chaque nombre de la fiche est multiplié par le nombre correspondant du mot, puis on additionne : {f} = {n}',
+ wgt:'Poids de « {w} » : il commence à 1 et il est multiplié par {e} pour chaque point. Avec {n} points, cela fait environ {v}.',
+ wgt0:'Poids de « {w} » : il commence à 1 et y reste, car il n’y a aucun point.',
+ share:'Part de « {w} » : {v} sur {t}, soit {q}. Le nombre {t} est la somme de tous les poids.',
+ arc:'L’arc de « {l} » à « {w} » : {q} de la note vient de ce mot.',
+ clue:'L’indice « {w} » représente {q} de la note. La note entière vaut ici 10, cet indice vaut donc {n}, en arrondissant.',
+ clue0:'Tu as retiré l’indice « {w} ». Il compte maintenant 0.',
+ neu:'Le neurone additionne les deux indices et enlève {m} : {f}',
+ neu1:'Le neurone ne réagit que si les deux indices sont là.',
+ bar:'La barre montre les deux indices ensemble : {n}. Les {m} premiers disparaissent, seul ce qui dépasse compte comme points.',
+ cpts:'Ces {n} points pour « {w} », le neurone les a calculés dans le bloc « Combiner » : {f}',
+ fpts:'Les points de « {w} » ({n}), nous les avons fixés pour l’exemple.'},
+rounds:{next:'Bloc suivant',auto:'Laisser défiler',pause:'Mettre en pause',again:'Revoir ce tour',intro:['La phrase a maintenant un mot de plus, car « {a} » est à la fin. Elle repart tout en bas et traverse les quatre mêmes blocs. Avance bloc par bloc ou laisse le tour défiler lentement.',
+ 'Maintenant, le point est lui aussi à la fin de la phrase. Elle repart encore une fois tout en bas et traverse les quatre blocs une troisième fois. Avance bloc par bloc ou laisse le tour défiler lentement.'],two:['« {a} » reçoit maintenant aussi une liste de nombres. Les autres mots sont traduits encore une fois, exactement comme au premier tour.',
+ 'Cette fois, ce sont les arcs de « {a} » qui comptent, car « {a} » est maintenant le dernier mot. Les plus épais vont vers « {h} » et vers « {f} ». « {a} » reçoit ainsi une note sur le sujet de la phrase. Nous ne refaisons pas le calcul pour ce tour. L’épaisseur des arcs et les pourcentages obtenus à la fin, c’est nous qui les avons fixés pour l’exemple.',
+ 'À partir de la note, le modèle calcule ce qui convient ensuite. La capitale est nommée, il ne manque donc plus aucun mot à la phrase.',
+ 'Le plus probable est maintenant le point final, avec {p}. C’est lui qui est tiré.'],three:['Pour le modèle, un signe de ponctuation compte comme un mot. Le point reçoit donc lui aussi une liste de nombres.',
+ 'Maintenant, ce sont les arcs du point qui comptent, car il est à la fin. Le plus épais va vers « {a} ». Le point reçoit ainsi une note sur toute la phrase.',
+ 'À partir de la note, le modèle calcule ce qui convient ensuite. La phrase est complète et se termine par un point, rien ne doit donc plus suivre.',
+ 'Le plus probable est maintenant le signe « fin », avec {p}. C’est lui qui est tiré, et la réponse est ainsi terminée.']},
 blocks:['Traduire','Se renseigner','Combiner','Choisir'],
 cand:[['Paris','Lyon','Berlin'],['point','et','virgule'],['fin','La','Elle']],
 steps:[
@@ -231,7 +318,7 @@ steps:[
  calc:['Un arc épais signifie que ce mot a une grande part dans la note de « est ». Pour « France », c’est par exemple presque {p} %. Mais d’où vient ce nombre ?','En plus de sa liste de nombres, chaque mot reçoit une fiche de recherche. Elle indique ce qu’il cherche chez les autres mots. Les vrais modèles apprennent ces fiches pendant l’entraînement ; ici, nous les avons fixées. Sur la fiche de « est », il est écrit : pays 2, ville 2. Sur l’image, c’est la fiche jaune avec (2, 2). Il cherche donc les deux, car les deux aident à trouver le mot suivant. Le modèle compare cette fiche avec les deux nombres que chaque mot a reçus dans le bloc « Traduire ». Choisis un mot, et l’image mettra ses nombres en évidence :'],
  pic:['Recherche','Points','Poids','Part'],look2:'les cases au-dessus du mot choisi sur l’image. Quel mot n’obtient aucun point ?',
  pick:'« {w} » a un {a} pour pays et un {b} pour ville. Chaque nombre est multiplié par le nombre correspondant de la fiche de recherche :',points:'{f} = {n} points',
- grow:'Chaque mot commence avec le poids 1, et chaque point rend ce poids environ {e} fois plus grand. {e} est un nombre fixe des mathématiques.',four:'Avec 4 points, cela fait {e} · {e} · {e} · {e}, soit environ {v}.',zero:'Sans aucun point, il reste à 1.',
+ grow:'Chaque mot commence avec le poids 1, et chaque point rend ce poids environ {e} fois plus grand. {e} est le nombre d’Euler, un nombre fixe des mathématiques. Tu peux déplier plus bas d’où il vient.',four:'Avec 4 points, cela fait {e} · {e} · {e} · {e}, soit environ {v}.',zero:'Sans aucun point, il reste à 1.',
  share:'Ensemble, les cinq morceaux arrivent à {s}, car « est » ne regarde pas seulement les mots placés avant lui, mais aussi lui-même. La part de « {w} » est donc de {v} sur {t}, soit presque {p} %.'},
 {h:'Combiner : qu’en déduire ?',p:['Dans le bloc du dessous, en se renseignant, « est » a récolté deux indices : « capitale » et « France ». Dans ce bloc, le modèle calcule ce que les deux indices donnent ensemble.','Pendant l’entraînement, le modèle a souvent lu que le mot « Paris » va avec la capitale de la France. C’est pourquoi le calcul mène ici vers « Paris ». Les autres mots reçoivent aussi leur propre résultat, mais pour la réponse, seul compte celui du dernier mot.','Se renseigner et combiner vont toujours ensemble. Les deux blocs réunis s’appellent « une couche ».'],
  look:'le petit cube bleu sur « est ». Il contient le résultat de ce bloc.',have:'Il y a maintenant aussi un résultat sur « est » : le mot « Paris » convient bien ici.',have2:'Avec un seul indice, ou sans aucun indice, le modèle n’arrive pas ici à « Paris ».',
@@ -243,12 +330,13 @@ steps:[
 {h:'Choisir : quel mot vient ici ?',p:['Seul le dernier mot, « est », continue vers le haut, car il porte tout ce que le modèle a découvert sur la phrase. À partir de là, le modèle calcule pour chaque mot qu’il connaît la probabilité que ce soit le suivant.','Ensuite, il y a un tirage au sort : un mot à 97 % est tiré presque à chaque fois, un mot à 2 % seulement rarement. À cause de ce tirage, les réponses ne sont pas toujours les mêmes.'],
  look:'la haute colonne de « Paris ». Les deux autres se voient à peine.',have:'Le mot suivant. C’est « Paris » qui a été tiré : il avait la plus grande probabilité, 97 %.',
  more:['Pourquoi « Lyon » et « Berlin » reçoivent-ils aussi un peu ? Lyon se trouve en France, comme Paris, et Berlin est une capitale, comme Paris. Chacun de ces mots correspond donc à l’un des deux indices, mais seul « Paris » correspond aux deux.','Dans notre exemple, il n’y a que trois mots au choix. Un vrai modèle connaît des dizaines de milliers de mots et de morceaux de mots, et il calcule une probabilité pour chacun d’eux.'],
- calc:['Chaque mot reçoit des points selon qu’il convient plus ou moins comme mot suivant. Ces points deviennent un poids : chaque mot commence avec le poids 1, et chaque point le rend environ {e} fois plus grand. {e} est un nombre fixe des mathématiques. Avec une calculatrice, cela marche aussi pour des points à virgule comme {n}. Sur l’image, les points et le poids sont au-dessus de chaque mot, et la hauteur de la colonne montre la part. Ensemble, les trois poids font environ {t}, et la part de « Paris » est de {v} sur {t} :','Les {n} points de « Paris » viennent du bloc « Combiner ». Le neurone les y a calculés à partir des deux indices : {f}. Les points de « Lyon » et de « Berlin », nous les avons fixés pour l’exemple.'],th:['Mot','Points','Poids','Part']},
+ calc:['Chaque mot reçoit des points selon qu’il convient plus ou moins comme mot suivant. Ces points deviennent un poids : chaque mot commence avec le poids 1, et chaque point le rend environ {e} fois plus grand. {e} est le nombre d’Euler, un nombre fixe des mathématiques. Tu peux déplier plus bas d’où il vient. Avec la touche eˣ d’une calculatrice, cela marche aussi pour des points à virgule comme {n}. Sur l’image, les points et le poids sont au-dessus de chaque mot, et la hauteur de la colonne montre la part. Ensemble, les trois poids font environ {t}, et la part de « Paris » est de {v} sur {t} :','Les {n} points de « Paris » viennent du bloc « Combiner ». Le neurone les y a calculés à partir des deux indices : {f}. Les points de « Lyon » et de « Berlin », nous les avons fixés pour l’exemple.'],th:['Mot','Points','Poids','Part']},
 {h:'Ajouter et recommencer',p:['« Paris » est ajouté à la phrase. Tout le trajet à travers le modèle n’a donc donné qu’un seul mot.','La réponse est-elle terminée ? Le modèle ne le sait pas encore. Il prend la phrase, qui a maintenant un mot de plus, et la renvoie de bas en haut à travers les quatre blocs.'],
  look:'le nouveau mot « Paris » à la fin de la phrase. Il fait désormais le voyage.',have:'Le premier mot de la réponse.'},
 {h:'Deuxième tour',p:['La phrase plus longue a traversé les quatre mêmes blocs qu’au premier tour. Cette fois, c’est le mot « Paris » qui est monté tout en haut, car « Paris » est maintenant le dernier mot de la phrase.','C’est un signe de ponctuation qui a gagné : le point final. C’est logique, car la phrase est maintenant complète.'],
  look:'le bloc du haut. Il montre d’autres propositions qu’au premier tour.',have:'Deux parties de la réponse : le mot « Paris » et le point final.'},
 {h:'Troisième tour : terminé',p:['Le point a été ajouté lui aussi, et la phrase a traversé le modèle une troisième fois. C’est maintenant un signe spécial qui gagne, et il signifie « fin ». Tu ne le vois jamais dans un chat. Pour le modèle, il veut dire : la réponse est terminée.','Les longues réponses naissent de la même façon. Pour chaque mot, tout le texte écrit jusque-là traverse une nouvelle fois le modèle entier.'],
+ look:'le bloc du haut. Quel signe gagne cette fois ?',
  sumT:'Ce que chaque bloc a apporté à la réponse',sum:['a transformé les mots en nombres qui décrivent leur sens.','a découvert qu’il est question de la capitale et de la France.','a réuni les deux indices et trouvé « Paris ».','a tiré « Paris » comme mot suivant.'],
  note:'Nous avons construit ce petit modèle à la main pour que l’on puisse voir comment cela se passe. Les blocs aussi ne sont qu’une image : en réalité, ce sont des étapes de calcul qu’un ordinateur effectue l’une après l’autre. Les vrais modèles ne font pas « Se renseigner » et « Combiner » une seule fois : ils empilent des dizaines de couches de ce genre. Ce qui se passe exactement dans chaque couche n’est encore compris qu’en partie.'}],
 read:[['wortkarte','Carte des mots','Sur la carte des mots, les mots de sens proche se trouvent près les uns des autres. La liste de nombres d’un mot est un peu comme son adresse sur cette carte.'],
@@ -267,6 +355,33 @@ ui:{dec:',',kick:'In sala macchine',title:'Come nasce una risposta',seo:'In sala
  grow:'«In sala macchine» è ancora in costruzione. Questa è la prima stazione, ne seguiranno altre.',
  credits:'© 2026 Karsten Leick · Contenuti: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a> · Codice: MIT · Caratteri: Fredoka, Atkinson Hyperlegible (SIL Open Font License 1.1) · Creato con l’aiuto dell’IA (Claude). Questa pagina non carica nulla da Internet e salva solo la tua lingua nel tuo browser.'},
 words:['La','capitale','della','Francia','è'],hints:['capitale','Francia'],nothing:'niente',layer:'uno strato',
+eul:{t:'Da dove viene {e}?',p:['{e} è il <b>numero di Eulero</b>, arrotondato. Nelle formule si chiama semplicemente e. Compare ovunque qualcosa continui a crescere. Un esempio è il denaro: se 1 euro ti rende il 100 % di interessi all’anno, alla fine hai 2 euro. Se gli interessi sono distribuiti su dodici mesi, rendono a loro volta interessi, e diventano 2,61 euro. Distribuiti su tutti i giorni dell’anno, sono 2,71 euro. Non si superano mai i {e} euro, per quanto fine sia la distribuzione.','Perché è qui? Ogni punto deve ingrandire il peso di una parola dello stesso fattore. Funzionerebbe anche con 2 o 3. Gli esperti usano {e} perché così, durante l’addestramento, è particolarmente semplice calcolare come cambiare i numeri del modello.']},
+tips:{hint:'Indica un elemento dell’immagine con il mouse o toccalo. Vedrai che cosa significa e come si calcola.',
+ word:'Per il modello «{w}» è una lista di numeri: {c} {a}, {d} {b}.',
+ c0:'In giallo c’è la lista di numeri di «{w}».',
+ c1:'In verde c’è l’appunto che «{w}» ha ricevuto informandosi.',
+ c2:'In blu c’è il risultato che «{w}» ha ricevuto nel blocco «Elaborare».',
+ slip:'Il biglietto di ricerca di «{w}»: cerca {c} {a} e {d} {b}.',
+ pts:'Punti di «{w}»: ogni numero del biglietto per il numero corrispondente della parola, poi si somma: {f} = {n}',
+ wgt:'Peso di «{w}»: parte da 1 e viene moltiplicato per {e} a ogni punto. Con {n} punti fa circa {v}.',
+ wgt0:'Peso di «{w}»: parte da 1 e ci resta, perché non ci sono punti.',
+ share:'Parte di «{w}»: {v} su {t}, cioè {q}. Il numero {t} è la somma di tutti i pesi.',
+ arc:'L’arco da «{l}» a «{w}»: {q} dell’appunto viene da questa parola.',
+ clue:'L’indizio «{w}» forma {q} dell’appunto. L’intero appunto qui vale 10, quindi questo indizio vale {n}, arrotondato.',
+ clue0:'Hai tolto l’indizio «{w}». Adesso conta 0.',
+ neu:'Il neurone somma i due indizi e toglie {m}: {f}',
+ neu1:'Il neurone reagisce solo quando ci sono entrambi gli indizi.',
+ bar:'La barra mostra i due indizi insieme: {n}. I primi {m} spariscono, e solo ciò che va oltre conta come punti.',
+ cpts:'Questi {n} punti per «{w}» li ha calcolati il neurone nel blocco «Elaborare»: {f}',
+ fpts:'I punti di «{w}» ({n}) li abbiamo stabiliti noi per l’esempio.'},
+rounds:{next:'Blocco successivo',auto:'Fai scorrere',pause:'Metti in pausa',again:'Ripeti il giro',intro:['La frase adesso ha una parola in più, perché «{a}» sta alla fine. Riparte dal basso e attraversa gli stessi quattro blocchi. Vai avanti un blocco alla volta oppure fai scorrere il giro lentamente.',
+ 'Adesso alla fine della frase c’è anche il punto. La frase riparte ancora una volta dal basso e attraversa i quattro blocchi per la terza volta. Vai avanti un blocco alla volta oppure fai scorrere il giro lentamente.'],two:['Anche «{a}» riceve ora una lista di numeri. Le altre parole vengono tradotte di nuovo, proprio come nel primo giro.',
+ 'Questa volta contano gli archi di «{a}», perché «{a}» è adesso l’ultima parola. I più spessi vanno a «{h}» e a «{f}». Così «{a}» riceve un appunto su che cosa tratta la frase. Questo giro non lo ricalcoliamo. Quanto sono spessi gli archi e quali percentuali risultano alla fine lo abbiamo stabilito noi per l’esempio.',
+ 'Dall’appunto il modello calcola che cosa è adatto dopo. La capitale è stata nominata, quindi alla frase non manca più nessuna parola.',
+ 'Il più probabile adesso è il punto finale, con il {p}. Viene estratto.'],three:['Per il modello anche un segno di punteggiatura conta come una parola. Perciò anche il punto riceve una lista di numeri.',
+ 'Adesso contano gli archi del punto, perché sta alla fine. Il più spesso va a «{a}». Così il punto riceve un appunto su tutta la frase.',
+ 'Dall’appunto il modello calcola che cosa è adatto dopo. La frase è completa e finisce con un punto, quindi non deve seguire più niente.',
+ 'Il più probabile adesso è il segno di «fine», con il {p}. Viene estratto, e così la risposta è finita.']},
 blocks:['Tradurre','Informarsi','Elaborare','Scegliere'],
 cand:[['Parigi','Lione','Berlino'],['punto','e','virgola'],['fine','La','È']],
 steps:[
@@ -282,7 +397,7 @@ steps:[
  calc:['Un arco spesso significa che questa parola ha una grande parte nell’appunto di «è». Per «Francia», per esempio, è quasi il {p} %. Ma da dove viene questo numero?','Oltre alla sua lista di numeri, ogni parola riceve anche un biglietto di ricerca. C’è scritto che cosa cerca nelle altre parole. I modelli veri imparano questi biglietti durante l’addestramento; qui li abbiamo stabiliti noi. Sul biglietto di «è» c’è scritto: Paese 2, città 2. Nell’immagine è il biglietto giallo con (2, 2). Cerca quindi entrambe le cose, perché entrambe aiutano a trovare la parola successiva. Il modello confronta questo biglietto con i due numeri che ogni parola ha ricevuto nel blocco «Tradurre». Scegli una parola, e l’immagine metterà in evidenza i suoi numeri:'],
  pic:['Ricerca','Punti','Peso','Parte'],look2:'le caselle sopra la parola scelta nell’immagine. Quale parola non riceve punti?',
  pick:'«{w}» ha un {a} per Paese e un {b} per città. Ogni numero viene moltiplicato per il numero corrispondente sul biglietto di ricerca:',points:'{f} = {n} punti',
- grow:'Ogni parola parte dal peso 1, e ogni punto rende questo peso circa {e} volte più grande. {e} è un numero fisso della matematica.',four:'Con 4 punti fa {e} · {e} · {e} · {e}, cioè circa {v}.',zero:'Senza punti resta a 1.',
+ grow:'Ogni parola parte dal peso 1, e ogni punto rende questo peso circa {e} volte più grande. {e} è il numero di Eulero, un numero fisso della matematica. Più in basso puoi aprire la spiegazione su da dove viene.',four:'Con 4 punti fa {e} · {e} · {e} · {e}, cioè circa {v}.',zero:'Senza punti resta a 1.',
  share:'Tutte e cinque le parole insieme arrivano a {s}, perché «è» non guarda solo le parole che la precedono, ma anche sé stessa. La parte di «{w}» è quindi {v} su {t}, cioè quasi il {p} %.'},
 {h:'Elaborare: che cosa ne segue?',p:['Nel blocco sotto, informandosi, «è» ha raccolto due indizi: «capitale» e «Francia». In questo blocco il modello calcola che cosa risulta dai due indizi messi insieme.','Durante l’addestramento il modello ha letto spesso che alla capitale della Francia appartiene la parola «Parigi». Per questo qui il calcolo porta verso «Parigi». Anche le altre parole ricevono un proprio risultato, ma per la risposta conta solo quello dell’ultima parola.','Informarsi ed elaborare vanno sempre insieme. I due blocchi uniti si chiamano «uno strato».'],
  look:'il cubetto blu su «è». Contiene il risultato di questo blocco.',have:'Su «è» ora c’è anche un risultato: la parola «Parigi» ci sta bene.',have2:'Con un solo indizio, o senza indizi, qui il modello non arriva a «Parigi».',
@@ -294,12 +409,13 @@ steps:[
 {h:'Scegliere: quale parola ci va?',p:['Verso l’alto prosegue solo l’ultima parola, «è», perché porta con sé tutto ciò che il modello ha scoperto sulla frase. Da qui il modello calcola, per ogni parola che conosce, quanto è probabile che sia la prossima.','Poi si tira a sorte: una parola con il 97 % esce quasi sempre, una con il 2 % solo di rado. Per via di questo sorteggio le risposte non suonano sempre uguali.'],
  look:'la colonna alta di «Parigi». Le altre due si vedono appena.',have:'La parola successiva. È stata estratta «Parigi», che con il 97 % aveva la probabilità più alta.',
  more:['Perché anche «Lione» e «Berlino» ricevono qualcosa? Lione si trova in Francia, come Parigi, e Berlino è una capitale, come Parigi. Ognuna corrisponde quindi a uno dei due indizi, ma solo «Parigi» corrisponde a entrambi.','Nel nostro esempio ci sono solo tre parole tra cui scegliere. Un modello vero conosce decine di migliaia di parole e pezzi di parole, e calcola una probabilità per ognuna.'],
- calc:['Ogni parola riceve punti a seconda di quanto è adatta come parola successiva. I punti diventano un peso: ogni parola parte dal peso 1, e ogni punto lo rende circa {e} volte più grande. {e} è un numero fisso della matematica. Con una calcolatrice funziona anche con punteggi decimali come {n}. Nell’immagine punti e peso stanno sopra ogni parola, e l’altezza della colonna è la parte. I tre pesi insieme fanno circa {t}, e la parte di «Parigi» è {v} su {t}:','I {n} punti di «Parigi» vengono dal blocco «Elaborare». Lì il neurone li ha calcolati dai due indizi: {f}. I punti di «Lione» e «Berlino» li abbiamo stabiliti noi per l’esempio.'],th:['Parola','Punti','Peso','Parte']},
+ calc:['Ogni parola riceve punti a seconda di quanto è adatta come parola successiva. I punti diventano un peso: ogni parola parte dal peso 1, e ogni punto lo rende circa {e} volte più grande. {e} è il numero di Eulero, un numero fisso della matematica. Più in basso puoi aprire la spiegazione su da dove viene. Con il tasto eˣ di una calcolatrice funziona anche con punteggi decimali come {n}. Nell’immagine punti e peso stanno sopra ogni parola, e l’altezza della colonna è la parte. I tre pesi insieme fanno circa {t}, e la parte di «Parigi» è {v} su {t}:','I {n} punti di «Parigi» vengono dal blocco «Elaborare». Lì il neurone li ha calcolati dai due indizi: {f}. I punti di «Lione» e «Berlino» li abbiamo stabiliti noi per l’esempio.'],th:['Parola','Punti','Peso','Parte']},
 {h:'Aggiungere e ricominciare',p:['«Parigi» viene aggiunta alla frase. Tutto il percorso attraverso il modello ha quindi prodotto una sola parola.','La risposta è finita? Il modello non lo sa ancora. Prende la frase, che ora ha una parola in più, e la manda di nuovo dal basso verso l’alto attraverso tutti e quattro i blocchi.'],
  look:'la nuova parola «Parigi» alla fine della frase. Ora viaggia anche lei.',have:'La prima parola della risposta.'},
 {h:'Secondo giro',p:['La frase più lunga ha attraversato gli stessi quattro blocchi del primo giro. Questa volta è salita fino in cima la parola «Parigi», perché adesso «Parigi» è l’ultima parola della frase.','Ha vinto un segno di punteggiatura, cioè il punto finale. Ha senso, perché la frase adesso è completa.'],
  look:'il blocco più in alto. Mostra proposte diverse rispetto al primo giro.',have:'Due parti della risposta: la parola «Parigi» e il punto finale.'},
 {h:'Terzo giro: finito',p:['Anche il punto è stato aggiunto, e la frase ha attraversato il modello una terza volta. Ora vince un segno speciale che significa «fine». In una chat non lo vedi mai. Per il modello vuol dire: la risposta è completa.','Anche le risposte lunghe nascono così. Per ogni singola parola, tutto il testo scritto fino a quel momento attraversa di nuovo l’intero modello.'],
+ look:'il blocco più in alto. Quale segno vince questa volta?',
  sumT:'Che cosa ha dato ogni blocco alla risposta',sum:['ha trasformato le parole in numeri che ne descrivono il significato.','ha scoperto che si parla della capitale e della Francia.','ha unito i due indizi ed è arrivato a «Parigi».','ha estratto «Parigi» come parola successiva.'],
  note:'Questo piccolo modello lo abbiamo costruito a mano, perché si possa vedere come funziona. Anche i blocchi sono solo un’immagine: in realtà sono passaggi di calcolo che un computer esegue uno dopo l’altro. I modelli veri non fanno «Informarsi» ed «Elaborare» una volta sola: hanno decine di strati di questo tipo, uno sopra l’altro. Che cosa succede esattamente in ogni singolo strato è stato capito finora solo in parte.'}],
 read:[['wortkarte','Mappa delle parole','Sulla mappa delle parole, le parole dal significato simile si trovano vicine. La lista di numeri di una parola è un po’ come il suo indirizzo su questa mappa.'],
@@ -318,6 +434,33 @@ ui:{dec:',',kick:'En la sala de máquinas',title:'Cómo nace una respuesta',seo:
  grow:'«En la sala de máquinas» todavía está en construcción. Esta es la primera estación y habrá más.',
  credits:'© 2026 Karsten Leick · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> · Código: MIT · Tipografías: Fredoka, Atkinson Hyperlegible (SIL Open Font License 1.1) · Creado con ayuda de IA (Claude). Esta página no carga nada de internet y solo guarda tu idioma en tu navegador.'},
 words:['La','capital','de','Francia','es'],hints:['capital','Francia'],nothing:'nada',layer:'una capa',
+eul:{t:'¿De dónde sale el {e}?',p:['{e} es el <b>número de Euler</b>, redondeado. En las fórmulas se llama simplemente e. Aparece allí donde algo crece sin parar. Un ejemplo es el dinero: si 1 euro te da un 100 % de intereses al año, al final tienes 2 euros. Si los intereses se reparten en doce meses, ellos mismos dan intereses, y son 2,61 euros. Repartidos entre todos los días del año, son 2,71 euros. Nunca se pasa de {e} euros, por muy fino que sea el reparto.','¿Por qué está aquí? Cada punto debe aumentar el peso de una palabra por el mismo factor. También funcionaría con 2 o con 3. Los especialistas usan {e} porque así, durante el entrenamiento, es especialmente fácil calcular cómo hay que cambiar los números del modelo.']},
+tips:{hint:'Señala un elemento de la imagen con el ratón o tócalo. Verás qué significa y cómo se calcula.',
+ word:'Para el modelo, «{w}» es una lista de números: {c} {a}, {d} {b}.',
+ c0:'En amarillo está la lista de números de «{w}».',
+ c1:'En verde está la nota que «{w}» recibió al informarse.',
+ c2:'En azul está el resultado que «{w}» recibió en el bloque «Procesar».',
+ slip:'La ficha de búsqueda de «{w}»: busca {c} {a} y {d} {b}.',
+ pts:'Puntos de «{w}»: cada número de la ficha por el número correspondiente de la palabra, y luego se suma: {f} = {n}',
+ wgt:'Peso de «{w}»: empieza en 1 y se multiplica por {e} por cada punto. Con {n} puntos da unos {v}.',
+ wgt0:'Peso de «{w}»: empieza en 1 y ahí se queda, porque no hay puntos.',
+ share:'Parte de «{w}»: {v} de {t}, es decir, {q}. El número {t} es la suma de todos los pesos.',
+ arc:'El arco de «{l}» a «{w}»: {q} de la nota viene de esta palabra.',
+ clue:'La pista «{w}» forma {q} de la nota. La nota entera vale aquí 10, así que esta pista vale {n}, redondeando.',
+ clue0:'Has quitado la pista «{w}». Ahora cuenta 0.',
+ neu:'La neurona suma las dos pistas y resta {m}: {f}',
+ neu1:'La neurona solo reacciona cuando están las dos pistas.',
+ bar:'La barra muestra las dos pistas juntas: {n}. Los primeros {m} desaparecen, y solo lo que pasa de ahí cuenta como puntos.',
+ cpts:'Estos {n} puntos para «{w}» los calculó la neurona en el bloque «Procesar»: {f}',
+ fpts:'Los {n} puntos de «{w}» los hemos fijado nosotros para el ejemplo.'},
+rounds:{next:'Bloque siguiente',auto:'Dejar que siga',pause:'Pausar',again:'Repetir la ronda',intro:['La frase tiene ahora una palabra más, porque «{a}» está al final. Empieza otra vez abajo del todo y pasa por los mismos cuatro bloques. Avanza bloque a bloque o deja que la ronda siga despacio.',
+ 'Ahora también está el punto al final de la frase. La frase empieza una vez más abajo del todo y pasa por tercera vez por los cuatro bloques. Avanza bloque a bloque o deja que la ronda siga despacio.'],two:['También «{a}» recibe ahora una lista de números. Las demás palabras se traducen otra vez, igual que en la primera ronda.',
+ 'Esta vez cuentan los arcos de «{a}», porque «{a}» es ahora la última palabra. Los más gruesos van a «{h}» y a «{f}». Así, «{a}» recibe una nota sobre de qué trata la frase. Esta ronda no la volvemos a calcular. El grosor de los arcos y los porcentajes que salen al final los hemos fijado nosotros para el ejemplo.',
+ 'A partir de la nota, el modelo calcula qué encaja después. La capital ya está nombrada, así que a la frase no le falta ninguna palabra.',
+ 'Lo más probable ahora es el punto final, con un {p}. Sale elegido en el sorteo.'],three:['Para el modelo, un signo de puntuación cuenta como una palabra. Por eso el punto también recibe una lista de números.',
+ 'Ahora cuentan los arcos del punto, porque está al final. El más grueso va a «{a}». Así, el punto recibe una nota sobre toda la frase.',
+ 'A partir de la nota, el modelo calcula qué encaja después. La frase está completa y termina con un punto, así que no tiene que seguir nada más.',
+ 'Lo más probable ahora es el signo de «fin», con un {p}. Sale elegido en el sorteo, y así la respuesta está terminada.']},
 blocks:['Traducir','Informarse','Procesar','Elegir'],
 cand:[['París','Lyon','Berlín'],['punto','y','coma'],['fin','La','Es']],
 steps:[
@@ -333,7 +476,7 @@ steps:[
  calc:['Un arco grueso significa que esa palabra tiene una parte grande en la nota de «es». En el caso de «Francia» es, por ejemplo, casi el {p} %. Pero ¿de dónde sale ese número?','Además de su lista de números, cada palabra recibe una ficha de búsqueda. En ella pone qué busca en las demás palabras. Los modelos reales aprenden estas fichas durante el entrenamiento; aquí las hemos fijado nosotros. En la ficha de «es» pone: país 2, ciudad 2. En la imagen es la ficha amarilla con (2, 2). Busca, por tanto, las dos cosas, porque las dos ayudan a encontrar la palabra siguiente. El modelo compara esta ficha con los dos números que cada palabra recibió en el bloque «Traducir». Elige una palabra y la imagen destacará sus números:'],
  pic:['Búsqueda','Puntos','Peso','Parte'],look2:'las casillas encima de la palabra elegida en la imagen. ¿Qué palabra no recibe puntos?',
  pick:'«{w}» tiene un {a} en país y un {b} en ciudad. Cada número se multiplica por el número correspondiente de la ficha de búsqueda:',points:'{f} = {n} puntos',
- grow:'Cada palabra empieza con el peso 1, y cada punto hace ese peso unas {e} veces más grande. {e} es un número fijo de las matemáticas.',four:'Con 4 puntos son {e} · {e} · {e} · {e}, es decir, unos {v}.',zero:'Sin puntos se queda en 1.',
+ grow:'Cada palabra empieza con el peso 1, y cada punto hace ese peso unas {e} veces más grande. {e} es el número de Euler, un número fijo de las matemáticas. Más abajo puedes desplegar de dónde sale.',four:'Con 4 puntos son {e} · {e} · {e} · {e}, es decir, unos {v}.',zero:'Sin puntos se queda en 1.',
  share:'Las cinco palabras juntas suman {s}, porque «es» no solo mira las palabras anteriores, sino también a sí misma. La parte de «{w}» es, por tanto, {v} de {t}, o sea, casi el {p} %.'},
 {h:'Procesar: ¿qué se deduce?',p:['En el bloque de abajo, al informarse, «es» reunió dos pistas: «capital» y «Francia». En este bloque, el modelo calcula qué resulta de las dos pistas juntas.','Durante el entrenamiento, el modelo leyó muchas veces que a la capital de Francia le corresponde la palabra «París». Por eso aquí la cuenta lleva hacia «París». Las demás palabras también reciben su propio resultado, pero para la respuesta solo cuenta el de la última palabra.','Informarse y procesar van siempre juntos. Los dos bloques unidos se llaman «una capa».'],
  look:'el cubito azul sobre «es». Contiene el resultado de este bloque.',have:'Sobre «es» hay ahora también un resultado: la palabra «París» encaja bien aquí.',have2:'Con una sola pista, o sin ninguna, el modelo no llega aquí a «París».',
@@ -345,12 +488,13 @@ steps:[
 {h:'Elegir: ¿qué palabra va aquí?',p:['Hacia arriba solo sigue la última palabra, «es», porque lleva encima todo lo que el modelo ha averiguado sobre la frase. A partir de ahí, el modelo calcula para cada palabra que conoce qué probabilidad tiene de ser la siguiente.','Después se hace un sorteo: una palabra con un 97 % sale casi siempre; una con un 2 %, solo rara vez. Por ese sorteo, las respuestas no suenan siempre igual.'],
  look:'la columna alta de «París». Las otras dos apenas se ven.',have:'La palabra siguiente. Ha salido «París», que con un 97 % tenía la probabilidad más alta.',
  more:['¿Por qué reciben también un poco «Lyon» y «Berlín»? Lyon está en Francia, igual que París, y Berlín es una capital, igual que París. Cada una encaja, por tanto, con una de las dos pistas, pero solo «París» encaja con ambas.','En nuestro ejemplo solo hay tres palabras para elegir. Un modelo real conoce decenas de miles de palabras y trozos de palabras, y calcula una probabilidad para cada una.'],
- calc:['Cada palabra recibe puntos según lo bien que encaja como palabra siguiente. Los puntos se convierten en un peso: cada palabra empieza con el peso 1, y cada punto lo hace unas {e} veces más grande. {e} es un número fijo de las matemáticas. Con una calculadora también funciona con puntos decimales como {n}. En la imagen, los puntos y el peso están encima de cada palabra, y la altura de la columna es la parte. Los tres pesos juntos suman unos {t}, y la parte de «París» es {v} de {t}:','Los {n} puntos de «París» vienen del bloque «Procesar». Allí la neurona los calculó a partir de las dos pistas: {f}. Los puntos de «Lyon» y «Berlín» los hemos fijado nosotros para el ejemplo.'],th:['Palabra','Puntos','Peso','Parte']},
+ calc:['Cada palabra recibe puntos según lo bien que encaja como palabra siguiente. Los puntos se convierten en un peso: cada palabra empieza con el peso 1, y cada punto lo hace unas {e} veces más grande. {e} es el número de Euler, un número fijo de las matemáticas. Más abajo puedes desplegar de dónde sale. Con la tecla eˣ de una calculadora también funciona con puntos decimales como {n}. En la imagen, los puntos y el peso están encima de cada palabra, y la altura de la columna es la parte. Los tres pesos juntos suman unos {t}, y la parte de «París» es {v} de {t}:','Los {n} puntos de «París» vienen del bloque «Procesar». Allí la neurona los calculó a partir de las dos pistas: {f}. Los puntos de «Lyon» y «Berlín» los hemos fijado nosotros para el ejemplo.'],th:['Palabra','Puntos','Peso','Parte']},
 {h:'Añadir y volver a empezar',p:['«París» se añade a la frase. Todo el recorrido por el modelo ha dado, por tanto, una sola palabra.','¿Está terminada la respuesta? El modelo todavía no lo sabe. Toma la frase, que ahora tiene una palabra más, y la envía otra vez de abajo arriba a través de los cuatro bloques.'],
  look:'la nueva palabra «París» al final de la frase. Ahora viaja con las demás.',have:'La primera palabra de la respuesta.'},
 {h:'Segunda ronda',p:['La frase, ahora más larga, ha pasado por los mismos cuatro bloques que en la primera ronda. Esta vez ha subido hasta arriba la palabra «París», porque ahora «París» es la última palabra de la frase.','Ha ganado un signo de puntuación: el punto final. Tiene sentido, porque la frase ya está completa.'],
  look:'el bloque de arriba. Muestra propuestas distintas a las de la primera ronda.',have:'Dos partes de la respuesta: la palabra «París» y el punto final.'},
 {h:'Tercera ronda: terminado',p:['También se ha añadido el punto, y la frase ha pasado por el modelo por tercera vez. Ahora gana un signo especial que significa «fin». En un chat nunca llegas a verlo. Para el modelo quiere decir: la respuesta está terminada.','Así nacen también las respuestas largas. Por cada palabra, todo el texto escrito hasta ese momento vuelve a pasar por el modelo entero.'],
+ look:'el bloque de arriba. ¿Qué signo gana esta vez?',
  sumT:'Lo que ha aportado cada bloque a la respuesta',sum:['ha convertido las palabras en números que describen su significado.','ha averiguado que se trata de la capital y de Francia.','ha unido las dos pistas y ha llegado a «París».','ha sacado «París» como palabra siguiente.'],
  note:'Hemos construido este pequeño modelo a mano para que se vea cómo funciona. También los bloques son solo una imagen: en realidad son pasos de cálculo que un ordenador realiza uno tras otro. Los modelos reales no hacen «Informarse» y «Procesar» una sola vez, sino que tienen decenas de capas así, una encima de otra. Lo que ocurre exactamente en cada capa solo se conoce en parte.'}],
 read:[['wortkarte','Mapa de palabras','En el mapa de palabras, las palabras de significado parecido están cerca unas de otras. La lista de números de una palabra es algo así como su dirección en ese mapa.'],
@@ -369,6 +513,33 @@ ui:{dec:',',kick:'In de machinekamer',title:'Hoe een antwoord ontstaat',seo:'In 
  grow:'„In de machinekamer” is nog in aanbouw. Dit is het eerste station, er volgen er meer.',
  credits:'© 2026 Karsten Leick · Inhoud: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a> · Code: MIT · Lettertypen: Fredoka, Atkinson Hyperlegible (SIL Open Font License 1.1) · Gemaakt met hulp van AI (Claude). Deze pagina laadt niets van internet en slaat alleen je taalinstelling op in je browser.'},
 words:['De','hoofdstad','van','Frankrijk','is'],hints:['hoofdstad','Frankrijk'],nothing:'niets',layer:'één laag',
+eul:{t:'Waar komt die {e} vandaan?',p:['{e} is het afgeronde <b>getal van Euler</b>, in formules kortweg e. Het duikt overal op waar iets steeds blijft groeien. Geld is een voorbeeld: krijg je op 1 euro 100 % rente per jaar, dan heb je aan het eind 2 euro. Wordt de rente over twaalf maanden verdeeld, dan levert die zelf ook weer rente op, en wordt het 2,61 euro. Verdeeld over alle dagen van het jaar is het 2,71 euro. Meer dan {e} euro wordt het nooit, hoe fijn je ook verdeelt.','Waarom staat het hier? Elk punt moet het gewicht van een woord met dezelfde factor vergroten. Dat zou ook met 2 of 3 kunnen. Deskundigen nemen {e}, omdat je daarmee tijdens de training extra eenvoudig kunt uitrekenen hoe de getallen in het model moeten veranderen.']},
+tips:{hint:'Wijs in de afbeelding iets aan of tik erop. Dan zie je wat het betekent en hoe het wordt berekend.',
+ word:'Voor het model is „{w}” een lijst getallen: {c} {a}, {d} {b}.',
+ c0:'Geel is de lijst getallen van „{w}”.',
+ c1:'Groen is de notitie die „{w}” bij het rondvragen heeft gekregen.',
+ c2:'Blauw is het resultaat dat „{w}” bij het verwerken heeft gekregen.',
+ slip:'Het zoekbriefje van „{w}”: het zoekt {c} {a} en {d} {b}.',
+ pts:'Punten van „{w}”: elk getal op het zoekbriefje keer het bijbehorende getal van het woord, dan optellen: {f} = {n}',
+ wgt:'Gewicht van „{w}”: het begint bij 1 en gaat voor elk punt keer {e}. Bij {n} punten wordt dat ongeveer {v}.',
+ wgt0:'Gewicht van „{w}”: het begint bij 1 en blijft daar, omdat er geen punten zijn.',
+ share:'Aandeel van „{w}”: {v} van de {t}, dus {q}. Die {t} zijn alle gewichten samen.',
+ arc:'De boog van „{l}” naar „{w}”: {q} van de notitie komt van dit woord.',
+ clue:'De aanwijzing „{w}” is {q} van de notitie. De hele notitie telt hier voor 10, dus deze aanwijzing is afgerond {n} waard.',
+ clue0:'De aanwijzing „{w}” heb je weggehaald. Die telt nu voor 0.',
+ neu:'Het neuron telt beide aanwijzingen op en trekt er {m} af: {f}',
+ neu1:'Het neuron reageert alleen als beide aanwijzingen er zijn.',
+ bar:'De balk laat beide aanwijzingen samen zien: {n}. De eerste {m} vallen weg, alleen wat daarbovenuit komt telt als punten.',
+ cpts:'Deze {n} punten voor „{w}” heeft het neuron bij het verwerken uitgerekend: {f}',
+ fpts:'De {n} punten voor „{w}” hebben we zelf voor het voorbeeld gekozen.'},
+rounds:{next:'Volgend blok',auto:'Laten lopen',pause:'Pauzeren',again:'Ronde herhalen',intro:['De zin is nu één woord langer, want „{a}” staat aan het eind. Hij begint weer helemaal onderaan en gaat door dezelfde vier blokken. Klik blok voor blok verder of laat de ronde langzaam lopen.',
+ 'Nu staat ook de punt aan het eind van de zin. De zin begint nog een keer helemaal onderaan en gaat voor de derde keer door de vier blokken. Klik blok voor blok verder of laat de ronde langzaam lopen.'],two:['Ook „{a}” krijgt nu een lijst getallen. De andere woorden worden nog een keer net zo vertaald als in de eerste ronde.',
+ 'Deze keer tellen de bogen van „{a}”, want „{a}” is nu het laatste woord. De dikste gaan naar „{h}” en naar „{f}”. Zo krijgt „{a}” een notitie over waar de zin over gaat. Deze ronde rekenen we niet nog een keer na. Hoe dik de bogen zijn en welke percentages er aan het eind uitkomen, hebben we voor het voorbeeld zelf gekozen.',
+ 'Uit de notitie berekent het model wat hierna past. De hoofdstad is genoemd, dus de zin mist geen woord meer.',
+ 'Het waarschijnlijkst is nu de punt aan het eind van de zin, met {p}. Die wordt getrokken.'],three:['Ook een leesteken telt voor het model als een woord. Daarom krijgt de punt ook een lijst getallen.',
+ 'Nu tellen de bogen van de punt, want die staat aan het eind. De dikste gaat naar „{a}”. Zo krijgt de punt een notitie over de hele zin.',
+ 'Uit de notitie berekent het model wat hierna past. De zin is compleet en eindigt met een punt, dus er hoeft niets meer te volgen.',
+ 'Het waarschijnlijkst is nu het teken voor „einde”, met {p}. Dat wordt getrokken, en daarmee is het antwoord klaar.']},
 blocks:['Vertalen','Rondvragen','Verwerken','Kiezen'],
 cand:[['Parijs','Lyon','Berlijn'],['punt','en','komma'],['einde','De','Het']],
 steps:[
@@ -384,7 +555,7 @@ steps:[
  calc:['Een dikke boog betekent: dit woord heeft een groot aandeel in de notitie van „is”. Bij „Frankrijk” is dat bijvoorbeeld bijna {p} %. Maar waar komt dat getal vandaan?','Naast zijn lijst met getallen krijgt elk woord ook een zoekbriefje. Daarop staat waar het bij de andere woorden naar zoekt. Echte modellen leren deze zoekbriefjes tijdens de training, hier hebben we ze zelf gekozen. Op het zoekbriefje van „is” staat: land 2, stad 2. In de afbeelding is dat het gele briefje met (2, 2). Het zoekt dus allebei, want allebei helpen ze om het volgende woord te vinden. Het model vergelijkt dit zoekbriefje met de twee getallen die elk woord in het blok „Vertalen” heeft gekregen. Kies een woord, dan laat de afbeelding zijn getallen extra duidelijk zien:'],
  pic:['Zoekbriefje','Punten','Gewicht','Aandeel'],look2:'de vakjes boven het gekozen woord in de afbeelding. Welk woord krijgt geen punten?',
  pick:'„{w}” heeft bij land een {a} en bij stad een {b}. Elk getal wordt vermenigvuldigd met het bijbehorende getal op het zoekbriefje:',points:'{f} = {n} punten',
- grow:'Elk woord begint met het gewicht 1, en elk punt maakt dat gewicht ongeveer {e} keer zo groot. {e} is een vast getal uit de wiskunde.',four:'Bij 4 punten is dat {e} · {e} · {e} · {e}, dus ongeveer {v}.',zero:'Zonder punten blijft het 1.',
+ grow:'Elk woord begint met het gewicht 1, en elk punt maakt dat gewicht ongeveer {e} keer zo groot. {e} is het getal van Euler, een vast getal uit de wiskunde. Verderop kun je openklappen waar het vandaan komt.',four:'Bij 4 punten is dat {e} · {e} · {e} · {e}, dus ongeveer {v}.',zero:'Zonder punten blijft het 1.',
  share:'Alle vijf woorden samen komen op {s}, want „is” kijkt niet alleen naar de woorden ervoor, maar ook naar zichzelf. Het aandeel van „{w}” is dus {v} van de {t}, en dat is bijna {p} %.'},
 {h:'Verwerken: wat volgt daaruit?',p:['In het blok hieronder, bij het rondvragen, heeft „is” twee aanwijzingen verzameld: „hoofdstad” en „Frankrijk”. In dit blok rekent het model uit wat de twee aanwijzingen samen opleveren.','Tijdens de training heeft het model vaak gelezen dat het woord „Parijs” bij de hoofdstad van Frankrijk hoort. Daarom leidt de berekening hier naar „Parijs”. Ook de andere woorden krijgen een eigen resultaat, maar voor het antwoord telt alleen dat van het laatste woord.','Rondvragen en verwerken horen altijd bij elkaar. De twee blokken heten samen „één laag”.'],
  look:'het blauwe blokje op „is”. Daarin zit het resultaat van dit blok.',have:'Op „is” ligt nu ook een resultaat: het woord „Parijs” past hier goed.',have2:'Met maar één aanwijzing, of zonder aanwijzingen, komt het model hier niet op „Parijs”.',
@@ -396,12 +567,13 @@ steps:[
 {h:'Kiezen: welk woord komt hier?',p:['Alleen het laatste woord, „is”, gaat verder naar boven, want daarop ligt alles wat het model over de zin heeft ontdekt. Daaruit berekent het model voor elk woord dat het kent hoe waarschijnlijk het is dat dit woord volgt.','Daarna wordt er geloot: een woord met 97 % wordt bijna altijd getrokken, een woord met 2 % maar zelden. Door dat loten klinken antwoorden niet elke keer hetzelfde.'],
  look:'de hoge zuil van „Parijs”. De andere twee zie je nauwelijks.',have:'Het volgende woord. „Parijs” is getrokken, dat met 97 % de grootste kans had.',
  more:['Waarom krijgen „Lyon” en „Berlijn” ook een beetje? Lyon ligt net als Parijs in Frankrijk, en Berlijn is net als Parijs een hoofdstad. Elk van beide past dus bij één van de twee aanwijzingen, maar alleen „Parijs” past bij allebei.','In ons voorbeeld zijn er maar drie woorden om uit te kiezen. Een echt model kent tienduizenden woorden en stukjes van woorden en berekent voor elk daarvan een kans.'],
- calc:['Elk woord krijgt punten voor hoe goed het als volgend woord past. Van de punten wordt een gewicht gemaakt: elk woord begint met het gewicht 1, en elk punt maakt het ongeveer {e} keer zo groot. {e} is een vast getal uit de wiskunde. Met een rekenmachine lukt dat ook bij kommagetallen zoals {n}. In de afbeelding staan punten en gewicht boven elk woord, en de hoogte van de zuil is het aandeel. De drie gewichten zijn samen ongeveer {t}, en het aandeel van „Parijs” is {v} van de {t}:','De {n} punten voor „Parijs” komen uit het blok „Verwerken”. Daar heeft het neuron ze uit de twee aanwijzingen berekend: {f}. De punten voor „Lyon” en „Berlijn” hebben we zelf voor het voorbeeld gekozen.'],th:['Woord','Punten','Gewicht','Aandeel']},
+ calc:['Elk woord krijgt punten voor hoe goed het als volgend woord past. Van de punten wordt een gewicht gemaakt: elk woord begint met het gewicht 1, en elk punt maakt het ongeveer {e} keer zo groot. {e} is het getal van Euler, een vast getal uit de wiskunde. Verderop kun je openklappen waar het vandaan komt. Met de toets eˣ op een rekenmachine lukt dat ook bij kommagetallen zoals {n}. In de afbeelding staan punten en gewicht boven elk woord, en de hoogte van de zuil is het aandeel. De drie gewichten zijn samen ongeveer {t}, en het aandeel van „Parijs” is {v} van de {t}:','De {n} punten voor „Parijs” komen uit het blok „Verwerken”. Daar heeft het neuron ze uit de twee aanwijzingen berekend: {f}. De punten voor „Lyon” en „Berlijn” hebben we zelf voor het voorbeeld gekozen.'],th:['Woord','Punten','Gewicht','Aandeel']},
 {h:'Toevoegen en opnieuw',p:['„Parijs” wordt aan de zin toegevoegd. De hele reis door het model heeft dus maar één enkel woord opgeleverd.','Is het antwoord nu klaar? Dat weet het model nog niet. Het neemt de zin, die nu een woord langer is, en stuurt hem nog een keer van onder naar boven door alle vier de blokken.'],
  look:'het nieuwe woord „Parijs” aan het eind van de zin. Het reist nu mee.',have:'Het eerste woord van het antwoord.'},
 {h:'Tweede ronde',p:['De langere zin is door dezelfde vier blokken gegaan als in de eerste ronde. Helemaal naar boven ging deze keer het woord „Parijs”, want „Parijs” is nu het laatste woord van de zin.','Een leesteken heeft gewonnen, namelijk de punt aan het eind van de zin. Dat klopt, want de zin is nu compleet.'],
  look:'het bovenste blok. Daar staan andere voorstellen dan in de eerste ronde.',have:'Twee delen van het antwoord: het woord „Parijs” en de punt aan het eind.'},
 {h:'Derde ronde: klaar',p:['Ook de punt is toegevoegd, en de zin is een derde keer door het model gegaan. Nu wint een bijzonder teken dat „einde” betekent. In een chat krijg je het nooit te zien. Voor het model betekent het: het antwoord is klaar.','Zo ontstaan ook lange antwoorden. Voor elk afzonderlijk woord gaat de hele tekst tot dan toe nog een keer door het hele model.'],
+ look:'het bovenste blok. Welk teken wint deze keer?',
  sumT:'Dit heeft elk blok aan het antwoord bijgedragen',sum:['heeft van de woorden getallen gemaakt die hun betekenis beschrijven.','heeft ontdekt dat het om de hoofdstad en om Frankrijk gaat.','heeft van beide aanwijzingen samen „Parijs” gemaakt.','heeft „Parijs” als volgende woord getrokken.'],
  note:'Dit kleine model hebben we met de hand gebouwd, zodat je kunt zien hoe het gaat. Ook de blokken zijn maar een beeld: in werkelijkheid zijn het rekenstappen die een computer na elkaar uitvoert. Echte modellen doen „Rondvragen” en „Verwerken” niet één keer, maar hebben tientallen van zulke lagen boven elkaar. Wat er in elke afzonderlijke laag precies gebeurt, is nog maar gedeeltelijk onderzocht.'}],
 read:[['wortkarte','Woordkaart','Op de woordkaart liggen woorden met een vergelijkbare betekenis dicht bij elkaar. De lijst met getallen van een woord is zoiets als zijn adres op die kaart.'],
@@ -444,14 +616,16 @@ const box=(x,y,z,w,h,d,f,o=1)=>{const a=`stroke="var(--line)" stroke-width="1.2"
 const text=(x,y,z,t,a='')=>{const p=P(x,y,z);return `<text x="${p[0]}" y="${p[1]}" ${a}>${t}</text>`};
 /* Der ganze Satz endet in jeder Sprache an derselben Stelle, damit links Platz für die Säulen bleibt */
 const pos=n=>{let x=TW-4-WID.reduce((a,b)=>a+b+6,0);return WID.slice(0,n).map(w=>{const r=[x,w];x+=w+6;return r})};
-let step=0,depth=0,pick=3,notes=[1,1];
+let step=0,depth=0,pick=3,notes=[1,1],sub=0;   /* sub: Block in Runde 2 und 3, 0 = noch unten */
 function draw(s){const R=ROUND[s.round],xs=pos(R.w.length),last=R.w.length-1,z=26,lx=xs[last][0]+xs[last][1]/2;let o='';
   const el=$('s'),need=11*Math.max(s.cw/Math.max(1,el.clientWidth),s.ch/Math.max(1,el.clientHeight)),beside=need>22,lab=beside?need:Math.max(15,Math.min(20,need));
   const fade=k=>s.open&&s.at!==k?1-s.open*.95:1;
+  /* Element mit Erklärung: tt(Schlüssel, Flächen); den Text dazu macht tipText() */
+  const tips=s.at>0&&!s.round,tt=(k,g)=>tips?`<g data-t="${k}">${g}</g>`:g;
   /* Nachrechnen (s.nums): Die Zahlen aus der Rechnung stehen im Bild. Unter dem Wort steht seine Zahlenliste, z. B. (0, 2) */
   const pair=a=>`(${a.join(', ')})`,lit=i=>s.pick<0||s.pick===i?1:.45,up=s.pairs*14;
   const word=(i,yy)=>{const[x,w]=xs[i],y=yy+up;let g=box(x,yy,z,w,26+up,16,`var(--t${i%6})`);if(s.pairs>.02&&SIGN[i])g+=text(x+w/2,yy+7,z,pair(SIGN[i]),`class="num" text-anchor="middle" font-size="12" fill="var(--tok)" opacity="${s.pairs}"`);g+=text(x+w/2,y+8,z,R.w[i],'text-anchor="middle" font-size="13.5" fill="var(--tok)"');
-    [['hi',s.list],['teal',s.n1],['blue',s.n2]].forEach(([c,v],k)=>{if(v>.02&&w>20)g+=box(x+w/2-15+k*10.5,y+26+(1-v)*18,z+3,9,9,9,`var(--${c})`,v)});return g};
+    g=tt('word:'+i,g);[['hi',s.list],['teal',s.n1],['blue',s.n2]].forEach(([c,v],k)=>{if(v>.02&&w>20)g+=tt(`c${k}:${i}`,box(x+w/2-15+k*10.5,y+26+(1-v)*18,z+3,9,9,9,`var(--${c})`,v))});return g};
   const level=y=>y>=BASE[4]-8?4:y>=BASE[3]-8?3:y>=BASE[2]-8?2:y>=BASE[1]-8?1:0;
   const words=k=>{let g='';R.w.forEach((_,i)=>{const y=i===last?s.ly:s.wy;if(level(y)===k)g+=word(i,y)});return g};
   /* Ein Zahlenfeld mit Mitte x und Unterkante y; f ist die Farbe, on der dicke Rahmen des gewählten Wortes */
@@ -463,30 +637,30 @@ function draw(s){const R=ROUND[s.round],xs=pos(R.w.length),last=R.w.length-1,z=2
     if(nt&&k===1)g+=note(edge,y0+17,`(${S[1].th[1]},`)+note(edge,y0,`${S[1].th[2]})`);
     /* Umhören: rechts neben den Wörtern der Suchzettel, über jedem Wort Punkte, Gewicht und Anteil */
     if(nt&&k===2){const t=S[2].pic,w=Math.max(n12(t[0]),n12(pair(SEEK)))+12,q=P(edge-2,y0,z),y=y0+54;
-      g+=`<g class="num" opacity="${s.nums}"><rect x="${q[0]}" y="${q[1]-38}" width="${w}" height="38" rx="5" fill="var(--hi)" stroke="var(--line)" stroke-width="1.5"/>${say(q[0]+w/2,q[1]-23,t[0],'middle','on-hi')}${say(q[0]+w/2,q[1]-7,pair(SEEK),'middle','on-hi')}</g>`;
-      [PTS,VAL,R.att.map(pc)].forEach((v,n)=>{g+=note(edge-2,y+n*ROW,t[n+1]);v.forEach((x,i)=>{const on=s.pick===i;g+=cell(mid(i),y+n*ROW,Math.min(40,xs[i][1]),x,n===2&&R.att[i]>.1?'teal':'card',lit(i),on)})})}
+      g+=`<g class="num" data-t="slip" opacity="${s.nums}"><rect x="${q[0]}" y="${q[1]-38}" width="${w}" height="38" rx="5" fill="var(--hi)" stroke="var(--line)" stroke-width="1.5"/>${say(q[0]+w/2,q[1]-23,t[0],'middle','on-hi')}${say(q[0]+w/2,q[1]-7,pair(SEEK),'middle','on-hi')}</g>`;
+      [PTS,VAL,R.att.map(pc)].forEach((v,n)=>{g+=note(edge-2,y+n*ROW,t[n+1]);v.forEach((x,i)=>{const on=s.pick===i;g+=tt(['pts','wgt','share'][n]+':'+i,cell(mid(i),y+n*ROW,Math.min(40,xs[i][1]),x,n===2&&R.att[i]>.1?'teal':'card',lit(i),on))})})}
     if(k===2&&s.arc>.02)R.att.forEach((a,i)=>{if(i===last)return;const y=s.ly+38+s.nums*80,x=xs[i][0]+xs[i][1]/2,p=P(lx,y,z+6),q=P(x,y,z+6),d=Math.min(52,20+(lx-x)*.13),hit=s.pick<0||s.pick===i;
-      g+=`<path d="M${p}C${p[0]-4} ${p[1]-d} ${q[0]+4} ${q[1]-d} ${q}" fill="none" stroke="var(--${a>.1?'teal':'soft'})" stroke-width="${1+a*13}" stroke-linecap="round" opacity="${s.arc*(hit?(a>.1||s.pick===i?.95:.35):.15)}"/>`});
+      g+=tt('arc:'+i,`<path d="M${p}C${p[0]-4} ${p[1]-d} ${q[0]+4} ${q[1]-d} ${q}" fill="none" stroke="var(--${a>.1?'teal':'soft'})" stroke-width="${1+a*13}" stroke-linecap="round" opacity="${s.arc*(hit?(a>.1||s.pick===i?.95:.35):.15)}"/><path d="M${p}C${p[0]-4} ${p[1]-d} ${q[0]+4} ${q[1]-d} ${q}" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke"/>`)});
     if(k===3&&s.net>.02){const y=BASE[3]+PL+92,hx=lx-78-HINT,rw=Math.max(wide(L.nothing),wide(L.cand[0][0]))+16;
       const t=(x,y,w,l,on,f)=>{const p=P(x,y,z);return `<g opacity="${on?1:.35}"><rect x="${p[0]}" y="${p[1]-13}" width="${w}" height="26" rx="8" fill="var(--${on?f:'card'})" stroke="var(--line)" ${on?'':'stroke-dasharray="4 3"'}/><text x="${p[0]+w/2}" y="${p[1]+5}" text-anchor="middle" font-size="13.5" fill="${on?'var(--on)':'var(--ink)'}">${l}</text></g>`};
       const V=s.nums>.5,nv=neuron(...notes),both=notes[0]&&notes[1],c=P(lx-38,y,z),e=P(hx+HINT,y+20,z),f=P(hx+HINT,y-20,z),h=P(lx+2,y,z),ln=(a,b,on)=>`<path d="M${a}L${b}" stroke="var(--${on?'ink':'soft'})" stroke-width="${on?3:1.5}" ${on?'':'stroke-dasharray="4 3"'}/>`;
-      g+=`<g opacity="${s.net}">${ln(e,c,notes[0])}${ln(f,c,notes[1])}${ln(c,h,both)}<circle cx="${c[0]}" cy="${c[1]}" r="15" fill="var(--${both?'hi':'card'})" stroke="var(--line)" stroke-width="2"/>${V?say(c[0],c[1]+4.5,'−'+LIMIT,'middle',both?'on-hi':'ink'):''}${t(hx,y+20,HINT,L.hints[0],notes[0],'teal')}${t(hx,y-20,HINT,L.hints[1],notes[1],'teal')}${t(lx+2,y,rw,both?L.cand[0][0]:L.nothing,both,'blue')}</g>`;
+      g+=`<g opacity="${s.net}">${ln(e,c,notes[0])}${ln(f,c,notes[1])}${ln(c,h,both)}<g data-t="neu"><circle cx="${c[0]}" cy="${c[1]}" r="15" fill="var(--${both?'hi':'card'})" stroke="var(--line)" stroke-width="2"/>${V?say(c[0],c[1]+4.5,'−'+LIMIT,'middle',both?'on-hi':'ink'):''}</g>${tt('clue:0',t(hx,y+20,HINT,L.hints[0],notes[0],'teal'))}${tt('clue:1',t(hx,y-20,HINT,L.hints[1],notes[1],'teal'))}${tt('out',t(lx+2,y,rw,both?L.cand[0][0]:L.nothing,both,'blue'))}</g>`;
       /* Nachrechnen: links der Wert jedes Hinweises, rechts die Punkte; darüber die beiden Werte als Balken, von dem die ersten 5 wegfallen */
       if(nt){const v=notes.map(n=>n*NOTE),sum=v[0]+v[1],u1=17,bx=hx-14,by=y+50,at=n=>bx+n*u1;
-        g+=cell(hx-22,y+12,34,num(v[0]),'teal',notes[0]?1:.5)+cell(hx-22,y-28,34,num(v[1]),'teal',notes[1]?1:.5)+note(lx+2+rw/2,y-31,fill(S[3].pts,{n:num(Math.max(0,nv))}),'middle');
+        g+=tt('clue:0',cell(hx-22,y+12,34,num(v[0]),'teal',notes[0]?1:.5))+tt('clue:1',cell(hx-22,y-28,34,num(v[1]),'teal',notes[1]?1:.5))+note(lx+2+rw/2,y-31,fill(S[3].pts,{n:num(Math.max(0,nv))}),'middle');
         const seg=(a,b,f,o)=>{const p=P(at(a),by,z);return b-a>.05?`<rect x="${p[0].toFixed(1)}" y="${p[1]-16}" width="${((b-a)*u1).toFixed(1)}" height="16" fill="var(--${f})" opacity="${o}" stroke="var(--line)" stroke-width="1"/>`:''};
         const m=P(at(LIMIT),by,z),z0=P(at(0),by,z),z1=P(at(10),by,z);
-        g+=`<g class="num" opacity="${s.nums}"><rect x="${z0[0]}" y="${z0[1]-16}" width="${z1[0]-z0[0]}" height="16" fill="var(--card)" stroke="var(--soft)" stroke-dasharray="4 3"/>${seg(0,Math.min(sum,LIMIT),'teal',.35)}${seg(LIMIT,Math.max(sum,LIMIT),'blue',1)}<path d="M${m[0]} ${m[1]+4}V${m[1]-24}" stroke="var(--ink)" stroke-width="3"/>${say((z0[0]+m[0])/2,m[1]-4,fill(S[3].cut,{l:LIMIT}),'middle')}${nv>0?say(P(at(LIMIT+nv/2),by,z)[0],m[1]-4,num(nv),'middle','on'):''}</g>`}}
-    if(k===4&&s.bars>.02)R.c.forEach(([w,p],i)=>{const x=4+i*93,h=Math.max(3,p*40)*s.bars;g+=box(x+19,BASE[4]+PL,z,30,h,16,`var(--${i?'t3':'coral'})`);g+=text(x+37,BASE[4]+PL+Math.max(h,9)+15,z,`${w} ${pc(p)}`,`text-anchor="middle" font-size="13.5" fill="var(--ink)" opacity="${s.bars}"`);
-      if(nt)g+=cell(x+37,y0+84,46,num(Math.exp(SCORE[i])),'card')+cell(x+37,y0+108,46,num(SCORE[i]),i?'card':'blue')});
+        g+=`<g class="num" data-t="bar" opacity="${s.nums}"><rect x="${z0[0]}" y="${z0[1]-16}" width="${z1[0]-z0[0]}" height="16" fill="var(--card)" stroke="var(--soft)" stroke-dasharray="4 3"/>${seg(0,Math.min(sum,LIMIT),'teal',.35)}${seg(LIMIT,Math.max(sum,LIMIT),'blue',1)}<path d="M${m[0]} ${m[1]+4}V${m[1]-24}" stroke="var(--ink)" stroke-width="3"/>${say((z0[0]+m[0])/2,m[1]-4,fill(S[3].cut,{l:LIMIT}),'middle')}${nv>0?say(P(at(LIMIT+nv/2),by,z)[0],m[1]-4,num(nv),'middle','on'):''}</g>`}}
+    if(k===4&&s.bars>.02)R.c.forEach(([w,p],i)=>{const x=4+i*93,h=Math.max(3,p*40)*s.bars;const col=box(x+19,BASE[4]+PL,z,30,h,16,`var(--${i?'t3':'coral'})`);g+=tt('cs:'+i,col+text(x+37,BASE[4]+PL+Math.max(h,9)+15,z,`${w} ${pc(p)}`,`text-anchor="middle" font-size="13.5" fill="var(--ink)" opacity="${s.bars}"`));
+      if(nt)g+=tt('cw:'+i,cell(x+37,y0+84,46,num(Math.exp(SCORE[i])),'card'))+tt('cp:'+i,cell(x+37,y0+108,46,num(SCORE[i]),i?'card':'blue'))});
     if(nt&&k===4)S[4].th.slice(1).reverse().forEach((t,i)=>g+=note(290,y0+[58,84,108][i],t));
     return g};
   o+=poly([[0,-6,0],[TW,-6,0],[TW,-6,D],[0,-6,D]],'fill="var(--card)" stroke="var(--soft)" opacity=".8"')+words(0);
   for(let k=1;k<5;k++){const y=BASE[k],c=`var(--${COL[k]})`,on=s.at===k,y1=y+PL,y2=y1+GL,g=on?.3:.14,lid=on?s.open:0,st=`stroke="${c}" stroke-width="${on?2.4:1.2}"`;
-    o+=`<g data-b="${k}" opacity="${fade(k)}" style="cursor:pointer">`+poly([[0,y1,D],[TW,y1,D],[TW,y2,D],[0,y2,D]],`fill="${c}" fill-opacity="${g*.5}" ${st}`)+box(0,y,0,TW,PL,D,c)
+    o+=`<g data-b="${k}" opacity="${fade(k)}" ${fade(k)<.5?'pointer-events="none"':'style="cursor:pointer"'}>`+poly([[0,y1,D],[TW,y1,D],[TW,y2,D],[0,y2,D]],`fill="${c}" fill-opacity="${g*.5}" ${st}`)+box(0,y,0,TW,PL,D,c)
      +(beside?text(TW+6,y+PL+4,D,L.blocks[k-1],`font-size="${lab}" fill="var(--ink)"`):text(10,y+6,0,L.blocks[k-1],`font-size="${lab}" fill="${k===1?'var(--on-hi)':'var(--on)'}"`))
      +words(k)+content(k)
-     +`<g opacity="${1-lid}">`+poly([[TW,y1,0],[TW,y2,0],[TW,y2,D],[TW,y1,D]],`fill="${c}" fill-opacity="${g}" ${st}`)+poly([[0,y2,0],[TW,y2,0],[TW,y2,D],[0,y2,D]],`fill="${c}" fill-opacity="${g}" ${st}`)+poly([[0,y1,0],[TW,y1,0],[TW,y2,0],[0,y2,0]],`fill="${c}" fill-opacity="${g*.35}" ${st}`)+'</g></g>'}
+     +`<g opacity="${1-lid}" pointer-events="none">`+poly([[TW,y1,0],[TW,y2,0],[TW,y2,D],[TW,y1,D]],`fill="${c}" fill-opacity="${g}" ${st}`)+poly([[0,y2,0],[TW,y2,0],[TW,y2,D],[0,y2,D]],`fill="${c}" fill-opacity="${g}" ${st}`)+poly([[0,y1,0],[TW,y1,0],[TW,y2,0],[0,y2,0]],`fill="${c}" fill-opacity="${g*.35}" ${st}`)+'</g></g>'}
   const a=P(-10,BASE[2]),b=P(-10,BASE[3]+PL+GL);o+=`<g opacity="${1-s.open*.9}"><path d="M${a[0]+6} ${a[1]}H${a[0]}V${b[1]}h6" fill="none" stroke="var(--ink)" stroke-width="2"/><text transform="translate(${a[0]-8} ${(a[1]+b[1])/2}) rotate(-90)" text-anchor="middle" font-size="${lab}" fill="var(--ink)">${L.layer}</text></g>`;
   const ar=el.clientWidth/Math.max(1,el.clientHeight);let w=s.cw,h=s.ch;if(w/h<ar)w=h*ar;else h=w/ar;
   const right=TW+46+Math.max(...L.blocks.map(wide))/13.5*lab,cx=beside?s.cx+((right-40)/2-s.cx)*Math.min(1,(need-22)/6):s.cx;
@@ -501,10 +675,28 @@ function target(st,dp,round=0){const b=st>=1&&st<=4?st:0,y=b?BASE[b]+PL:0,flat=$
   if(b&&dp);else if(!b&&round&&flat)Object.assign(t,{cx:208,cy:110,cw:490,ch:300});
   else if(b&&flat)Object.assign(t,{cx:208,cy:BASE[b]+56,cw:490,ch:300});
   t.pick=b===2&&dp===2?pick:-1;return t}
-let cur,raf,run=0;const early=new Set(['wy','ly','cx','cy','cw','ch','open']);
+let cur,raf;const early=new Set(['wy','ly','cx','cy','cw','ch','open']);
 function to(t,ms=1300){cancelAnimationFrame(raf);if(still||!cur||document.hidden){cur=t;draw(cur);return Promise.resolve()}
   const f=cur.round===t.round?cur:{...cur,wy:0,ly:0},t0=performance.now();
   return new Promise(ok=>{const fr=n=>{const q=Math.min(1,Math.max(0,(n-t0)/ms)),s={...t};for(const k in t)if(k!=='at'&&k!=='round'&&k!=='pick'){let v=early.has(k)||t[k]<f[k]?Math.min(1,q/.62):Math.max(0,(q-.62)/.38);v=v*v*(3-2*v);s[k]=f[k]+(t[k]-f[k])*v}cur=s;draw(s);q<1?raf=requestAnimationFrame(fr):ok()};raf=requestAnimationFrame(fr)})}
+
+/* ---------- Erklärung zu einem Element im Bild, mit denselben Zahlen wie im Text ---------- */
+function tipText(key){const [k,n]=key.split(':'),i=+n,T=L.tips,S=L.steps,th=S[1].th,w=L.words[i],e=num(Math.E,2),q=p=>fill(S[2].under,{p:Math.ceil(p*100)}),
+    sum=VAL.reduce((a,b)=>a+b),g=SCORE.map(Math.exp),gs=Math.round(g.reduce((a,b)=>a+b)),calc=`${num(notes[0]*NOTE)} + ${num(notes[1]*NOTE)} − ${LIMIT} = ${num(neuron(...notes))}`,c=L.cand[0][i];
+  return fill(...({
+    word:()=>[T.word,{w,c:th[1],d:th[2],a:SIGN[i][0],b:SIGN[i][1]}],c0:()=>[T.c0,{w}],c1:()=>[T.c1,{w}],c2:()=>[T.c2,{w}],
+    slip:()=>[T.slip,{w:L.words[4],c:th[1],d:th[2],a:SEEK[0],b:SEEK[1]}],
+    pts:()=>[T.pts,{w,f:`${SEEK[0]} · ${SIGN[i][0]} + ${SEEK[1]} · ${SIGN[i][1]}`,n:PTS[i]}],
+    wgt:()=>PTS[i]?[T.wgt,{w,e,n:PTS[i],v:VAL[i]}]:[T.wgt0,{w}],share:()=>[T.share,{w,v:VAL[i],t:sum,q:q(ATT[i])}],arc:()=>[T.arc,{w,l:L.words[4],q:q(ATT[i])}],
+    clue:()=>notes[i]?[T.clue,{w:L.hints[i],q:q(ATT[1]),n:num(NOTE)}]:[T.clue0,{w:L.hints[i]}],
+    neu:()=>depth===2?[T.neu,{m:LIMIT,f:calc}]:[T.neu1,{}],out:()=>neuron(...notes)>0?(depth===2?[S[3].pos,{n:num(neuron(...notes))}]:[S[3].ans[0],{}]):depth===2?[S[3].neg,{}]:[T.neu1,{}],
+    bar:()=>[T.bar,{n:num((notes[0]+notes[1])*NOTE),m:LIMIT}],cs:()=>[T.share,{w:c,v:num(g[i]),t:gs,q:pc(P1[i])}],cw:()=>[T.wgt,{w:c,e,n:num(SCORE[i]),v:num(g[i])}],
+    cp:()=>i?[T.fpts,{w:c,n:num(SCORE[i])}]:[T.cpts,{w:c,n:num(SCORE[0]),f:`${num(NOTE)} + ${num(NOTE)} − ${LIMIT} = ${num(SCORE[0])}`}]})[k]())}
+/* Die Blase steht über dem Element, sonst darunter, und bleibt im Bild */
+function tip(el){const b=$('tip');if(!b)return;if(!el){b.hidden=true;return}
+  b.textContent=tipText(el.dataset.t);b.hidden=false;b.style.left=b.style.top='0';
+  const o=b.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect(),m=8,x=Math.max(m,Math.min(o.width-b.offsetWidth-m,(r.left+r.right)/2-o.left-b.offsetWidth/2));
+  let y=r.top-o.top-b.offsetHeight-m;if(y<m)y=r.bottom-o.top+m;b.style.left=x+'px';b.style.top=Math.max(m,Math.min(o.height-b.offsetHeight-m,y))+'px'}
 
 /* ---------- Textspalte: Überblick, Hineinschauen (MORE) und Nachrechnen (CALC) ---------- */
 const para=(a,v={})=>a.map(x=>`<p>${fill(x,v)}</p>`),look=t=>`<p class="look"><b>${u.look}</b> ${t}</p>`;
@@ -512,6 +704,8 @@ const bar=(l,p)=>`<div class="bar"><span>${l}</span><i style="width:${p*100}%"><
 const table=(h,r)=>`<table><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 const toggles=()=>`<div class="acts" role="group" aria-label="${u.hintAria}">${L.hints.map((w,i)=>`<button id="n${i}" data-n="${i}">${fill(notes[i]?L.steps[3].off:L.steps[3].on,{w})}</button>`).join('')}</div>`;
 const answer=t=>`<p id="ans" aria-live="polite">${t}</p>`;
+/* Woher die Zahl e kommt, zum Aufklappen in beiden Rechnungen, in denen sie vorkommt */
+const euler=()=>`<details class="eul"${eulOpen?' open':''}><summary>${fill(L.eul.t,{e:num(Math.E,2)})}</summary>${para(L.eul.p,{e:num(Math.E,2)}).join('')}</details>`;let eulOpen=false;
 const share=()=>Math.ceil(ATT[1]*100);
 const MORE={
   1:t=>para(t.more).join(''),
@@ -524,43 +718,56 @@ const CALC={
     return para(t.calc,{p:share()}).join('')+look(t.look2)
       +`<div class="seg" role="group" aria-label="${u.pickAria}">${[1,3,2].map(k=>`<button id="w${k}" data-w="${k}" aria-pressed="${k===i}">${L.words[k]}</button>`).join('')}</div>`
       +`<p>${fill(t.pick,{w,a:SIGN[i][0],b:SIGN[i][1]})}</p><p class="calc" aria-live="polite">${fill(t.points,{f:`${SEEK[0]} · ${SIGN[i][0]} + ${SEEK[1]} · ${SIGN[i][1]}`,n:PTS[i]})}</p>`
-      +`<p>${fill(t.grow,{e})} ${PTS[i]?fill(t.four,{e,v:g[i]}):t.zero}</p><p>${fill(t.share,{w,s:`${order.join(' + ')} = ${sum}`,v:g[i],t:sum,p:Math.ceil(ATT[i]*100)})}</p>`},
+      +`<p>${fill(t.grow,{e})} ${PTS[i]?fill(t.four,{e,v:g[i]}):t.zero}</p><p>${fill(t.share,{w,s:`${order.join(' + ')} = ${sum}`,v:g[i],t:sum,p:Math.ceil(ATT[i]*100)})}</p>`+euler()},
   3:t=>{const v=neuron(...notes),p=para(t.calc,{p:share(),n:num(NOTE),l:LIMIT});
     return p[0]+look(t.look3)+toggles()+`<p class="calc">${num(notes[0]*NOTE)} + ${num(notes[1]*NOTE)} − ${LIMIT} = ${num(v)}</p>`+answer(v>0?fill(t.pos,{n:num(v)}):t.neg)+p[1]+p[2]},
   4:t=>{const g=SCORE.map(Math.exp),p=para(t.calc,{e:num(Math.E,2),t:Math.round(g.reduce((a,b)=>a+b)),v:num(g[0]),n:num(SCORE[0]),f:`${num(NOTE)} + ${num(NOTE)} − ${LIMIT}`});
-    return p[0]+table(t.th,L.cand[0].map((w,i)=>[w,num(SCORE[i]),num(g[i]),pc(P1[i])]))+p[1]}};
+    return p[0]+table(t.th,L.cand[0].map((w,i)=>[w,num(SCORE[i]),num(g[i]),pc(P1[i])]))+euler()+p[1]}};
+/* Runde 2 und 3: Block für Block weiter oder langsam von allein (PAUSE je Block), der Knopf hält an. Das Ergebnis der Runde steht erst nach dem letzten Block da */
+const PAUSE=5000;let auto=null;
+const halt=()=>{clearTimeout(auto);auto=null};
+const roundPanel=t=>{const o=L.rounds,r=step-5,done=sub===4,v={a:L.cand[0][0],h:L.words[4],f:L.hints[1],p:pc(PROB[r][0])};
+  return look(t.look)+`<div class="acts"><button id="rn" class="go">${done?o.again:o.next}</button><button id="ra"${done?' disabled':''}>${auto?o.pause:o.auto}</button></div>
+    <div class="have" id="ans" aria-live="polite">${sub?`<h3>${L.blocks[sub-1]}</h3>`:''}<p>${fill(sub?o[r===1?'two':'three'][sub-1]:o.intro[r-1],v)}</p></div>`
+    +(done?para(t.p).join('')+(t.have?`<div class="have"><h3>${u.have}</h3><p>${t.have}</p></div>`:''):'')};
+function roundStep(){if(sub<4)sub++;if(auto)auto=sub<4?setTimeout(roundStep,PAUSE):null;show()}
 function panel(){const t=L.steps[step],b=step>=1&&step<=4,keep=document.activeElement&&document.activeElement.id,ans=L.cand[0][0],rd=L.read[step-1];
-  $('say').innerHTML=L.words.join(' ')+' '+(step<4?'<i>…</i>':step===4?`<mark>${ans}</mark>`:step===5?`<mark>${ans}</mark> <i>…</i>`:`<mark>${ans}.</mark>`);
+  $('say').innerHTML=L.words.join(' ')+' '+(step<4?'<i>…</i>':step===4?`<mark>${ans}</mark>`:step===5?`<mark>${ans}</mark> <i>…</i>`:step===6&&sub<4?`<mark>${ans}</mark> <i>…</i>`:`<mark>${ans}.</mark>`);
   const seg=b?`<div class="seg" role="group" aria-label="${u.levelAria}">${u.levels.map((n,i)=>`<button id="d${i}" data-d="${i}" aria-pressed="${depth===i}">${n}</button>`).join('')}</div>`:'';
   const have=t.have?`<div class="have"><h3>${u.have}</h3><p>${step===3&&!(notes[0]&&notes[1])?t.have2:t.have}</p></div>`:'';
-  const body=b&&depth?`<div class="more">${(depth===1?MORE:CALC)[step](t)}</div>${have}`:para(t.p).join('')+have+(t.look?look(t.look):'');
-  const sum=t.sum?`<div class="have"><h3>${t.sumT}</h3><ul>${t.sum.map((x,i)=>`<li><strong>${L.blocks[i]}</strong> ${x}</li>`).join('')}</ul></div><p class="note">${t.note}</p>`:'';
-  $('txt').innerHTML=`<h2 id="h" tabindex="-1">${t.h}</h2>${seg}${body}${sum}`;
+  const body=step>5?roundPanel(t):b&&depth?`<div class="more">${(depth===1?MORE:CALC)[step](t)}</div>${have}`:para(t.p).join('')+have+(t.look?look(t.look):'');
+  const sum=t.sum&&sub===4?`<div class="have"><h3>${t.sumT}</h3><ul>${t.sum.map((x,i)=>`<li><strong>${L.blocks[i]}</strong> ${x}</li>`).join('')}</ul></div><p class="note">${t.note}</p>`:'';
+  $('txt').innerHTML=`<h2 id="h" tabindex="-1">${t.h}</h2>${seg}${b?`<p class="note">${L.tips.hint}</p>`:''}${body}${sum}`;tip();
   $('read').innerHTML=rd?`<div class="again"><h3>${fill(u.read,{s:rd[1]})}</h3><p>${rd[2]}</p><a href="${HOOD+LC}#${rd[0]}" target="_blank" rel="noopener">${u.open}</a><p class="note">${u.readNote}</p></div>`:'';
   $('back').disabled=!step;$('next').textContent=[,,,,,u.round2,u.round3,u.restart][step]||u.next;
   if(keep&&$(keep)&&keep!=='h')$(keep).focus({preventScroll:true})}
-async function show(){const me=++run;panel();
+function show(){panel();
   if(step===5)return to(target(0,0,1),1000);
-  if(step>5){const r=step-5;if(!still)for(const k of[0,1,2,3]){await to(target(k,0,r),k?800:500);if(me!==run)return}
-    return to(target(4,0,r),900)}
+  if(step>5)return to(target(sub,0,step-5),sub?1600:900);
   return to(target(step,depth),depth||!step?900:1300)}
 const up=()=>{if($('say').getBoundingClientRect().top<0)$('say').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
 /* Die gewählte Stufe bleibt beim Weitergehen eingestellt */
-function go(n,d=depth){step=n;depth=n?d:0;notes=[1,1];show();up()}
+function go(n,d=depth){halt();step=n;sub=0;depth=n?d:0;notes=[1,1];show();up()}
 function render(){measure();
   $('app').innerHTML=`<div class="wrap"><nav class="site"><a href="${START+LC}">${u.start}</a><a href="${HOOD+LC}">${u.hood}</a><select id="lang" aria-label="${u.lang}">${Object.keys(ENGINE_LANG).map(c=>`<option value="${c}"${c===LC?' selected':''}>${LNAME[c]}</option>`).join('')}</select></nav>
 <main id="antwort"><p class="kick">${u.kick}</p><h1>${u.title}</h1><p id="say" aria-live="polite"></p>
-<div class="grid"><div class="stage"><svg id="s" role="img" aria-label="${u.stage}"></svg></div>
+<div class="grid"><div class="stage"><svg id="s" role="img" aria-label="${u.stage}"></svg><div class="tip" id="tip" role="status" hidden></div></div>
 <div class="side"><div id="txt"></div><div class="nav"><button id="back">${u.back}</button><button id="next" class="go"></button></div><div id="read"></div></div></div></main>
 <footer><p>${u.grow}</p><p class="note">${u.credits}</p></footer></div>`;
   $('lang').onchange=e=>{setLang(e.target.value);$('lang').focus()};
   $('next').onclick=()=>go(step===7?0:step+1);$('back').onclick=()=>go(Math.max(0,step-1));
-  size.disconnect();size.observe($('s'));cur=null;show()}
-document.addEventListener('click',e=>{const d=e.target.closest('[data-d],[data-n],[data-w]');
+  halt();size.disconnect();size.observe($('s'));cur=null;show()}
+/* Maus: beim Zeigen. Finger: beim Antippen, ein Tipp daneben schließt die Blase wieder */
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')tip(e.target.closest('[data-t]'))});
+document.addEventListener('toggle',e=>{if(e.target.matches('.eul'))eulOpen=e.target.open},true);
+document.addEventListener('click',e=>{const h=e.target.closest('[data-t]');tip(h);if(h)return;
+  if(e.target.id==='rn'){halt();if(sub===4){sub=0;show()}else roundStep();return}
+  if(e.target.id==='ra'){if(auto){halt();panel()}else{auto=1;roundStep()}return}
+  const d=e.target.closest('[data-d],[data-n],[data-w]');
   if(d){if(d.dataset.d)depth=+d.dataset.d;if(d.dataset.n)notes[d.dataset.n]^=1;if(d.dataset.w)pick=+d.dataset.w;show();
     if(d.dataset.n)$('ans').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});return}
   const b=e.target.closest('[data-b]');if(b&&step<5){const k=+b.dataset.b;if(k===step){depth=depth?0:1;show()}else go(k,0)}});
-const size=new ResizeObserver(()=>{if(cur&&step<5){cancelAnimationFrame(raf);cur=target(step,depth)}if(cur)draw(cur)});
+const size=new ResizeObserver(()=>{if(cur&&step!==5){cancelAnimationFrame(raf);cur=step>5?target(sub,0,step-5):target(step,depth)}if(cur)draw(cur)});
 
 /* ---------- Sprache wählen und starten ---------- */
 function pickLang(){
