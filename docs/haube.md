@@ -9,7 +9,7 @@ Datei: `ai-under-the-hood.html`. Allgemeine Regeln stehen in [gestaltung.md](ges
 | `#uebersicht` | Lernpfade, Teile und Karten, keine Lerninhalte |
 | `#vorab` | Mythos-Check als Vorstation (`prePage()`, „0“ in der Nummernleiste, `ui.preKick`) |
 | `#<Stations-id>` | eine Station mit Nummernleiste und Zurück/Weiter; ids sind sprachunabhängig und stabil |
-| `#abschluss` | Mythos-Check, Fall, Quiz, Spickzettel, Bescheinigung (auch `#quiz`, `#spickzettel`, `#fall`, `#bescheinigung`) |
+| `#abschluss` | Mythos-Check, Fall, Quiz, Spickzettel, Bescheinigung, je in einer Klappe (`finPart()`). Die Adresse eines Teils klappt ihn auf und springt hin (`finGo()`: `#quiz`, `#spickzettel`, `#fall`, `#bescheinigung`) |
 
 - **Teile** (`parts`): z „Das große Bild“, a „So funktioniert ein Sprachmodell“ mit `flow` „Der Weg deiner Frage“ (Rückblick auf der
   Abschlussseite), b „Klug damit arbeiten“, o „Ausblick“ (Stand 2026, bei Bedarf aktualisieren).
@@ -28,11 +28,16 @@ Datei: `ai-under-the-hood.html`. Allgemeine Regeln stehen in [gestaltung.md](ges
 |---|---|
 | `goal` | Lernziel („Danach weißt du …“) |
 | `recall` | Rückfrage, etwa jede zweite Station ab 3: `from` (Stations-id), `q`, `opts`, `a`, `why` |
-| `text` | Der erste Satz steht vor dem Labor und muss für sich stehen, der Rest danach unter „Was dahintersteckt“ (`leadOf()`) |
+| `again` | Kasten „Zum Nachlesen“, wo eine frühere Station vorausgesetzt wird: `from` (Stations-id), `t` (Erinnerung, die allein verständlich ist) |
+| `lead` | Einleitung vor dem Labor, muss für sich stehen |
+| `text` | Absätze nach dem Labor unter „Was dahintersteckt“. Der erste nennt sein Thema beim Namen, statt mit „Das“ oder „Dieser“ an die Einleitung anzuknüpfen: Dazwischen liegt das Labor |
+| `more` | Freiwilliger Zusatz nach `text` als Klappe: Titel `t`, Absätze `p` |
 | `guess` | „Erst schätzen“, Auflösung unter dem Labor |
 | `lab` | Labor, siehe unten |
 | `hood` | Klappe „Unter der Haube“ mit Fachbegriffen |
-| `everyday`, `take`, `ask` | „Im Alltag heißt das“, Merksatz, Transferfrage |
+| `everyday`, `take` | „Im Alltag heißt das“, Merksatz |
+| `ask`, `pro`, `try` | Stehen zusammen in der Klappe „Weitermachen“ (`goOnHtml()`) am Ende der Station |
+| `ask` | Transferfrage |
 | `try` | „Mit echter KI ausprobieren“ (acht Stationen): `prompt`, `task`. Die Knöpfe zu ChatGPT (`chatgpt.com/?q=`) und zur Google-Suche kopieren den Prompt zusätzlich; `try.inChat:true` blendet sie aus |
 | `pro` | Profi-Aufgabe `q` mit Lösung `a` zum Aufklappen |
 
@@ -51,14 +56,15 @@ prompt, bias, cost, ampel, recht, agent, detect.
 
 | Labor | Zusatzteile und Regeln |
 |---|---|
-| sort | `axes` „Jede KI mit zwei Fragen einordnen“: Fragen `axes.q1` und `axes.q2` nummeriert über der Tabelle, Zeilenköpfe in der Farbe von Frage 1, Spaltenköpfe von Frage 2 (`.qa`/`.qb`). `levels` „Drei Stufen“, `here` Markierung im Kreis |
+| sort | `levels` „Drei Stufen“, `here` Markierung im Kreis; weitere Einsatzgebiete und Zeitleiste in der Klappe `moreT` |
 | diffusion | startet mit der Motivwahl, dazu nur „Neu mit anderem Rauschen“ |
-| tokens | `img` „Bildkacheln“; jede Sprache vergleicht sich mit einer anderen (`other`) |
+| tokens | `img` „Bildkacheln“ in einer Klappe; jede Sprache vergleicht sich mit einer anderen (`other`) |
 | map | siehe „Wortkarte“ |
-| attention | `deep` „Schicht für Schicht“ (Weiterklicken oder Ablaufen mit 3 Sekunden je Schicht), `off` „Ohne Aufmerksamkeit“. In `deep` ist das mehrdeutige Wort (`word`) das letzte Token jedes Satzes, `cue` zeigt auf Wörter davor, ein Satz zieht nach links (`side:-1`), einer nach rechts (`side:1`) |
+| attention | `deep` „Schicht für Schicht“ (Weiterklicken oder Ablaufen mit 3 Sekunden je Schicht), `off` „Ohne Aufmerksamkeit“, `calc` „Nachgerechnet“ (`attHtml()`, `attCalc()`): vergleicht die Wörter vor „sie“ oder „er“ einzeln mit zwei Fragen (`ask`), 2 Punkte je Treffer (`hits`), Anteil = e^Punkte durch Summe. Die Balken nutzen dieselben Zahlen; deshalb braucht jede Sprache zwei Personen mit verschiedenem Geschlecht. Die Anteile der anderen Wörter (`focus`) sind Beispielwerte. In `deep` ist das mehrdeutige Wort (`word`) das letzte Token jedes Satzes, `cue` zeigt auf Wörter davor, ein Satz zieht nach links (`side:-1`), einer nach rechts (`side:1`) |
 | window | `live` Beschriftung unter dem Regler, deren erste Angabe mit dem Budget mitläuft; `mem` „Gedächtnis“; `long` „Wenn der Chat zu lang wird“ |
+| temperature | `tempHow` „Kannst du die Temperatur selbst einstellen?“: kurze Antwort `open`, Einzelheiten in der Klappe `moreT` |
 | confidence, bias | Wahrscheinlichkeiten ergeben je 100 %. `barsNote` sagt am höchsten Balken, dass die Zahl angibt, wie oft das Modell die Antwort wählt, nicht wie wahr sie ist |
-| check | zählt Warnzeichen (`bad`, oder `warn`: richtige, aber genaue Zahl) und erfundene Aussagen getrennt (`result(w,W,f,b,x)`) |
+| check | Auftrag in zwei Schritten (`steps`), Kästchen an jeder Aussage; „Auflösen“ wird mit der ersten Auswahl aktiv, `count` sagt das. Zählt Warnzeichen (`bad`, oder `warn`: richtige, aber genaue Zahl) und erfundene Aussagen getrennt (`result(w,W,f,b,x)`) |
 | compare | `rate` „Bewerten wie im Feinschliff“, `how` Hinweiskasten |
 | cost | `save` „Warum lange Chats teurer werden“ mit Spar-Liste |
 | Station `einsatz` | `lab.werk` KI-Werkstatt: `tasks` mit `btn`, `ask`, `src`, `out` (Sätze), `bad` (Index des zu prüfenden Satzes), `why`, `check`, optional `outLbl` |
@@ -73,7 +79,7 @@ prompt, bias, cost, ampel, recht, agent, detect.
 
 **Beobachtung** (`look(text,id)`, Kopf `ui.lookKick`): beginnt fett mit „Achte auf:“, ohne Farbe und Kasten. Bei Vergleichen nennt sie
 die Knöpfe beim Namen („Nische“, „Variante 2“). Die Einleitung wiederholt sie nicht. Der Text steht am Objekt der Übung (`lab.look`,
-`land.look`, `img.look`, `deep.look`, `rate.look`, `save.look`, `wk.look`, `why.look`, `mem.look`, `items[].look`, für die Strichlisten `gLook` und
+`land.look`, `img.look`, `deep.look`, `rate.look`, `save.look`, `wk.look`, `mem.look`, `items[].look`, für die Strichlisten `gLook` und
 `tLook`). `deep.look` und `rate.look` sind Funktionen, die ein Wort einsetzen.
 
 ## Wortkarte
@@ -81,13 +87,29 @@ die Knöpfe beim Namen („Nische“, „Variante 2“). Die Einleitung wiederho
 - Wörter stehen als `[w,x,y,z]` im Labor `map`; die Karte lässt sich in 3D drehen (Ziehen, Pfeiltasten).
 - Wörter dürfen sich auch auf dem iPhone SE nicht überdecken (prüft `pruefen.js`).
 - Jedes Rätsel in `riddles` (`calc`: A − B + C) führt genau auf ein Wort der Karte, auch mit der Koordinate z.
-- „Warum überhaupt Adressen?“ (Station `wortkarte`, `lab.why`): Die Balken für „Der Hund …“ (`WHY_P0`, 75 und 25 %) stehen fest über
-  denen für „Der Welpe …“ (`WHY_P`), damit man sieht, woher die Erwartung kommt. `why.intro`, `why.num` und `why.map` nennen dieselben
-  Zahlen; nur zusammen ändern.
+- Vor der Karte steht das Mini-Modell mit vier Wörtern auf einer Linie. Es zeigt, woher die Plätze kommen, und führt dann zur Karte
+  (`lab.mapT`, `lab.adr`).
+
+### Wörter mit eigenem Regler
+
+Texte `lab.wk`, Code `wortHtml(W,id)`, `wortBind(W,id)`.
+
+- Himmel, Meer, Kaffee und Tee haben je einen Platz auf einer Linie (fester, gemischter Start `WF0`, blasse Kopien zeigen die Startplätze), dazu
+  Antwort-Regler je hinterem Wort. Die Platz-Schritte werden kleiner, damit Himmel und Meer in Schritt 2 beieinanderbleiben.
+- Schritt 1 liest vier Sätze 10-mal (`WA`): Himmel/Meer und Kaffee/Tee rücken zusammen. Schritt 2 ergänzt danach
+  „Der Himmel ist blau“ (`WB`).
+- „Nächster Satz“ liest genau einen Satz und sagt, was erwartet wurde und wohin das Wort rückt (`wk.one`, `wk.move`, `wk.stay`); das Wort ist gelb, ein roter
+  Strich zeigt den Weg. „Ablaufen lassen“ liest bis zum Ende des Schritts (erste Runde 0,9 s je Satz, danach 0,3 s) und lässt sich anhalten.
+- Die Tabelle zeigt die Erwartung nach Himmel, Meer und Tee (`WQ`); die Beobachtungsfrage (`wk.look`) gilt der Zeile „Das Meer ist …“. Eine Strichliste
+  zählt mit (`wk.tallyT`, `#wortkarte-wz`).
+- `wk.cmp` vergleicht Strichliste (0 % „blau“ beim Meer) und Regler (rund 54 %) und nennt die Grenze: Das Mini-Modell unterscheidet Himmel
+  und Meer danach kaum noch.
+- Spanisch nutzt „está tranquilo/azul/caliente“, damit alle Sätze dasselbe Verb haben.
 
 ## Station Training
 
-Drei Stufen, jede baut auf der vorigen auf. Code: `landHtml()`, `reglerBind()`; Texte: `lab` und `land.rg`.
+Zwei Stufen, die zweite baut auf der ersten auf, dazu eine Vertiefung. Wie Wörter eigene Regler bekommen, zeigt danach die Station
+„Wortkarte“. Code: `landHtml()`, `reglerBind()`; Texte: `lab` und `land.rg`.
 
 ### 1. Zählen mit einer Strichliste
 
@@ -103,10 +125,10 @@ Das Mini-Modell kennt nur noch zwei Wörter und hat einen Regler (= Gewicht), de
 einzelnen Wort.
 
 > **Bekannte Vereinfachung:** Verglichen wird mit der Strichliste je Satzanfang aus Stufe 1. Eine Strichliste nur für das Wort „Himmel“
-> käme beim Test zum selben Ergebnis; den Unterschied zeigt erst Stufe 3. Die Texte dürfen deshalb nicht behaupten, der Test allein
+> käme beim Test zum selben Ergebnis; den Unterschied zeigt erst die Station „Wortkarte“. Die Texte dürfen deshalb nicht behaupten, der Test allein
 > beweise, dass Zählen nicht reicht.
 
-Vier Kästen (je `.land>.stair`), jeder Regler mit eigenem Namen:
+Vier Kästen (je `.land>.stair`), jeder Regler mit eigenem Namen; c) und d) stehen in der Vertiefung:
 
 | Kasten | Elemente | Regeln |
 |---|---|---|
@@ -129,8 +151,9 @@ falschen Seite läge. Der Regler im Training ist ein eckiger Schieber, damit er 
 - Auf dem Handy passen Bild, Knopf und Rechnung zusammen unter die Kopfzeile: Balken über dem Bild, „Zurück auf 50 %“ unter der
   kurzen Rechnung (`.mres.eng`).
 - „Warum ein Fünftel?“ steht offen als Festlegung da (`rg.why`).
-- Test „Der Himmel war …“ (`rg.test`, `#training-rt`/`-ro`): nimmt den Regler im Training, aber nur beim Antippen. Danach gelesene Sätze machen
-  ihn ungültig, das sagt `rg.tStale`.
+- Test „Der Himmel war …“ (`rg.test`, `#training-rt`/`-ro`) in drei Schritten: alle fünf Sätze lesen, Vermutung wählen (`data-tg`), Test starten. Erst danach
+  ist der Knopf aktiv. Strichliste und Regler antworten nacheinander, jede mit einem eigenen Ergebnis, zuletzt steht da, ob die Vermutung stimmte. Danach
+  gelesene Sätze machen den Test ungültig, das sagt `rg.tStale`.
 
 **Zu c):** Jede Schrittweite ist eine Kurve, die neueste dick, Achse in 20er-Schritten. Die Meldung nennt Spanne und Durchschnitt der letzten zehn
 Stände, ab zwei Kurven das Fazit (`rg.cAll`), dazu den Begriff Lernrate.
@@ -149,22 +172,11 @@ nach fünf Sätzen erst bei 70 steht: Er rückt nach jedem Satz (Zahlen aus `sim
 | Probe-Stellung | trial position | position d’essai | posizione di prova | posición de prueba | proefstand |
 | Stück | step | pas | passo | paso | stuk |
 
-### 3. Wörter mit eigenem Regler
+### Vertiefung
 
-Texte `land.wk`, Code `wortHtml()`, `wortBind()`.
+Durchgänge, Probe-Stellung und die drehbare 3D-Landschaft für zwei Regler (`train.land`, `s3`) stehen zusammen in einer Klappe
+(`details.vert`, Titel `land.deepT`, Einleitung `land.deepI`, Landschaft ab `deepP`). Spätere Stationen setzen sie nicht voraus. Der Kasten
+`use` steht davor.
 
-- Himmel, Meer, Kaffee und Tee haben je einen Platz auf einer Linie (fester, gemischter Start `WF0`, blasse Kopien zeigen die Startplätze), dazu
-  Antwort-Regler je hinterem Wort. Die Platz-Schritte werden kleiner, damit Himmel und Meer in Schritt 2 beieinanderbleiben.
-- Schritt 1 liest vier Sätze 10-mal (`WA`): Himmel/Meer und Kaffee/Tee rücken zusammen. Schritt 2, erst danach aktiv, ergänzt
-  „Der Himmel ist blau“ (`WB`).
-- Die Tabelle zeigt die Erwartung nach Himmel, Meer und Tee (`WQ`); die Beobachtungsfrage (`wk.look`) gilt der Zeile „Das Meer ist …“. Eine Strichliste
-  zählt mit (`wk.tallyT`, `#training-wz`).
-- `wk.cmp` vergleicht Strichliste (0 % „blau“ beim Meer) und Regler (rund 54 %) und nennt die Grenze: Das Mini-Modell unterscheidet Himmel
-  und Meer danach kaum noch.
-- Spanisch nutzt „está tranquilo/azul/caliente“, damit alle Sätze dasselbe Verb haben.
-
-### Vertiefung: Fehler-Landschaft
-
-Die drehbare 3D-Landschaft für zwei Regler (`train.land`, `s3`) steht eingeklappt (`details.vert`, `land.deepT`/`deepP`). Ihre Trainingstexte sind
-umschaltbar (`DS`): Die Täler tauschen ihre Tiefe, und `swapW()` tauscht in den Hinweisen die Wörter aus `land.words`. Diese Wörter dort
+Die Trainingstexte der Landschaft sind umschaltbar (`DS`): Die Täler tauschen ihre Tiefe, und `swapW()` tauscht in den Hinweisen die Wörter aus `land.words`. Diese Wörter dort
 deshalb unflektiert schreiben.

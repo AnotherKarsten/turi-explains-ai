@@ -1,7 +1,7 @@
-// Prüft turi-explains-ai.html („Turi erklärt KI“), ai-under-the-hood.html („KI unter der Haube“) und die Startseite
-// index.html (GitHub Pages) so, wie es CLAUDE.md und docs/ verlangen.
+// Prüft turi-explains-ai.html („Turi erklärt KI“), ai-under-the-hood.html („KI unter der Haube“), ai-engine-room.html
+// („Im Maschinenraum“, im Aufbau) und die Startseite index.html (GitHub Pages) so, wie es CLAUDE.md und docs/ verlangen.
 // Aufruf im Repository-Ordner: node .github/pruefung/pruefen.js [Datei]
-// (TURI_SEITEN=turi, haube oder start prüft nur eine der Seiten; mehrere mit Komma)
+// (TURI_SEITEN=turi, haube, maschinenraum oder start prüft nur eine der Seiten; mehrere mit Komma)
 // Beendet sich mit Code 1, wenn ein Problem gefunden wurde.
 const {chromium, devices} = require('playwright');
 const path = require('path');
@@ -12,7 +12,8 @@ const DATEI = path.resolve(process.argv[2] || 'turi-explains-ai.html');
 const URL = 'file://' + DATEI;
 const HAUBE = path.resolve(path.dirname(DATEI), 'ai-under-the-hood.html');
 const HAUBE_URL = 'file://' + HAUBE;
-const SEITEN = (process.env.TURI_SEITEN || 'turi,haube,start').split(',');
+const MASCHINE = path.resolve(path.dirname(DATEI), 'ai-engine-room.html');
+const SEITEN = (process.env.TURI_SEITEN || 'turi,haube,maschinenraum,start').split(',');
 const START = path.resolve(path.dirname(DATEI), 'index.html');
 const ALLE = ['de', 'en', 'fr', 'it', 'es', 'nl'];
 // Für schnelle Proben vor Ort: TURI_SPRACHEN=de,fr node .github/pruefung/pruefen.js
@@ -383,7 +384,7 @@ function pruefeHaubePakete() {
         // auch in der 3D-Ansicht (dritte Koordinate z) muss das Rätsel genau aufgehen
         if (!s.lab.words.some(w => w[1] === x && w[2] === y && w[3] === z && !r.calc.includes(w[0]))) errs.push(`${l}: Wortkarte 3D: Rätsel ${r.calc.join(', ')} führt auf (${x} | ${y} | ${z}), dort liegt kein Wort`);
       }
-      if (s.lab.type === 'attention') s.lab.variants.forEach((v, k) => { if (!(v.start in v.focus)) errs.push(`${l}: Aufmerksamkeit Variante ${k + 1}: Startwort ohne Gewichte`); });
+      if (s.lab.type === 'attention') s.lab.variants.forEach((v, k) => { if (v.hits.length !== 2 || v.hits.filter(h => h[2]).length !== 1 || v.hits.some(h => h[0] >= v.start) || v.start in v.focus) errs.push(`${l}: Aufmerksamkeit Variante ${k + 1}: Treffer auf dem Suchzettel passen nicht`); });
       // Schicht für Schicht: Das mehrdeutige Wort steht am Satzende, die Hinweiswörter stehen davor, die Sätze ziehen in beide Richtungen
       if (s.lab.deep) { const D = s.lab.deep;
         D.sents.forEach((x, k) => { const t = x.toks;
@@ -400,9 +401,11 @@ function pruefeHaubePakete() {
     L.stations.forEach((s, i) => { const r = s.recall; if (!r) return;
       if (!(ids.indexOf(r.from) >= 0 && ids.indexOf(r.from) < i)) errs.push(`${l}: ${s.id}: Rückfrage zeigt nicht auf eine frühere Station (${r.from})`);
       if (!(r.a >= 0 && r.a < r.opts.length)) errs.push(`${l}: ${s.id}: Rückfrage ohne gültige Antwort`); });
+    // Jede Station beginnt mit einer kurzen Einleitung; „Zum Nachlesen“ zeigt auf eine frühere Station
+    L.stations.forEach((s, i) => { if (!s.lead) errs.push(`${l}: ${s.id}: Einleitung (lead) fehlt`);
+      if (s.again && (!s.again.t || !(ids.indexOf(s.again.from) >= 0 && ids.indexOf(s.again.from) < i))) errs.push(`${l}: ${s.id}: „Zum Nachlesen“ ohne Text oder nicht auf eine frühere Station (${s.again.from})`); });
     L.stations.forEach(s => { if (!s.pro || !s.pro.q || !s.pro.a) errs.push(`${l}: ${s.id}: Profi-Aufgabe fehlt`); });
     const ki = (L.stations.find(s => s.id === 'ki') || {}).lab || {};
-    if (!ki.axes || ki.axes.rows.some(r => r.length !== ki.axes.cols.length)) errs.push(`${l}: Was ist KI?: Tabelle „Zwei Fragen“ unvollständig`);
     if (!ki.levels || ki.levels.items.length !== 3) errs.push(`${l}: Was ist KI?: drei Stufen fehlen`);
     const ko = (L.stations.find(s => s.id === 'kontext') || {}).lab || {};
     if (!ko.long || ko.long.ways.some(w => w.length !== 3)) errs.push(`${l}: Kontextfenster: drei Wege unvollständig`);
@@ -417,17 +420,16 @@ function pruefeHaubePakete() {
 }
 
 // Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe docs/gestaltung.md)
-const LOOK = {training: 8, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 2, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
+const LOOK = {training: 8, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 3, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
   zustimmung: 2, freund: 1, lernen: 1, erkennen: 1, vorurteile: 1, energie: 2, leitplanken: 1, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
   training: [['#training-g1', '#training-gt'], ['#training-g1', '#training-gm'], ['#training-rw', '#training-rp'], ['#training-r1', '#training-rv'], ['#training-r1', '#training-rm'], ['#training-rt', '#training-ro'],
-    ['#training-cr', '#training-cv'], ['#training-cr', '#training-cm'], ['#training-dw', '#training-dp'], ['#training-dw', '#training-dm'],
-    ['#training-w1', '#training-wl'], ['#training-w1', '#training-wm'], ['#training-wl', '#training-wm'], ['#training-wo', '#training-wm']],
+    ['#training-cr', '#training-cv'], ['#training-cr', '#training-cm'], ['#training-dw', '#training-dp'], ['#training-dw', '#training-dm']],
   ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
   kontext: [['#kontext-mt', '#kontext-mo'], ['#kontext-r', '#kontext-live']],
-  aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
-  wortkarte: [['#wortkarte [data-why="0"]', '#wortkarte-wb'], ['#wortkarte [data-why="1"]', '#wortkarte-wb']],
+  aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-cb', '#aufmerksamkeit-cv'], ['#aufmerksamkeit-cb', '#aufmerksamkeit-cm'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
+  wortkarte: [['#wortkarte-w1', '#wortkarte-wl'], ['#wortkarte-w1', '#wortkarte-wm'], ['#wortkarte-wl', '#wortkarte-wm'], ['#wortkarte-wo', '#wortkarte-wm']],
   energie: [['#energie-cn', '#energie-cr']],
 };
 async function pruefeHaube(browser, lang, geraet, opt, melde) {
@@ -462,6 +464,7 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
     // Knopf und Ergebnis passen gemeinsam auf den Handy-Bildschirm (Ursache und Wirkung im selben Blickfeld)
     if (geraet === 'Handy' && NAH[v]) for (const [k, e] of NAH[v]) {
       const r = await p.evaluate(([k, e]) => { const b = document.querySelector(k), x = document.querySelector(e); if (!b || !x) return 'fehlt';
+        const d = b.closest('details'); if (d) d.open = true;
         b.scrollIntoView({block: 'start'}); scrollBy(0, -12); b.click(); const B = b.getBoundingClientRect(), X = x.getBoundingClientRect(),
         h = Math.max(B.bottom, X.bottom) - Math.min(B.top, X.top); return h <= innerHeight ? '' : Math.round(h) + ' px'; }, [k, e]);
       if (r) melde(wo2, `Knopf ${k} und Ergebnis ${e} passen nicht gemeinsam auf den Bildschirm (${r})`);
@@ -478,8 +481,13 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
         if (!ansage(1, 1) || rechnung() || $('rx').textContent !== vor) f.push('Ansage steht nicht vor der Bewegung');
         const hoch = $('rm').parentNode.getBoundingClientRect().bottom - $('rv').getBoundingClientRect().top, platz = innerHeight - document.querySelector('.crumb').offsetHeight;
         if (hoch > platz) f.push(`Bild, Knopf und Rechnung passen nicht zusammen auf den Bildschirm (${Math.round(hoch)} px, Platz ${platz} px)`);
+        // Test: erst nach allen fünf Sätzen und einer Vermutung möglich, dann mit zwei Ergebnissen und einem Fazit
+        const tipp = document.querySelector('#training [data-tg="0"]');
+        tipp.click(); if (!$('rt').disabled) f.push('Test startet, bevor alle fünf Sätze gelesen sind');
+        for (let i = 0; i < 4; i++) $('r1').click();
         $('rt').click();
-        for (let i = 0; i < 5; i++) $('r1').click();
+        if ($('ro').querySelectorAll('.tcard').length !== 2 || !$('ro').textContent.includes(R.test.ok)) f.push('Test zeigt nicht beide Ergebnisse und das Fazit');
+        $('r1').click();
         if ($('rv').querySelector('.gap')) f.push('Bild zeigt neben der neuen Ansage noch den Schritt davor');
         if (!ansage(1, 2)) f.push('Zähler beginnt nach fünf Sätzen nicht wieder bei Satz 1');
         if ($('ro').textContent !== R.tStale) f.push('Test zeigt nach dem Weiterlesen noch das alte Ergebnis');
@@ -521,6 +529,12 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
       }, [v, LOOK[v], lang]);
       r.forEach(e => melde(wo2, e));
     }
+    // Abschluss: Adressen wie #quiz klappen ihren Teil auf
+    if (v === 'abschluss') for (const t of ['quiz', 'fall', 'spickzettel', 'bescheinigung']) {
+      await p.evaluate(t => { location.hash = t; }, t);
+      const auf = await p.waitForFunction(t => document.getElementById(t)?.closest('details')?.open, t, {timeout: 3000}).catch(() => null);
+      if (!auf) melde(wo2, `#${t} klappt den Teil nicht auf`);
+    }
     // Alle Regler bewegen, Text eingeben und jeden Knopf in Labor und Quiz einmal drücken
     await p.evaluate(() => {
       for (const r of document.querySelectorAll('.lab input[type=range]')) { r.value = r.min; r.dispatchEvent(new Event('input')); }
@@ -528,7 +542,7 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
     });
     const anzahl = await p.$$eval('.lab button, .quiz button', b => b.length);
     for (let i = 0; i < anzahl; i++) await p.evaluate(i => { const b = [...document.querySelectorAll('.lab button, .quiz button')][i]; if (b && !b.disabled && !b.hidden) b.click(); }, i);
-    await p.evaluate(() => document.querySelectorAll('details.hood').forEach(d => d.open = true));
+    await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
     await p.waitForTimeout(250);
     const breite = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     if (breite[0] > breite[1] + 1) melde(wo2, `läuft horizontal über (${breite[0]} px statt ${breite[1]} px)`);
@@ -560,17 +574,105 @@ async function pruefeHaube(browser, lang, geraet, opt, melde) {
   await ctx.close();
 }
 
-async function pruefeHaubeOhneJs(browser, geraet, opt, melde) {
-  const wo = `Haube ohne JavaScript ${geraet}`;
+async function pruefeHaubeOhneJs(browser, geraet, opt, melde, url = HAUBE_URL, name = 'Haube') {
+  const wo = `${name} ohne JavaScript ${geraet}`;
   const ctx = await browser.newContext({...opt, javaScriptEnabled: false});
   await ctx.route(/^(https?|wss?|ftp):/, r => { melde(wo, 'Anfrage ins Internet: ' + r.request().url()); r.abort(); });
-  const p = await ctx.newPage(); await p.goto(HAUBE_URL);
+  const p = await ctx.newPage(); await p.goto(url);
   const r = await p.evaluate(() => { const n = document.getElementById('nojs'), a = document.getElementById('app');
     return {hinweis: !!n && getComputedStyle(n).display !== 'none', seite: !!a && getComputedStyle(a).display !== 'none', sw: document.documentElement.scrollWidth, b: innerWidth}; });
   if (!r.hinweis) melde(wo, 'Hinweis #nojs ist nicht sichtbar');
   if (r.seite) melde(wo, 'die eigentliche Seite ist nicht ausgeblendet');
   if (r.sw > r.b + 1) melde(wo, `läuft horizontal über (${r.sw} px statt ${r.b} px)`);
   await ctx.close();
+}
+
+// „Im Maschinenraum“: alle Schritte und Stufen der Station „Wie eine Antwort entsteht“
+async function pruefeMaschine(browser, lang, geraet, opt, melde) {
+  const wo = `Maschinenraum ${lang} ${geraet}`;
+  const ctx = await browser.newContext({...opt, reducedMotion: 'reduce'});
+  await ctx.route(/^(https?|wss?|ftp):/, r => { melde(wo, 'Anfrage ins Internet: ' + r.request().url()); r.abort(); });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => melde(wo, 'JavaScript-Fehler: ' + e.message));
+  await p.goto('file://' + MASCHINE + '?lang=' + lang);
+  await p.evaluate(() => document.fonts.ready);
+  // Sprachpaket genauso aufgebaut wie das deutsche
+  for (const x of await p.evaluate(l => {
+    const e = [], form = (a, b, pfad) => {
+      if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) { e.push(`${pfad}: anderer Typ`); return; }
+      if (typeof a === 'string') { const z = s => [...new Set(s.match(/\{\w+\}/g))].sort().join(); if (z(a) !== z(b)) e.push(`${pfad}: andere Platzhalter`); return; }
+      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { if (!(k in b)) e.push(`${pfad}.${k} fehlt`); else if (!(k in a)) e.push(`${pfad}.${k} zusätzlich`); else form(a[k], b[k], `${pfad}.${k}`); }
+    };
+    form(ENGINE_LANG.de, ENGINE_LANG[l], 'Sprachpaket'); return e;
+  }, lang)) melde(wo, x);
+  const handy = geraet === 'Handy', stationen = new Set([...fs.readFileSync(HAUBE, 'utf8').matchAll(/^\s*\{?id:'(\w+)'/gm)].map(m => m[1]));
+  const schau = async name => {
+    const r = await p.evaluate(() => {
+      const sicht = x => x.getClientRects().length, t = document.getElementById('app').innerText;
+      return {t, sw: document.documentElement.scrollWidth, b: innerWidth,
+        klein: [...document.querySelectorAll('button, select, .site a, .again a')].filter(x => sicht(x) && x.getBoundingClientRect().height < 43.5).map(x => x.textContent.slice(0, 20)),
+        look: [...document.querySelectorAll('.look')].map(x => ({n: x.textContent.trim().split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, t: x.textContent,
+          knopf: !!(x.nextElementSibling ? x.nextElementSibling.querySelector('button') : x.parentElement.nextElementSibling?.querySelector('button'))})),
+        bild: [...document.querySelectorAll('#s text')].filter(x => /undefined|NaN/.test(x.textContent)).length,
+        zahlen: document.querySelectorAll('#s .num').length,
+        raus: (() => { const s = document.getElementById('s').getBoundingClientRect(); return [...document.querySelectorAll('#s g[data-b] text')].filter(x => { const o = x.closest('g[data-b]').getAttribute('opacity'), q = x.getBoundingClientRect(); return +o > .5 && (q.left < s.left - 1 || q.right > s.right + 1 || q.top < s.top - 1 || q.bottom > s.bottom + 1); }).map(x => x.textContent); })(),
+        ziel: [...document.querySelectorAll('.again a')].map(a => a.hash.slice(1))};
+    });
+    if (r.sw > r.b + 1) melde(wo, `${name}: läuft horizontal über (${r.sw} px statt ${r.b} px)`);
+    r.klein.forEach(k => melde(wo, `${name}: Tippfläche unter 44 px: „${k}“`));
+    if (/\{\w+\}|undefined|NaN/.test(r.t) || r.bild) melde(wo, `${name}: Platzhalter oder Rechenwert fehlt`);
+    const rest = lang !== 'de' && r.t.match(DEUTSCH); if (rest) melde(wo, `${name}: deutscher Textrest „${rest[0]}“`);
+    // Die Einleitung „Achte auf:“ zählt nicht mit
+    r.look.forEach(l => { const max = lang === 'de' ? 15 : 20; if (l.n - 2 > max) melde(wo, `${name}: „Achte auf“ hat mehr als ${max} Wörter: ${l.t}`); if (!l.knopf) melde(wo, `${name}: „Achte auf“ steht nicht direkt über den Knöpfen`); });
+    if (/Stufe 2/.test(name)) { if (!r.zahlen) melde(wo, `${name}: Die Zahlen aus der Rechnung stehen nicht im Bild`); r.raus.forEach(t => melde(wo, `${name}: „${t}“ ist im Bild abgeschnitten`)); }
+    r.ziel.forEach(z => { if (!stationen.has(z)) melde(wo, `${name}: Station „${z}“ gibt es in „KI unter der Haube“ nicht`); });
+    if (handy) (await gleichBreit(p)).forEach(x => melde(wo, `${name}: ${x}`));
+  };
+  for (let s = 0; s < 8; s++) {
+    if (s < 1 || s > 4) await schau(`Schritt ${s}`);
+    // Runde 2 und 3: Block für Block, das Ergebnis steht erst nach dem letzten Block da
+    if (s > 5) for (let k = 1; k < 5; k++) {
+      await p.click('#rn'); await schau(`Schritt ${s} Block ${k}`);
+      if (await p.evaluate(() => document.getElementById('ra').disabled) !== (k === 4)) melde(wo, `Schritt ${s}: Runde endet nicht nach vier Blöcken`);
+    }
+    if (s > 0 && s < 5) for (const d of [0, 1, 2]) {
+      await p.click('#d' + d); await schau(`Schritt ${s} Stufe ${d}`);
+      for (const k of await p.evaluate(() => [...document.querySelectorAll('[data-n],[data-w]')].map(x => x.id))) {
+        await p.click('#' + k); await schau(`Schritt ${s} Stufe ${d} Knopf ${k}`);
+        // Knopf und Ergebnis müssen zusammen zu sehen sein, zwischen Bild und unterer Leiste
+        const ok = await p.evaluate(k => {
+          const a = document.getElementById(k).getBoundingClientRect(), e = (document.getElementById('ans') || document.querySelector('.calc')).getBoundingClientRect();
+          const st = document.querySelector('.stage'), sr = st.getBoundingClientRect(), nr = document.querySelector('.nav').getBoundingClientRect();
+          const oben = innerWidth <= 760 ? Math.max(0, sr.bottom) : 0;
+          return Math.max(a.bottom, e.bottom) - Math.min(a.top, e.top) <= nr.top - oben;
+        }, k);
+        if (!ok) melde(wo, `Schritt ${s} Stufe ${d}: Knopf ${k} und Ergebnis passen nicht zusammen auf den Bildschirm`);
+      }
+    }
+    // Erklärungen zu den Elementen im Bild: jede hat einen Text ohne fehlende Werte und bleibt im Bild
+    if (s > 0 && s < 5) for (const x of await p.evaluate(() => { const o = document.querySelector('.stage').getBoundingClientRect();
+      return [...document.querySelectorAll('#s [data-t]')].flatMap(el => { tip(el); const b = document.getElementById('tip'), r = b.getBoundingClientRect(), t = b.textContent;
+        return b.hidden || !t || /\{|undefined|NaN/.test(t) || r.left < o.left || r.right > o.right || r.top < o.top || r.bottom > o.bottom ? [el.dataset.t + ': ' + t] : []; }); })) melde(wo, `Schritt ${s}: Erklärung im Bild fehlerhaft: ${x}`);
+    // … und ist mit Maus und Finger erreichbar: Kein ausgeblendeter Block und keine Vorderfläche liegt darüber
+    if (s > 0 && s < 5) for (const x of await p.evaluate(() => { tip(null); scrollTo(0, 0);
+      const trifft = e => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !h || !h.closest('#s') || h.closest('[data-t]'); };
+      return [...document.querySelectorAll('#s [data-t]:not([data-t^="arc"])')].filter(el => getComputedStyle(el).pointerEvents !== 'none' && ![el, ...el.querySelectorAll('*')].some(trifft)).map(el => el.dataset.t); })) melde(wo, `Schritt ${s}: Element im Bild nicht erreichbar: ${x}`);
+    if (s < 7) await p.click('#next');
+  }
+  await p.click('#next'); if (!await p.evaluate(() => document.getElementById('back').disabled)) melde(wo, '„Von vorn“ führt nicht zum ersten Schritt');
+  await p.selectOption('#lang', lang === 'en' ? 'de' : 'en');
+  if (await p.evaluate(() => document.documentElement.lang) !== (lang === 'en' ? 'de' : 'en')) melde(wo, 'Sprachwahl wirkt nicht');
+  await ctx.close();
+  // Einmal mit Bewegung: schnell durchklicken, am Ende muss das Bild zum Schritt passen
+  if (geraet === 'Desktop' && lang === 'de') {
+    const c2 = await browser.newContext(opt), q = await c2.newPage();
+    q.on('pageerror', e => melde(wo, 'JavaScript-Fehler (mit Bewegung): ' + e.message));
+    await q.goto('file://' + MASCHINE + '?lang=de');
+    for (let i = 0; i < 4; i++) { await q.waitForTimeout(120); await q.click('#next'); }
+    await q.waitForTimeout(1700);
+    if (!await q.evaluate(() => document.getElementById('s').textContent.includes('Paris 97'))) melde(wo, 'Bild zeigt nach schnellem Weiterklicken nicht den letzten Schritt');
+    await c2.close();
+  }
 }
 
 // Startseite (index.html): beide Seiten verlinkt, Sprachpakete vollständig, kein Überlauf, keine Anfragen ins Internet
@@ -653,12 +755,14 @@ async function pruefeStartOhneJs(browser, geraet, opt, melde) {
 
   // Alle Prüfungen laufen gleichzeitig in mehreren Browser-Fenstern (so viele wie Prozessorkerne,
   // änderbar mit TURI_PARALLEL). Jede Prüfung sammelt ihre Probleme getrennt; ausgegeben wird in fester Reihenfolge.
-  const turi = SEITEN.includes('turi'), haube = SEITEN.includes('haube') && fs.existsSync(HAUBE), start = SEITEN.includes('start') && fs.existsSync(START);
+  const turi = SEITEN.includes('turi'), haube = SEITEN.includes('haube') && fs.existsSync(HAUBE), maschine = SEITEN.includes('maschinenraum') && fs.existsSync(MASCHINE), start = SEITEN.includes('start') && fs.existsSync(START);
   const auftraege = [
     ...(turi ? SPRACHEN.flatMap(lang => GERAETE.map(([geraet, opt]) => ({name: `${lang} ${geraet}`, schwer: geraet === 'Desktop', los: melde => pruefeSeite(browser, lang, geraet, opt, melde)}))) : []),
     ...(turi ? GERAETE.map(([geraet, opt]) => ({name: `ohne JavaScript ${geraet}`, schwer: false, los: melde => pruefeOhneJs(browser, geraet, opt, melde)})) : []),
     ...(haube ? SPRACHEN.flatMap(lang => GERAETE.map(([geraet, opt]) => ({name: `Haube ${lang} ${geraet}`, schwer: geraet === 'Desktop', los: melde => pruefeHaube(browser, lang, geraet, opt, melde)}))) : []),
     ...(haube ? GERAETE.map(([geraet, opt]) => ({name: `Haube ohne JavaScript ${geraet}`, schwer: false, los: melde => pruefeHaubeOhneJs(browser, geraet, opt, melde)})) : []),
+    ...(maschine ? SPRACHEN.flatMap(lang => GERAETE.map(([geraet, opt]) => ({name: `Maschinenraum ${lang} ${geraet}`, schwer: false, los: melde => pruefeMaschine(browser, lang, geraet, opt, melde)}))) : []),
+    ...(maschine ? GERAETE.map(([geraet, opt]) => ({name: `Maschinenraum ohne JavaScript ${geraet}`, schwer: false, los: melde => pruefeHaubeOhneJs(browser, geraet, opt, melde, 'file://' + MASCHINE, 'Maschinenraum')})) : []),
     ...(start ? SPRACHEN.flatMap(lang => GERAETE.map(([geraet, opt]) => ({name: `Startseite ${lang} ${geraet}`, schwer: false, los: melde => pruefeStart(browser, lang, geraet, opt, melde)}))) : []),
     ...(start ? GERAETE.map(([geraet, opt]) => ({name: `Startseite ohne JavaScript ${geraet}`, schwer: false, los: melde => pruefeStartOhneJs(browser, geraet, opt, melde)})) : []),
     ...(start ? SPRACHEN.flatMap(lang => GERAETE.map(([geraet, opt]) => ({name: `Lehrkräfte ${lang} ${geraet}`, schwer: false, los: melde => pruefeLehrer(browser, lang, geraet, opt, melde)}))) : []),
@@ -686,7 +790,7 @@ async function pruefeStartOhneJs(browser, geraet, opt, melde) {
   const BASIS = 'https://anotherkarsten.github.io/turi-explains-ai/', ORDNER = path.dirname(START);
   const sitemap = fs.existsSync(path.join(ORDNER, 'sitemap.xml')) ? fs.readFileSync(path.join(ORDNER, 'sitemap.xml'), 'utf8') : '';
   if (!sitemap) probleme.push('sitemap.xml fehlt');
-  for (const f of [DATEI, HAUBE, START, path.join(ORDNER, 'teachers.html')].filter(f => fs.existsSync(f))) {
+  for (const f of [DATEI, HAUBE, MASCHINE, START, path.join(ORDNER, 'teachers.html')].filter(f => fs.existsSync(f))) {
     const h = fs.readFileSync(f, 'utf8'), wo = path.basename(f), seite = wo === 'index.html' ? '' : wo;
     if (!/<meta name="description" content="[^"]{50,}">/.test(h)) probleme.push(`${wo}: Beschreibung (meta description) fehlt oder ist zu kurz`);
     for (const l of [...ALLE, 'x-default']) if (!h.includes(`hreflang="${l}" href="${BASIS}${seite}${l === 'x-default' ? '' : '?lang=' + l}"`)) probleme.push(`${wo}: Sprachfassung ${l} (hreflang) fehlt`);
@@ -694,12 +798,13 @@ async function pruefeStartOhneJs(browser, geraet, opt, melde) {
     const bild = (h.match(/property="og:image" content="([^"]+)"/) || [])[1];
     if (bild && !fs.existsSync(path.join(ORDNER, bild.replace(BASIS, '')))) probleme.push(`${wo}: Vorschaubild ${bild} fehlt im Repository`);
     try { JSON.parse((h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]); } catch (e) { probleme.push(`${wo}: Lernmaterial-Angaben (JSON-LD) fehlen oder sind fehlerhaft`); }
-    if (sitemap && !sitemap.includes(`<loc>${BASIS}${seite}</loc>`)) probleme.push(`sitemap.xml: Eintrag für ${wo} fehlt`);
+    // Eine Seite im Aufbau (noindex) steht noch nicht in der Sitemap
+    if (sitemap && !/name="robots" content="noindex"/.test(h) && !sitemap.includes(`<loc>${BASIS}${seite}</loc>`)) probleme.push(`sitemap.xml: Eintrag für ${wo} fehlt`);
   }
 
   const ergebnis = probleme.length
     ? `❌ ${probleme.length} Problem(e) gefunden:\n\n` + probleme.map(x => '- ' + x).join('\n')
-    : `✅ Alles in Ordnung: ${[turi && '„Turi erklärt KI“', haube && '„KI unter der Haube“', start && 'die Startseite und die Seite für Lehrkräfte'].filter(Boolean).join(', ')} in ${SPRACHEN.length} Sprachen auf ${GERAETE.length} Geräten, alle Stationen, ohne JavaScript-Fehler, ohne Anfragen ins Internet, ohne Überlauf; Hinweis ohne JavaScript sichtbar.`;
+    : `✅ Alles in Ordnung: ${[turi && '„Turi erklärt KI“', haube && '„KI unter der Haube“', maschine && '„Im Maschinenraum“', start && 'die Startseite und die Seite für Lehrkräfte'].filter(Boolean).join(', ')} in ${SPRACHEN.length} Sprachen auf ${GERAETE.length} Geräten, alle Stationen, ohne JavaScript-Fehler, ohne Anfragen ins Internet, ohne Überlauf; Hinweis ohne JavaScript sichtbar.`;
   console.log(ergebnis);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Prüfung der Lernseiten\n\n' + ergebnis + '\n');
   process.exit(probleme.length ? 1 : 0);

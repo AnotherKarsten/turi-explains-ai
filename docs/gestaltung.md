@@ -1,6 +1,7 @@
 # Gestaltung: Texte, Übungen, Bedienung, Sprachen
 
-Gilt für beide Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen in [turi.md](turi.md) und [haube.md](haube.md).
+Gilt für alle Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen in [turi.md](turi.md), [haube.md](haube.md) und
+[maschinenraum.md](maschinenraum.md).
 
 ## Erklärtexte
 
@@ -11,6 +12,14 @@ Gilt für beide Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen
 - **Neue Werkzeuge zuerst ohne KI:** Auch scheinbar Einfaches (Strichliste, Regler, Linie) zuerst an einem eigenen
   Alltagsbeispiel einführen, erst danach auf das Modell anwenden. Nie Unbekanntes mit Unbekanntem erklären.
 - **Nur ankündigen, was man sieht:** „Sieh zu, wie …“ nur, wenn genau das sichtbar passiert. Mit Bildschirmfoto prüfen.
+- **Kürzen heißt weniger auf einmal, nicht dichtere Sätze.** Wiederholungen und erklärende Zusatzwörter bleiben, wenn sie den Zusammenhang
+  herstellen. Freiwilliges kommt in eine Klappe; ihr Titel sagt, was darin steht.
+- **Bezüge auflösen:** Ein Satz, der auf etwas Früheres zurückgreift, sagt kurz, was es war, wo es vorkam und was es hier bedeutet.
+- **Hilfsbegriffe** wie Regler, Adresse oder Landkarte: den Vergleich behalten, sagen, was er im Modell bedeutet und wo er hinkt, und ihn in späteren
+  Stationen kurz auffrischen.
+- **Grafik und Text gehören zusammen:** Dieselben Zahlen, Namen und Farben in beiden. Der Text sagt, wo in der Grafik etwas zu sehen ist, und eine Rechnung
+  ist auch in der Grafik nachvollziehbar.
+- **Feste Zahlen erklären:** Eine Zahl wie 2,72 nicht nur nennen, sondern sagen, woher sie kommt und warum sie gerade hier steht, gern in einer Klappe.
 - An Erlebtes aus früheren Stationen anknüpfen. Beispielzahlen müssen hergeleitet sein und sich nachrechnen lassen.
 
 ## Übungen
@@ -26,6 +35,11 @@ Die Beobachtung
 
 In der Haube ist sie eine Zeile „Achte auf:“, bei Turi eine Sprechblase „👀 Schau mal:“. `pruefen.js` zählt sie je Station
 (`LOOK`, `TURI_LOOK`) und prüft Platz, Sichtbarkeit und Länge; neue dort mitzählen.
+
+Was „Test“ oder „Versuch“ heißt, braucht Frage, Vermutung, Durchführung und ein deutlich gezeigtes Ergebnis. Sonst ist es eine Information und heißt auch so.
+
+Übungen mit Ablauf lassen sich Schritt für Schritt durchgehen. Läuft etwas von allein, dann langsam genug zum Mitlesen und mit Knopf zum Anhalten. Gehört vor die
+Auflösung eine eigene Auswahl, ist sie ein nummerierter Schritt, und der Knopf zum Auflösen wird erst danach aktiv.
 
 ## Teach-back
 
