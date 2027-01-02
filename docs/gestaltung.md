@@ -17,6 +17,8 @@ Gilt für alle Lernseiten, sofern nicht anders angegeben. Besonderheiten stehen 
 - **Bezüge auflösen:** Ein Satz, der auf etwas Früheres zurückgreift, sagt kurz, was es war, wo es vorkam und was es hier bedeutet.
 - **Hilfsbegriffe** wie Regler, Adresse oder Landkarte: den Vergleich behalten, sagen, was er im Modell bedeutet und wo er hinkt, und ihn in späteren
   Stationen kurz auffrischen.
+- **Grafik und Text gehören zusammen:** Dieselben Zahlen, Namen und Farben in beiden. Der Text sagt, wo in der Grafik etwas zu sehen ist, und eine Rechnung
+  ist auch in der Grafik nachvollziehbar.
 - An Erlebtes aus früheren Stationen anknüpfen. Beispielzahlen müssen hergeleitet sein und sich nachrechnen lassen.
 
 ## Übungen
@@ -32,6 +34,9 @@ Die Beobachtung
 
 In der Haube ist sie eine Zeile „Achte auf:“, bei Turi eine Sprechblase „👀 Schau mal:“. `pruefen.js` zählt sie je Station
 (`LOOK`, `TURI_LOOK`) und prüft Platz, Sichtbarkeit und Länge; neue dort mitzählen.
+
+Übungen mit Ablauf lassen sich Schritt für Schritt durchgehen. Läuft etwas von allein, dann langsam genug zum Mitlesen und mit Knopf zum Anhalten. Gehört vor die
+Auflösung eine eigene Auswahl, ist sie ein nummerierter Schritt, und der Knopf zum Auflösen wird erst danach aktiv.
 
 ## Teach-back
 

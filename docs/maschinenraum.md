@@ -18,6 +18,7 @@ Lehrkräfte-Seite, `release.yml` sowie `VERSION` und `STAND` ergänzen (siehe [s
 | `look`, `look2`, `look3` | „Achte auf:“ im Überblick, in „Hineinschauen“ und in „Nachrechnen“, immer direkt über den Knöpfen |
 | `have`, `have2` | „Das hat das Modell jetzt“; `have2`, wenn beim Verarbeiten ein Hinweis fehlt |
 | `more`, `calc` | „Hineinschauen“ und „Nachrechnen“ (Schritte 2 bis 5). Sie ersetzen den Überblick, statt ihn zu verlängern |
+| `pic`, `pts`, `cut` | Beschriftungen der Zahlen im Bild: Suchzettel, Punkte, Gewicht, Anteil; Punkte und Abzug am Neuron |
 
 - `read[]`: „Zum Nachlesen“ zu den Schritten 2 bis 6: Stations-id in „KI unter der Haube“, Stationsname, Erinnerung, die allein verständlich ist.
 
@@ -34,6 +35,10 @@ Lehrkräfte-Seite, `release.yml` sowie `VERSION` und `STAND` ergänzen (siehe [s
 - SVG ohne Bibliothek. `P()` rechnet Raumpunkte in Bildpunkte um, `box()` zeichnet Körper, `draw()` das ganze Bild, `target()` beschreibt den Zielzustand je Schritt
   und Stufe, `to()` bewegt dorthin.
 - Kachelbreiten werden gemessen (`measure()`), sobald die Schriften geladen sind.
+- **„Nachrechnen“ zeigt jede Zahl der Rechnung auch im Bild** (`s.nums`, `cell()`, Klasse `num`), mit denselben Namen wie im Text: Zahlenliste in Klammern
+  unter dem Wort, z. B. (0, 2); beim Umhören der Suchzettel und je Wort Punkte, Gewicht und Anteil; beim Verarbeiten die Werte am Neuron und als Balken mit
+  Abzug; beim Auswählen Punkte und Gewicht über den Säulen. Das gewählte Wort ist hervorgehoben. Der Text sagt, wo im Bild die Zahl steht. `pruefen.js`
+  meldet fehlende und abgeschnittene Zahlen.
 - Klötzchen auf einem Wort: gelb = Zahlenliste, grün = Notiz vom Umhören, blau = Ergebnis vom Verarbeiten.
 - Ist das Bild klein, stehen die Blocknamen daneben. Auf dem Handy folgt die Ansicht dem Satz.
 - Bei „Bewegung reduzieren“ springt das Bild zum Ergebnis. Das Antippen der Blöcke ist ein Zusatz, alles ist auch über die Knöpfe erreichbar.

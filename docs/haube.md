@@ -60,11 +60,11 @@ prompt, bias, cost, ampel, recht, agent, detect.
 | diffusion | startet mit der Motivwahl, dazu nur „Neu mit anderem Rauschen“ |
 | tokens | `img` „Bildkacheln“ in einer Klappe; jede Sprache vergleicht sich mit einer anderen (`other`) |
 | map | siehe „Wortkarte“ |
-| attention | `deep` „Schicht für Schicht“ (Weiterklicken oder Ablaufen mit 3 Sekunden je Schicht), `off` „Ohne Aufmerksamkeit“. In `deep` ist das mehrdeutige Wort (`word`) das letzte Token jedes Satzes, `cue` zeigt auf Wörter davor, ein Satz zieht nach links (`side:-1`), einer nach rechts (`side:1`) |
+| attention | `deep` „Schicht für Schicht“ (Weiterklicken oder Ablaufen mit 3 Sekunden je Schicht), `off` „Ohne Aufmerksamkeit“, `calc` „Nachgerechnet“ (`attHtml()`, `attCalc()`): vergleicht die Wörter vor „sie“ oder „er“ einzeln mit zwei Fragen (`ask`), 2 Punkte je Treffer (`hits`), Anteil = e^Punkte durch Summe. Die Balken nutzen dieselben Zahlen; deshalb braucht jede Sprache zwei Personen mit verschiedenem Geschlecht. Die Anteile der anderen Wörter (`focus`) sind Beispielwerte. In `deep` ist das mehrdeutige Wort (`word`) das letzte Token jedes Satzes, `cue` zeigt auf Wörter davor, ein Satz zieht nach links (`side:-1`), einer nach rechts (`side:1`) |
 | window | `live` Beschriftung unter dem Regler, deren erste Angabe mit dem Budget mitläuft; `mem` „Gedächtnis“; `long` „Wenn der Chat zu lang wird“ |
 | temperature | `tempHow` „Kannst du die Temperatur selbst einstellen?“: kurze Antwort `open`, Einzelheiten in der Klappe `moreT` |
 | confidence, bias | Wahrscheinlichkeiten ergeben je 100 %. `barsNote` sagt am höchsten Balken, dass die Zahl angibt, wie oft das Modell die Antwort wählt, nicht wie wahr sie ist |
-| check | zählt Warnzeichen (`bad`, oder `warn`: richtige, aber genaue Zahl) und erfundene Aussagen getrennt (`result(w,W,f,b,x)`) |
+| check | Auftrag in zwei Schritten (`steps`), Kästchen an jeder Aussage; „Auflösen“ wird mit der ersten Auswahl aktiv, `count` sagt das. Zählt Warnzeichen (`bad`, oder `warn`: richtige, aber genaue Zahl) und erfundene Aussagen getrennt (`result(w,W,f,b,x)`) |
 | compare | `rate` „Bewerten wie im Feinschliff“, `how` Hinweiskasten |
 | cost | `save` „Warum lange Chats teurer werden“ mit Spar-Liste |
 | Station `einsatz` | `lab.werk` KI-Werkstatt: `tasks` mit `btn`, `ask`, `src`, `out` (Sätze), `bad` (Index des zu prüfenden Satzes), `why`, `check`, optional `outLbl` |
@@ -96,8 +96,10 @@ Texte `lab.wk`, Code `wortHtml(W,id)`, `wortBind(W,id)`.
 
 - Himmel, Meer, Kaffee und Tee haben je einen Platz auf einer Linie (fester, gemischter Start `WF0`, blasse Kopien zeigen die Startplätze), dazu
   Antwort-Regler je hinterem Wort. Die Platz-Schritte werden kleiner, damit Himmel und Meer in Schritt 2 beieinanderbleiben.
-- Schritt 1 liest vier Sätze 10-mal (`WA`): Himmel/Meer und Kaffee/Tee rücken zusammen. Schritt 2, erst danach aktiv, ergänzt
+- Schritt 1 liest vier Sätze 10-mal (`WA`): Himmel/Meer und Kaffee/Tee rücken zusammen. Schritt 2 ergänzt danach
   „Der Himmel ist blau“ (`WB`).
+- „Nächster Satz“ liest genau einen Satz und sagt, was erwartet wurde und wohin das Wort rückt (`wk.one`, `wk.move`, `wk.stay`); das Wort ist gelb, ein roter
+  Strich zeigt den Weg. „Ablaufen lassen“ liest bis zum Ende des Schritts (erste Runde 0,9 s je Satz, danach 0,3 s) und lässt sich anhalten.
 - Die Tabelle zeigt die Erwartung nach Himmel, Meer und Tee (`WQ`); die Beobachtungsfrage (`wk.look`) gilt der Zeile „Das Meer ist …“. Eine Strichliste
   zählt mit (`wk.tallyT`, `#wortkarte-wz`).
 - `wk.cmp` vergleicht Strichliste (0 % „blau“ beim Meer) und Regler (rund 54 %) und nennt die Grenze: Das Mini-Modell unterscheidet Himmel

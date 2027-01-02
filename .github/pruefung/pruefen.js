@@ -384,7 +384,7 @@ function pruefeHaubePakete() {
         // auch in der 3D-Ansicht (dritte Koordinate z) muss das Rätsel genau aufgehen
         if (!s.lab.words.some(w => w[1] === x && w[2] === y && w[3] === z && !r.calc.includes(w[0]))) errs.push(`${l}: Wortkarte 3D: Rätsel ${r.calc.join(', ')} führt auf (${x} | ${y} | ${z}), dort liegt kein Wort`);
       }
-      if (s.lab.type === 'attention') s.lab.variants.forEach((v, k) => { if (!(v.start in v.focus)) errs.push(`${l}: Aufmerksamkeit Variante ${k + 1}: Startwort ohne Gewichte`); });
+      if (s.lab.type === 'attention') s.lab.variants.forEach((v, k) => { if (v.hits.length !== 2 || v.hits.filter(h => h[2]).length !== 1 || v.hits.some(h => h[0] >= v.start) || v.start in v.focus) errs.push(`${l}: Aufmerksamkeit Variante ${k + 1}: Treffer auf dem Suchzettel passen nicht`); });
       // Schicht für Schicht: Das mehrdeutige Wort steht am Satzende, die Hinweiswörter stehen davor, die Sätze ziehen in beide Richtungen
       if (s.lab.deep) { const D = s.lab.deep;
         D.sents.forEach((x, k) => { const t = x.toks;
@@ -420,7 +420,7 @@ function pruefeHaubePakete() {
 }
 
 // Anzahl der „Achte auf“-Zeilen je Station (Beobachtungsaufträge, siehe docs/gestaltung.md)
-const LOOK = {training: 7, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 2, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
+const LOOK = {training: 7, ki: 1, bilder: 1, tokens: 1, wortkarte: 2, aufmerksamkeit: 3, kontext: 2, zufall: 1, erfunden: 1, nachschlagen: 3, fragen: 1,
   zustimmung: 2, freund: 1, lernen: 1, erkennen: 1, vorurteile: 1, energie: 2, leitplanken: 1, team: 1};
 // Paare aus Knopf und Ergebnis, die auf dem Handy gemeinsam sichtbar sein müssen
 const NAH = {
@@ -428,7 +428,7 @@ const NAH = {
     ['#training-cr', '#training-cv'], ['#training-cr', '#training-cm'], ['#training-dw', '#training-dp'], ['#training-dw', '#training-dm']],
   ki: [['#ki-opts [data-o="1"]', '#ki-fb']],
   kontext: [['#kontext-mt', '#kontext-mo'], ['#kontext-r', '#kontext-live']],
-  aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
+  aufmerksamkeit: [['#aufmerksamkeit-off', '#aufmerksamkeit-out'], ['#aufmerksamkeit-cb', '#aufmerksamkeit-cv'], ['#aufmerksamkeit-cb', '#aufmerksamkeit-cm'], ['#aufmerksamkeit-dn', '#aufmerksamkeit-df']],
   wortkarte: [['#wortkarte-w1', '#wortkarte-wl'], ['#wortkarte-w1', '#wortkarte-wm'], ['#wortkarte-wl', '#wortkarte-wm'], ['#wortkarte-wo', '#wortkarte-wm']],
   energie: [['#energie-cn', '#energie-cr']],
 };
@@ -609,6 +609,8 @@ async function pruefeMaschine(browser, lang, geraet, opt, melde) {
         look: [...document.querySelectorAll('.look')].map(x => ({n: x.textContent.trim().split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, t: x.textContent,
           knopf: !!(x.nextElementSibling ? x.nextElementSibling.querySelector('button') : x.parentElement.nextElementSibling?.querySelector('button'))})),
         bild: [...document.querySelectorAll('#s text')].filter(x => /undefined|NaN/.test(x.textContent)).length,
+        zahlen: document.querySelectorAll('#s .num').length,
+        raus: (() => { const s = document.getElementById('s').getBoundingClientRect(); return [...document.querySelectorAll('#s g[data-b] text')].filter(x => { const o = x.closest('g[data-b]').getAttribute('opacity'), q = x.getBoundingClientRect(); return +o > .5 && (q.left < s.left - 1 || q.right > s.right + 1 || q.top < s.top - 1 || q.bottom > s.bottom + 1); }).map(x => x.textContent); })(),
         ziel: [...document.querySelectorAll('.again a')].map(a => a.hash.slice(1))};
     });
     if (r.sw > r.b + 1) melde(wo, `${name}: läuft horizontal über (${r.sw} px statt ${r.b} px)`);
@@ -617,6 +619,7 @@ async function pruefeMaschine(browser, lang, geraet, opt, melde) {
     const rest = lang !== 'de' && r.t.match(DEUTSCH); if (rest) melde(wo, `${name}: deutscher Textrest „${rest[0]}“`);
     // Die Einleitung „Achte auf:“ zählt nicht mit
     r.look.forEach(l => { const max = lang === 'de' ? 15 : 20; if (l.n - 2 > max) melde(wo, `${name}: „Achte auf“ hat mehr als ${max} Wörter: ${l.t}`); if (!l.knopf) melde(wo, `${name}: „Achte auf“ steht nicht direkt über den Knöpfen`); });
+    if (/Stufe 2/.test(name)) { if (!r.zahlen) melde(wo, `${name}: Die Zahlen aus der Rechnung stehen nicht im Bild`); r.raus.forEach(t => melde(wo, `${name}: „${t}“ ist im Bild abgeschnitten`)); }
     r.ziel.forEach(z => { if (!stationen.has(z)) melde(wo, `${name}: Station „${z}“ gibt es in „KI unter der Haube“ nicht`); });
     if (handy) (await gleichBreit(p)).forEach(x => melde(wo, `${name}: ${x}`));
   };
