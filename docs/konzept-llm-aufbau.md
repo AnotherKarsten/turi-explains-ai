@@ -1,7 +1,8 @@
 # Konzept: „Im Maschinenraum“ – wie ein Sprachmodell gebaut ist
 
-**Stand 2. Januar 2027: Station 1 ist gebaut** ([ai-engine-room.html](../ai-engine-room.html), Regeln in [maschinenraum.md](maschinenraum.md)), aber noch
-nirgends verlinkt. Alles andere ist Entwurf; die Beispielzahlen sind nachgerechnet.
+**Stand 2. Januar 2027: Alle sieben Stationen sind gebaut** ([ai-engine-room.html](../ai-engine-room.html), Regeln in [maschinenraum.md](maschinenraum.md)), aber
+noch nirgends verlinkt. Dieses Dokument hält die Überlegungen dahinter fest. Wo die Seite davon abweicht, gilt `maschinenraum.md`. Offen sind das
+Verlinken und die Umzüge aus Abschnitt 7.
 
 1. [Idee in Kürze](#idea)
 2. [Der Turm als Mittelpunkt](#tower)
@@ -126,11 +127,11 @@ Text ein Kasten „Zum Nachlesen“ mit zwei Teilen:
 <a id="stations"></a>
 ## 4. Die Stationen
 
-Die ids sind Vorschläge und nach der Veröffentlichung fest.
+Die ids sind nach der Veröffentlichung fest.
 
 | Nr. | id | Titel | Kernfrage |
 |---|---|---|---|
-| 1 | `antwort` | Wie eine Antwort entsteht | Was passiert zwischen Satz und nächstem Wort? (gebaut) |
+| 1 | `antwort` | Wie eine Antwort entsteht | Was passiert zwischen Satz und nächstem Wort? |
 | 2 | `neuron` | Ein Neuron lernt | Was rechnet der kleinste Baustein, und wie wird er besser? |
 | 3 | `suchen` | Suchen und gefunden werden | Woher weiß ein Wort, welche anderen wichtig sind? |
 | 4 | `schicht` | Viele Schichten | Warum reicht eine Schicht nicht? |
@@ -308,11 +309,9 @@ Jeder Schritt ist ein eigener Pull Request in allen sechs Sprachen, mit Teach-ba
 
 1. **Mockup** der ersten Station (erledigt, durch die Station ersetzt).
 2. **Seite mit Station `antwort`:** Gerüst, Sprachen, Prüfung (gebaut). Von der Startseite aus noch nicht verlinkt.
-3. **`neuron` und `suchen`**
-4. **`schicht`**, erster Kurztest. Danach auf der Startseite verlinken.
-5. **`assistent` und `besser`**, zweiter Kurztest.
-6. **Technischer Versuch**, dann `minimodell`.
-7. **Umzug** aus Abschnitt 7, damit „KI unter der Haube“ kürzer wird.
+3. **Stationen `neuron` bis `minimodell`** mit zwei Kurztests (gebaut, auf Karstens Wunsch in einem Schritt).
+4. **Verlinken** auf der Startseite, siehe [maschinenraum.md](maschinenraum.md).
+5. **Umzug** aus Abschnitt 7, damit „KI unter der Haube“ kürzer wird.
 
 <a id="decisions"></a>
 ## 9. Entscheidungen
@@ -322,7 +321,7 @@ Jeder Schritt ist ein eigener Pull Request in allen sechs Sprachen, mit Teach-ba
 | Neuer Teil oder eigene Seite? | **Eigene Seite** (2. Januar 2027; Karsten hat die Wahl der besseren Lösung überlassen) |
 | Detailgrad | wie in Station 1, Rückmeldung offen |
 | Name und Dateiname | „Im Maschinenraum“, `ai-engine-room.html` |
-| Mini-Modell in der ersten Fassung? | Ja, wenn der technische Versuch gelingt |
+| Mini-Modell in der ersten Fassung? | Ja, der technische Versuch ist gelungen: 300 Runden dauern weit unter einer Sekunde |
 
 <a id="sources"></a>
 ## 10. Quellen
